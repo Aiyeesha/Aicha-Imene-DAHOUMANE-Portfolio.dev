@@ -166,6 +166,16 @@ describe("CV headline, availability and sectors", () => {
       }
     });
 
+    it(`${locale}: sector case studies are labelled as training projects`, () => {
+      // Luxury and insurance come from training scenarios, not from a job:
+      // wherever they are cited, the wording must say so.
+      const label = { fr: "projets de formation", en: "training projects", es: "proyectos de formación" }[locale];
+      expect(MESSAGES[locale].availModal.sectorValues).toContain(label);
+      for (const f of files.filter((name) => name.includes("-hybrid"))) {
+        expect([f, read(f).includes(label)]).toEqual([f, true]);
+      }
+    });
+
     it(`${locale}: no CV lists target sectors the site does not claim`, () => {
       for (const f of files) {
         expect([f, /industrie, énergie|industry, energy|industria, energía/.test(read(f))]).toEqual([f, false]);
