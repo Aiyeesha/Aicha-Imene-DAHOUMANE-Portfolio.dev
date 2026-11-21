@@ -74,6 +74,12 @@ describe("proxy /admin — rate-limit sur les seuls échecs", () => {
     expect(limiter.limit).not.toHaveBeenCalled();
   });
 
+  it("refuse (429) quand Redis répond après le délai (reason « timeout »)", async () => {
+    // Upstash answers success: true on a timeout: it must not count as allowed.
+    limiter.limit.mockResolvedValue({ success: true, reason: "timeout", remaining: 5 });
+    expect((await proxy(req(basic("admin-test", "wrong")))).status).toBe(429);
+  });
+
   it("reste fail-closed si Redis est indisponible", async () => {
     limiter.getRemaining.mockRejectedValue(new Error("redis down"));
     const err = jest.spyOn(console, "error").mockImplementation(() => {});

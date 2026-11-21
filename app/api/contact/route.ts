@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { contactRatelimit, safeLimit } from "@/lib/ratelimit";
 import { log } from "@/lib/logger";
-import { validate, getClientIp, isAllowedOrigin, singleLine } from "@/lib/contactValidation";
+import { validate, isAllowedOrigin, singleLine } from "@/lib/contactValidation";
+import { getClientIp } from "@/lib/security/clientIp";
 
 // Body shape: types and maximum lengths are checked here (a non-string field
 // used to cause a 500 on .trim()); business rules (email, links, minimum
