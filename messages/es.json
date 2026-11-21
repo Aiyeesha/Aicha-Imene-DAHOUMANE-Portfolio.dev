@@ -379,7 +379,7 @@
     "p4_itops": "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026 — mis habilidades de IT Ops y DevOps, adquiridas durante mis prácticas en MIDRANGE Group y en formación, siguen plenamente aplicables en un puesto híbrido. El proyecto Legarant-AXG (la capa Apex REST Y la aplicación Heroku que la acompaña, con su runbook de despliegue) muestra que este cruce no es solo una línea de currículum: la misma persona diseña la integración Salesforce y opera la infraestructura de la que depende. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel» (OpenClassrooms, 2025).",
     "atAGlanceTitle": "En resumen",
     "basedInLabel": "Ubicada en",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial · 100 % en remoto posible",
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1+ comprensión oral, B2 lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
@@ -472,7 +472,7 @@
       },
       {
         "q": "¿Qué tipos de contrato buscas?",
-        "a": "Un contrato indefinido, en todos los sectores de actividad (mis proyectos abarcan, entre otros, el lujo y los seguros). Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
+        "a": "Un contrato indefinido, en todos los sectores de actividad (mis estudios de caso, realizados como proyectos de formación, abarcan entre otros el lujo y los seguros). Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
       },
       {
         "q": "¿A qué puestos aspiras?",
@@ -484,7 +484,7 @@
       },
       {
         "q": "¿Dónde estás ubicada? ¿Qué modalidad de trabajo?",
-        "a": "Estoy ubicada en Val-d'Oise (95), Île-de-France. Busco en París y la región de Île-de-France, la región de Provenza-Alpes-Costa Azul o una reubicación internacional. Trabajo de forma presencial o híbrida; no busco puestos 100 % en remoto."
+        "a": "Estoy ubicada en Val-d'Oise (95), Île-de-France. Busco en París y la región de Île-de-France, la región de Provenza-Alpes-Costa Azul o una reubicación internacional. Prefiero el trabajo presencial o híbrido; el 100 % en remoto no está descartado, pero no es mi prioridad."
       },
       {
         "q": "¿Qué pasa después de contactarme?",
@@ -515,11 +515,11 @@
     "contracts": "Contratos",
     "contractValues": "Indefinido",
     "workMode": "Modalidades de trabajo",
-    "workModeValues": "Híbrido · Presencial",
+    "workModeValues": "Híbrido · Presencial · 100 % en remoto posible",
     "locationMobility": "Ubicación y movilidad",
     "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Movilidad: París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional",
     "sector": "Sectores de actividad",
-    "sectorValues": "Todos los sectores, con proyectos en lujo y seguros",
+    "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
     "roles": "Puestos buscados",
     "rolesValuesSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes · Ingeniera DevOps",
     "rolesValuesItops": "Administradora de sistemas y redes · Ingeniera DevOps · Administradora & Desarrolladora Salesforce",
@@ -828,8 +828,8 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilidad limitada",
     "availNo": "No disponible",
-    "availContracts": "Contrato indefinido — todos los sectores, con proyectos en lujo y seguros",
-    "availMode": "Val-d'Oise (95), Île-de-France · París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial",
+    "availContracts": "Contrato indefinido — todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
+    "availMode": "Val-d'Oise (95), Île-de-France · París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial · 100 % en remoto posible",
     "lookingTitle": "Lo que busco",
     "domainsLabel": "Puestos buscados",
     "ctaSubtitle": "Preséntame el puesto en pocas líneas — respondo en 48 h.",
