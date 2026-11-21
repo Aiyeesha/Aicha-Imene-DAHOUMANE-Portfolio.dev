@@ -381,7 +381,7 @@
     "p4": "Je donne le meilleur de moi-même dans des environnements où l'autonomie, la transparence et l'apprentissage continu sont valorisés. Mon objectif est de contribuer à des projets Salesforce et IT Ops ambitieux — en France ou à l'international, en équipe distribuée.",
     "atAGlanceTitle": "En bref",
     "basedInLabel": "Basée à",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site · Télétravail complet possible",
     "languagesLabel": "Langues",
     "languagesValue": "Français (natif), Anglais (C1+ en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
@@ -484,7 +484,7 @@
       },
       {
         "q": "Quels types de contrat recherchez-vous ?",
-        "a": "Un CDI, dans tous les secteurs d'activité (mes projets couvrent notamment le luxe et l'assurance). Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
+        "a": "Un CDI, dans tous les secteurs d'activité (mes études de cas, menées dans le cadre de projets de formation, portent notamment sur le luxe et l'assurance). Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
       },
       {
         "q": "Quels postes visez-vous ?",
@@ -496,7 +496,7 @@
       },
       {
         "q": "Où êtes-vous basée ? Quel mode de travail ?",
-        "a": "Je suis basée dans le Val-d'Oise (95), en Île-de-France. Je vise Paris et l'Île-de-France, la région Provence-Alpes-Côte d'Azur ou une relocalisation internationale. Je travaille sur site ou en hybride ; je ne recherche pas de poste en télétravail complet."
+        "a": "Je suis basée dans le Val-d'Oise (95), en Île-de-France. Je vise Paris et l'Île-de-France, la région Provence-Alpes-Côte d'Azur ou une relocalisation internationale. Je privilégie le travail sur site ou en hybride ; le télétravail complet n'est pas exclu, mais ce n'est pas ma priorité."
       },
       {
         "q": "Comment se passe la suite après une prise de contact ?",
@@ -527,11 +527,11 @@
     "contracts": "Contrats",
     "contractValues": "CDI",
     "workMode": "Modes de travail",
-    "workModeValues": "Hybride · Sur site",
+    "workModeValues": "Hybride · Sur site · Télétravail complet possible",
     "locationMobility": "Localisation et mobilité",
     "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Mobile : Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale",
     "sector": "Secteurs d'activité",
-    "sectorValues": "Tous secteurs, avec des projets en luxe et en assurance",
+    "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation)",
     "roles": "Postes visés",
     "rolesValuesSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux · Ingénieure DevOps",
     "rolesValuesItops": "Administratrice systèmes & réseaux · Ingénieure DevOps · Administratrice & Développeuse Salesforce",
@@ -842,8 +842,8 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilité limitée",
     "availNo": "Non disponible",
-    "availContracts": "CDI — tous secteurs, avec des projets en luxe et en assurance",
-    "availMode": "Val-d'Oise (95), Île-de-France · Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site",
+    "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation)",
+    "availMode": "Val-d'Oise (95), Île-de-France · Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site · Télétravail complet possible",
     "lookingTitle": "Ce que je recherche",
     "domainsLabel": "Postes visés",
     "ctaSubtitle": "Présentez-moi le poste en quelques lignes — je réponds sous 48 h.",
