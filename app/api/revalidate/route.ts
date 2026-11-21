@@ -15,16 +15,14 @@ import { revalidateRatelimit, safeLimit } from "@/lib/ratelimit";
 import { timingSafeStringEqual } from "@/lib/security/timingSafeEqual";
 import { isValidSlug } from "@/lib/security/slug";
 import { routing } from "@/i18n/routing";
+import { getClientIp } from "@/lib/security/clientIp";
 
 // Supported locales, from i18n/routing.ts
 const LOCALES = routing.locales;
 
 export async function POST(request: NextRequest) {
   // ── 0. Per-IP rate limit ──────────────────────────────────────────────────
-  const ip =
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = getClientIp(request);
   const { success: rateLimitOk } = await safeLimit(revalidateRatelimit, ip);
   if (!rateLimitOk) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });

@@ -5,9 +5,10 @@ name: CI
 # Mutable tags (v4, v6) can be silently redirected by a compromised maintainer;
 # a SHA cannot be forged or reused for different content.
 #
-# The pinned version is noted next to each `uses:`. Tools downloaded or run
-# through npx are pinned to an exact version too, and the gitleaks binary is
-# checked against its SHA-256.
+# The pinned version is noted next to each `uses:`. Lighthouse CI is an
+# exact-version devDependency, locked with its integrity hashes in
+# package-lock.json; depcheck runs through npx at an exact version (see its
+# step); the gitleaks binary is checked against its SHA-256.
 #
 # Dependabot (.github/dependabot.yml) opens monthly PRs to keep SHAs current.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -126,6 +127,10 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm ci
 
+      # depcheck stays on npx (exact version): as a devDependency it would get
+      # the project's minimatch ^11 security override, which it cannot load
+      # (it needs minimatch 7). It only reads the sources and fails the job
+      # on a "missing" finding; nothing it produces is deployed.
       # Phantom dependencies: direct imports missing from package.json and only
       # resolved transitively. "missing" only (not "unused"), to avoid false
       # positives on config packages (tailwind, eslint…). The archives
@@ -259,4 +264,4 @@ jobs:
         run: npm run build
 
       - name: Lighthouse CI
-        run: npx --yes @lhci/cli@0.14.0 autorun
+        run: npx --no-install lhci autorun

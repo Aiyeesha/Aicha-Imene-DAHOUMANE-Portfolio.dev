@@ -104,7 +104,7 @@ All write and sensitive endpoints are rate-limited via **Upstash Redis** (slidin
 | `POST /api/errors` | 10 requests | 60 seconds / IP | Client error reporting — absorbs crash-loop bursts, protected against flood |
 | `GET /api/blog/latest` | 30 requests | 60 seconds / IP | Public read route |
 | `GET /api/search` | 30 searches | 60 seconds / IP | Public full-text search; empty or 1-character queries are not counted; 429 responses are `no-store`; fails **open** without Upstash (read-only route) |
-| `GET /admin/*` | 5 failed attempts | 15 minutes / IP | **Brute-force protection** on HTTP Basic Auth — only failed authentications consume the quota; once it is exhausted, requests are refused before the credentials are checked |
+| `GET /admin/*` and admin server actions | 5 failed attempts | 15 minutes / IP | **Brute-force protection** on HTTP Basic Auth — only failed authentications consume the quota; once it is exhausted, requests are refused before the credentials are checked. The same counter (`lib/security/adminLockout.ts`) runs in `requireAdminAuth()`, because a server action can be POSTed to any path with a `Next-Action` header, outside the `/admin` proxy. A Redis error or timeout counts as a refusal |
 
 IP extraction prioritises `x-real-ip` (injected by Vercel, not attacker-controlled) with `x-forwarded-for` as fallback.
 
@@ -116,7 +116,7 @@ IP extraction prioritises `x-real-ip` (injected by Vercel, not attacker-controll
 |-----------|--------|
 | Upstash variables missing in production | Fail-closed on write routes (contact, testimonials, revalidation, cache invalidation, `/admin`); read-only and telemetry routes (search, latest posts, health, CSP reports, error reports) stay open |
 | Upstash variables missing in development / CI | Permissive — `success: true` |
-| Redis throws (quota, network, token) in production | Same rule through `safeLimit()`: write routes refuse the request (fail-closed), read-only and telemetry routes opt in with `failOpen: true`; `/admin` is always fail-closed (`proxy.ts`) |
+| Redis throws (quota, network, token) in production | Same rule through `safeLimit()`: write routes refuse the request (fail-closed), read-only and telemetry routes opt in with `failOpen: true`; `/admin` is always fail-closed (`lib/security/adminLockout.ts`), including when Upstash answers after its 500 ms timeout (`reason: "timeout"`, which the library reports as a success) |
 | Redis slower than 500 ms (Upstash `timeout`) | The request is allowed: a slow Redis is not treated as an error |
 
 Write routes fail closed so that an Upstash outage never silently disables flood protection; read-only routes stay open because blocking them would hide the outage without protecting anything. The 500 ms timeout is the remaining fail-open case.

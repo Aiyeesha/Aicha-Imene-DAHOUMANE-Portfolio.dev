@@ -19,7 +19,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { timingSafeStringEqual } from "@/lib/security/timingSafeEqual";
-import { adminRatelimit, pseudonymizeKey } from "@/lib/ratelimit";
+import { isAdminLockedOut, recordAdminAuthFailure } from "@/lib/security/adminLockout";
+import { getClientIp } from "@/lib/security/clientIp";
 import { MAX_INVITE_DAYS, createInviteLink } from "@/lib/security/testimonialInvite";
 
 export const runtime = "nodejs";
@@ -42,33 +43,16 @@ export async function POST(req: NextRequest) {
   }
 
   // ── 2. Brute force: shared /admin failure counter ──────────────────────────
-  const ip =
-    req.headers.get("x-real-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
-  const rlKey = await pseudonymizeKey(ip);
-
   // Quota used up: refuse before checking the token. Redis outage: refuse too.
-  let remaining = 0;
-  try {
-    ({ remaining } = await adminRatelimit.getRemaining(rlKey));
-  } catch (err) {
-    console.error("[testimonial-invite] rate-limit error → fail-closed", err);
-  }
-  if (remaining <= 0) return tooManyRequests();
+  const ip = getClientIp(req);
+  if (await isAdminLockedOut(ip)) return tooManyRequests();
 
   const authHeader = req.headers.get("authorization") ?? "";
   const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
 
   if (!(await timingSafeStringEqual(bearerToken, expectedToken))) {
     // Only a failed attempt consumes a token.
-    try {
-      const { success } = await adminRatelimit.limit(rlKey);
-      if (!success) return tooManyRequests();
-    } catch (err) {
-      console.error("[testimonial-invite] rate-limit error → fail-closed", err);
-      return tooManyRequests();
-    }
+    if (!(await recordAdminAuthFailure(ip))) return tooManyRequests();
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

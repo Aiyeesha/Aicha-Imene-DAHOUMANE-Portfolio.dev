@@ -48,7 +48,8 @@ function createRatelimit(redis: Redis, maxReq: number, windowSec: number, prefix
     limiter: Ratelimit.slidingWindow(maxReq, `${windowSec} s`),
     prefix,
     // If Redis does not answer within 500ms, the request goes through
-    // (fail open on network slowness).
+    // (fail open on network slowness) with reason "timeout". The admin
+    // counter treats that reason as a refusal (lib/security/adminLockout.ts).
     timeout: 500,
   });
 }
