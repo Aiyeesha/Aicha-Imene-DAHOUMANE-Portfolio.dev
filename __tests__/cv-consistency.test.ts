@@ -13,6 +13,7 @@ import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { LINKEDIN_PROFILE_URL } from "@/lib/social";
+import { HEADLINE } from "@/lib/identity";
 
 const CV_DIR = path.join(process.cwd(), "public", "cv");
 const MESSAGES = { fr, en, es } as const;
@@ -112,3 +113,63 @@ describe("CV / site consistency", () => {
     }
   });
 });
+
+// Headline, availability and sectors (audit of November 2026).
+// The CVs are static: they must stay true on both sides of the availability
+// switch (lib/availability.ts), and carry the canonical title of their view.
+
+/** CV text without tags and entities, whitespace collapsed. */
+const text = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
+
+/** Headline element of a CV (classic: .cv-title, ATS: .title), as text. */
+const headlineOf = (html: string) => {
+  const m = html.match(/class="(?:cv-)?title">([^<]*)</);
+  return m ? text(m[1]).replace(/ — /g, " · ").trim() : "";
+};
+
+// Wording true before and after 1 December 2026 (no "from December" that
+// the site turns into "available immediately" on that day).
+const DURABLE: Record<Locale, string> = {
+  fr: "Disponible à partir du 1er décembre 2026",
+  en: "Available from 1 December 2026",
+  es: "Disponible a partir del 1 de diciembre de 2026",
+};
+const UPCOMING_ONLY: Record<Locale, RegExp> = {
+  fr: /dès décembre 2026/,
+  en: /from December 2026/,
+  es: /desde diciembre de 2026/,
+};
+
+describe("CV headline, availability and sectors", () => {
+  for (const locale of Object.keys(MESSAGES) as Locale[]) {
+    const { classic, ats } = cvFiles(locale);
+    const files = [...classic, ...ats];
+
+    it(`${locale}: each CV opens with the canonical title of its view`, () => {
+      for (const f of files) {
+        const track = f.includes("-itops") ? "itops" : "salesforce";
+        expect([f, headlineOf(read(f)).startsWith(HEADLINE[track][locale])]).toEqual([f, true]);
+      }
+    });
+
+    it(`${locale}: availability wording stays true after the switch`, () => {
+      for (const f of files) {
+        const t = text(read(f));
+        expect([f, t.includes(DURABLE[locale])]).toEqual([f, true]);
+        expect([f, UPCOMING_ONLY[locale].test(t)]).toEqual([f, false]);
+      }
+    });
+
+    it(`${locale}: no CV lists target sectors the site does not claim`, () => {
+      for (const f of files) {
+        expect([f, /industrie, énergie|industry, energy|industria, energía/.test(read(f))]).toEqual([f, false]);
+      }
+    });
+  }
+});
+
