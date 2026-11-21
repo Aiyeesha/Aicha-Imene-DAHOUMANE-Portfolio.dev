@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- **gitleaks obligatoire avant chaque commit** : le hook `pre-commit` refuse désormais le commit si gitleaks est absent (il se contentait d'avertir) ; contournement ponctuel et explicite avec `SKIP_GITLEAKS=1`. Prérequis ajouté à `CONTRIBUTING.md`.
 - **Compteur d'échecs admin partagé** (`lib/security/adminLockout.ts`) : appliqué aussi dans `requireAdminAuth()`, car une server action peut être appelée par un POST sur n'importe quel chemin avec l'en-tête `Next-Action`, sans passer par le proxy `/admin`. Une IP bloquée est refusée avant la vérification des identifiants, chaque échec est compté.
 - **Délai Redis dépassé = refus** sur le compteur admin : Upstash répond `success: true` avec `reason: "timeout"` après 500 ms, ce qui laissait passer un échec sans le compter.
 - **CI** : Lighthouse CI (0.16.1) devient une devDependency épinglée, verrouillée dans `package-lock.json` (plus de téléchargement non verrouillé par `npx --yes`) ; `depcheck` reste sur `npx` à version fixe, car il ne fonctionne pas avec la surcharge de sécurité `minimatch ^11` du projet ; `persist-credentials: false` sur le workflow de sécurité de publication ; `lib/security/` et `lib/env.ts` ajoutés à `CODEOWNERS`.
@@ -50,6 +51,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Palette de commandes** : les projets de sécurité portent l'indice « Cybersécurité » ou « Sécurité Salesforce » (comme les badges des cartes) au lieu de « IT Ops » ou « Salesforce ».
+- **Vue IT Ops** : une ligne rappelle les 3 ans de développement Salesforce en production, avec un lien vers le profil hybride, puisque cette vue masque les compétences Salesforce.
 - **Compétences (page À propos)** : l'échelle de niveaux auto-déclarée (Débutant → Expert) laisse place à un usage vérifiable : « En poste » (LD Digitales), « En projet » (ce site, projets de formation) ou « Stages & formation » (MIDRANGE Group, TSSR). Quand un projet publié la montre, le badge devient un lien « Voir en pratique » (10 technologies sur 23). Un test vérifie que chaque preuve mène à une page publiée.
 - **Contenu statique** lu directement en mémoire, sans aller-retour Upstash à chaque rendu.
 - **CHANGELOG** : version 2.0.0 résumée, détail archivé dans `docs/archive/`.
