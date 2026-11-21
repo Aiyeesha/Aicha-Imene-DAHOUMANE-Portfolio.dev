@@ -101,7 +101,9 @@
       "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku qui les consomme — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, Heroku Connect, jusqu'au runbook de déploiement.",
       "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : le trigger Apex d'External ID et la Matching Rule bloquent les doublons à la source, et l'environnement de staging existait avant la première ligne d'Apex."
     ],
-    "bridge_cta": "Voir l'étude de cas Legarant-AXG"
+    "bridge_cta": "Voir l'étude de cas Legarant-AXG",
+    "skills_itopsAlso": "Également : 3 ans de développement Salesforce en production (Apex, Flows, LWC, CI/CD), chez LD Digitales.",
+    "skills_itopsAlsoLink": "Voir le profil hybride"
   },
   "contact": {
     "nameLabel": "Nom",
