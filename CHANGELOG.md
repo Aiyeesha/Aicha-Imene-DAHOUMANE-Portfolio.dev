@@ -18,6 +18,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Maintenance
 
+- **i18n, derniers ternaires** : les 13 textes encore écrits en `locale === "fr" ? … : …` (blog, projets, accueil, mentions légales, grille des compétences, services, flux RSS) passent dans `messages/*.json` ; le nombre d'années de la grille utilise un pluriel ICU. Un test (`i18n-no-inline-text.test.ts`) refuse tout nouveau ternaire de texte. La migration précédente n'avait visé que les variables `isFr` / `isEs`.
 - **Documentation à jour** : session de témoignage de 2 à 4 h (`SECURITY.md`), compteur admin partagé, gitleaks obligatoire et outils de CI épinglés (`README.md`, `SECURITY.md`), `lib/identity.ts`, `pick()` et règles de typographie et de longueur des descriptions (`CONTRIBUTING.md`), procédure des CV et plus de références à l'ancien outillage Supabase (`scripts/README.md`), arborescence du README (`project-details/`, `tech-stack.ts`, `lib/i18n/`).
 - **IP client** : une seule fonction `getClientIp()` (`lib/security/clientIp.ts`) pour les 10 routes, le proxy et `requireAdminAuth()`, au lieu de neuf copies ; un `x-real-ip` vide n'est plus pris pour une adresse.
 - **`/api/search`** : `dynamic = "force-dynamic"` explicite à la place d'un `revalidate` sans effet (la réponse dépend de la requête) ; le cache CDN reste assuré par `Cache-Control`.
@@ -31,6 +32,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Colophon exact** : environ soixante composants sont marqués `use client` (il en annonçait trois), et toutes les pages sont rendues côté serveur à chaque requête (plus de mention SSG ni de « rendu statique » pour le blog et les projets). Un test garde ces deux affirmations vraies.
+- **Fil d'Ariane** sur les pages Mentions légales, Confidentialité et Accessibilité (composant `PageBreadcrumb`, avec ses données structurées BreadcrumbList).
+- **Chiffres Trailhead** : la page Setup les lit dans `content/certifications.ts` (`trailheadProfile`) au lieu de les recopier ; un test vérifie ceux des 12 CV qui les citent.
 - **Intitulé unique** (`lib/identity.ts`) : « Développeuse Salesforce & Infrastructure » pour la vue par défaut, « Administratrice Systèmes & Réseaux · orientée DevOps » pour la vue IT Ops, repris par le titre principal, le badge de disponibilité, la carte auteur du blog, le `<title>`, le JSON-LD, l'image de partage, la barre de navigation, les mentions légales et les CV. Forme courte pour le `<title>` quand l'intitulé complet dépasse 65 caractères. Un test bloque toute dérive (`__tests__/identity.test.ts`).
 - **CV (18 HTML + 18 PDF)** : « Disponible à partir du 1er décembre 2026 », formulation vraie avant comme après la bascule du site ; intitulé canonique ; la liste « secteurs ciblés : industrie, énergie, logistique, automobile » des CV hybrides remplacée par « ouverte à tous les secteurs ». Tests ajoutés dans `cv-consistency.test.ts`.
 - **Secteurs** : « Tous secteurs, avec des projets en luxe et en assurance » (modale de disponibilité, Me recruter, FAQ, JSON-LD).

@@ -78,6 +78,7 @@ export default async function BlogIndexPage({
   const { locale } = await params;
   const sp = await searchParams;
   const t = await getTranslations({ locale, namespace: "blogIndex" });
+  const tc = await getTranslations({ locale, namespace: "common" });
   const siteUrl = getSiteUrl();
 
   const selectedTag = sp.tag ? String(sp.tag) : "";
@@ -110,7 +111,7 @@ export default async function BlogIndexPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: locale === "fr" ? "Accueil" : locale === "es" ? "Inicio" : "Home", item: `${siteUrl}/${locale}` },
+      { "@type": "ListItem", position: 1, name: t("backHome"), item: `${siteUrl}/${locale}` },
       { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/${locale}/blog` },
     ],
   };
@@ -175,7 +176,7 @@ export default async function BlogIndexPage({
           href={`/${locale}`}
           className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
         >
-          ← {locale === "fr" ? "Retour à l'accueil" : locale === "es" ? "Volver al inicio" : "Back to home"}
+          {tc("backHome")}
         </Link>
       </div>
     </section>

@@ -56,6 +56,7 @@ export async function generateMetadata(
 export default async function BlogTagsPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "blogTags" });
+  const tc = await getTranslations({ locale, namespace: "common" });
 
   const tags = getAllTags(locale);
 
@@ -100,7 +101,7 @@ export default async function BlogTagsPage({ params }: { params: Promise<Params>
           href={`/${locale}`}
           className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
         >
-          ← {locale === "fr" ? "Retour à l'accueil" : locale === "es" ? "Volver al inicio" : "Back to home"}
+          {tc("backHome")}
         </Link>
       </div>
     </section>
