@@ -26,6 +26,7 @@ import { log } from "@/lib/logger";
 import { isAllowedOrigin, singleLine } from "@/lib/contactValidation";
 import { testimonialRatelimit, safeLimit } from "@/lib/ratelimit";
 import { headers } from "next/headers";
+import { getClientIp } from "@/lib/security/clientIp";
 import {
   claimInvite,
   isInviteUsed,
@@ -76,10 +77,7 @@ export async function POST(req: NextRequest) {
 
   // ── 1. Per-IP rate limit ────────────────────────────────────────────────────
   const headersList = await headers();
-  const ip =
-    headersList.get("x-real-ip") ||
-    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown";
+  const ip = getClientIp(headersList);
 
   const { success: rateLimitOk } = await safeLimit(testimonialRatelimit, ip);
   if (!rateLimitOk) {
@@ -112,7 +110,7 @@ export async function POST(req: NextRequest) {
 
   // ── 4. Invitation and session key ───────────────────────────────────────────
   // The signed invitation must be valid, unexpired and unused; the session key
-  // is an HMAC of the invitation and a 30-minute slot, issued by the server
+  // is an HMAC of the invitation and a 2-hour slot, issued by the server
   // page. The raw token is never exposed.
   const secret     = process.env.TESTIMONIAL_SUBMIT_TOKEN ?? "";
   const invite     = typeof body.invite === "string" ? body.invite.trim() : "";

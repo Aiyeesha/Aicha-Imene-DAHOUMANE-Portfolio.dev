@@ -15,6 +15,8 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { timingSafeStringEqual } from "@/lib/security/timingSafeEqual";
 import { decodeBasicCredentials } from "@/lib/security/basicAuth";
+import { getClientIp } from "@/lib/security/clientIp";
+import { isAdminLockedOut, recordAdminAuthFailure } from "@/lib/security/adminLockout";
 
 /**
  * Whether the given Authorization header holds valid admin credentials.
@@ -68,9 +70,22 @@ export async function isAdminRequestAuthorized(): Promise<boolean> {
 /**
  * Throwing variant, for the top of every admin server action: an action can
  * be called directly with a forged POST, outside normal navigation.
+ *
+ * A server action can be POSTed to any path with a Next-Action header, so the
+ * /admin proxy may never see it. The brute-force counter is therefore applied
+ * here too: a locked-out IP is refused before its credentials are checked, and
+ * every failure consumes a token (fail closed, lib/security/adminLockout.ts).
+ * Legitimate calls come from /admin pages, already authenticated by the proxy,
+ * so they never consume the quota.
  */
 export async function requireAdminAuth(): Promise<void> {
-  if (!(await isAdminRequestAuthorized())) throw new Error("Unauthorized");
+  const headersList = await headers();
+  const ip = getClientIp(headersList);
+  if (await isAdminLockedOut(ip)) throw new Error("Unauthorized");
+  if (!(await isAdminAuthorizationValid(headersList.get("authorization")))) {
+    await recordAdminAuthFailure(ip);
+    throw new Error("Unauthorized");
+  }
 }
 
 /**

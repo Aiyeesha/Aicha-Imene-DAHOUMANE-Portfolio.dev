@@ -6,6 +6,8 @@
 /proxy.ts                    @Aiyeesha
 /next.config.mjs             @Aiyeesha
 /lib/ratelimit.ts            @Aiyeesha
+/lib/security/               @Aiyeesha
+/lib/env.ts                  @Aiyeesha
 /docs/archive/               @Aiyeesha
 /app/api/                    @Aiyeesha
 /app/admin/                  @Aiyeesha

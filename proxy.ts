@@ -19,7 +19,8 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { adminRatelimit, pseudonymizeKey } from "./lib/ratelimit";
+import { isAdminLockedOut, recordAdminAuthFailure } from "./lib/security/adminLockout";
+import { getClientIp } from "./lib/security/clientIp";
 import { timingSafeStringEqual } from "./lib/security/timingSafeEqual";
 import { decodeBasicCredentials } from "./lib/security/basicAuth";
 import { PUBLISHED_BLOG_SLUGS, PUBLISHED_PROJECT_SLUGS } from "./lib/data/publishedSlugs";
@@ -144,30 +145,19 @@ export async function proxy(request: NextRequest) {
 
   // ── 2. /admin protection ──────────────────────────────────────────────────
   if (pathname.startsWith("/admin")) {
-    // Brute-force rate limit. x-real-ip first (set by Vercel, not spoofable).
-    const ip =
-      request.headers.get("x-real-ip") ??
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      "unknown";
-
-    // Refuse right away once the failure quota is used up (without checking
-    // credentials); only a failed authentication consumes a token, so normal
-    // admin browsing never locks itself out.
-    const rlKey = await pseudonymizeKey(ip);
+    // Brute-force rate limit (lib/security/adminLockout.ts, fail closed).
+    // x-real-ip first (set by Vercel, not spoofable).
+    const ip = getClientIp(request);
     const tooManyRequests = () =>
       new NextResponse("Too many requests.", {
         status: 429,
         headers: { "Retry-After": "300" },
       });
 
-    let remaining = 0;
-    try {
-      ({ remaining } = await adminRatelimit.getRemaining(rlKey));
-    } catch (err) {
-      // Redis outage: deliberately fail closed on /admin (sensitive endpoint).
-      console.error("[admin] rate-limit error → fail-closed", err);
-    }
-    if (remaining <= 0) return tooManyRequests();
+    // Refuse right away once the failure quota is used up (without checking
+    // credentials); only a failed authentication consumes a token, so normal
+    // admin browsing never locks itself out.
+    if (await isAdminLockedOut(ip)) return tooManyRequests();
 
     const deny = await adminAuth(request);
     // Only an attempt with credentials counts as a failure: the first 401
@@ -176,13 +166,7 @@ export async function proxy(request: NextRequest) {
     const attempted = request.headers.get("authorization")?.startsWith("Basic ") ?? false;
     if (deny && !attempted) return deny;
     if (deny) {
-      try {
-        const { success } = await adminRatelimit.limit(rlKey);
-        if (!success) return tooManyRequests();
-      } catch (err) {
-        console.error("[admin] rate-limit error → fail-closed", err);
-        return tooManyRequests();
-      }
+      if (!(await recordAdminAuthFailure(ip))) return tooManyRequests();
       return deny;
     }
 

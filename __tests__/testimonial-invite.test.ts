@@ -55,6 +55,23 @@ describe("lib/security/testimonialInvite", () => {
   });
 });
 
+describe("durée de la clé de session (créneaux de 2 h)", () => {
+  const HOUR = 3600 * 1000;
+  // Start of a slot: the worst case, the key changes slot soonest.
+  const t0 = Math.ceil(Date.now() / (2 * HOUR)) * 2 * HOUR;
+  const inv = "a".repeat(64);
+  const key = sessionKeyFor(SECRET, inv, t0);
+
+  it("reste valide au moins 2 heures après le chargement du formulaire", () => {
+    expect(isSessionKeyValid(SECRET, inv, key, t0 + 2 * HOUR - 1)).toBe(true);
+    expect(isSessionKeyValid(SECRET, inv, key, t0 + 3 * HOUR)).toBe(true);
+  });
+
+  it("expire au plus tard 4 heures après", () => {
+    expect(isSessionKeyValid(SECRET, inv, key, t0 + 4 * HOUR)).toBe(false);
+  });
+});
+
 describe("POST /api/testimonial-submit", () => {
   beforeEach(() => {
     process.env.TESTIMONIAL_SUBMIT_TOKEN = SECRET;

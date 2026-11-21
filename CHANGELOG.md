@@ -9,8 +9,16 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- **Compteur d'échecs admin partagé** (`lib/security/adminLockout.ts`) : appliqué aussi dans `requireAdminAuth()`, car une server action peut être appelée par un POST sur n'importe quel chemin avec l'en-tête `Next-Action`, sans passer par le proxy `/admin`. Une IP bloquée est refusée avant la vérification des identifiants, chaque échec est compté.
+- **Délai Redis dépassé = refus** sur le compteur admin : Upstash répond `success: true` avec `reason: "timeout"` après 500 ms, ce qui laissait passer un échec sans le compter.
+- **CI** : Lighthouse CI (0.16.1) devient une devDependency épinglée, verrouillée dans `package-lock.json` (plus de téléchargement non verrouillé par `npx --yes`) ; `depcheck` reste sur `npx` à version fixe, car il ne fonctionne pas avec la surcharge de sécurité `minimatch ^11` du projet ; `persist-credentials: false` sur le workflow de sécurité de publication ; `lib/security/` et `lib/env.ts` ajoutés à `CODEOWNERS`.
+
 ### Maintenance
 
+- **IP client** : une seule fonction `getClientIp()` (`lib/security/clientIp.ts`) pour les 10 routes, le proxy et `requireAdminAuth()`, au lieu de neuf copies ; un `x-real-ip` vide n'est plus pris pour une adresse.
+- **`/api/search`** : `dynamic = "force-dynamic"` explicite à la place d'un `revalidate` sans effet (la réponse dépend de la requête) ; le cache CDN reste assuré par `Cache-Control`.
 - **i18n, lot C** : colophon, page Statut et « Me recruter ». Plus aucun ternaire `isFr ? … : isEs ? …` dans `app/`, `components/` et `lib/` (181 migrés) : libellés dans `messages/*.json`, contenus traduits (rôles de la stack, listes, étapes de recrutement, sous-titres liés à la disponibilité) via `pick()`, formats de date via `intlLocale()`. Rendu vérifié identique (60 pages).
 - **i18n, lot B** : page Certifications (libellés dans `messages`, données des titres via `pick()`), page projet, métadonnées de uses, colophon, accessibilité, mentions légales et confidentialité. 109 ternaires migrés sur 181 au total. Rendu vérifié identique (60 pages).
 - **i18n, lot A** : 60 des 181 ternaires `isFr ? … : isEs ? …` déplacés dans `messages/*.json` (petits composants, pages secondaires, images de partage). Les objets déjà traduits passent par `pick()` (`lib/i18n/pick.ts`) et les codes de langue Open Graph par `lib/i18n/ogLocale.ts` (18 pages). Rendu vérifié identique avant et après (39 pages, 21 images de partage).
@@ -21,6 +29,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Témoignages** : la session du formulaire dure désormais de 2 à 4 heures (créneaux de 2 h) au lieu de 30 à 60 minutes, pour qu'un auteur qui prend son temps ne reçoive pas un refus ; les erreurs sont affichées dans la langue de la page (session expirée, lien déjà utilisé, trop de tentatives, champs invalides).
 - **Formulaire de contact** : la case obligatoire « J'ai lu et j'accepte » est remplacée par une simple mention d'information, cohérente avec la base légale déclarée (intérêt légitime) ; le serveur n'exige plus d'accord.
 - **Mentions légales** : localisation au même niveau de précision que le reste du site (« Val-d'Oise (95), Île-de-France »), adresse postale sur demande.
 - **Formulations plus factuelles (FR/EN/ES)** : accueil sans secteurs non étayés (industrie, énergie, santé, logistique) ; profil hybride sans comparaison avec « un spécialiste seul », scénario Legarant-AXG présenté comme projet de formation, Matching Rule non décrite comme bloquante, « pratiques DevOps » au lieu de « discipline DevOps réelle » ; Nova Manufacturing n'est plus rattachée au poste et sa charge est présentée comme une estimation.

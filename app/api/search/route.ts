@@ -12,10 +12,12 @@ import fs from "node:fs";
 import { parseFrontmatter } from "@/lib/frontmatter";
 import type { BlogLocale } from "@/content/blog/fs";
 import { searchRatelimit, safeLimit } from "@/lib/ratelimit";
-import { getClientIp } from "@/lib/contactValidation";
+import { getClientIp } from "@/lib/security/clientIp";
 import { translateTag } from "@/lib/blog-utils";
 
-export const revalidate = 86400;
+// Answers depend on the query string: rendered per request. Repeated
+// identical queries are absorbed by the CDN (Cache-Control below).
+export const dynamic = "force-dynamic";
 
 type SearchDoc = {
   id: string;
