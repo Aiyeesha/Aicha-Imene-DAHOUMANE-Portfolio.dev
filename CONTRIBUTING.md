@@ -145,6 +145,9 @@ The CI pipeline runs these four checks in this order (after a gitleaks scan, dep
 - All user-facing strings must be in `messages/en.json`, `messages/fr.json` and `messages/es.json` (same keys in all three)
 - Never hardcode English text directly in components — use `useTranslations()`
 - EN is the source language; FR and ES are translated from EN
+- Data that is already translated in code (lists, steps, project content) goes through `pick({ en, fr, es }, locale)` (`lib/i18n/pick.ts`) instead of `isFr ? … : …` ternaries; Open Graph and `Intl` locales come from `lib/i18n/ogLocale.ts`
+- The job title lives in `lib/identity.ts` (one per view). `messages/*.json` and the CVs repeat it: `__tests__/identity.test.ts` and `__tests__/cv-consistency.test.ts` fail if they drift
+- French typography: narrow no-break space (U+202F) before `: ; ? !`; meta descriptions stay within 160 characters (`__tests__/seo.test.ts`)
 
 ### Accessibility
 - Every interactive element must be keyboard-navigable
