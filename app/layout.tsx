@@ -11,6 +11,7 @@ import localFont from "next/font/local";
 import DevConsoleMessage from "@/components/DevConsoleMessage";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import GlobalErrorHandler from "@/components/GlobalErrorHandler";
+import { HEADLINE } from "@/lib/identity";
 
 // ── Fonts ──────────────────────────────────────────────────────────────────────
 // Space Grotesk for display/headings, Inter for body text. Self-hosted
@@ -79,21 +80,21 @@ function buildJsonLd(locale: string) {
   const personName = process.env.NEXT_PUBLIC_OG_NAME || "Aïcha Imène DAHOUMANE";
   // Person jobTitle/description follow the page locale (they were English on
   // /fr and /es). NEXT_PUBLIC_OG_HEADLINE still drives the OG images only.
-  // jobTitle uses the same title as the CVs, the availability badge and the
-  // share images ("Administratrice & Développeuse Salesforce"), followed by
-  // the IT Ops skills: search engines may show it as the person's role.
+  // jobTitle is the canonical title of the default view (lib/identity.ts),
+  // shared with the hero, the availability badge, the share image and the
+  // CVs: search engines may show it as the person's role.
   const PERSON_TEXT = {
     fr: {
-      jobTitle: "Administratrice & Développeuse Salesforce · Systèmes & Réseaux · DevOps",
-      description: "Administratrice & Développeuse Salesforce, administratrice systèmes & réseaux et DevOps en Île-de-France, à la recherche d'un CDI, tous secteurs — sur site ou en hybride ; Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale.",
+      jobTitle: HEADLINE.salesforce.fr,
+      description: "Développeuse Salesforce & Infrastructure en Île-de-France : administration et développement Salesforce, systèmes & réseaux, DevOps. À la recherche d'un CDI, tous secteurs, avec des projets en luxe et en assurance — sur site ou en hybride ; Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale.",
     },
     es: {
-      jobTitle: "Administradora & Desarrolladora Salesforce · Sistemas y Redes · DevOps",
-      description: "Administradora & Desarrolladora Salesforce, administradora de sistemas y redes y DevOps en Île-de-France (Francia), en búsqueda de un contrato indefinido, en cualquier sector — presencial o híbrido; París / Île-de-France, Provenza-Alpes-Costa Azul o reubicación internacional.",
+      jobTitle: HEADLINE.salesforce.es,
+      description: "Desarrolladora Salesforce e Infraestructura en Île-de-France (Francia): administración y desarrollo Salesforce, sistemas y redes, DevOps. En búsqueda de un contrato indefinido, en cualquier sector, con proyectos en lujo y seguros — presencial o híbrido; París / Île-de-France, Provenza-Alpes-Costa Azul o reubicación internacional.",
     },
     en: {
-      jobTitle: "Salesforce Administrator & Developer · Systems & Networks · DevOps",
-      description: "Salesforce Administrator & Developer, systems & network administrator and DevOps, based in Île-de-France, France, looking for a permanent role in any industry — on-site or hybrid; Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation.",
+      jobTitle: HEADLINE.salesforce.en,
+      description: "Salesforce & Infrastructure Developer based in Île-de-France, France: Salesforce administration and development, systems & networks, DevOps. Looking for a permanent role in any industry, with projects in luxury and insurance — on-site or hybrid; Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation.",
     },
   } as const;
   const personText = PERSON_TEXT[locale === "fr" ? "fr" : locale === "es" ? "es" : "en"];

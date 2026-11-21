@@ -4,12 +4,13 @@
 // Layout in lib/og/homeImage.tsx, shared with the root (English) image.
 
 import { renderHomeOgImage, OG_SIZE } from "@/lib/og/homeImage";
+import { HEADLINE } from "@/lib/identity";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
 // Cached 24h, like the other share images.
 export const revalidate = 86400;
-export const alt = "Aïcha Imène DAHOUMANE — Salesforce · Systems & Networks · DevOps";
+export const alt = `Aïcha Imène DAHOUMANE — ${HEADLINE.salesforce.en}`;
 
 type Props = { params: Promise<{ locale: string }> };
 
