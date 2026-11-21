@@ -11,7 +11,7 @@
     "blog": "Blog",
     "workWithMe": "Contratarme",
     "menu": "Menú",
-    "tagline": "Salesforce · IT Ops",
+    "tagline": "Salesforce e Infraestructura",
     "home": "Inicio",
     "seeAllProjects": "Ver todos los proyectos",
     "securityClusterLink": "Clúster Seguridad ({count})",
@@ -240,8 +240,8 @@
     "readingTime": "min de lectura",
     "updatedOn": "Actualizado el",
     "author": "Sobre la autora",
-    "authorRoleSalesforce": "Administradora y Desarrolladora Salesforce",
-    "authorRoleItops": "Administradora de sistemas y redes · orientada a DevOps",
+    "authorRoleSalesforce": "Desarrolladora Salesforce e Infraestructura",
+    "authorRoleItops": "Administradora de Sistemas y Redes · orientada a DevOps",
     "authorBioSalesforce": "Desarrolladora Salesforce con formación en infraestructura IT — construyo soluciones fiables y mantenibles con Apex, Flows, LWC y CI/CD.",
     "authorBioItops": "Administradora de sistemas y redes con enfoque DevOps — monitorización, automatización, hardening e infraestructura resiliente.",
     "authorProfileLink": "Ver perfil completo →",
@@ -294,8 +294,8 @@
     "salesforce": "Salesforce"
   },
   "metadata": {
-    "title": "Aïcha Imène DAHOUMANE — Salesforce · Sistemas y Redes · DevOps",
-    "description": "Salesforce · Sistemas y Redes · DevOps en Île-de-France. Entrevistas desde ya, disponible desde diciembre de 2026, con contrato indefinido.",
+    "title": "Aïcha Imène DAHOUMANE — Salesforce e Infraestructura",
+    "description": "Desarrolladora Salesforce e Infraestructura en Île-de-France. Entrevistas desde ya, disponible desde diciembre de 2026, con contrato indefinido.",
     "titleItops": "Aïcha Imène DAHOUMANE — Admin. Sistemas y Redes · DevOps",
     "descriptionItops": "Administradora de sistemas y redes orientada a DevOps en Île-de-France: infraestructura, automatización, CI/CD. Disponible desde diciembre de 2026."
   },
@@ -448,7 +448,7 @@
     "title": "Aviso legal",
     "editorTitle": "Editora",
     "contactFallback": "el formulario de contacto del sitio",
-    "editorBody": "Este sitio web está publicado por Aïcha Imène DAHOUMANE (Salesforce · Sistemas y Redes · DevOps), como portafolio personal. Directora de publicación: Aïcha Imène DAHOUMANE. Dirección: Val-d'Oise (95), Île-de-France, Francia (dirección postal disponible bajo petición). SIRET: no aplicable (portafolio personal). Contacto: {email}.",
+    "editorBody": "Este sitio web está publicado por Aïcha Imène DAHOUMANE (Desarrolladora Salesforce e Infraestructura), como portafolio personal. Directora de publicación: Aïcha Imène DAHOUMANE. Dirección: Val-d'Oise (95), Île-de-France, Francia (dirección postal disponible bajo petición). SIRET: no aplicable (portafolio personal). Contacto: {email}.",
     "hostingTitle": "Alojamiento",
     "hostingBody": "El alojamiento es proporcionado por Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, Estados Unidos. Sitio web: vercel.com.",
     "ipTitle": "Propiedad intelectual",
@@ -470,7 +470,7 @@
       },
       {
         "q": "¿Qué tipos de contrato buscas?",
-        "a": "Un contrato indefinido, en todos los sectores de actividad. Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
+        "a": "Un contrato indefinido, en todos los sectores de actividad (mis proyectos abarcan, entre otros, el lujo y los seguros). Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
       },
       {
         "q": "¿A qué puestos aspiras?",
@@ -505,7 +505,7 @@
   },
   "availModal": {
     "badge": "Entrevistas desde ya — Disponible desde diciembre de 2026",
-    "badgeRoleSalesforce": "Administradora & Desarrolladora Salesforce",
+    "badgeRoleSalesforce": "Desarrolladora Salesforce e Infraestructura",
     "badgeRoleItops": "Administradora de Sistemas y Redes · orientada a DevOps",
     "title": "Mi disponibilidad",
     "delay": "Disponibilidad",
@@ -517,7 +517,7 @@
     "locationMobility": "Ubicación y movilidad",
     "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Movilidad: París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional",
     "sector": "Sectores de actividad",
-    "sectorValues": "Todos los sectores",
+    "sectorValues": "Todos los sectores, con proyectos en lujo y seguros",
     "roles": "Puestos buscados",
     "rolesValuesSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes · Ingeniera DevOps",
     "rolesValuesItops": "Administradora de sistemas y redes · Ingeniera DevOps · Administradora & Desarrolladora Salesforce",
@@ -570,7 +570,7 @@
         "soloTitle": "Un único especialista",
         "solo": "Un desarrollador Salesforce entrega el endpoint apoyándose en un perfil existente demasiado permisivo. Un equipo de infraestructura configura la autenticación del lado del servidor — pero no sabe qué Permission Set, qué verificación CRUD/FLS o qué Sharing Rule limita realmente el acceso del lado de Salesforce.",
         "mineTitle": "Lo que entrego",
-        "mine": "Diseño los permisos de la integración del lado de Salesforce — usuario de integración dedicado, Permission Set explícito, verificaciones CRUD/FLS, WITH SECURITY_ENFORCED — junto con la autenticación del lado del servidor, en el mismo sprint. Los accesos quedan acotados antes de la puesta en producción, no tres tickets después.",
+        "mine": "Diseño los permisos de la integración del lado de Salesforce — usuario de integración dedicado, Permission Set explícito, verificaciones CRUD/FLS, consultas en WITH USER_MODE — junto con la autenticación del lado del servidor, en el mismo sprint. Los accesos quedan acotados antes de la puesta en producción, no tres tickets después.",
         "proofs": [
           {
             "label": "Proyecto de formación RNCP 6 — Backend Apex iDEM Connect",
@@ -703,7 +703,7 @@
       },
       {
         "title": "3. Código Apex que respeta los permisos del usuario",
-        "scope": "with sharing, WITH SECURITY_ENFORCED, Security.stripInaccessible",
+        "scope": "with sharing, WITH USER_MODE, WITH SECURITY_ENFORCED, Security.stripInaccessible",
         "principle": "Por defecto, Apex se ejecuta en modo sistema: sin precauciones, una clase se salta el uso compartido y la FLS. Declaro el uso compartido en cada clase y controlo los permisos en cada consulta y cada escritura. Para código nuevo, Salesforce recomienda ahora WITH USER_MODE.",
         "items": [
           {
@@ -785,7 +785,7 @@
   },
   "og": {
     "workWithMeTitle": "Contratarme",
-    "workWithMeSubtitle": "Administradora & Desarrolladora Salesforce · IT Ops · Contrato indefinido · Todos los sectores",
+    "workWithMeSubtitle": "Desarrolladora Salesforce e Infraestructura · Contrato indefinido · Todos los sectores",
     "usesTitle": "Configuración y herramientas",
     "usesSubtitle": "Herramientas, stacks y referencias en Salesforce, IT Ops y desarrollo web",
     "sfSecurityTitle": "Seguridad Salesforce",
@@ -826,7 +826,7 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilidad limitada",
     "availNo": "No disponible",
-    "availContracts": "Contrato indefinido — todos los sectores",
+    "availContracts": "Contrato indefinido — todos los sectores, con proyectos en lujo y seguros",
     "availMode": "Val-d'Oise (95), Île-de-France · París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial",
     "lookingTitle": "Lo que busco",
     "domainsLabel": "Puestos buscados",
@@ -841,7 +841,7 @@
   },
   "aboutPage": {
     "metaTitle": "Sobre mí — {name}",
-    "metaDescription": "De sistemas y redes al desarrollo Salesforce. Administradora & Desarrolladora Salesforce, administradora de sistemas y redes y DevOps — contrato indefinido."
+    "metaDescription": "De sistemas y redes al desarrollo Salesforce. Desarrolladora Salesforce e Infraestructura: administración y desarrollo Salesforce, sistemas y redes, DevOps — contrato indefinido."
   },
   "projectNotFound": {
     "title": "Proyecto no encontrado",
@@ -885,7 +885,7 @@
   "certificationsPage": {
     "rangerProgress": "Progreso hacia Ranger — {badges}/100 badges",
     "metaTitle": "Certificaciones y diplomas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Diplomas RNCP 4/5/6, certificaciones activas (Trailhead Expeditioner) y exámenes Salesforce Platform Foundations y Administrator previstos en diciembre de 2026.",
+    "metaDescription": "Diplomas RNCP 4/5/6, certificaciones activas (Trailhead Expeditioner) y exámenes Salesforce Platform Foundations y Administrator previstos para finales de diciembre de 2026.",
     "statusEarned": "✓ Obtenido",
     "statusActive": "↻ Activo",
     "statusUpcoming": "◎ En preparación",
@@ -894,7 +894,7 @@
     "sectionActive": "Activo",
     "sectionActiveSub": "Aprendizaje continuo",
     "sectionUpcoming": "En preparación",
-    "sectionUpcomingSub": "Dos exámenes programados en diciembre de 2026, después 2027",
+    "sectionUpcomingSub": "Dos exámenes previstos para finales de diciembre de 2026, después 2027",
     "trailheadBadges": "badges",
     "trailheadPoints": "puntos",
     "trailheadTrails": "trails",
@@ -912,7 +912,7 @@
     "trainingLabel": "Formación:",
     "rangerProgressLabel": "Progreso hacia Ranger",
     "inProgressTitle": "En curso / Próximos plazos",
-    "inProgressSub": "— diciembre de 2026, después 2027",
+    "inProgressSub": "— finales de diciembre de 2026, después 2027",
     "inProgressBadge": "↻ En curso"
   },
   "statusPage": {

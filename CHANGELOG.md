@@ -21,6 +21,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Intitulé unique** (`lib/identity.ts`) : « Développeuse Salesforce & Infrastructure » pour la vue par défaut, « Administratrice Systèmes & Réseaux · orientée DevOps » pour la vue IT Ops, repris par le titre principal, le badge de disponibilité, la carte auteur du blog, le `<title>`, le JSON-LD, l'image de partage, la barre de navigation, les mentions légales et les CV. Forme courte pour le `<title>` quand l'intitulé complet dépasse 65 caractères. Un test bloque toute dérive (`__tests__/identity.test.ts`).
+- **CV (18 HTML + 18 PDF)** : « Disponible à partir du 1er décembre 2026 », formulation vraie avant comme après la bascule du site ; intitulé canonique ; la liste « secteurs ciblés : industrie, énergie, logistique, automobile » des CV hybrides remplacée par « ouverte à tous les secteurs ». Tests ajoutés dans `cv-consistency.test.ts`.
+- **Secteurs** : « Tous secteurs, avec des projets en luxe et en assurance » (modale de disponibilité, Me recruter, FAQ, JSON-LD).
+- **`WITH USER_MODE`** cité en premier sur la page hybride et dans la couche Apex de la page Sécurité Salesforce (FR/EN/ES), conformément à la recommandation Salesforce pour le code neuf ; la preuve iDEM Connect garde ce que le projet utilise réellement.
+- **Examens** : « fin décembre 2026 » partout (page Certifications et sa description).
 - **Formulaire de contact** : la case obligatoire « J'ai lu et j'accepte » est remplacée par une simple mention d'information, cohérente avec la base légale déclarée (intérêt légitime) ; le serveur n'exige plus d'accord.
 - **Mentions légales** : localisation au même niveau de précision que le reste du site (« Val-d'Oise (95), Île-de-France »), adresse postale sur demande.
 - **Formulations plus factuelles (FR/EN/ES)** : accueil sans secteurs non étayés (industrie, énergie, santé, logistique) ; profil hybride sans comparaison avec « un spécialiste seul », scénario Legarant-AXG présenté comme projet de formation, Matching Rule non décrite comme bloquante, « pratiques DevOps » au lieu de « discipline DevOps réelle » ; Nova Manufacturing n'est plus rattachée au poste et sa charge est présentée comme une estimation.

@@ -91,9 +91,9 @@ export default function WorkWithMeContent({ locale, availableNow }: { locale: st
     }, locale),
     modeLabel:      tw("modeLabel"),
     modes:          pick({
-      fr: ["Hybride · Sur site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "Relocalisation internationale", "Tous secteurs d'activité"],
-      es: ["Híbrido · Presencial", "París / Île-de-France", "Provenza-Alpes-Costa Azul", "Traslado internacional", "Todos los sectores"],
-      en: ["Hybrid · On-site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "International relocation", "Any industry"],
+      fr: ["Hybride · Sur site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "Relocalisation internationale", "Tous secteurs, avec des projets en luxe et en assurance"],
+      es: ["Híbrido · Presencial", "París / Île-de-France", "Provenza-Alpes-Costa Azul", "Traslado internacional", "Todos los sectores, con proyectos en lujo y seguros"],
+      en: ["Hybrid · On-site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "International relocation", "Any industry, with projects in luxury and insurance"],
     }, locale),
 
     processTitle:   tw("processTitle"),
