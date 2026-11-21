@@ -188,7 +188,7 @@ The site no longer contains any Supabase client: the `service_role` key (which b
 | `POST /api/cache/invalidate` | `x-cache-secret` header compared to `CACHE_INVALIDATE_SECRET`; body validated with zod (`locale` ∈ supported locales, `slug` kebab-case, no unknown keys, ≤ 1 KiB) |
 | `POST /api/revalidate` | `x-revalidate-secret` header compared to `REVALIDATE_SECRET` |
 | `GET /api/cron/ping` | `Authorization: Bearer {CRON_SECRET}` (Vercel injects automatically) |
-| `POST /api/testimonial-submit` | Signed invitation link (HMAC of `TESTIMONIAL_SUBMIT_TOKEN`, 14 days max), **single use** (claimed atomically in Redis with `SET NX` before the e-mail is sent, so two concurrent submissions cannot both pass; reuse → 410; released if Formhook fails), plus a 30-minute session key bound to that invitation (`lib/security/testimonialInvite.ts`) |
+| `POST /api/testimonial-submit` | Signed invitation link (HMAC of `TESTIMONIAL_SUBMIT_TOKEN`, 14 days max), **single use** (claimed atomically in Redis with `SET NX` before the e-mail is sent, so two concurrent submissions cannot both pass; reuse → 410; released if Formhook fails), plus a session key bound to that invitation, valid 2 to 4 hours (2-hour slots, current and previous accepted; `lib/security/testimonialInvite.ts`). Errors are shown to the author in the page language |
 | `POST /api/errors` | Public (client reports) — same-origin `Origin` required, rate-limited 10 req / 60 s / IP; strict payload validation; no PII stored |
 | `GET /api/palette-index/[locale]` | Public, static JSON generated at build time from public content only (titles, links, tags); unknown locales return 404 |
 | `GET /api/health` | Public — CORS restricted to `NEXT_PUBLIC_SITE_URL` (no wildcard `*`) |
@@ -209,6 +209,8 @@ The site no longer contains any Supabase client: the `service_role` key (which b
 - GitHub Actions (`ci.yml`): gitleaks secret scan, then `npm ci` (lockfile-enforced installs) → depcheck → `npm audit` → lint → typecheck → test → build; Playwright E2E (with axe accessibility checks) and Lighthouse CI run after the build
 - `npm audit --audit-level=high --omit=dev --omit=optional` runs on every CI build — fails on HIGH/CRITICAL CVEs in production dependencies
 - All third-party GitHub Actions pinned to **immutable commit SHAs** (not mutable tags) — supply chain attack mitigation
+- CI tools are pinned: Lighthouse CI is an exact-version devDependency locked in `package-lock.json`; depcheck runs through `npx` at an exact version; the gitleaks binary is checked against its SHA-256. `persist-credentials: false` on every checkout
+- Secrets are also scanned before each commit: the `.husky/pre-commit` hook refuses the commit when gitleaks is missing (deliberate one-off bypass: `SKIP_GITLEAKS=1`)
 - CI jobs run with `permissions: contents: read` (principle of least privilege — default GITHUB_TOKEN write access revoked)
 - Secrets injected via GitHub Secrets — never hardcoded in workflow files
 - Dependabot enabled for npm and GitHub Actions dependency updates (security updates + alerts)
