@@ -50,6 +50,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Compétences (page À propos)** : l'échelle de niveaux auto-déclarée (Débutant → Expert) laisse place à un usage vérifiable : « En poste » (LD Digitales), « En projet » (ce site, projets de formation) ou « Stages & formation » (MIDRANGE Group, TSSR). Quand un projet publié la montre, le badge devient un lien « Voir en pratique » (10 technologies sur 23). Un test vérifie que chaque preuve mène à une page publiée.
 - **Contenu statique** lu directement en mémoire, sans aller-retour Upstash à chaque rendu.
 - **CHANGELOG** : version 2.0.0 résumée, détail archivé dans `docs/archive/`.
 
