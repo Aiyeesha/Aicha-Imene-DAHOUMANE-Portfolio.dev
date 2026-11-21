@@ -841,7 +841,7 @@
   },
   "aboutPage": {
     "metaTitle": "Sobre mí — {name}",
-    "metaDescription": "De sistemas y redes al desarrollo Salesforce. Desarrolladora Salesforce e Infraestructura: administración y desarrollo Salesforce, sistemas y redes, DevOps — contrato indefinido."
+    "metaDescription": "De sistemas y redes al desarrollo Salesforce: Desarrolladora Salesforce e Infraestructura, administración Salesforce y DevOps — contrato indefinido."
   },
   "projectNotFound": {
     "title": "Proyecto no encontrado",
@@ -885,7 +885,7 @@
   "certificationsPage": {
     "rangerProgress": "Progreso hacia Ranger — {badges}/100 badges",
     "metaTitle": "Certificaciones y diplomas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Diplomas RNCP 4/5/6, certificaciones activas (Trailhead Expeditioner) y exámenes Salesforce Platform Foundations y Administrator previstos para finales de diciembre de 2026.",
+    "metaDescription": "Diplomas RNCP 4/5/6, certificaciones activas (Trailhead Expeditioner) y exámenes Salesforce Platform Foundations y Administrator a finales de diciembre de 2026.",
     "statusEarned": "✓ Obtenido",
     "statusActive": "↻ Activo",
     "statusUpcoming": "◎ En preparación",
