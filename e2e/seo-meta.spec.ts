@@ -10,6 +10,7 @@
 // CVs and the share images.
 
 import { test, expect } from "@playwright/test";
+import { HEADLINE } from "../lib/identity";
 
 const LOCALES = ["fr", "en", "es"] as const;
 
@@ -35,11 +36,8 @@ const PAGES = [
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 160;
 
-const ROLE = {
-  fr: "Administratrice & Développeuse Salesforce",
-  en: "Salesforce Administrator & Developer",
-  es: "Administradora & Desarrolladora Salesforce",
-} as const;
+// Canonical title of the default view (single source: lib/identity.ts).
+const ROLE = HEADLINE.salesforce;
 
 /**
  * Decodes the few HTML entities found in <title> and meta content.
