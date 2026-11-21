@@ -8,6 +8,7 @@ import { timingSafeStringEqual } from "@/lib/security/timingSafeEqual";
 import { isValidSlug } from "@/lib/security/slug";
 import { routing } from "@/i18n/routing";
 import { z } from "zod";
+import { getClientIp } from "@/lib/security/clientIp";
 
 // ── Body validation ─────────────────────────────────────────────────────────
 //   - `locale` must be one of routing.locales (en, fr, es);
@@ -53,10 +54,7 @@ const SCAN_MAX_ITERATIONS = 1000;
 export async function POST(req: Request) {
   // ── 1. Per-IP rate limit ────────────────────────────────────────────────────
   const headersList = await headers();
-  const ip =
-    headersList.get("x-real-ip") ||
-    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown";
+  const ip = getClientIp(headersList);
 
   const { success: rateLimitOk } = await safeLimit(cacheInvalidateRatelimit, ip);
   if (!rateLimitOk) {

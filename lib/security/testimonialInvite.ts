@@ -3,8 +3,9 @@
 // Testimonial invitations: link verification, session key bound to the
 // invitation, single use.
 //   - at most 14 days (admin route);
-//   - session key = HMAC(secret, invitation + 30-minute slot), so it is
-//     specific to one link;
+//   - session key = HMAC(secret, invitation + 2-hour slot), so it is
+//     specific to one link; the current and previous slots are accepted, so
+//     a form stays valid for 2 to 4 hours after the page is loaded;
 //   - a used (or revoked) invitation is marked in Redis until it expires:
 //     `SET portfolio:testimonial:used:<invite> 1` revokes one link by hand;
 //     changing TESTIMONIAL_SUBMIT_TOKEN revokes them all.
@@ -15,7 +16,8 @@ import { redis } from "@/lib/redis";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 const HMAC_HEX_LENGTH = 64; // SHA-256 = 32 bytes = 64 hex characters
-const SESSION_BUCKET_MS = 30 * 60 * 1000;
+// 2 hours: a slow author (long message, interruption) must not hit a 403.
+const SESSION_BUCKET_MS = 2 * 60 * 60 * 1000;
 export const MAX_INVITE_DAYS = 14;
 
 const hmac = (secret: string, data: string) => createHmac("sha256", secret).update(data).digest();
@@ -60,7 +62,7 @@ export function createInviteLink(secret: string, locale: InviteLocale, days: num
   };
 }
 
-/** Session key specific to an invitation, for the current 30-minute slot. */
+/** Session key specific to an invitation, for the current 2-hour slot. */
 export function sessionKeyFor(secret: string, invite: string, nowMs = Date.now()): string {
   const bucket = Math.floor(nowMs / SESSION_BUCKET_MS);
   return hmac(secret, `testimonial-session:${invite}:${bucket}`).toString("hex");

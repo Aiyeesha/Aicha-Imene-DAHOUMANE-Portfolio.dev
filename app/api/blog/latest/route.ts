@@ -7,15 +7,7 @@
 import { NextResponse } from "next/server";
 import { blogRatelimit, safeLimit } from "@/lib/ratelimit";
 import { readAllPosts } from "@/content/blog/fs";
-
-// Client IP from Vercel / standard proxy headers.
-function getClientIp(req: Request): string {
-  return (
-    req.headers.get("x-real-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown"
-  );
-}
+import { getClientIp } from "@/lib/security/clientIp";
 
 export async function GET(req: Request) {
   // ── Rate limiting ─────────────────────────────────────────────────────
