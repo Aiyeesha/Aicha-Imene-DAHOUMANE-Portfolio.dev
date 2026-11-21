@@ -51,6 +51,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Accueil plus rapide** : l'effet « machine à écrire » de la phrase d'accroche (lettre par lettre en JavaScript après l'hydratation) est remplacé par la phrase complète dans le HTML et un fondu CSS de 0,4 s. LCP mobile mesuré en labo (processeur ralenti 4×) : de 1,0–1,2 s à 0,25–0,38 s ; score Lighthouse mobile de l'accueil de 82 à 93–100. Composant `TypingText` supprimé.
 - **Palette de commandes** : les projets de sécurité portent l'indice « Cybersécurité » ou « Sécurité Salesforce » (comme les badges des cartes) au lieu de « IT Ops » ou « Salesforce ».
 - **Vue IT Ops** : une ligne rappelle les 3 ans de développement Salesforce en production, avec un lien vers le profil hybride, puisque cette vue masque les compétences Salesforce.
 - **Compétences (page À propos)** : l'échelle de niveaux auto-déclarée (Débutant → Expert) laisse place à un usage vérifiable : « En poste » (LD Digitales), « En projet » (ce site, projets de formation) ou « Stages & formation » (MIDRANGE Group, TSSR). Quand un projet publié la montre, le badge devient un lien « Voir en pratique » (10 technologies sur 23). Un test vérifie que chaque preuve mène à une page publiée.
