@@ -36,7 +36,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
     {
       title: "Frontend",
       items: [
-        { name: "Next.js",      role: pick({ fr: "Framework React (App Router, SSR, SSG)", es: "Framework de React (App Router, SSR, SSG)", en: "React framework (App Router, SSR, SSG)" }, locale), link: "https://nextjs.org" },
+        { name: "Next.js",      role: pick({ fr: "Framework React (App Router) — pages rendues côté serveur à chaque requête", es: "Framework de React (App Router) — páginas renderizadas en el servidor en cada petición", en: "React framework (App Router) — pages rendered on the server for every request" }, locale), link: "https://nextjs.org" },
         { name: "React",        role: pick({ fr: "Bibliothèque UI — Server & Client Components", es: "Biblioteca de UI — Server & Client Components", en: "UI library — Server & Client Components" }, locale), link: "https://react.dev" },
         { name: "TypeScript",   role: pick({ fr: "Typage statique de bout en bout", es: "Tipado estático de extremo a extremo", en: "End-to-end static typing" }, locale), link: "https://www.typescriptlang.org" },
         { name: "Tailwind CSS 4", role: pick({ fr: "CSS utility-first, configuration CSS-first (`@theme`) — mode sombre via class", es: "CSS utility-first, configuración CSS-first (`@theme`) — modo oscuro vía class", en: "Utility-first CSS, CSS-first configuration (`@theme`) — dark mode via class" }, locale), link: "https://tailwindcss.com" },
@@ -87,25 +87,25 @@ export default async function ColophonContent({ locale }: { locale: string }) {
         "**One-page landing** avec sections distinctes pour les compétences, l'expérience, les services, les projets et le contact — navigation par ancres.",
         "**Track toggle** côté client (cookie `track`) : un seul composant hero, compétences et services adaptés selon le profil Salesforce ou IT Ops.",
         "**Pages dédiées** pour About, Certifications et Blog — accessibles via la navbar, non dupliquées dans la landing.",
-        "**Server Components par défaut** : seuls les composants interactifs (hero, toggle de thème, formulaire) sont marqués `use client`.",
-        "**Aucune lecture de base de données côté client** : l'historique de disponibilité et le tableau des incidents sont lus dans Redis côté serveur. Les fiches projets sont versionnées dans `content/` et servies statiquement.",
-        "**Blog MDX** : articles écrits en `.mdx` dans `content/blog/posts/{locale}/` — rendu statique au build, pas de base de données requise.",
+        "**Server Components par défaut** : la mise en page et les contenus sont rendus côté serveur ; les composants interactifs (une soixantaine : navigation, palette de commandes, bascule de profil, formulaires, animations…) sont marqués `use client`.",
+        "**Aucune lecture de base de données côté client** : l'historique de disponibilité et le tableau des incidents sont lus dans Redis côté serveur. Les fiches projets sont versionnées dans `content/` et lues en mémoire, sans base de données.",
+        "**Blog MDX** : articles écrits en `.mdx` dans `content/blog/posts/{locale}/` — compilés au build, la page étant rendue côté serveur à chaque requête (nonce CSP) ; pas de base de données.",
       ],
     es: [
         "**One-page landing** con secciones diferenciadas para habilidades, experiencia, servicios, proyectos y contacto — navegación por anclas.",
         "**Selector de track** en el cliente (cookie `track`): un único componente hero, con habilidades y servicios adaptados al perfil Salesforce o IT Ops.",
         "**Páginas dedicadas** para About, Certificaciones y Blog — accesibles desde la navbar, sin duplicarse en la landing.",
-        "**Server Components por defecto**: solo los componentes interactivos (hero, selector de tema, formulario) están marcados como `use client`.",
-        "**Ninguna lectura de base de datos desde el cliente**: el historial de disponibilidad y el panel de incidencias se leen en Redis desde el servidor. Las fichas de proyecto están versionadas en `content/` y se sirven de forma estática.",
-        "**Blog en MDX**: artículos escritos en `.mdx` dentro de `content/blog/posts/{locale}/` — renderizado estático en el build, sin necesidad de base de datos.",
+        "**Server Components por defecto**: el diseño y los contenidos se renderizan en el servidor; los componentes interactivos (unos sesenta: navegación, paleta de comandos, selector de perfil, formularios, animaciones…) están marcados como `use client`.",
+        "**Ninguna lectura de base de datos desde el cliente**: el historial de disponibilidad y el panel de incidencias se leen en Redis desde el servidor. Las fichas de proyecto están versionadas en `content/` y se leen en memoria, sin base de datos.",
+        "**Blog en MDX**: artículos escritos en `.mdx` dentro de `content/blog/posts/{locale}/` — compilados en el build, con la página renderizada en el servidor en cada petición (nonce CSP); sin base de datos.",
       ],
     en: [
         "**One-page landing** with distinct sections for skills, experience, services, projects, and contact — anchor-based navigation.",
         "**Client-side track toggle** (cookie `track`): a single hero component, skills and services adapt to Salesforce or IT Ops profile.",
         "**Dedicated pages** for About, Certifications, and Blog — accessible via the navbar, not duplicated in the landing.",
-        "**Server Components by default**: only interactive components (hero, theme toggle, contact form) are marked `use client`.",
-        "**No database reads from the client**: the uptime history and the incident dashboard are read from Redis on the server. Project entries are version-controlled in `content/` and served statically.",
-        "**MDX Blog**: articles written as `.mdx` files in `content/blog/posts/{locale}/` — statically rendered at build time, no database required.",
+        "**Server Components by default**: layout and content are rendered on the server; interactive components (about sixty: navigation, command palette, profile toggle, forms, animations…) are marked `use client`.",
+        "**No database reads from the client**: the uptime history and the incident dashboard are read from Redis on the server. Project entries are version-controlled in `content/` and read from memory, with no database.",
+        "**MDX Blog**: articles written as `.mdx` files in `content/blog/posts/{locale}/` — compiled at build time, the page itself rendered on the server for every request (CSP nonce); no database.",
       ],
   }, locale);
 
@@ -137,7 +137,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
     fr: [
         "**CSP nonce-based** : `'unsafe-inline'` retiré de `script-src`. Un nonce cryptographique unique est généré par requête dans le proxy (`proxy.ts`) et appliqué aux scripts d'hydratation de Next.js ; les scripts qu'ils chargent héritent de la confiance via `'strict-dynamic'`. Tout script inline sans nonce est bloqué par le navigateur. Aucun script, style ni cadre tiers n'est autorisé : le site ne charge ni outil de mesure d'audience ni widget externe.",
         "**En-têtes HTTP** dans `next.config.mjs` : HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy étendu, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Fingerprinting du framework désactivé (`poweredByHeader: false`).",
-        "**Contenu des projets versionné** : les fiches projets et leurs visuels sont commités dans le dépôt et servis statiquement — aucune base de données n'est exposée pour cette partie.",
+        "**Contenu des projets versionné** : les fiches projets et leurs visuels sont commités dans le dépôt (les images servies comme fichiers statiques) — aucune base de données n'est exposée pour cette partie.",
         "**Rate-limiting** via Upstash Redis (fenêtre glissante) sur les endpoints sensibles : contact (5 req/10 min), témoignages (3 req/24h), invalidation cache (10 req/min), health check (30 req/min), rapports CSP (20 req/min), panneau admin (5 req/15 min — protection anti brute-force). En production, si Redis **n'est pas configuré** ou **renvoie une erreur**, les routes d'écriture (contact, témoignages, invalidation, `/admin`) refusent la requête (*fail-closed*) ; la recherche, la santé du site et les rapports d'erreurs restent ouverts. Seul un Redis **lent** (plus de 500 ms) laisse passer la requête.",
         "**Honeypot** : champs cachés dans les formulaires de contact et de témoignages — les bots remplissant ces champs reçoivent un 200 silencieux.",
         "**Validation d'origine** : les requêtes API provenant d'origines inconnues sont rejetées en production.",
@@ -149,7 +149,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
     es: [
         "**CSP basada en nonce**: `'unsafe-inline'` eliminado de `script-src`. Se genera un nonce criptográfico único por solicitud en el proxy (`proxy.ts`) y se aplica a los scripts de hidratación de Next.js; los scripts que estos cargan heredan la confianza mediante `'strict-dynamic'`. Cualquier script inline sin nonce es bloqueado por el navegador. No se autoriza ningún script, estilo ni marco de terceros: el sitio no carga ninguna herramienta de medición de audiencia ni widget externo.",
         "**Cabeceras HTTP** en `next.config.mjs`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy extendida, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Fingerprinting del framework desactivado (`poweredByHeader: false`).",
-        "**Contenido de proyectos versionado**: las fichas de proyecto y sus recursos se versionan en el repositorio y se sirven de forma estática — no se expone ninguna base de datos para esta parte.",
+        "**Contenido de proyectos versionado**: las fichas de proyecto y sus recursos se versionan en el repositorio (las imágenes se sirven como archivos estáticos) — no se expone ninguna base de datos para esta parte.",
         "**Rate-limiting** vía Upstash Redis (ventana deslizante) en los endpoints sensibles: contacto (5 req/10 min), testimonios (3 req/24h), invalidación de caché (10 req/min), health check (30 req/min), informes CSP (20 req/min), panel admin (5 req/15 min — protección anti fuerza bruta). En producción, si Redis **no está configurado** o **devuelve un error**, las rutas de escritura (contacto, testimonios, invalidación, `/admin`) rechazan la solicitud (*fail-closed*); la búsqueda, el estado del sitio y los informes de errores siguen abiertos. Solo un Redis **lento** (más de 500 ms) deja pasar la solicitud.",
         "**Honeypot**: campos ocultos en los formularios de contacto y testimonios — los bots que rellenan estos campos reciben un 200 silencioso.",
         "**Validación de origen**: las solicitudes API procedentes de orígenes desconocidos se rechazan en producción.",
@@ -161,7 +161,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
     en: [
         "**Nonce-based CSP**: `'unsafe-inline'` removed from `script-src`. A unique cryptographic nonce is generated per request in the proxy (`proxy.ts`) and applied to Next.js hydration scripts; scripts they load inherit trust through `'strict-dynamic'`. Any inline script without a nonce is blocked by the browser. No third-party script, style or frame is allowed: the site loads no audience-measurement tool and no external widget.",
         "**HTTP headers** in `next.config.mjs`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, extended Permissions-Policy, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Framework fingerprinting disabled (`poweredByHeader: false`).",
-        "**Version-controlled project content**: project entries and their assets are committed to the repo and served statically — no database is exposed for this part.",
+        "**Version-controlled project content**: project entries and their assets are committed to the repo (images served as static files) — no database is exposed for this part.",
         "**Rate-limiting** via Upstash Redis (sliding window) on sensitive endpoints: contact (5 req/10 min), testimonials (3 req/24h), cache invalidation (10 req/min), health check (30 req/min), CSP reports (20 req/min), admin panel (5 req/15 min — brute-force protection). In production, if Redis is **not configured** or **returns an error**, write routes (contact, testimonials, invalidation, `/admin`) refuse the request (fail-closed); search, site health and error reports stay open. Only a **slow** Redis (over 500 ms) lets the request through.",
         "**Honeypot fields** on contact and testimonial forms — bots filling hidden fields receive a silent 200 response.",
         "**Origin validation**: API requests from unknown origins are rejected in production.",

@@ -101,6 +101,7 @@ export async function generateMetadata(
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "blogPost" });
+  const tc = await getTranslations({ locale, namespace: "common" });
 
   const meta = readPostMeta(locale, slug);
   if (!meta) notFound();
@@ -121,7 +122,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       if (p === "colophon") {
         return {
           href: `/${locale}/colophon`,
-          label: locale === "fr" ? "Ce portfolio (colophon)" : locale === "es" ? "Este portfolio (colofón)" : "This portfolio (colophon)",
+          label: t("colophonLabel"),
           nature: null as string | null,
         };
       }
@@ -193,7 +194,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: locale === "fr" ? "Accueil" : locale === "es" ? "Inicio" : "Home",  item: `${siteUrl}/${locale}` },
+      { "@type": "ListItem", position: 1, name: tc("home"),  item: `${siteUrl}/${locale}` },
       { "@type": "ListItem", position: 2, name: "Blog",                                 item: blogUrl },
       { "@type": "ListItem", position: 3, name: meta.title,                             item: postUrl },
     ],
@@ -273,7 +274,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 bg-black/3 dark:bg-white/4 p-5"
             >
               <h2 id="practice-title" className="text-sm font-semibold text-slate-900 dark:text-white">
-                {locale === "fr" ? "Mis en pratique dans" : locale === "es" ? "Puesto en práctica en" : "Put into practice in"}
+                {t("putIntoPractice")}
               </h2>
               <ul className="mt-3 space-y-2">
                 {practiceLinks.map((l) => (
