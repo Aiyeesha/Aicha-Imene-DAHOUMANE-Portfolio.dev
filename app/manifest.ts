@@ -6,6 +6,7 @@
 // https://developer.mozilla.org/en-US/docs/Web/Manifest
 
 import type { MetadataRoute } from "next";
+import { HEADLINE } from "@/lib/identity";
 
 export default function manifest(): MetadataRoute.Manifest {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Aïcha DAHOUMANE — Portfolio";
@@ -17,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id:          "/",
     name:        siteName,
     short_name:  "AID",
-    description: "Salesforce · Systems & Networks · DevOps — Professional portfolio of Aïcha Imène DAHOUMANE.", // matches lang: "en"
+    description: `${HEADLINE.salesforce.en} — Professional portfolio of Aïcha Imène DAHOUMANE.`, // matches lang: "en"
 
     // ── Navigation ──────────────────────────────────────────────────────────
     start_url: "/",            // root: the proxy detects the language
