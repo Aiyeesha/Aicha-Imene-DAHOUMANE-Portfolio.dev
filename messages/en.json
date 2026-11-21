@@ -11,7 +11,7 @@
     "blog": "Blog",
     "workWithMe": "Hire me",
     "menu": "Menu",
-    "tagline": "Salesforce · IT Ops",
+    "tagline": "Salesforce & Infrastructure",
     "home": "Home",
     "seeAllProjects": "See all projects",
     "securityClusterLink": "Security cluster ({count})",
@@ -240,7 +240,7 @@
     "readingTime": "min read",
     "updatedOn": "Updated",
     "author": "About the author",
-    "authorRoleSalesforce": "Salesforce Administrator & Developer",
+    "authorRoleSalesforce": "Salesforce & Infrastructure Developer",
     "authorRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "authorBioSalesforce": "Salesforce developer with a background in IT infrastructure — building reliable, maintainable solutions with Apex, Flows, LWC, and CI/CD.",
     "authorBioItops": "Systems & network administrator with a DevOps focus — monitoring, automation, hardening, and resilient infrastructure.",
@@ -294,8 +294,8 @@
     "salesforce": "Salesforce"
   },
   "metadata": {
-    "title": "Aïcha Imène DAHOUMANE — Salesforce · Systems & Networks · DevOps",
-    "description": "Salesforce · Systems & Networks · DevOps in Île-de-France. Interviews now, available from December 2026 for a permanent role.",
+    "title": "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer",
+    "description": "Salesforce & Infrastructure Developer in Île-de-France. Interviews now, available from December 2026 for a permanent role.",
     "titleItops": "Aïcha Imène DAHOUMANE — Systems & Network Admin · DevOps",
     "descriptionItops": "DevOps-oriented systems & network administrator in Île-de-France: infrastructure, automation, CI/CD. Available from December 2026."
   },
@@ -448,7 +448,7 @@
     "title": "Legal notice",
     "editorTitle": "Publisher",
     "contactFallback": "the site's contact form",
-    "editorBody": "This website is published by Aïcha Imène DAHOUMANE (Salesforce · Systems & Networks · DevOps), as a personal portfolio. Publication director: Aïcha Imène DAHOUMANE. Address: Val-d'Oise (95), Île-de-France, France (postal address available on request). SIRET: not applicable (personal portfolio). Contact: {email}.",
+    "editorBody": "This website is published by Aïcha Imène DAHOUMANE (Salesforce & Infrastructure Developer), as a personal portfolio. Publication director: Aïcha Imène DAHOUMANE. Address: Val-d'Oise (95), Île-de-France, France (postal address available on request). SIRET: not applicable (personal portfolio). Contact: {email}.",
     "hostingTitle": "Hosting",
     "hostingBody": "Hosting is provided by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Website: vercel.com.",
     "ipTitle": "Intellectual property",
@@ -470,7 +470,7 @@
       },
       {
         "q": "What contract types are you looking for?",
-        "a": "A permanent contract, in any industry. What matters to me is the role: an environment where Salesforce and infrastructure meet."
+        "a": "A permanent contract, in any industry (my projects include luxury and insurance). What matters to me is the role: an environment where Salesforce and infrastructure meet."
       },
       {
         "q": "Which roles are you targeting?",
@@ -505,7 +505,7 @@
   },
   "availModal": {
     "badge": "Interviews now — Available from December 2026",
-    "badgeRoleSalesforce": "Salesforce Administrator & Developer",
+    "badgeRoleSalesforce": "Salesforce & Infrastructure Developer",
     "badgeRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "title": "My availability",
     "delay": "Availability",
@@ -517,7 +517,7 @@
     "locationMobility": "Location & mobility",
     "locationMobilityValues": "Based in Val-d'Oise (95), Île-de-France · Mobile: Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation",
     "sector": "Industries",
-    "sectorValues": "Any industry",
+    "sectorValues": "Any industry, with projects in luxury and insurance",
     "roles": "Target roles",
     "rolesValuesSalesforce": "Salesforce Administrator & Developer · Systems & Network Administrator · DevOps Engineer",
     "rolesValuesItops": "Systems & Network Administrator · DevOps Engineer · Salesforce Administrator & Developer",
@@ -570,7 +570,7 @@
         "soloTitle": "A single specialist",
         "solo": "A Salesforce developer ships the endpoint relying on an existing, overly permissive profile. An infrastructure team configures server-side authentication — but doesn't know which Permission Set, which CRUD/FLS check or which Sharing Rule actually limits access on the Salesforce side.",
         "mineTitle": "What I deliver",
-        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH SECURITY_ENFORCED — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
+        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
         "proofs": [
           {
             "label": "RNCP 6 training project — iDEM Connect Apex backend",
@@ -703,7 +703,7 @@
       },
       {
         "title": "3. Apex code that respects the user's permissions",
-        "scope": "with sharing, WITH SECURITY_ENFORCED, Security.stripInaccessible",
+        "scope": "with sharing, WITH USER_MODE, WITH SECURITY_ENFORCED, Security.stripInaccessible",
         "principle": "By default, Apex runs in system mode: without care, a class bypasses sharing and FLS. I declare sharing on every class and check permissions on every query and every write. For new code, Salesforce now recommends WITH USER_MODE.",
         "items": [
           {
@@ -785,7 +785,7 @@
   },
   "og": {
     "workWithMeTitle": "Hire me",
-    "workWithMeSubtitle": "Salesforce Administrator & Developer · IT Ops · Permanent role · Any industry",
+    "workWithMeSubtitle": "Salesforce & Infrastructure Developer · Permanent role · Any industry",
     "usesTitle": "Uses & Setup",
     "usesSubtitle": "Tools, stacks and references across Salesforce, IT Ops and web development",
     "sfSecurityTitle": "Salesforce security",
@@ -826,7 +826,7 @@
     "availOpen": "Available",
     "availLimited": "Limited availability",
     "availNo": "Not available",
-    "availContracts": "Permanent contract — any industry",
+    "availContracts": "Permanent contract — any industry, with projects in luxury and insurance",
     "availMode": "Val-d'Oise (95), Île-de-France · Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation · Hybrid · On-site",
     "lookingTitle": "What I'm looking for",
     "domainsLabel": "Target roles",
@@ -841,7 +841,7 @@
   },
   "aboutPage": {
     "metaTitle": "About — {name}",
-    "metaDescription": "From systems & networks to Salesforce development. Salesforce Administrator & Developer, systems & network administrator and DevOps — permanent role."
+    "metaDescription": "From systems & networks to Salesforce development: Salesforce & Infrastructure Developer, Salesforce administration and DevOps — permanent role."
   },
   "projectNotFound": {
     "title": "Project not found",
@@ -885,7 +885,7 @@
   "certificationsPage": {
     "rangerProgress": "Progress to Ranger — {badges}/100 badges",
     "metaTitle": "Certifications & Diplomas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "RNCP 4/5/6 degrees, active certifications (Trailhead Expeditioner) and Salesforce Platform Foundations and Administrator exams scheduled for December 2026.",
+    "metaDescription": "RNCP 4/5/6 degrees, active certifications (Trailhead Expeditioner) and Salesforce Platform Foundations and Administrator exams planned for late December 2026.",
     "statusEarned": "✓ Completed",
     "statusActive": "↻ Active",
     "statusUpcoming": "◎ In preparation",
@@ -894,7 +894,7 @@
     "sectionActive": "Active",
     "sectionActiveSub": "Continuous learning",
     "sectionUpcoming": "In preparation",
-    "sectionUpcomingSub": "Two exams booked for December 2026, then 2027",
+    "sectionUpcomingSub": "Two exams planned for late December 2026, then 2027",
     "trailheadBadges": "badges",
     "trailheadPoints": "points",
     "trailheadTrails": "trails",
@@ -912,7 +912,7 @@
     "trainingLabel": "Training:",
     "rangerProgressLabel": "Progress to Ranger",
     "inProgressTitle": "In progress / Next up",
-    "inProgressSub": "— December 2026, then 2027",
+    "inProgressSub": "— late December 2026, then 2027",
     "inProgressBadge": "↻ In progress"
   },
   "statusPage": {

@@ -58,3 +58,21 @@ describe("clampDescription", () => {
     expect([...out].length).toBe(160);
   });
 });
+
+describe("meta descriptions des messages", () => {
+  // Same 160-character cap as e2e/seo-meta.spec.ts, checked here without a
+  // browser: a rewritten description fails in seconds instead of in E2E.
+  it.each(["fr", "en", "es"])("%s : chaque description tient dans 160 caractères", (locale) => {
+    const messages = require(`../messages/${locale}.json`);
+    const tooLong: string[] = [];
+    const walk = (node: unknown, path: string) => {
+      if (typeof node === "string") {
+        if (/(metaDescription|\.description|descriptionItops)$/.test(path) && [...node].length > 160) tooLong.push(path);
+      } else if (node && typeof node === "object" && !Array.isArray(node)) {
+        for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`);
+      }
+    };
+    walk(messages, "");
+    expect(tooLong).toEqual([]);
+  });
+});
