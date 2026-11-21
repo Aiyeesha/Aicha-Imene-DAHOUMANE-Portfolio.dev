@@ -3,9 +3,8 @@
 // AvailabilityModal.tsx
 // --------------------
 // "Open to work" badge of the hero, and the modal it opens.
-// Two lines: the target role of the active track (same titles as the CVs:
-// "Administratrice & Développeuse Salesforce" / "Administratrice Systèmes &
-// Réseaux · orientée DevOps"), then the availability. The track comes
+// Two lines: the canonical title of the active track (lib/identity.ts, same
+// titles as the hero and the CVs), then the availability. The track comes
 // from the `track` cookie read on the server, so the right role is in the
 // first HTML, without a flash.
 //
