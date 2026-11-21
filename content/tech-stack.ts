@@ -5,18 +5,22 @@
 //   name     — display name
 //   abbr     — 2-3 letters for the badge
 //   category — groups badges by colour
-//   level    — 1 (beginner) to 4 (expert); nothing is rated 4: "expert" after
-//              2-3 years of experience would not hold up in an interview.
-//              3 ("advanced") requires 2+ years of regular use; under 2
-//              years is 2 ("intermediate"), whatever the project's ambition
-//              (checked by __tests__/tech-stack.test.ts)
+//   usage    — how the technology was used, a verifiable fact rather than a
+//              self-rated level (a 1–4 scale after 2–3 years of experience
+//              invited challenge in interviews):
+//                "work"     — used in a job (LD Digitales, alternance then CDI)
+//                "project"  — used in projects (this site, training projects)
+//                "training" — used during internships (MIDRANGE Group) and
+//                             training labs (TSSR)
+//   proof    — optional site path showing it in use (a published project or
+//              the colophon); checked by __tests__/tech-stack.test.ts
 //   years    — years of experience (decimal)
 //   context  — short context sentence (EN, with FR/ES translations)
 //   track    — "salesforce" | "itops" | "both"
 
 export type Locale = "en" | "fr" | "es";
 
-export type TechLevel = 1 | 2 | 3 | 4;
+export type TechUsage = "work" | "project" | "training";
 
 export type TechCategory =
   | "salesforce"  // Salesforce platform — cyan
@@ -31,7 +35,9 @@ export type TechItem = {
   name: string;
   abbr: string;
   category: TechCategory;
-  level: TechLevel;
+  usage: TechUsage;
+  /** Site path (without locale) of a page showing it in use. */
+  proof?: string;
   years: number;
   context: Record<Locale, string>;
   track: "salesforce" | "itops" | "both";
@@ -46,7 +52,8 @@ const TECH_STACK: TechItem[] = [
     name: "Apex",
     abbr: "Ax",
     category: "salesforce",
-    level: 3,
+    usage: "work",
+    proof: "/projects/idemconnect-apex-backend",
     years: 3,
     context: {
       en: "10+ classes, triggers and batch jobs in production.",
@@ -60,7 +67,8 @@ const TECH_STACK: TechItem[] = [
     name: "Flow Builder",
     abbr: "FL",
     category: "salesforce",
-    level: 3,
+    usage: "work",
+    proof: "/projects/tours-for-life-salesforce-solution",
     years: 3,
     context: {
       en: "20+ Flows built, reducing manual workload by ~30%.",
@@ -74,7 +82,8 @@ const TECH_STACK: TechItem[] = [
     name: "LWC",
     abbr: "LW",
     category: "salesforce",
-    level: 2,
+    usage: "work",
+    proof: "/projects/nova-manufacturing-classic-to-lightning",
     years: 1.5,
     context: {
       en: "Reusable Lightning Web Components for custom UI.",
@@ -88,7 +97,8 @@ const TECH_STACK: TechItem[] = [
     name: "SOQL / SOSL",
     abbr: "SQ",
     category: "salesforce",
-    level: 3,
+    usage: "work",
+    proof: "/projects/fasha-apex-backend-optimization",
     years: 3,
     context: {
       en: "Complex queries, governor limits awareness, optimized reports.",
@@ -102,7 +112,8 @@ const TECH_STACK: TechItem[] = [
     name: "Salesforce CLI",
     abbr: "SF",
     category: "salesforce",
-    level: 3,
+    usage: "work",
+    proof: "/projects/cicd-pipeline-setup",
     years: 3,
     context: {
       en: "Deployments, scratch orgs, metadata management.",
@@ -118,7 +129,7 @@ const TECH_STACK: TechItem[] = [
     name: "JavaScript",
     abbr: "JS",
     category: "code",
-    level: 3,
+    usage: "work",
     years: 3,
     context: {
       en: "Used for LWC, Next.js and scripting.",
@@ -132,7 +143,8 @@ const TECH_STACK: TechItem[] = [
     name: "TypeScript",
     abbr: "TS",
     category: "code",
-    level: 2,
+    usage: "project",
+    proof: "/colophon",
     years: 1.5,
     context: {
       en: "Type-safe Next.js application and API routes.",
@@ -146,7 +158,7 @@ const TECH_STACK: TechItem[] = [
     name: "Java",
     abbr: "Jv",
     category: "code",
-    level: 2,
+    usage: "project",
     years: 1,
     context: {
       en: "OOP fundamentals, training context.",
@@ -160,7 +172,7 @@ const TECH_STACK: TechItem[] = [
     name: "Bash / Shell",
     abbr: "sh",
     category: "code",
-    level: 3,
+    usage: "project",
     years: 3,
     context: {
       en: "Automation scripts for system administration tasks.",
@@ -176,7 +188,8 @@ const TECH_STACK: TechItem[] = [
     name: "GitHub Actions",
     abbr: "GA",
     category: "devops",
-    level: 3,
+    usage: "work",
+    proof: "/projects/cicd-pipeline-setup",
     years: 2,
     context: {
       en: "CI pipelines: lint, typecheck, test, build.",
@@ -190,7 +203,7 @@ const TECH_STACK: TechItem[] = [
     name: "Git",
     abbr: "Gt",
     category: "devops",
-    level: 3,
+    usage: "work",
     years: 3,
     context: {
       en: "Daily use: branching, PRs, conflict resolution.",
@@ -204,7 +217,7 @@ const TECH_STACK: TechItem[] = [
     name: "Docker",
     abbr: "Dk",
     category: "devops",
-    level: 2,
+    usage: "project",
     years: 1.5,
     context: {
       en: "Containerized dev environments and CI images.",
@@ -218,7 +231,8 @@ const TECH_STACK: TechItem[] = [
     name: "Next.js",
     abbr: "Nx",
     category: "devops",
-    level: 2,
+    usage: "project",
+    proof: "/colophon",
     years: 1,
     context: {
       en: "This portfolio. App Router, SSR, i18n, Upstash Redis.",
@@ -234,7 +248,7 @@ const TECH_STACK: TechItem[] = [
     name: "Linux",
     abbr: "Lx",
     category: "systems",
-    level: 3,
+    usage: "training",
     years: 3,
     context: {
       en: "Server admin, scripting, package management.",
@@ -248,7 +262,8 @@ const TECH_STACK: TechItem[] = [
     name: "Windows Server",
     abbr: "WS",
     category: "systems",
-    level: 3,
+    usage: "training",
+    proof: "/projects/it-ops-virtualization-lab",
     years: 3,
     context: {
       en: "AD DS, DNS, DHCP, GPO — internships at MIDRANGE Group.",
@@ -262,7 +277,8 @@ const TECH_STACK: TechItem[] = [
     name: "Active Directory",
     abbr: "AD",
     category: "systems",
-    level: 3,
+    usage: "training",
+    proof: "/projects/it-ops-virtualization-lab",
     years: 2,
     context: {
       en: "User management, group policies, LDAP.",
@@ -276,7 +292,8 @@ const TECH_STACK: TechItem[] = [
     name: "pfSense",
     abbr: "pf",
     category: "systems",
-    level: 2,
+    usage: "training",
+    proof: "/projects/it-ops-network-security",
     years: 1,
     context: {
       en: "Firewall, VPN, traffic filtering with Squid.",
@@ -292,7 +309,7 @@ const TECH_STACK: TechItem[] = [
     name: "Supabase",
     abbr: "Sb",
     category: "data",
-    level: 2,
+    usage: "project",
     years: 1,
     context: {
       en: "PostgreSQL backend: RLS, migrations, API routes (earlier versions of this portfolio).",
@@ -306,7 +323,8 @@ const TECH_STACK: TechItem[] = [
     name: "REST / SOAP",
     abbr: "API",
     category: "data",
-    level: 3,
+    usage: "work",
+    proof: "/projects/legarant-axg-salesforce-deployment",
     years: 2,
     context: {
       en: "Salesforce integrations with external systems.",
@@ -320,7 +338,8 @@ const TECH_STACK: TechItem[] = [
     name: "Redis / Upstash",
     abbr: "Re",
     category: "data",
-    level: 2,
+    usage: "project",
+    proof: "/colophon",
     years: 1,
     context: {
       en: "Cache layer and rate-limiting on this portfolio.",
@@ -336,7 +355,7 @@ const TECH_STACK: TechItem[] = [
     name: "VS Code",
     abbr: "VS",
     category: "tools",
-    level: 3,
+    usage: "work",
     years: 3,
     context: {
       en: "Primary IDE: extensions, debugging, CLI integration.",
@@ -350,7 +369,8 @@ const TECH_STACK: TechItem[] = [
     name: "Datto RMM",
     abbr: "DR",
     category: "tools",
-    level: 2,
+    usage: "training",
+    proof: "/projects/it-ops-rmm-supervision",
     years: 1,
     context: {
       en: "Remote monitoring & management — MIDRANGE Group.",
@@ -364,7 +384,8 @@ const TECH_STACK: TechItem[] = [
     name: "Acronis",
     abbr: "Ac",
     category: "tools",
-    level: 2,
+    usage: "training",
+    proof: "/projects/it-ops-acronis-backup",
     years: 1,
     context: {
       en: "Backup & disaster recovery configuration.",
@@ -385,13 +406,19 @@ export function getTechStack(track: "salesforce" | "itops"): TechItem[] {
 }
 
 /**
- * Level labels per locale.
+ * Usage labels per locale.
  */
-export const LEVEL_LABELS: Record<TechLevel, Record<Locale, string>> = {
-  1: { en: "Beginner",     fr: "Débutant",      es: "Principiante" },
-  2: { en: "Intermediate", fr: "Intermédiaire", es: "Intermedio"   },
-  3: { en: "Advanced",     fr: "Avancé",        es: "Avanzado"     },
-  4: { en: "Expert",       fr: "Expert",        es: "Experto"      },
+export const USAGE_LABELS: Record<TechUsage, Record<Locale, string>> = {
+  work:     { en: "At work",               fr: "En poste",            es: "En el puesto"          },
+  project:  { en: "In projects",           fr: "En projet",           es: "En proyectos"          },
+  training: { en: "Internships & training", fr: "Stages & formation", es: "Prácticas y formación" },
+};
+
+/** Label of the proof link in the tooltip. */
+export const PROOF_LABEL: Record<Locale, string> = {
+  en: "See it in use",
+  fr: "Voir en pratique",
+  es: "Verlo en práctica",
 };
 
 /**

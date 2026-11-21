@@ -3,44 +3,27 @@
 // TechStackGrid.tsx
 // -----------------
 // Interactive tech stack grid: one badge per technology, coloured by category,
-// with a CSS-only tooltip (shown on hover/focus) giving the skill level,
-// years of experience and context. Content depends on the track and locale.
+// with a CSS-only tooltip (shown on hover/focus) giving how the technology
+// was used (at work, in projects, in internships and training), years of
+// experience and context. A badge with a proof is a link to the page showing
+// it in use. Content depends on the track and locale.
 
 import { useTrack } from "@/app/[locale]/providers";
+import Link from "next/link";
 import { useLocale } from "next-intl";
 import Reveal from "@/components/Reveal";
 import {
   getTechStack,
-  LEVEL_LABELS,
+  USAGE_LABELS,
+  PROOF_LABEL,
   CATEGORY_COLORS,
   type TechItem,
-  type TechLevel,
   type Locale,
 } from "@/content/tech-stack";
 
 const LOCALES: Locale[] = ["en", "fr", "es"];
 function toLocale(locale: string): Locale {
   return (LOCALES as string[]).includes(locale) ? (locale as Locale) : "en";
-}
-
-// ── Level dots ──────────────────────────────────────────────────────────
-function LevelDots({ level }: { level: TechLevel }) {
-  // 4 dots, filled up to the level
-  return (
-    <span className="flex items-center gap-0.5" aria-hidden="true">
-      {([1, 2, 3, 4] as TechLevel[]).map((n) => (
-        <span
-          key={n}
-          className={[
-            "inline-block h-2 w-2 rounded-full",
-            n <= level
-              ? "bg-cyan-500 dark:bg-cyan-400"
-              : "bg-black/15 dark:bg-white/15",
-          ].join(" ")}
-        />
-      ))}
-    </span>
-  );
 }
 
 // ── Tooltip alignment per column ──────────────────────────────────────────
@@ -84,7 +67,7 @@ function tooltipAlignClasses(index: number): string {
 function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; index: number }) {
   const safeLocale = toLocale(locale);
   const colors  = CATEGORY_COLORS[tech.category];
-  const label   = LEVEL_LABELS[tech.level][safeLocale];
+  const usage   = USAGE_LABELS[tech.usage][safeLocale];
   const context = tech.context[safeLocale];
   // Localised decimal separator ("1,5" in FR/ES, "1.5" in EN). French takes
   // the plural from 2 on ("1,5 an", "2 ans"); Spanish and English from
@@ -98,11 +81,19 @@ function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; ind
 
   // Unique id for aria-describedby
   const tooltipId = `tooltip-${tech.id}`;
+  const Wrapper = (tech.proof ? Link : "div") as React.ElementType;
 
   return (
-    // Focusable so keyboard users get the tooltip. No role="button": the
-    // element has no action.
-    <div className="group relative" tabIndex={0} aria-describedby={tooltipId}>
+    // With a proof, the badge is a link to the page showing the technology in
+    // use. Without one it stays focusable so keyboard users get the tooltip
+    // (no role="button": it has no action).
+    <Wrapper
+      {...(tech.proof
+        ? { href: `/${safeLocale}${tech.proof}` }
+        : { tabIndex: 0 })}
+      className="group relative block rounded-2xl"
+      aria-describedby={tooltipId}
+    >
       {/* ── Badge ──────────────────────────────────────────────────────── */}
       <div
         className={[
@@ -162,13 +153,10 @@ function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; ind
         {/* Name + category */}
         <p className="font-semibold text-sm text-strong leading-tight">{tech.name}</p>
 
-        {/* Level: dots + label */}
-        <div className="mt-1.5 flex items-center gap-2">
-          <LevelDots level={tech.level} />
-          <span className={["text-xs font-medium", colors.text].join(" ")}>
-            {label}
-          </span>
-        </div>
+        {/* Usage: a fact (at work, in projects, internships & training) */}
+        <p className={["mt-1.5 text-xs font-medium", colors.text].join(" ")}>
+          {usage}
+        </p>
 
         {/* Years of experience */}
         <p className="mt-1 text-xs text-muted-2">
@@ -177,8 +165,15 @@ function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; ind
 
         {/* Context / usage */}
         <p className="mt-1.5 text-xs text-muted leading-relaxed">{context}</p>
+
+        {/* Proof: the whole badge is the link, this line says where it goes */}
+        {tech.proof && (
+          <p className={["mt-1.5 text-xs font-medium", colors.text].join(" ")}>
+            {PROOF_LABEL[safeLocale]} →
+          </p>
+        )}
       </div>
-    </div>
+    </Wrapper>
   );
 }
 
