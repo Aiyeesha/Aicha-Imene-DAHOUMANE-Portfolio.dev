@@ -18,7 +18,7 @@ import { useState, useId } from "react";
 type Locale = "en" | "fr" | "es";
 
 type Props = {
-  /** 30-minute HMAC session key generated on the server, never the raw token */
+  /** 2-hour HMAC session key generated on the server, never the raw token */
   sessionKey: string;
   /** Signed invitation and its expiry; the session key is bound to them */
   invite: string;
@@ -58,6 +58,10 @@ const LABELS = {
     submitting: "Sending…",
     success:    "Thank you! Your testimonial has been received and will be reviewed before publication.",
     error:      "An error occurred. Please try again.",
+    errorSession:  "This form has expired. Copy your text, then open your invitation link again.",
+    errorUsed:     "This invitation has already been used. Thank you, your testimonial was received.",
+    errorTooMany:  "Too many attempts. Please wait a few minutes and try again.",
+    errorInvalid:  "Some fields are invalid. Please check the form and try again.",
     required:   "Required",
   },
   fr: {
@@ -87,6 +91,10 @@ const LABELS = {
     submitting: "Envoi en cours…",
     success:    "Merci ! Votre témoignage a bien été reçu et sera examiné avant publication.",
     error:      "Une erreur s'est produite. Veuillez réessayer.",
+    errorSession:  "Ce formulaire a expiré. Copiez votre texte, puis rouvrez votre lien d'invitation.",
+    errorUsed:     "Cette invitation a déjà été utilisée. Merci, votre témoignage a bien été reçu.",
+    errorTooMany:  "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+    errorInvalid:  "Certains champs sont invalides. Vérifiez le formulaire et réessayez.",
     required:   "Obligatoire",
   },
   es: {
@@ -116,9 +124,22 @@ const LABELS = {
     submitting: "Enviando…",
     success:    "¡Gracias! Tu testimonio ha sido recibido y será revisado antes de su publicación.",
     error:      "Ocurrió un error. Inténtalo de nuevo.",
+    errorSession:  "Este formulario ha caducado. Copia tu texto y vuelve a abrir tu enlace de invitación.",
+    errorUsed:     "Esta invitación ya se ha utilizado. Gracias, tu testimonio se ha recibido.",
+    errorTooMany:  "Demasiados intentos. Espera unos minutos antes de volver a intentarlo.",
+    errorInvalid:  "Algunos campos no son válidos. Revisa el formulario e inténtalo de nuevo.",
     required:   "Obligatorio",
   },
 } as const;
+
+/** Visitor-facing message for an API error status. */
+function errorForStatus(status: number, l: (typeof LABELS)[keyof typeof LABELS]): string {
+  if (status === 403) return l.errorSession;
+  if (status === 410) return l.errorUsed;
+  if (status === 429) return l.errorTooMany;
+  if (status === 400) return l.errorInvalid;
+  return l.error;
+}
 
 // ── Main component ────────────────────────────────────────────────────────────
 
@@ -163,10 +184,10 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
         body: JSON.stringify({ ...fields, sessionKey, invite, exp }),
       });
 
-      const data: { ok?: boolean; error?: string } = await res.json();
-
       if (!res.ok) {
-        setErrorMsg(data.error || l.error);
+        // The API answers in English (logs, curl); the visitor gets a message
+        // in the page language, chosen from the HTTP status.
+        setErrorMsg(errorForStatus(res.status, l));
         setFormState("error");
         return;
       }
