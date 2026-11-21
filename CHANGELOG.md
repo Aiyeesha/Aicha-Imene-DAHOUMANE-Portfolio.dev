@@ -18,6 +18,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Maintenance
 
+- **Documentation à jour** : session de témoignage de 2 à 4 h (`SECURITY.md`), compteur admin partagé, gitleaks obligatoire et outils de CI épinglés (`README.md`, `SECURITY.md`), `lib/identity.ts`, `pick()` et règles de typographie et de longueur des descriptions (`CONTRIBUTING.md`), procédure des CV et plus de références à l'ancien outillage Supabase (`scripts/README.md`), arborescence du README (`project-details/`, `tech-stack.ts`, `lib/i18n/`).
 - **IP client** : une seule fonction `getClientIp()` (`lib/security/clientIp.ts`) pour les 10 routes, le proxy et `requireAdminAuth()`, au lieu de neuf copies ; un `x-real-ip` vide n'est plus pris pour une adresse.
 - **`/api/search`** : `dynamic = "force-dynamic"` explicite à la place d'un `revalidate` sans effet (la réponse dépend de la requête) ; le cache CDN reste assuré par `Cache-Control`.
 - **i18n, lot C** : colophon, page Statut et « Me recruter ». Plus aucun ternaire `isFr ? … : isEs ? …` dans `app/`, `components/` et `lib/` (181 migrés) : libellés dans `messages/*.json`, contenus traduits (rôles de la stack, listes, étapes de recrutement, sous-titres liés à la disponibilité) via `pick()`, formats de date via `intlLocale()`. Rendu vérifié identique (60 pages).
