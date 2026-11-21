@@ -87,16 +87,8 @@ export function isAllowedOrigin(req: { headers: { get(name: string): string | nu
   return Boolean(reqHost) && originHost === reqHost;
 }
 
-// x-real-ip is injected by Vercel's edge — cannot be spoofed by the client.
-// x-forwarded-for is attacker-controlled (any value can be prepended),
-// so it is used only as a last-resort fallback.
-export function getClientIp(req: { headers: { get(name: string): string | null } }) {
-  return (
-    req.headers.get("x-real-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown"
-  );
-}
+// Kept here for existing imports; the implementation lives in lib/security.
+export { getClientIp } from "@/lib/security/clientIp";
 
 /**
  * Trims a single-line field and replaces control characters (CR, LF, NUL…)

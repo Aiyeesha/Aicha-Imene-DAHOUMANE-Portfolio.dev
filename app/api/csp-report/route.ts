@@ -15,6 +15,7 @@ import { after, type NextRequest, NextResponse } from "next/server";
 import { cspAlertGlobalRatelimit, cspAlertRatelimit, cspReportRatelimit, safeLimit } from "@/lib/ratelimit";
 import { normaliseBlocked, normaliseDirective, parseCspReports } from "@/lib/security/cspReport";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { getClientIp } from "@/lib/security/clientIp";
 
 export const dynamic = "force-dynamic";
 
@@ -116,10 +117,7 @@ export async function POST(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const isReportOnly = searchParams.get("ro") === "1";
 
-  const ip =
-    req.headers.get("x-real-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = getClientIp(req);
 
   const { success: rateLimitOk } = await safeLimit(cspReportRatelimit, ip, { failOpen: true }); // telemetry
   if (!rateLimitOk) {

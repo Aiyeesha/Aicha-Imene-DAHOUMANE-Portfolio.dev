@@ -90,7 +90,7 @@ export default async function TestimonialSubmitPage({
     );
   }
 
-  // ── 30-minute HMAC session key bound to this invitation ───────────────────
+  // ── 2-hour HMAC session key bound to this invitation ───────────────────
   // The raw token is never passed to the client component (it would be
   // serialised into the RSC payload). The API re-validates the key.
   const sessionKey = sessionKeyFor(secret, invite);
@@ -107,7 +107,7 @@ export default async function TestimonialSubmitPage({
         </p>
       </div>
 
-      {/* Form: 30-minute session key, never the raw token */}
+      {/* Form: 2-hour session key, never the raw token */}
       <TestimonialSubmitForm sessionKey={sessionKey} invite={invite} exp={expUnix} locale={locale} />
 
       {/* Privacy */}

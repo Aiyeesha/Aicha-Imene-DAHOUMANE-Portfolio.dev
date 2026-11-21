@@ -13,16 +13,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { runHealthChecksCached } from "@/lib/health";
 import { getLatestPingReport } from "@/lib/uptime";
 import { blogRatelimit, safeLimit } from "@/lib/ratelimit";
+import { getClientIp } from "@/lib/security/clientIp";
 
 export const dynamic = "force-dynamic"; // never cached by Next.js
 
 export async function GET(req: NextRequest) {
   // ── Light rate limiting ──────────────────────────────────────────────
   // Reuses the blog limiter (30 requests / 60s), same traffic profile.
-  const ip =
-    req.headers.get("x-real-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = getClientIp(req);
 
   const { success: rateLimitOk } = await safeLimit(blogRatelimit, `health:ip:${ip}`, {
     failOpen: true, // must still report a Redis outage (lib/ratelimit.ts)

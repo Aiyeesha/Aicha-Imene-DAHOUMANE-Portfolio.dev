@@ -10,6 +10,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { errorRatelimit, safeLimit } from "@/lib/ratelimit";
 import { log } from "@/lib/logger";
 import { isAllowedOrigin } from "@/lib/contactValidation";
+import { getClientIp } from "@/lib/security/clientIp";
 
 // ── Client payload type ───────────────────────────────────────────────────────
 type ErrorReport = {
@@ -53,10 +54,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (!isAllowedOrigin(req)) return new NextResponse(null, { status: 403 });
 
   // ── Rate-limit ───────────────────────────────────────────────────────────
-  const ip =
-    req.headers.get("x-real-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = getClientIp(req);
 
   const { success: rateLimitOk } = await safeLimit(errorRatelimit, ip, { failOpen: true }); // telemetry
   if (!rateLimitOk) return new NextResponse(null, { status: 429 });

@@ -21,6 +21,14 @@ const mockNotFound = jest.fn(() => {
 });
 jest.mock("next/navigation", () => ({ notFound: () => mockNotFound() }));
 
+// Brute-force counter (lib/security/adminLockout.ts), driven per test.
+const mockLockedOut = jest.fn(async (_ip: string) => false);
+const mockRecordFailure = jest.fn(async (_ip: string) => true);
+jest.mock("@/lib/security/adminLockout", () => ({
+  isAdminLockedOut: (ip: string) => mockLockedOut(ip),
+  recordAdminAuthFailure: (ip: string) => mockRecordFailure(ip),
+}));
+
 import {
   isAdminAuthorizationValid,
   assertAdminOrNotFound,
@@ -37,6 +45,8 @@ describe("adminAuth", () => {
     process.env.ADMIN_PASSWORD = "correct-horse-battery";
     mockAuthHeader = null;
     mockNotFound.mockClear();
+    mockLockedOut.mockReset().mockResolvedValue(false);
+    mockRecordFailure.mockReset().mockResolvedValue(true);
   });
 
   afterAll(() => {
@@ -97,9 +107,26 @@ describe("adminAuth", () => {
       await expect(requireAdminAuth()).rejects.toThrow("Unauthorized");
     });
 
-    it("passe avec des identifiants valides", async () => {
+    it("passe avec des identifiants valides, sans entamer le quota", async () => {
       mockAuthHeader = basic("admin-test", "correct-horse-battery");
       await expect(requireAdminAuth()).resolves.toBeUndefined();
+      expect(mockRecordFailure).not.toHaveBeenCalled();
+    });
+
+    // A server action can be POSTed to any path (Next-Action header), outside
+    // the /admin proxy: the failure counter must apply here too.
+    it("compte chaque échec dans le compteur partagé", async () => {
+      mockAuthHeader = basic("admin-test", "wrong");
+      await expect(requireAdminAuth()).rejects.toThrow("Unauthorized");
+      await expect(requireAdminAuth()).rejects.toThrow("Unauthorized");
+      expect(mockRecordFailure).toHaveBeenCalledTimes(2);
+    });
+
+    it("refuse une IP bloquée sans vérifier les identifiants ni compter", async () => {
+      mockLockedOut.mockResolvedValue(true);
+      mockAuthHeader = basic("admin-test", "correct-horse-battery");
+      await expect(requireAdminAuth()).rejects.toThrow("Unauthorized");
+      expect(mockRecordFailure).not.toHaveBeenCalled();
     });
   });
 });
