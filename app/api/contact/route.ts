@@ -4,6 +4,7 @@ import { contactRatelimit, safeLimit } from "@/lib/ratelimit";
 import { log } from "@/lib/logger";
 import { validate, isAllowedOrigin, singleLine } from "@/lib/contactValidation";
 import { getClientIp } from "@/lib/security/clientIp";
+import { readJsonBody } from "@/lib/security/readJsonBody";
 
 // Body shape: types and maximum lengths are checked here (a non-string field
 // used to cause a 500 on .trim()); business rules (email, links, minimum
@@ -17,9 +18,9 @@ const payloadSchema = z
     topic: z.string().max(50).optional(),
     subject: z.string().max(200).optional(),
     message: z.string().max(5000).optional(),
-    /**
-     * GDPR / privacy consent: required before forwarding the message.
-     */
+    // Ignored, accepted only because older clients still send it: the legal
+    // basis of the contact form is legitimate interest (privacy policy,
+    // art. 6.1.f GDPR), so no consent is collected or checked.
     acceptedPolicy: z.boolean().optional(),
     // Honeypot: should remain empty
     company: z.string().max(500).optional(),
@@ -27,6 +28,11 @@ const payloadSchema = z
     locale: z.string().max(10).optional(),
   })
   .strict();
+
+// Largest accepted body: the schema limits (5000-character message, a few
+// short fields) take at most ~25 KB in UTF-8, so 32 KB leaves room without
+// letting a client make the function buffer megabytes.
+const MAX_BODY_BYTES = 32 * 1024;
 
 // Formhook call timeout, so a slow upstream cannot keep the function open
 // until the platform timeout.
@@ -59,9 +65,14 @@ export async function POST(req: Request) {
   // Parse body early so the honeypot can fire before the rate limiter.
   // Honeypot-triggered requests shouldn't consume rate limit tokens: they're bots,
   // and the silent-200 lure should work even when Redis is unavailable.
-  const raw = await req.json().catch(() => null);
-  if (!raw) return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
-  const parsed = payloadSchema.safeParse(raw);
+  // Size capped before parsing and validation (lib/security/readJsonBody.ts).
+  const read = await readJsonBody(req, MAX_BODY_BYTES);
+  if (!read.ok) {
+    const status = read.error === "payload_too_large" ? 413 : 400;
+    return NextResponse.json({ ok: false, error: read.error }, { status });
+  }
+  if (!read.data) return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  const parsed = payloadSchema.safeParse(read.data);
   if (!parsed.success) return NextResponse.json({ ok: false, error: "invalid_payload" }, { status: 400 });
   const body = parsed.data;
 
