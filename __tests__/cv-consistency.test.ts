@@ -133,12 +133,12 @@ const headlineOf = (html: string) => {
   return m ? text(m[1]).replace(/ — /g, " · ").trim() : "";
 };
 
-// Wording true before and after 1 December 2026 (no "from December" that
+// Wording true before and after 7 December 2026 (no "from December" that
 // the site turns into "available immediately" on that day).
 const DURABLE: Record<Locale, string> = {
-  fr: "Disponible à partir du 1er décembre 2026",
-  en: "Available from 1 December 2026",
-  es: "Disponible a partir del 1 de diciembre de 2026",
+  fr: "Disponible à partir du 7 décembre 2026",
+  en: "Available from 7 December 2026",
+  es: "Disponible a partir del 7 de diciembre de 2026",
 };
 const UPCOMING_ONLY: Record<Locale, RegExp> = {
   fr: /dès décembre 2026/,
