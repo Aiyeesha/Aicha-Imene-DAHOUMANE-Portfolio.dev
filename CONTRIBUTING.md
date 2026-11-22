@@ -20,7 +20,7 @@ This is a personal site — contributions are limited to bug reports, accessibil
 
 ## Local setup
 
-**Requirements:** Node.js 24+, npm 10+, [gitleaks](https://github.com/gitleaks/gitleaks#installing) (`brew install gitleaks`, `winget install gitleaks`). The pre-commit hook refuses a commit when gitleaks is missing; `SKIP_GITLEAKS=1 git commit …` bypasses it deliberately for one commit.
+**Requirements:** Node.js 24+, npm 10+, [gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.19 or later (`brew install gitleaks`, `winget install gitleaks`). The pre-commit hook refuses a commit when gitleaks is missing; `SKIP_GITLEAKS=1 git commit …` bypasses it deliberately for one commit.
 
 ```bash
 # 1. Clone the repository
