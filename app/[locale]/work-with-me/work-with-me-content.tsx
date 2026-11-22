@@ -91,9 +91,9 @@ export default function WorkWithMeContent({ locale, availableNow }: { locale: st
     }, locale),
     modeLabel:      tw("modeLabel"),
     modes:          pick({
-      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "Relocalisation internationale", "Tous secteurs · études de cas en luxe et assurance (projets de formation)"],
-      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Provenza-Alpes-Costa Azul", "Traslado internacional", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)"],
-      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "International relocation", "Any industry · case studies in luxury and insurance (training projects)"],
+      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation)"],
+      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)"],
+      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects)"],
     }, locale),
 
     processTitle:   tw("processTitle"),

@@ -35,6 +35,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
 - **Commentaire RGPD trompeur** sur `/api/contact` : le champ `acceptedPolicy` y était décrit comme un consentement obligatoire, alors qu'il est ignoré (base légale : intérêt légitime).
 - **Captures allégées** : les deux captures du projet d'évaluation de vulnérabilités passent en WebP (1,65 Mo → 437 Ko et 1,16 Mo → 283 Ko) ; un test refuse désormais toute image de plus de 1 Mo dans `public/`.
 - **Colophon exact** : environ soixante composants sont marqués `use client` (il en annonçait trois), et toutes les pages sont rendues côté serveur à chaque requête (plus de mention SSG ni de « rendu statique » pour le blog et les projets). Un test garde ces deux affirmations vraies.
