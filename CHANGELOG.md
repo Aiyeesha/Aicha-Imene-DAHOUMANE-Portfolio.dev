@@ -32,6 +32,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
 - **Colophon exact** : environ soixante composants sont marqués `use client` (il en annonçait trois), et toutes les pages sont rendues côté serveur à chaque requête (plus de mention SSG ni de « rendu statique » pour le blog et les projets). Un test garde ces deux affirmations vraies.
 - **Fil d'Ariane** sur les pages Mentions légales, Confidentialité et Accessibilité (composant `PageBreadcrumb`, avec ses données structurées BreadcrumbList).
 - **Chiffres Trailhead** : la page Setup les lit dans `content/certifications.ts` (`trailheadProfile`) au lieu de les recopier ; un test vérifie ceux des 12 CV qui les citent.
