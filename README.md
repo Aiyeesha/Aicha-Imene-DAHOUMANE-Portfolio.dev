@@ -259,7 +259,7 @@ All `NEXT_PUBLIC_*` variables are exposed to the browser. Never put secrets in t
 │   ├── security/               # adminAuth, adminLockout (shared admin failure counter), clientIp, testimonialInvite (HMAC links), cspReport, timingSafeEqual, jsonLdSafe, slug
 │   ├── i18n/                   # pick() for translated data, ogLocale/intlLocale, availability overrides
 │   ├── identity.ts             # Canonical job title per view (hero, badge, <title>, JSON-LD, OG image, CVs)
-│   ├── availability.ts         # Start date and automatic switch on 1 December 2026
+│   ├── availability.ts         # Contract end (30 November) and start date with automatic switch on 7 December 2026
 │   ├── env.ts                  # Zod env validation (called from instrumentation.ts)
 │   ├── social.ts               # LinkedIn / GitHub URL sanitization (single source)
 │   ├── booking.ts              # Proton Calendar booking link (default + env override)
