@@ -108,6 +108,8 @@ All write and sensitive endpoints are rate-limited via **Upstash Redis** (slidin
 
 IP extraction prioritises `x-real-ip` (injected by Vercel, not attacker-controlled) with `x-forwarded-for` as fallback.
 
+Request bodies of the public JSON routes are size-capped before any parsing or validation (`lib/security/readJsonBody.ts`): 32 KB for `/api/contact` and `/api/testimonial-submit`, 16 KB for `/api/errors`, `413` beyond. Both the declared `Content-Length` and the bytes actually read are checked, so a chunked or mislabelled body cannot make the function buffer more.
+
 **No IP in clear in Redis**: every limiter key is replaced by a truncated HMAC-SHA-256 keyed with `IP_HASH_SALT` before it reaches Upstash (`pseudonymizeKey()` in `lib/ratelimit.ts`). Without the salt (local development, CI) keys stay readable.
 
 **Behaviour when Redis is degraded** (current state, documented as is):
