@@ -124,7 +124,7 @@ Browser
 
 - Node.js 24+
 - npm (or pnpm / bun)
-- [gitleaks](https://github.com/gitleaks/gitleaks#installing) (`brew install gitleaks`, `winget install gitleaks`): the pre-commit hook refuses a commit without it (`SKIP_GITLEAKS=1` bypasses it deliberately for one commit)
+- [gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.19 or later (`brew install gitleaks`, `winget install gitleaks`): the pre-commit hook refuses a commit without it (`SKIP_GITLEAKS=1` bypasses it deliberately for one commit)
 
 ### Install & run
 
