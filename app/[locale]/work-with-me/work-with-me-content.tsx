@@ -14,7 +14,7 @@ const AVAILABILITY: { status: AvailabilityStatus } = {
   status: "open",
 };
 
-export default function WorkWithMeContent({ locale, availableNow }: { locale: string; availableNow: boolean }) {
+export default function WorkWithMeContent({ locale, availableNow, contractEnded }: { locale: string; availableNow: boolean; contractEnded: boolean }) {
   // Phase computed by the server (page.tsx) so server and client render the
   // same wording, even at the switch date.
   const START = availabilityLabels(locale, availableNow);
@@ -54,7 +54,9 @@ export default function WorkWithMeContent({ locale, availableNow }: { locale: st
   const labels = {
     kicker:         tw("kicker"),
     h1:             tw("h1"),
-    subtitle:       availableNow
+    // Past tense once the contract has ended (30 November); the start date
+    // (startFrom) follows the availability separately.
+    subtitle:       contractEnded
       ? pick({
           fr: `Après trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, d'octobre 2023 à novembre 2026), je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
           es: `Tras tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, de octubre de 2023 a noviembre de 2026), busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,

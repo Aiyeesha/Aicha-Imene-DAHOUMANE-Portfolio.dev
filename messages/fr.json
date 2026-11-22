@@ -182,7 +182,7 @@
       "startLabel": "Prise de poste souhaitée",
       "startPlaceholder": "Sélectionner une date",
       "start": {
-        "asap": "Dès que possible (dès décembre 2026)",
+        "asap": "Dès que possible (à partir du 7 décembre 2026)",
         "q1_2027": "Premier trimestre 2027",
         "later": "Plus tard",
         "tbd": "À définir"
@@ -305,9 +305,9 @@
   },
   "metadata": {
     "title": "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure",
-    "description": "Développeuse Salesforce & Infrastructure en Île-de-France. Entretiens dès maintenant, disponible dès décembre 2026, en CDI.",
+    "description": "Développeuse Salesforce & Infrastructure en Île-de-France. Entretiens dès maintenant, disponible à partir du 7 décembre 2026, en CDI.",
     "titleItops": "Aïcha Imène DAHOUMANE — Admin Systèmes & Réseaux · DevOps",
-    "descriptionItops": "Administratrice systèmes & réseaux orientée DevOps en Île-de-France : infrastructure, automatisation, CI/CD. Disponible dès décembre 2026."
+    "descriptionItops": "Administratrice systèmes & réseaux orientée DevOps en Île-de-France : infrastructure, automatisation, CI/CD. Disponible à partir du 7 décembre 2026."
   },
   "testimonials": {
     "kicker": "Témoignages",
@@ -389,7 +389,7 @@
     "rolesValueSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux · Ingénieure DevOps",
     "rolesValueItops": "Administratrice systèmes & réseaux · Ingénieure DevOps · Administratrice & Développeuse Salesforce",
     "availabilityLabel": "Disponibilité",
-    "availabilityValue": "Disponible dès décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
+    "availabilityValue": "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
     "goalLabel": "Objectif",
     "goalValue": "Approfondir mon expertise Salesforce, préparer mes certifications et rejoindre une équipe où Salesforce et l'infrastructure se croisent.",
     "focusLabel": "Focus",
@@ -480,7 +480,7 @@
     "items": [
       {
         "q": "Quelle est votre disponibilité ?",
-        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible dès décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) le 30 novembre 2026 : mon préavis est en cours."
+        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) le 30 novembre 2026 : mon préavis est en cours."
       },
       {
         "q": "Quels types de contrat recherchez-vous ?",
@@ -518,12 +518,12 @@
     "metaDescription": "Engagement WCAG 2.2 (niveau AA), limites connues et contact pour signaler un problème d'accessibilité."
   },
   "availModal": {
-    "badge": "Entretiens dès maintenant — Disponible dès décembre 2026",
+    "badge": "Entretiens dès maintenant — Disponible à partir du 7 décembre 2026",
     "badgeRoleSalesforce": "Développeuse Salesforce & Infrastructure",
     "badgeRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "title": "Mes disponibilités",
     "delay": "Disponibilité",
-    "delayValue": "Entretiens dès maintenant · Disponible dès décembre 2026",
+    "delayValue": "Entretiens dès maintenant · Disponible à partir du 7 décembre 2026",
     "contracts": "Contrats",
     "contractValues": "CDI",
     "workMode": "Modes de travail",

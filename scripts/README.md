@@ -8,7 +8,7 @@ Scripts read `.env.local` (or `.env`).
 | Command | Script | Purpose |
 |---|---|---|
 | `npm run content:safety` | `check-publish-safety.ts` | Checks `content/`: FR/EN/ES parity of published projects and the SaaS embargo (rules in `lib/contentChecks.ts`, also tested on every PR). Run daily by `.github/workflows/content-publish-safety.yml`, no secret needed. |
-| `npm run content:cv` | `generate-cv-pdf.mjs` | Builds the 18 CV PDFs of `public/cv/` from their HTML sources (Puppeteer). The HTML is hand-written: edit it first (headline from `lib/identity.ts`, availability "from 1 December 2026"), then regenerate; `__tests__/cv-consistency.test.ts` checks the HTML against the site. Without a downloaded browser, set `PUPPETEER_EXECUTABLE_PATH` to a local Chrome/Chromium. |
+| `npm run content:cv` | `generate-cv-pdf.mjs` | Builds the 18 CV PDFs of `public/cv/` from their HTML sources (Puppeteer). The HTML is hand-written: edit it first (headline from `lib/identity.ts`, availability "from 7 December 2026"), then regenerate; `__tests__/cv-consistency.test.ts` checks the HTML against the site. Without a downloaded browser, set `PUPPETEER_EXECUTABLE_PATH` to a local Chrome/Chromium. |
 
 ## `assets/` — images and generated manifests
 
