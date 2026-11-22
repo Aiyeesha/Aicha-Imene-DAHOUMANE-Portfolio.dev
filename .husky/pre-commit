@@ -14,7 +14,9 @@
 # (git commit --no-verify skips every hook, the changelog reminder included.)
 
 if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks protect --staged --redact --no-banner || exit 1
+  # `gitleaks git --staged` replaces the deprecated `gitleaks protect --staged`
+  # (gitleaks 8.19+).
+  gitleaks git --staged --redact --no-banner || exit 1
 elif [ "${SKIP_GITLEAKS:-}" = "1" ]; then
   echo "⚠️  SKIP_GITLEAKS=1 : scan de secrets ignoré pour ce commit."
 else
