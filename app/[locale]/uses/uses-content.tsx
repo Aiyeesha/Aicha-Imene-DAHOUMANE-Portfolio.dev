@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { trailheadProfile } from "@/content/certifications";
 
 type Locale = "en" | "fr" | "es";
 
@@ -19,6 +20,18 @@ type UseCategory = {
   title: { en: string; fr: string; es: string };
   items: UseItem[];
 };
+
+// Trailhead figures come from content/certifications.ts (the single source,
+// also used by the certifications page), formatted per locale.
+function trailheadDescription(): UseItem["description"] {
+  const { rank, badges, points, trails } = trailheadProfile;
+  const n = (locale: string, value: number) => new Intl.NumberFormat(locale).format(value);
+  return {
+    en: `Salesforce's learning platform. ${rank} rank — ${badges} badges, ${n("en-US", points)} points, ${trails} trails completed.`,
+    fr: `Plateforme d'apprentissage Salesforce. Rang ${rank} — ${badges} badges, ${n("fr-FR", points)} points, ${trails} parcours.`,
+    es: `Plataforma de aprendizaje de Salesforce. Rango ${rank} — ${badges} badges, ${n("es-ES", points)} puntos, ${trails} rutas completadas.`,
+  };
+}
 
 const USES: UseCategory[] = [
   {
@@ -42,7 +55,7 @@ const USES: UseCategory[] = [
       { name: "Salesforce Inspector Reloaded",       description: { en: "Browser extension for inspecting org metadata, running SOQL queries and viewing field-level data.", fr: "Extension navigateur pour inspecter les métadonnées, lancer des requêtes SOQL et explorer les données.", es: "Extensión de navegador para inspeccionar metadatos de la org, ejecutar consultas SOQL y ver datos a nivel de campo." }, url: "https://github.com/tprouvot/Salesforce-Inspector-reloaded", badge: "open-source" },
       { name: "Workbench",                           description: { en: "Web-based SOQL/SOSL query tool, REST Explorer and metadata deploy/retrieve.", fr: "Outil web pour SOQL/SOSL, REST Explorer et déploiement/récupération de métadonnées.", es: "Herramienta web para SOQL/SOSL, REST Explorer y despliegue/recuperación de metadatos." }, url: "https://workbench.developerforce.com" },
       { name: "GitHub Actions",                      description: { en: "CI/CD for Salesforce deployments: validate on PRs, deploy on merge to main using Salesforce CLI.", fr: "CI/CD pour les déploiements Salesforce : validation sur les PR, déploiement sur merge via Salesforce CLI.", es: "CI/CD para despliegues Salesforce: validación en las PR, despliegue al fusionar a main mediante Salesforce CLI." }, url: "https://github.com/features/actions", badge: "free" },
-      { name: "Trailhead",                           description: { en: "Salesforce's learning platform. Expeditioner rank — 94 badges, 59,775 points, 14 trails completed.", fr: "Plateforme d'apprentissage Salesforce. Rang Expeditioner — 94 badges, 59 775 points, 14 parcours.", es: "Plataforma de aprendizaje de Salesforce. Rango Expeditioner — 94 badges, 59.775 puntos, 14 rutas completadas." }, url: "https://trailhead.salesforce.com" },
+      { name: "Trailhead",                           description: trailheadDescription(), url: "https://trailhead.salesforce.com" },
       { name: "PMD Apex (Static Analysis)", description: { en: "Static analysis tool for Apex code — catches security issues, dead code, and performance anti-patterns.", fr: "Outil d'analyse statique pour Apex — détecte les failles de sécurité, le code mort et les anti-patterns de performance.", es: "Herramienta de análisis estático para código Apex — detecta problemas de seguridad, código muerto y anti-patrones de rendimiento." }, url: "https://pmd.github.io/latest/pmd_rules_apex.html", badge: "open-source" },
     ],
   },

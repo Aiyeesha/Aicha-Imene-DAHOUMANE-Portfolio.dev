@@ -8,6 +8,7 @@
 import { ImageResponse } from "next/og";
 import { getPublishedProjectBySlugWithAssets } from "@/lib/data/projectBySlug";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { getTranslations } from "next-intl/server";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -30,7 +31,7 @@ export default async function Image({ params }: Props) {
   const track      = project?.track    || "salesforce";
 
   // Badge label in the page's language (was "Project" in every locale).
-  const projectLabel = locale === "fr" ? "Projet" : locale === "es" ? "Proyecto" : "Project";
+  const projectLabel = (await getTranslations({ locale, namespace: "projects" }))("labelProject");
 
   const siteUrl    = getSiteUrl()
     .replace(/^https?:\/\//, "");

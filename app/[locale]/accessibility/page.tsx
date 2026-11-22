@@ -1,6 +1,7 @@
 import { ogLocale, ogAlternateLocales } from "@/lib/i18n/ogLocale";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import PageBreadcrumb from "@/components/PageBreadcrumb";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -57,6 +58,7 @@ export default async function AccessibilityPage({
 
   return (
     <div className="py-14">
+      <PageBreadcrumb locale={locale} path="/accessibility" label={t("title")} />
       <h1 className="text-3xl font-semibold">{t("title")}</h1>
       <p className="mt-2 text-xs text-muted-2">{t("lastAudit")}</p>
 
