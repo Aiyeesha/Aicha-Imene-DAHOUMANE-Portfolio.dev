@@ -76,7 +76,12 @@
     "resetFilters": "Réinitialiser les filtres",
     "bridgeBadge": "Pont Salesforce ⇄ Infra",
     "securityBadge": "Cybersécurité",
-    "securityBadgeSalesforce": "Sécurité Salesforce"
+    "securityBadgeSalesforce": "Sécurité Salesforce",
+    "filterByTrack": "Filtrer par parcours",
+    "tabAll": "Tous",
+    "tabBridge": "Croisés",
+    "tabSecurity": "Sécurité",
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont des projets de formation et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet et sa période."
   },
   "sections": {
     "testimonials_title": "Témoignages",
@@ -233,7 +238,8 @@
     "searchNoResults": "Aucun résultat",
     "searchResultsStatus": "{count, plural, one {# résultat} other {# résultats}}, flèches haut et bas pour parcourir",
     "searchResultsLabel": "Articles trouvés",
-    "searchNoResultsFor": "Aucun résultat pour « {query} »"
+    "searchNoResultsFor": "Aucun résultat pour « {query} »",
+    "feedDescription": "Tutoriels pratiques et retours d'expérience sur Salesforce, l'administration systèmes & réseaux et le DevOps."
   },
   "blogPost": {
     "back": "Retour",
@@ -254,7 +260,9 @@
     "copyLink": "Copier le lien",
     "copied": "Copié !",
     "series": "Série",
-    "seriesAria": "Série : {name}"
+    "seriesAria": "Série : {name}",
+    "colophonLabel": "Ce portfolio (colophon)",
+    "putIntoPractice": "Mis en pratique dans"
   },
   "blogToc": {
     "title": "Sommaire",
@@ -347,7 +355,9 @@
         "note": "Refonte d'un modèle de données de suivi apprenants (Digit Learning) — objets, automatisations, imports de masse."
       }
     ],
-    "sectorsCta": "Voir les études de cas"
+    "sectorsCta": "Voir les études de cas",
+    "practicedWhere": "Où je l'ai pratiqué :",
+    "evidence": "Preuves :"
   },
   "footer": {
     "builtWith": "Propulsé par Next.js",
@@ -414,7 +424,9 @@
     "valuesTitle": "Valeurs",
     "passionsTitle": "En dehors du travail",
     "backHome": "Retour à l'accueil",
-    "careerTimelineLabel": "Frise de carrière"
+    "careerTimelineLabel": "Frise de carrière",
+    "techStackAria": "Stack technique interactive",
+    "techYears": "{years, plural, one {# an} other {# ans}} d'expérience"
   },
   "privacy": {
     "title": "Politique de confidentialité",
@@ -761,7 +773,9 @@
     "newTab": "nouvel onglet",
     "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "download": "Télécharger",
+    "viewAllProjects": "Voir tous les projets"
   },
   "uses": {
     "title": "Setup & Outils",

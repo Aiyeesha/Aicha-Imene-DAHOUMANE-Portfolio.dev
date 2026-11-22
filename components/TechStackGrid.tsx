@@ -10,7 +10,7 @@
 
 import { useTrack } from "@/app/[locale]/providers";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Reveal from "@/components/Reveal";
 import {
   getTechStack,
@@ -65,19 +65,12 @@ function tooltipAlignClasses(index: number): string {
 
 // ── Badge + tooltip ───────────────────────────────────────────────────────
 function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; index: number }) {
+  // Years: ICU plural in messages (about.techYears), localised number format.
+  const t = useTranslations("about");
   const safeLocale = toLocale(locale);
   const colors  = CATEGORY_COLORS[tech.category];
   const usage   = USAGE_LABELS[tech.usage][safeLocale];
   const context = tech.context[safeLocale];
-  // Localised decimal separator ("1,5" in FR/ES, "1.5" in EN). French takes
-  // the plural from 2 on ("1,5 an", "2 ans"); Spanish and English from
-  // anything other than 1 ("1,5 años", "1.5 yrs").
-  const years = new Intl.NumberFormat(safeLocale, { maximumFractionDigits: 1 }).format(tech.years);
-  const yearsLabel = locale === "fr"
-    ? `${years} an${tech.years >= 2 ? "s" : ""}`
-    : locale === "es"
-    ? `${years} año${tech.years !== 1 ? "s" : ""}`
-    : `${years} yr${tech.years !== 1 ? "s" : ""}`;
 
   // Unique id for aria-describedby
   const tooltipId = `tooltip-${tech.id}`;
@@ -160,7 +153,7 @@ function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; ind
 
         {/* Years of experience */}
         <p className="mt-1 text-xs text-muted-2">
-          {locale === "fr" ? `${yearsLabel} d'expérience` : locale === "es" ? `${yearsLabel} de experiencia` : `${yearsLabel} of experience`}
+          {t("techYears", { years: tech.years })}
         </p>
 
         {/* Context / usage */}
@@ -183,6 +176,7 @@ export default function TechStackGrid() {
   const locale    = useLocale();
 
   const items = getTechStack(track);
+  const t = useTranslations("about");
 
   return (
     <Reveal delayMs={80}>
@@ -191,13 +185,7 @@ export default function TechStackGrid() {
         className="mt-6 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3"
         // List role for screen readers
         role="list"
-        aria-label={
-          locale === "fr"
-            ? "Stack technique interactive"
-            : locale === "es"
-            ? "Stack técnico interactivo"
-            : "Interactive tech stack"
-        }
+        aria-label={t("techStackAria")}
       >
         {items.map((tech, i) => (
           <Reveal key={tech.id} delayMs={i * 30}>

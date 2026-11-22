@@ -224,7 +224,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div
           role="tablist"
-          aria-label={locale === "fr" ? "Filtrer par parcours" : locale === "es" ? "Filtrar por trayectoria" : "Filter by track"}
+          aria-label={t("filterByTrack")}
           className="flex max-w-full overflow-x-auto no-scrollbar rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-1"
         >
           {visibleTabs.map((tab, idx) => {
@@ -235,9 +235,9 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
               : tab === "security" ? securityCount
               : trackCounts[tab];
             const label =
-              tab === "all" ? (locale === "fr" ? "Tous" : locale === "es" ? "Todos" : "All")
-              : tab === "bridge" ? (locale === "fr" ? "Croisés" : locale === "es" ? "Cruzados" : "Cross-domain")
-              : tab === "security" ? (locale === "fr" ? "Sécurité" : locale === "es" ? "Seguridad" : "Security")
+              tab === "all" ? t("tabAll")
+              : tab === "bridge" ? t("tabBridge")
+              : tab === "security" ? t("tabSecurity")
               : tab === "salesforce" ? "Salesforce"
               : "IT Ops";
             const onSelect = () => {
@@ -283,11 +283,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
       {/* ── Context note: why IT Ops has far more projects than Salesforce ──
           Without it, the raw ratio contradicts the positioning. */}
       <div className="mb-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/3 dark:bg-white/3 px-4 py-3 text-sm text-muted">
-        {locale === "fr"
-          ? `Pourquoi ${trackCounts.itops} projets IT Ops pour ${trackCounts.salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont des projets de formation et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet et sa période.`
-          : locale === "es"
-          ? `¿Por qué ${trackCounts.itops} proyectos IT Ops frente a ${trackCounts.salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son proyectos de formación y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto y su periodo.`
-          : `Why ${trackCounts.itops} IT Ops projects for ${trackCounts.salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are training projects and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type and period.`}
+        {t("ratioNote", { itops: trackCounts.itops, salesforce: trackCounts.salesforce })}
       </div>
 
       {/* ── Full-text search ─────────────────────────────────────── */}

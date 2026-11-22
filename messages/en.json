@@ -76,7 +76,12 @@
     "resetFilters": "Reset filters",
     "bridgeBadge": "Salesforce ⇄ Infra bridge",
     "securityBadge": "Cybersecurity",
-    "securityBadgeSalesforce": "Salesforce security"
+    "securityBadgeSalesforce": "Salesforce security",
+    "filterByTrack": "Filter by track",
+    "tabAll": "All",
+    "tabBridge": "Cross-domain",
+    "tabSecurity": "Security",
+    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are training projects and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type and period."
   },
   "sections": {
     "testimonials_title": "Testimonials",
@@ -233,7 +238,8 @@
     "searchNoResults": "No results",
     "searchResultsStatus": "{count, plural, one {# result} other {# results}}, use up and down arrows to browse",
     "searchResultsLabel": "Matching articles",
-    "searchNoResultsFor": "No results for “{query}”"
+    "searchNoResultsFor": "No results for “{query}”",
+    "feedDescription": "Practical tutorials and field notes on Salesforce, systems & network administration, and DevOps."
   },
   "blogPost": {
     "back": "Back",
@@ -254,7 +260,9 @@
     "copyLink": "Copy link",
     "copied": "Copied!",
     "series": "Series",
-    "seriesAria": "Series: {name}"
+    "seriesAria": "Series: {name}",
+    "colophonLabel": "This portfolio (colophon)",
+    "putIntoPractice": "Put into practice in"
   },
   "blogToc": {
     "title": "Table of contents",
@@ -347,7 +355,9 @@
         "note": "Learner-tracking data model rework (Digit Learning) — objects, automation, bulk imports."
       }
     ],
-    "sectorsCta": "See the case studies"
+    "sectorsCta": "See the case studies",
+    "practicedWhere": "Where I've practised it:",
+    "evidence": "Evidence:"
   },
   "footer": {
     "builtWith": "Built with Next.js",
@@ -414,7 +424,9 @@
     "valuesTitle": "Values",
     "passionsTitle": "Outside of work",
     "backHome": "Back to home",
-    "careerTimelineLabel": "Career timeline"
+    "careerTimelineLabel": "Career timeline",
+    "techStackAria": "Interactive tech stack",
+    "techYears": "{years, plural, one {# yr} other {# yrs}} of experience"
   },
   "privacy": {
     "title": "Privacy policy",
@@ -761,7 +773,9 @@
     "newTab": "new tab",
     "opensInNewTab": "(opens in a new tab)",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "download": "Download",
+    "viewAllProjects": "View all projects"
   },
   "uses": {
     "title": "Uses & Setup",

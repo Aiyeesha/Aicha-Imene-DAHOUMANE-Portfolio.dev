@@ -1,6 +1,13 @@
 import { readAllPosts, type BlogLocale } from "@/content/blog/fs";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { translateTag } from "@/lib/blog-utils";
+import fr from "@/messages/fr.json";
+import en from "@/messages/en.json";
+import es from "@/messages/es.json";
+
+// Feed description from messages (blogIndex.feedDescription): no Next.js
+// request context here, so the JSON is read directly.
+const FEED_MESSAGES = { fr, en, es } as const;
 
 function escapeXml(text: string): string {
   return text
@@ -46,11 +53,7 @@ export function buildRssFeed(opts: RssOptions = {}): string {
     title: `Aïcha Imène DAHOUMANE — Blog${tagSuffix}`,
     description: tag
       ? `Articles tagged "${tag}" — Salesforce, IT Ops, DevOps.`
-      : locale === "fr"
-      ? "Tutoriels pratiques et retours d'expérience sur Salesforce, l'administration systèmes & réseaux et le DevOps."
-      : locale === "es"
-      ? "Tutoriales prácticos y experiencias sobre Salesforce, administración de sistemas y redes, y DevOps."
-      : "Practical tutorials and field notes on Salesforce, systems & network administration, and DevOps.",
+      : FEED_MESSAGES[langPath as keyof typeof FEED_MESSAGES].blogIndex.feedDescription,
     link: `${siteUrl}/${langPath}/blog${tag ? `?tag=${encodeURIComponent(tag)}` : ""}`,
     feedLink,
     language: locale,

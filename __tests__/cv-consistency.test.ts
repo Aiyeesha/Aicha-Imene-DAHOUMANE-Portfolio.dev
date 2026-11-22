@@ -14,6 +14,7 @@ import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { LINKEDIN_PROFILE_URL } from "@/lib/social";
 import { HEADLINE } from "@/lib/identity";
+import { trailheadProfile } from "@/content/certifications";
 
 const CV_DIR = path.join(process.cwd(), "public", "cv");
 const MESSAGES = { fr, en, es } as const;
@@ -181,5 +182,25 @@ describe("CV headline, availability and sectors", () => {
       }
     });
   }
+});
+
+// Trailhead figures are copied into the CVs by hand: they must match the
+// single source (content/certifications.ts), whatever the number format
+// ("59 775", "59,775", "59.775").
+describe("CV Trailhead figures", () => {
+  const files = fs.readdirSync(CV_DIR).filter((f) => f.endsWith(".html"));
+  const withTrailhead = files.filter((f) => /Trailhead Expeditioner/.test(read(f)));
+
+  it("at least the Salesforce and hybrid CVs cite Trailhead", () => {
+    expect(withTrailhead.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it.each(withTrailhead)("%s: badges, points and trails match trailheadProfile", (f) => {
+    const line = text(read(f)).match(/Trailhead Expeditioner[^.]*?\d[\s\S]{0,120}/)?.[0] ?? "";
+    const digits = line.replace(/(\d)[\s.,\u202f\u00a0](\d{3})/g, "$1$2");
+    expect(digits).toContain(`${trailheadProfile.badges} `);
+    expect(digits).toContain(String(trailheadProfile.points));
+    expect(digits).toContain(`${trailheadProfile.trails} `);
+  });
 });
 
