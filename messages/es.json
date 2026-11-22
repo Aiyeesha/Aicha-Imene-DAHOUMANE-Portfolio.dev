@@ -389,7 +389,7 @@
     "p4_itops": "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026 — mis habilidades de IT Ops y DevOps, adquiridas durante mis prácticas en MIDRANGE Group y en formación, siguen plenamente aplicables en un puesto híbrido. El proyecto Legarant-AXG (la capa Apex REST Y la aplicación Heroku que la acompaña, con su runbook de despliegue) muestra que este cruce no es solo una línea de currículum: la misma persona diseña la integración Salesforce y opera la infraestructura de la que depende. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel» (OpenClassrooms, 2025).",
     "atAGlanceTitle": "En resumen",
     "basedInLabel": "Ubicada en",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial · 100 % en remoto posible",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Híbrido · Presencial · 100 % en remoto posible",
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1+ comprensión oral, B2 lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
@@ -496,7 +496,7 @@
       },
       {
         "q": "¿Dónde estás ubicada? ¿Qué modalidad de trabajo?",
-        "a": "Estoy ubicada en Val-d'Oise (95), Île-de-France. Busco en París y la región de Île-de-France, la región de Provenza-Alpes-Costa Azul o una reubicación internacional. Prefiero el trabajo presencial o híbrido; el 100 % en remoto no está descartado, pero no es mi prioridad."
+        "a": "Estoy ubicada en Val-d'Oise (95), Île-de-France, y abierta a la movilidad y a la reubicación, en Francia o en el extranjero. Prefiero el trabajo presencial o híbrido; el 100 % en remoto no está descartado, pero no es mi prioridad."
       },
       {
         "q": "¿Qué pasa después de contactarme?",
@@ -529,7 +529,7 @@
     "workMode": "Modalidades de trabajo",
     "workModeValues": "Híbrido · Presencial · 100 % en remoto posible",
     "locationMobility": "Ubicación y movilidad",
-    "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Movilidad: París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional",
+    "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Abierta a la movilidad y a la reubicación, en Francia o en el extranjero",
     "sector": "Sectores de actividad",
     "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
     "roles": "Puestos buscados",
@@ -843,7 +843,7 @@
     "availLimited": "Disponibilidad limitada",
     "availNo": "No disponible",
     "availContracts": "Contrato indefinido — todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
-    "availMode": "Val-d'Oise (95), Île-de-France · París / Île-de-France, Provenza-Alpes-Costa Azul o traslado internacional · Híbrido · Presencial · 100 % en remoto posible",
+    "availMode": "Val-d'Oise (95), Île-de-France · abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Híbrido · Presencial · 100 % en remoto posible",
     "lookingTitle": "Lo que busco",
     "domainsLabel": "Puestos buscados",
     "ctaSubtitle": "Preséntame el puesto en pocas líneas — respondo en 48 h.",

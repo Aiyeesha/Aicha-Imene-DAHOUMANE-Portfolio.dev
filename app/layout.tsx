@@ -86,15 +86,15 @@ function buildJsonLd(locale: string) {
   const PERSON_TEXT = {
     fr: {
       jobTitle: HEADLINE.salesforce.fr,
-      description: "Développeuse Salesforce & Infrastructure en Île-de-France : administration et développement Salesforce, systèmes & réseaux, DevOps. À la recherche d'un CDI, tous secteurs (études de cas en luxe et assurance, projets de formation) — de préférence sur site ou en hybride, télétravail complet possible ; Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale.",
+      description: "Développeuse Salesforce & Infrastructure en Île-de-France : administration et développement Salesforce, systèmes & réseaux, DevOps. À la recherche d'un CDI, tous secteurs (études de cas en luxe et assurance, projets de formation) — de préférence sur site ou en hybride, télétravail complet possible ; ouverte à la mobilité et à la relocalisation, en France comme à l'international.",
     },
     es: {
       jobTitle: HEADLINE.salesforce.es,
-      description: "Desarrolladora Salesforce e Infraestructura en Île-de-France (Francia): administración y desarrollo Salesforce, sistemas y redes, DevOps. En búsqueda de un contrato indefinido, en cualquier sector (estudios de caso en lujo y seguros, proyectos de formación) — preferentemente presencial o híbrido, 100 % en remoto posible; París / Île-de-France, Provenza-Alpes-Costa Azul o reubicación internacional.",
+      description: "Desarrolladora Salesforce e Infraestructura en Île-de-France (Francia): administración y desarrollo Salesforce, sistemas y redes, DevOps. En búsqueda de un contrato indefinido, en cualquier sector (estudios de caso en lujo y seguros, proyectos de formación) — preferentemente presencial o híbrido, 100 % en remoto posible; abierta a la movilidad y a la reubicación, en Francia o en el extranjero.",
     },
     en: {
       jobTitle: HEADLINE.salesforce.en,
-      description: "Salesforce & Infrastructure Developer based in Île-de-France, France: Salesforce administration and development, systems & networks, DevOps. Looking for a permanent role in any industry (case studies in luxury and insurance, training projects) — preferably on-site or hybrid, fully remote possible; Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation.",
+      description: "Salesforce & Infrastructure Developer based in Île-de-France, France: Salesforce administration and development, systems & networks, DevOps. Looking for a permanent role in any industry (case studies in luxury and insurance, training projects) — preferably on-site or hybrid, fully remote possible; open to mobility and relocation, in France or abroad.",
     },
   } as const;
   const personText = PERSON_TEXT[locale === "fr" ? "fr" : locale === "es" ? "es" : "en"];
