@@ -4,8 +4,8 @@
 // with hreflang alternates (EN / FR / ES / x-default).
 //
 // Static pages: home, about, certifications, blog, tags, uses, hybride,
-//               salesforce-security, work-with-me, legal, privacy, accessibility
-//               (/colophon is noindex; /resources redirects to /uses)
+//               salesforce-security, work-with-me, colophon, legal, privacy,
+//               accessibility (/resources redirects to /uses)
 // Dynamic pages: blog posts (MDX) and project pages.
 //
 // NEXT_PUBLIC_SITE_LASTMOD (optional) pins the date; otherwise the build date
@@ -85,6 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // ── Static content ───────────────────────────────────────────────────────
     ...biEntry(base, "/uses", { priority: 0.6, changeFrequency: "monthly" }),
+    ...biEntry(base, "/colophon", { priority: 0.5, changeFrequency: "monthly" }),
 
     // ── Project gallery ──────────────────────────────────────────────────────
     ...biEntry(base, "/projects", { priority: 0.8, changeFrequency: "monthly" }),

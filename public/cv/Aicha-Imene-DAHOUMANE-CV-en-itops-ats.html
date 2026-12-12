@@ -3,72 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV — Aïcha Imène DAHOUMANE — IT Ops / Systems &amp; Networks (ATS version)</title>
+  <title>CV — Aïcha Imène DAHOUMANE — Systems &amp; Network Administrator — DevOps-oriented (ATS version)</title>
   <style>
-    /* ATS CV: one column, real text, standard headings, no tables or icons.
-       A single dark-blue accent and a grey for secondary lines; both print
-       well in black and white. */
-    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #4a4a4a; --rule: #c9d3df; }
+    /* ATS CV on one page: one column, real text, standard headings, no tables
+       or icons. Page margins come from the PDF generator. */
+    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #555555; --rule: #9fb3c8; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.4;
-      color: var(--ink);
-      background: white;
-      max-width: 210mm;
-      margin: 0 auto;
-      padding: 22px 30px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+      font-size: 9.8pt; line-height: 1.28; color: var(--ink); background: white;
+      max-width: 210mm; margin: 0 auto; padding: 13mm 15mm;
     }
     a { color: inherit; text-decoration: none; }
-
-    /* Header */
-    h1 { font-size: 21pt; font-weight: 700; letter-spacing: 0.3px; color: var(--accent); line-height: 1.15; }
-    .title { font-size: 11.5pt; font-weight: 700; margin-top: 3px; }
-    .contacts {
-      font-size: 9pt; color: var(--muted); line-height: 1.5;
-      margin-top: 7px; padding-bottom: 9px; border-bottom: 2px solid var(--accent);
-    }
-
-    /* Sections */
-    .section { margin-top: 13px; }
+    h1 { font-size: 17pt; font-weight: 700; line-height: 1.2; }
+    .title { font-size: 11pt; font-weight: 700; color: var(--accent); margin-top: 1.7pt; }
+    .contacts { font-size: 9pt; color: #333333; margin-top: 3pt; }
+    .section { margin-top: 6.5pt; }
     .section-title {
-      font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--accent); border-bottom: 1px solid var(--rule);
-      padding-bottom: 2px; margin-bottom: 6px;
+      font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8pt;
+      color: var(--accent); border-bottom: 0.6pt solid var(--rule);
+      padding-bottom: 1.2pt; margin-bottom: 3pt;
     }
-    p.summary { line-height: 1.45; }
-
-    /* Experience and projects */
-    .exp-item { margin-top: 8px; }
-    .exp-item:first-of-type { margin-top: 2px; }
-    .exp-title { font-weight: 700; font-size: 10.5pt; }
-    .exp-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .exp-note { font-size: 9pt; font-style: italic; color: var(--muted); margin-top: 2px; }
-    ul { padding-left: 15px; margin-top: 3px; }
-    li { margin-bottom: 1.5px; padding-left: 2px; }
-    li::marker { color: var(--accent); }
-
-    /* Education */
-    .edu-item { margin-top: 6px; }
-    .edu-item:first-of-type { margin-top: 2px; }
-    .edu-title { font-weight: 700; }
-    .edu-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .edu-detail { font-size: 9pt; margin-top: 1px; }
-
-    /* Skills, certifications, languages */
-    .plain-list-item { margin-bottom: 2.5px; }
-    .plain-list-item strong { color: var(--accent); }
-
+    .exp-item { margin-top: 4pt; }
+    .exp-title { font-weight: 700; }
+    .exp-title .ref { font-size: 9pt; color: var(--muted); }
+    .exp-meta { font-size: 9pt; color: var(--muted); }
+    ul { padding-left: 12pt; margin-top: 1.5pt; }
+    li { margin-bottom: 1pt; }
+    .line { margin-bottom: 1.5pt; }
+    .line .label { color: var(--accent); }
     @media print {
-      /* Page margins come from the PDF generator (12 mm / 14 mm on every
-         page), so page 2 gets the same top margin as page 1. */
-      body { font-size: 10pt; padding: 0; }
+      body { padding: 0; }
       @page { size: A4; }
-      /* Never split an entry across pages, and keep a heading with what
-         follows it. */
-      .exp-item, .edu-item, .plain-list-item, li, p.summary { break-inside: avoid; }
-      .section-title, .exp-title, .exp-meta, .edu-title { break-after: avoid; }
     }
   </style>
 </head>
@@ -77,103 +43,74 @@
   <h1>Aïcha Imène DAHOUMANE</h1>
   <div class="title">Systems &amp; Network Administrator — DevOps-oriented</div>
   <div class="contacts">
-    <a href="mailto:ai.dahoumane@proton.me">ai.dahoumane@proton.me</a> · <a href="https://www.linkedin.com/in/a%C3%AFcha-im%C3%A8ne-dahoumane/">linkedin.com/in/aïcha-imène-dahoumane</a> · <a href="https://aicha-imene-dahoumane-portfolio.vercel.app">aicha-imene-dahoumane-portfolio.vercel.app</a><br>
-    Available from 7 December 2026 — seeking a permanent role<br>
-    Location: Val-d'Oise (95) — Île-de-France · open to relocation (France and abroad) — Hybrid or on-site (fully remote possible)
+    <a href="mailto:ai.dahoumane@proton.me">ai.dahoumane@proton.me</a> · <a href="https://www.linkedin.com/in/a%C3%AFcha-im%C3%A8ne-dahoumane/">linkedin.com/in/aïcha-imène-dahoumane</a> · <a href="https://aicha-imene-dahoumane-portfolio.vercel.app/en?track=itops">aicha-imene-dahoumane-portfolio.vercel.app</a><br>
+    Val-d'Oise (95), France · Remote, hybrid or on-site · Open to relocation, France and abroad · Available immediately
   </div>
 
   <div class="section">
     <div class="section-title">Profile</div>
-    <p class="summary">
-      Systems and network administrator holding the TSSR (RNCP Level 5), complemented by an RNCP Level 6 Software Developer-Designer degree (Bac+3/4). Two one-month internships at MIDRANGE Group, carried out autonomously: deployment of 264 workstations (200 via Windows Autopilot), Windows Server 2022 administration (AD DS, DNS, DHCP, GPO), security (pfSense, Blancco, Acronis) and monitoring (Datto RMM, Autotask). PowerShell scripting and, for 3 years, DevOps-oriented Salesforce development (CI/CD, GitHub Actions, Salesforce CLI). English C1+ listening (B2 reading). Concrete proof of the skill crossover: on the Legarant-AXG project (insurance, RNCP 6 capstone), I delivered the Heroku application and the Apex REST endpoint it consumes — infra and Salesforce designed together, not in silos.
-    </p>
+    <p>Systems and network administrator (TSSR), also holding an RNCP Level 6 software development degree. At MIDRANGE Group: 264 workstations deployed autonomously, Windows Server 2022, Active Directory, backups. For 3 years at LD Digitales: internal IT, backups, access security and CI/CD.</p>
   </div>
 
   <div class="section">
-    <div class="section-title">Work Experience</div>
-
+    <div class="section-title">Work experience</div>
     <div class="exp-item">
-      <div class="exp-title">Salesforce Developer — DevOps &amp; Automation (Full-time) — LD Digitales</div>
-      <div class="exp-meta">Remote — October 2025 to November 2026</div>
-      <div class="exp-note">Direct conversion from apprenticeship — no probation period.</div>
-      <div class="exp-note">This Salesforce/DevOps expertise enriches my infra approach: automation, CI/CD, integration security.</div>
+      <div class="exp-title">Salesforce Developer — DevOps and internal IT — LD Digitales</div>
+      <div class="exp-meta">Remote — October 2023 to November 2026 · work-study, then a permanent contract offered with no probation period</div>
       <ul>
-        <li>Designed and delivered Salesforce solutions with business stakeholders · refactored existing Apex code</li>
-        <li>CI/CD pipelines with Salesforce CLI and GitHub Actions (multi-environment deployments)</li>
-        <li>Business process automation (Apex, Flows) — DevOps approach: tests, monitoring, documentation</li>
-        <li>Code reviews and enforcement of engineering best practices</li>
+        <li>Internal IT: Google Workspace and Microsoft 365 accounts and access; workstation installation, configuration and troubleshooting; direct user support</li>
+        <li>Backup and restore of workstations, cloud files, websites, tools and Salesforce data</li>
+        <li>Access security: MFA and login policies, Connected Apps (OAuth), Named Credentials, Health Check and Setup Audit Trail reviews</li>
+        <li>CI/CD with GitHub Actions and Salesforce CLI; Apex and Flow automation (−30% manual workload)</li>
+        <li>Technical procedures, internal knowledge base; task tracking in Jira (Kanban)</li>
       </ul>
     </div>
-
     <div class="exp-item">
-      <div class="exp-title">Salesforce Developer (Apprenticeship) — LD Digitales</div>
-      <div class="exp-meta">Remote — October 2023 to September 2025</div>
+      <div class="exp-title">Systems &amp; Network Administrator Intern — MIDRANGE Group</div>
+      <div class="exp-meta">On-site — February to May 2023 · two 1-month internships, alternating with the TSSR training</div>
       <ul>
-        <li>Built and maintained 10 or more Apex classes and batch jobs (data processing, reporting)</li>
-        <li>20 or more Flows orchestrating business processes (approximately 30% reduction in manual workload), reusable LWC</li>
-        <li>Cross-sandbox CI/CD with Salesforce CLI, data migrations with 99.8% accuracy across 3 modules</li>
+        <li>Deployment of 264 Dell workstations, handled autonomously under my tutor's supervision: 64 re-imaged (Sysprep, WDS/PXE or WinPE USB key) and 200 deployed through Windows Autopilot</li>
+        <li>Windows Server 2022: AD DS, DNS, DHCP, WDS, GPO; PowerShell (bulk AD account creation, inventory and checks, Autopilot device preparation); AD accounts and Salesforce access through SSO</li>
+        <li>On-site and remote support for a fleet of 50+ workstations (Datto RMM, Splashtop); Autotask tickets</li>
+        <li>Acronis Cyber Protect Cloud and Cyber Backup; secure erasure with Blancco; Webroot antivirus</li>
+        <li>Switch configuration, network monitoring and incident response drills (ransomware)</li>
       </ul>
     </div>
+  </div>
 
+  <div class="section">
+    <div class="section-title">Personal project</div>
     <div class="exp-item">
-      <div class="exp-title">Systems &amp; Network Administrator Intern (two 1-month internships) — MIDRANGE Group</div>
-      <div class="exp-meta">France, On-site — February 2023 to May 2023 (two one-month periods, separated by six weeks of TSSR training)</div>
+      <div class="exp-title">Systems, networks and security labs <span class="ref">— <a href="https://github.com/Aiyeesha/risk-assessment-matrix">github.com/Aiyeesha/risk-assessment-matrix</a></span></div>
       <ul>
-        <li>On-site and remote support (Datto RMM, Splashtop) for a fleet of 50 or more workstations and laptops</li>
-        <li>Deployment project for 264 Dell workstations: 64 Optiplex re-imaged (Sysprep, WDS/PXE or WinPE USB key) and 200 Optiplex and Latitude deployed via Windows Autopilot, handled autonomously under my tutor's supervision</li>
-        <li>Administered Windows Server 2022: AD DS, DNS, DHCP, WDS, GPO, Group Policy</li>
-        <li>PowerShell scripts and commands: AD administration and Autopilot device preparation</li>
-        <li>Configured and managed a pfSense firewall with Squid proxy</li>
-        <li>Managed backups with Acronis Cyber Protect Cloud and Acronis Cyber Backup</li>
-        <li>Remote monitoring and management via Datto RMM; ticketing via Autotask</li>
-        <li>Secure data erasure with Blancco; remote support via Splashtop</li>
-        <li>Endpoint security with Webroot</li>
-        <li>Monitored network infrastructure; responded to security incidents (ransomware drills)</li>
-        <li>Wrote procedures and contributed to internal knowledge base</li>
+        <li>Virtualised infrastructure: Windows Server (AD DS, DNS, DHCP, WDS), Windows 10, Ubuntu Server, Debian, Kali Linux; pfSense firewall, Squid proxy, internal certificate authority</li>
+        <li>Backup, restore and image deployment with Acronis; end-to-end ransomware scenario: attack simulation, log detection, VM isolation, restore</li>
+        <li>ISO 27005 / EBIOS RM risk register; vulnerability assessment (CVSS 4.0, CISA KEV)</li>
       </ul>
     </div>
   </div>
 
   <div class="section">
     <div class="section-title">Education</div>
-
-    <div class="edu-item">
-      <div class="edu-title">Développeur Concepteur Logiciel — RNCP Level 6 (Bac+3/4)</div>
-      <div class="edu-meta">OpenClassrooms — October 2025 — Salesforce specialization</div>
-      <div class="edu-detail">CI/CD, Scripting, API integration, Deployment and testing, Database administration</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">Higher Technician in Systems &amp; Networks — RNCP Level 5 (Bac+2)</div>
-      <div class="edu-meta">GRETA du Val d'Oise — October 2022 to June 2023</div>
-      <div class="edu-detail">Network infrastructure, Windows/Linux administration, virtualization, security, internship at MIDRANGE Group</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">IT Support Technician — RNCP Level 4 (Bac)</div>
-      <div class="edu-meta">GRETA du Val d'Oise, Lycée Louis Jouvet, Taverny — January 2022 to July 2022</div>
-      <div class="edu-detail">User support, Windows installation, Active Directory, WiFi, hardware</div>
-    </div>
+    <div class="line"><strong>Développeur Concepteur Logiciel (software developer) — RNCP Level 6 (Bac+3/4)</strong> · OpenClassrooms, Salesforce track · 2025</div>
+    <div class="line"><strong>Higher Technician in Systems &amp; Networks — RNCP Level 5 (Bac+2)</strong> · GRETA du Val d'Oise · 2022 – 2023</div>
+    <div class="line"><strong>IT Support Technician — RNCP Level 4</strong> · GRETA du Val d'Oise · January to July 2022</div>
   </div>
 
   <div class="section">
-    <div class="section-title">Technical Skills</div>
-    <div class="plain-list">
-      <div class="plain-list-item"><strong>Infrastructure:</strong> Windows Server 2022, AD DS, DNS, DHCP, WDS, GPO, PXE, Windows 10, VMware, Microsoft 365</div>
-      <div class="plain-list-item"><strong>Security and backup:</strong> pfSense, Squid Proxy, Acronis Cyber Protect, Blancco, Webroot</div>
-      <div class="plain-list-item"><strong>Deployment and monitoring:</strong> Windows Autopilot, Sysprep, Datto RMM, Autotask, Splashtop</div>
-      <div class="plain-list-item"><strong>DevOps and scripting:</strong> PowerShell, GitHub Actions, Salesforce CLI, CI/CD, Git, SQL, Python, Apex, VS Code, Postman</div>
-    </div>
+    <div class="section-title">Technical skills</div>
+    <div class="line"><strong class="label">Systems:</strong> Windows Server 2016/2019/2022 · AD DS, DNS, DHCP, WDS, GPO · Linux (basics) · WSL</div>
+    <div class="line"><strong class="label">Virtualisation:</strong> VMware Workstation and vSphere, Hyper-V, Proxmox</div>
+    <div class="line"><strong class="label">Workstations and support:</strong> Windows 10 and 11 · Windows Autopilot, Sysprep, WDS/PXE, WinPE · Datto RMM, Autotask, GLPI, Splashtop · Microsoft 365, SharePoint, Google Workspace</div>
+    <div class="line"><strong class="label">Networks, security and backup:</strong> TCP/IP, switches, pfSense, Squid, internal PKI, SSH and UFW hardening, Cowrie honeypot · Webroot, Acronis, Blancco · ISO 27005, EBIOS RM</div>
+    <div class="line"><strong class="label">CI/CD, automation and scripting:</strong> Git, GitHub Actions (secrets, environments, Playwright tests), Jenkins, Ansible, Salesforce CLI · Docker (basics) · PowerShell, Bash, Python</div>
+    <div class="line"><strong class="label">Cloud and data:</strong> Heroku, Vercel, Supabase, Upstash Redis · PostgreSQL, MySQL, SQL · FileZilla</div>
+    <div class="line"><strong class="label">AI:</strong> Claude Code agents and skills (MCP) · Claude, ChatGPT, DeepSeek · local models with Ollama, LM Studio</div>
   </div>
 
   <div class="section">
     <div class="section-title">Languages</div>
-    <div class="plain-list">
-      <div class="plain-list-item">French: native</div>
-      <div class="plain-list-item">English: C1+ listening, B2 reading (Linguaskill Business, Cambridge)</div>
-      <div class="plain-list-item">Spanish: B1</div>
-      <div class="plain-list-item">Italian: A1</div>
-    </div>
+    <div class="line">French: native · English: C1+ listening, B2 reading (Linguaskill Business, Cambridge) · Spanish: B1 · Italian: A1</div>
   </div>
 
 </body>
