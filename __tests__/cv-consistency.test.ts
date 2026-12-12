@@ -14,6 +14,7 @@ import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { LINKEDIN_PROFILE_URL } from "@/lib/social";
 import { HEADLINE } from "@/lib/identity";
+import { isAvailableNow } from "@/lib/availability";
 import { trailheadProfile } from "@/content/certifications";
 
 const CV_DIR = path.join(process.cwd(), "public", "cv");
@@ -21,21 +22,22 @@ const MESSAGES = { fr, en, es } as const;
 type Locale = keyof typeof MESSAGES;
 
 // Work-study (LD Digitales) end date, as written in each CV layout. Must
-// match content/experience.tsx ("Oct. 2023 — Sept. 2025").
+// match content/experience.tsx ("Oct. 2023 — Sept. 2025"). The ATS CVs
+// give the whole LD Digitales period instead (work-study, then CDI).
 const WORK_STUDY_PERIOD: Record<Locale, { classic: string; ats: string }> = {
-  fr: { classic: "Oct. 2023 — Sept. 2025", ats: "Octobre 2023 à Septembre 2025" },
-  en: { classic: "Oct 2023 — Sep 2025", ats: "October 2023 to September 2025" },
-  es: { classic: "Oct. 2023 — Sept. 2025", ats: "Octubre 2023 a Septiembre 2025" },
+  fr: { classic: "Oct. 2023 — Sept. 2025", ats: "Octobre 2023 à novembre 2026 · alternance, puis CDI" },
+  en: { classic: "Oct 2023 — Sep 2025", ats: "October 2023 to November 2026 · work-study, then a permanent contract" },
+  es: { classic: "Oct. 2023 — Sept. 2025", ats: "Octubre de 2023 a noviembre de 2026 · formación dual y después contrato indefinido" },
 };
 
-// Contract sought, as written in the CV header (classic) and on the ATS
-// availability line. The CVs target a permanent contract only, while the site
+// Contract sought, as written in the header of the classic CVs (the ATS CVs do
+// not state one). The CVs target a permanent contract only, while the site
 // (availModal.contractValues) may list more types: the CVs must not drift back
 // to that broader list.
-const CONTRACT_SOUGHT: Record<Locale, { classic: string; ats: string }> = {
-  fr: { classic: "<span>Recherche un CDI</span>", ats: "décembre 2026 — recherche un CDI" },
-  en: { classic: "<span>Seeking a permanent role</span>", ats: "December 2026 — seeking a permanent role" },
-  es: { classic: "<span>Busco un contrato indefinido</span>", ats: "diciembre de 2026 — busco un contrato indefinido" },
+const CONTRACT_SOUGHT: Record<Locale, string> = {
+  fr: "<span>Recherche un CDI</span>",
+  en: "<span>Seeking a permanent role</span>",
+  es: "<span>Busco un contrato indefinido</span>",
 };
 
 /** CV files of a locale, split by layout (classic one-pager / ATS). */
@@ -62,10 +64,7 @@ describe("CV / site consistency", () => {
 
     it(`${locale}: CVs state the permanent contract sought`, () => {
       for (const f of classic) {
-        expect({ f, ok: read(f).includes(CONTRACT_SOUGHT[locale].classic) }).toEqual({ f, ok: true });
-      }
-      for (const f of ats) {
-        expect({ f, ok: read(f).includes(CONTRACT_SOUGHT[locale].ats) }).toEqual({ f, ok: true });
+        expect({ f, ok: read(f).includes(CONTRACT_SOUGHT[locale]) }).toEqual({ f, ok: true });
       }
       // ...and no longer list the site's broader set of contract types
       // (dotted in the classic layout, comma-separated on the ATS one).
@@ -96,6 +95,20 @@ describe("CV / site consistency", () => {
     }
   });
 
+  it("IT Ops CVs open the site on the IT Ops view, in the CV's language", () => {
+    // Without ?track=itops (handled by proxy.ts) the recruiter would land on
+    // the default Salesforce view.
+    const site = "https://aicha-imene-dahoumane-portfolio.vercel.app";
+    for (const locale of Object.keys(MESSAGES) as Locale[]) {
+      const { classic, ats } = cvFiles(locale);
+      const itops = [...classic, ...ats].filter((f) => f.includes("-itops"));
+      expect(itops).toHaveLength(2);
+      for (const f of itops) {
+        expect([f, read(f).match(new RegExp(`href="${site}[^"]*"`, "g"))]).toEqual([f, [`href="${site}/${locale}?track=itops"`]]);
+      }
+    }
+  });
+
   it("Trailhead links use the final salesforce.com URL, not the retired trailblazer.me", () => {
     // trailblazer.me/id/… answers with a 302 redirect: link the final URL.
     for (const f of fs.readdirSync(CV_DIR).filter((x) => x.endsWith(".html"))) {
@@ -110,14 +123,15 @@ describe("CV / site consistency", () => {
     // the imaging chain written as Autopilot's method is rejected.
     const wrong = /Autopilot(<\/strong>)?,? \(?Sysprep, WDS/;
     for (const f of fs.readdirSync(CV_DIR).filter((x) => x.endsWith(".html"))) {
-      expect({ f, wrong: wrong.test(read(f)) }).toEqual({ f, wrong: false });
+      const prose = read(f).replace(/<div class="line">.*?<\/div>/g, ""); // skills lists
+      expect({ f, wrong: wrong.test(prose) }).toEqual({ f, wrong: false });
     }
   });
 });
 
 // Headline, availability and sectors (audit of November 2026).
-// The CVs are static: they must stay true on both sides of the availability
-// switch (lib/availability.ts), and carry the canonical title of their view.
+// The CVs are static: their availability must match lib/availability.ts, and
+// they carry the canonical title of their view.
 
 /** CV text without tags and entities, whitespace collapsed. */
 const text = (html: string) =>
@@ -133,12 +147,17 @@ const headlineOf = (html: string) => {
   return m ? text(m[1]).replace(/ — /g, " · ").trim() : "";
 };
 
-// Wording true before and after 7 December 2026 (no "from December" that
-// the site turns into "available immediately" on that day).
-const DURABLE: Record<Locale, string> = {
-  fr: "Disponible à partir du 7 décembre 2026",
-  en: "Available from 7 December 2026",
-  es: "Disponible a partir del 7 de diciembre de 2026",
+// Availability wording: only true from the date of lib/availability.ts on.
+const IMMEDIATE: Record<Locale, string> = {
+  fr: "Disponible immédiatement",
+  en: "Available immediately",
+  es: "Disponible de inmediato",
+};
+// The Salesforce ATS CVs target Salesforce roles only: a title of their own.
+const ATS_SALESFORCE_TITLE: Record<Locale, string> = {
+  fr: "Développeuse Salesforce · Apex, Flows, intégrations, sécurité, CI/CD",
+  en: "Salesforce Developer · Apex, Flows, integrations, security, CI/CD",
+  es: "Desarrolladora Salesforce · Apex, Flows, integraciones, seguridad, CI/CD",
 };
 const UPCOMING_ONLY: Record<Locale, RegExp> = {
   fr: /dès décembre 2026/,
@@ -153,15 +172,22 @@ describe("CV headline, availability and sectors", () => {
 
     it(`${locale}: each CV opens with the canonical title of its view`, () => {
       for (const f of files) {
+        if (f.endsWith("-salesforce-ats.html")) {
+          expect([f, headlineOf(read(f))]).toEqual([f, ATS_SALESFORCE_TITLE[locale]]);
+          continue;
+        }
         const track = f.includes("-itops") ? "itops" : "salesforce";
         expect([f, headlineOf(read(f)).startsWith(HEADLINE[track][locale])]).toEqual([f, true]);
       }
     });
 
-    it(`${locale}: availability wording stays true after the switch`, () => {
+    it(`${locale}: CVs say "available immediately", like the site`, () => {
       for (const f of files) {
         const t = text(read(f));
-        expect([f, t.includes(DURABLE[locale])]).toEqual([f, true]);
+        expect([f, t.includes(IMMEDIATE[locale])]).toEqual([f, true]);
+        // If the date moves back to the future, the CVs must change too.
+        expect([f, isAvailableNow()]).toEqual([f, true]);
+        expect([f, /7 (décembre|December|de diciembre)/.test(t)]).toEqual([f, false]);
         expect([f, UPCOMING_ONLY[locale].test(t)]).toEqual([f, false]);
       }
     });
@@ -170,9 +196,10 @@ describe("CV headline, availability and sectors", () => {
       // Luxury and insurance come from training scenarios, not from a job:
       // wherever they are cited, the wording must say so.
       const label = { fr: "projets de formation", en: "training projects", es: "proyectos de formación" }[locale];
+      const sectors = { fr: /luxe|assurance/i, en: /luxury|insurance/i, es: /lujo|seguros/i }[locale];
       expect(MESSAGES[locale].availModal.sectorValues).toContain(label);
       for (const f of files.filter((name) => name.includes("-hybrid"))) {
-        expect([f, read(f).includes(label)]).toEqual([f, true]);
+        if (sectors.test(text(read(f)))) expect([f, read(f).includes(label)]).toEqual([f, true]);
       }
     });
 
@@ -199,6 +226,8 @@ describe("CV Trailhead figures", () => {
     const line = text(read(f)).match(/Trailhead Expeditioner[^.]*?\d[\s\S]{0,120}/)?.[0] ?? "";
     const digits = line.replace(/(\d)[\s.,\u202f\u00a0](\d{3})/g, "$1$2");
     expect(digits).toContain(`${trailheadProfile.badges} `);
+    // The ATS CVs give the badges only.
+    if (f.endsWith("-ats.html")) return;
     expect(digits).toContain(String(trailheadProfile.points));
     expect(digits).toContain(`${trailheadProfile.trails} `);
   });

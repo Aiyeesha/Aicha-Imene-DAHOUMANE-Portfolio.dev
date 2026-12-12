@@ -19,11 +19,10 @@ const __dirname  = dirname(__filename);
 const CV_DIR     = join(__dirname, "../../public/cv");
 
 // CVs to generate: HTML source → target PDF + metadata
-// Classic CVs fit on one page and draw their own margins. ATS CVs run on two
-// pages, so the margins are set per page here: page 2 then starts at the
-// same distance from the top as page 1.
+// Every CV fits on one page. Classic CVs draw their own margins; ATS CVs get
+// theirs here.
 const NO_MARGIN  = { top: "0", right: "0", bottom: "0", left: "0" };
-const ATS_MARGIN = { top: "12mm", right: "14mm", bottom: "12mm", left: "14mm" };
+const ATS_MARGIN = { top: "13mm", right: "15mm", bottom: "10mm", left: "15mm" };
 
 const CV_FILES = [
   {
@@ -106,7 +105,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -128,15 +127,15 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-salesforce-ats.pdf",
-    scale: 1,
+    scale: 0.99,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Salesforce Developer — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-hybrid-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-hybrid-ats.pdf",
-    scale: 1,
+    scale: 0.99,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -144,7 +143,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-itops-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-itops-ats.pdf",
-    scale: 1,
+    scale: 0.98,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Sistemas y Redes — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -152,15 +151,15 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-salesforce-ats.pdf",
-    scale: 1,
+    scale: 0.97,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-hybrid-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-hybrid-ats.pdf",
-    scale: 1,
+    scale: 0.96,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
