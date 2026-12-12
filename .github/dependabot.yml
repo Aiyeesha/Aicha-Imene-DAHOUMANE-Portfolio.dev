@@ -79,9 +79,6 @@ updates:
       # next-intl: majors can break the i18n API, upgrade by hand
       - dependency-name: "next-intl"
         update-types: ["version-update:semver-major"]
-      # framer-motion: majors can break animations, upgrade by hand
-      - dependency-name: "framer-motion"
-        update-types: ["version-update:semver-major"]
       # tailwindcss: a major changes the PostCSS plugin and config format,
       # which needs a manual migration
       - dependency-name: "tailwindcss"
