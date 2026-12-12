@@ -3,209 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV — Aïcha Imène DAHOUMANE — Développeuse Salesforce &amp; Infrastructure (version ATS)</title>
+  <title>CV — Aïcha Imène DAHOUMANE — Développeuse Salesforce — Apex, Flows, intégrations, sécurité, CI/CD (version ATS)</title>
   <style>
-    /* ATS CV: one column, real text, standard headings, no tables or icons.
-       A single dark-blue accent and a grey for secondary lines; both print
-       well in black and white. */
-    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #4a4a4a; --rule: #c9d3df; }
+    /* ATS CV on one page: one column, real text, standard headings, no tables
+       or icons. Page margins come from the PDF generator. */
+    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #555555; --rule: #9fb3c8; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.4;
-      color: var(--ink);
-      background: white;
-      max-width: 210mm;
-      margin: 0 auto;
-      padding: 22px 30px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+      font-size: 9.8pt; line-height: 1.28; color: var(--ink); background: white;
+      max-width: 210mm; margin: 0 auto; padding: 13mm 15mm;
     }
     a { color: inherit; text-decoration: none; }
-
-    /* Header */
-    h1 { font-size: 21pt; font-weight: 700; letter-spacing: 0.3px; color: var(--accent); line-height: 1.15; }
-    .title { font-size: 11.5pt; font-weight: 700; margin-top: 3px; }
-    .contacts {
-      font-size: 9pt; color: var(--muted); line-height: 1.5;
-      margin-top: 7px; padding-bottom: 9px; border-bottom: 2px solid var(--accent);
-    }
-
-    /* Sections */
-    .section { margin-top: 13px; }
+    h1 { font-size: 17pt; font-weight: 700; line-height: 1.2; }
+    .title { font-size: 11pt; font-weight: 700; color: var(--accent); margin-top: 1.7pt; }
+    .contacts { font-size: 9pt; color: #333333; margin-top: 3pt; }
+    .section { margin-top: 6.5pt; }
     .section-title {
-      font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--accent); border-bottom: 1px solid var(--rule);
-      padding-bottom: 2px; margin-bottom: 6px;
+      font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8pt;
+      color: var(--accent); border-bottom: 0.6pt solid var(--rule);
+      padding-bottom: 1.2pt; margin-bottom: 3pt;
     }
-    p.summary { line-height: 1.45; }
-
-    /* Experience and projects */
-    .exp-item { margin-top: 8px; }
-    .exp-item:first-of-type { margin-top: 2px; }
-    .exp-title { font-weight: 700; font-size: 10.5pt; }
-    .exp-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .exp-note { font-size: 9pt; font-style: italic; color: var(--muted); margin-top: 2px; }
-    ul { padding-left: 15px; margin-top: 3px; }
-    li { margin-bottom: 1.5px; padding-left: 2px; }
-    li::marker { color: var(--accent); }
-
-    /* Education */
-    .edu-item { margin-top: 6px; }
-    .edu-item:first-of-type { margin-top: 2px; }
-    .edu-title { font-weight: 700; }
-    .edu-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .edu-detail { font-size: 9pt; margin-top: 1px; }
-
-    /* Skills, certifications, languages */
-    .plain-list-item { margin-bottom: 2.5px; }
-    .plain-list-item strong { color: var(--accent); }
-
+    .exp-item { margin-top: 4pt; }
+    .exp-title { font-weight: 700; }
+    .exp-title .ref { font-size: 9pt; color: var(--muted); }
+    .exp-meta { font-size: 9pt; color: var(--muted); }
+    ul { padding-left: 12pt; margin-top: 1.5pt; }
+    li { margin-bottom: 1pt; }
+    .line { margin-bottom: 1.5pt; }
+    .line .label { color: var(--accent); }
     @media print {
-      /* Page margins come from the PDF generator (12 mm / 14 mm on every
-         page), so page 2 gets the same top margin as page 1. */
-      body { font-size: 10pt; padding: 0; }
+      body { padding: 0; }
       @page { size: A4; }
-      /* Never split an entry across pages, and keep a heading with what
-         follows it. */
-      .exp-item, .edu-item, .plain-list-item, li, p.summary { break-inside: avoid; }
-      .section-title, .exp-title, .exp-meta, .edu-title { break-after: avoid; }
     }
   </style>
 </head>
 <body>
 
   <h1>Aïcha Imène DAHOUMANE</h1>
-  <div class="title">Développeuse Salesforce &amp; Infrastructure — 3 ans d'expérience</div>
+  <div class="title">Développeuse Salesforce — Apex, Flows, intégrations, sécurité, CI/CD</div>
   <div class="contacts">
     <a href="mailto:ai.dahoumane@proton.me">ai.dahoumane@proton.me</a> · <a href="https://www.linkedin.com/in/a%C3%AFcha-im%C3%A8ne-dahoumane/">linkedin.com/in/aïcha-imène-dahoumane</a> · <a href="https://aicha-imene-dahoumane-portfolio.vercel.app">aicha-imene-dahoumane-portfolio.vercel.app</a><br>
-    Trailhead : <a href="https://www.salesforce.com/trailblazer/aidahoumane">salesforce.com/trailblazer/aidahoumane</a> · Disponible à partir du 7 décembre 2026 — recherche un CDI<br>
-    Localisation : Val-d'Oise (95) — Île-de-France · mobilité France et international — Hybride ou sur site (télétravail complet possible)
+    Val-d'Oise (95) · Télétravail, hybride ou sur site · Mobilité France et international · Disponible immédiatement
   </div>
 
   <div class="section">
     <div class="section-title">Profil</div>
-    <p class="summary">
-      Développeuse Salesforce avec 3 ans d'expérience professionnelle chez LD Digitales (alternance puis CDI), après une pratique autodidacte de la plateforme depuis fin 2021. Spécialisée en Apex, Flows et CI/CD, j'apporte un bagage sysadmin rare qui permet d'aborder Salesforce avec une rigueur opérationnelle : déploiements contrôlés, tests automatisés, sécurité et documentation. RNCP Niveau 6 — Développeur Concepteur Logiciel (OpenClassrooms, oct. 2025). Anglais C1+ en compréhension orale (B2 en lecture), disponible pour des missions internationales.
-    </p>
+    <p>Développeuse Salesforce depuis 3 ans chez LD Digitales (alternance puis CDI), après une pratique autodidacte de la plateforme depuis fin 2021. Dans une équipe digitale de deux personnes, j'ai pris en charge le développement Apex, Flow et LWC, l'administration, la sécurité, les intégrations et la mise en production par CI/CD. Ma formation systèmes et réseaux me fait aborder accès, intégrations et déploiements comme des sujets d'exploitation.</p>
   </div>
 
   <div class="section">
     <div class="section-title">Expérience professionnelle</div>
-
     <div class="exp-item">
-      <div class="exp-title">Développeuse Salesforce (CDI) — LD Digitales</div>
-      <div class="exp-meta">Remote — Octobre 2025 à Novembre 2026</div>
-      <div class="exp-note">CDI proposé à l'issue de l'alternance, sans période d'essai.</div>
+      <div class="exp-title">Développeuse Salesforce — LD Digitales</div>
+      <div class="exp-meta">Télétravail — Octobre 2023 à novembre 2026 · alternance, puis CDI proposé sans période d'essai</div>
       <ul>
-        <li>Conception et mise en œuvre de solutions Salesforce avancées avec les équipes métier</li>
-        <li>Optimisation et refactoring du code Apex existant (performance, maintenabilité)</li>
-        <li>Supervision des bonnes pratiques : CI/CD, revues de code, gestion des performances</li>
-        <li>Accompagnement et formation des collègues et apprenants sur les outils Salesforce</li>
-        <li>Coordination produit et marketing pour aligner les livrables techniques aux besoins métier</li>
+        <li>Développement&nbsp;: 10+ classes Apex et batch jobs, 20+ Flows (−30&nbsp;% de charge manuelle), LWC réutilisables</li>
+        <li>Intégrations&nbsp;: Connected Apps (OAuth), Named Credentials, appels d'API REST et SOAP</li>
+        <li>Sécurité et administration&nbsp;: MFA et politiques de connexion&nbsp;; modèle d'accès (OWD, rôles, partage, profils et permission sets)&nbsp;; Health Check et Setup Audit Trail&nbsp;; utilisateurs, rapports et tableaux de bord</li>
+        <li>Mise en production&nbsp;: CI/CD Salesforce CLI et GitHub Actions&nbsp;; revues de code, refactoring Apex</li>
+        <li>Données&nbsp;: migrations Data Loader et Data Import Wizard (99,8&nbsp;% de précision, 3 modules)&nbsp;; sauvegarde des données et métadonnées</li>
+        <li>Support et formation des utilisateurs, onboarding de 5+ utilisateurs&nbsp;; documentation des tests et des procédures&nbsp;; coordination avec le produit et le marketing</li>
       </ul>
     </div>
-
     <div class="exp-item">
-      <div class="exp-title">Développeuse Salesforce (alternance) — LD Digitales</div>
-      <div class="exp-meta">Remote — Octobre 2023 à Septembre 2025</div>
+      <div class="exp-title">Stagiaire administratrice systèmes et réseaux — MIDRANGE Group</div>
+      <div class="exp-meta">Sur site — Février à mai 2023 · 2 stages d'un mois</div>
       <ul>
-        <li>Développement et maintenance d'au moins 10 classes Apex et batch jobs pour automatiser le traitement de données et le reporting</li>
-        <li>Création d'au moins 20 Flows d'orchestration des processus métier, réduction d'environ 30 % de la charge manuelle</li>
-        <li>Conception de composants Lightning Web Components (LWC) réutilisables via Lightning App Builder</li>
-        <li>Mise en place de pipelines CI/CD avec Salesforce CLI et GitHub Actions (déploiements inter-sandboxes)</li>
-        <li>Migrations de données (CSV, Data Import Wizard) avec 99,8 % de précision sur 3 modules majeurs</li>
-        <li>Documentation des scénarios de test, onboarding d'au moins 5 utilisateurs</li>
+        <li>Déploiement de 264 postes Dell en autonomie (Sysprep, WDS/PXE, Autopilot)&nbsp;; Windows Server 2022, AD DS</li>
+        <li>Comptes AD et accès Salesforce en SSO&nbsp;; DNS, DHCP, GPO&nbsp;; PowerShell&nbsp;; support d'un parc de 50+ postes</li>
       </ul>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-title">Stagiaire administratrice systèmes et réseaux (2 stages d'un mois) — MIDRANGE Group</div>
-      <div class="exp-meta">France, Présentiel — Février 2023 à Mai 2023</div>
-      <ul>
-        <li>Support de proximité et à distance d'un parc d'au moins 50 postes de travail</li>
-        <li>Déploiement de 264 postes de travail Dell : 64 réimagés (Sysprep, WDS/PXE ou clé WinPE) et 200 déployés via Windows Autopilot</li>
-        <li>Administration Windows Server 2022 : AD DS, DNS, DHCP, GPO — pfSense, Squid, Acronis, Datto RMM</li>
-        <li>Supervision réseau et réponse aux incidents de sécurité (exercices ransomware)</li>
-      </ul>
-      <div class="exp-note">Ce bagage IT Ops différencie mon approche Salesforce : rigueur opérationnelle, sécurité et CI/CD.</div>
     </div>
   </div>
 
   <div class="section">
     <div class="section-title">Projets</div>
-
     <div class="exp-item">
-      <div class="exp-title">Legarant-AXG — Salesforce ⇄ Heroku — Fil rouge RNCP 6</div>
-      <div class="exp-meta">Assurance · github.com/Aiyeesha/legarant-axg-crm-sync</div>
+      <div class="exp-title">Legarant-AXG — Salesforce ⇄ Heroku — projet fil rouge RNCP 6 <span class="ref">— <a href="https://github.com/Aiyeesha/legarant-axg-crm-sync">github.com/Aiyeesha/legarant-axg-crm-sync</a></span></div>
       <ul>
-        <li>Endpoints Apex REST et application Heroku qui les consomme ; trigger d'External ID et Matching Rule contre les doublons ; mise en production staging → production tracée</li>
+        <li>Endpoints Apex REST et application Heroku (Node.js, PostgreSQL) qui les consomme&nbsp;; authentification OAuth&nbsp;; External ID et Matching Rule contre les doublons&nbsp;; mise en production tracée de staging à production</li>
       </ul>
     </div>
-
     <div class="exp-item">
-      <div class="exp-title">LTP — CRM de suivi de livraison — Projet RNCP 6</div>
-      <div class="exp-meta">Luxe &amp; mode · étude de cas sur le portfolio</div>
+      <div class="exp-title">LTP — CRM de suivi de livraison — projet RNCP 6</div>
       <ul>
-        <li>Webhook Apex REST, Platform Event et Queueable attentif aux limites ; intégration Bulk API v2 (500 000 lignes/h mesurées en sandbox, upsert sur External ID) ; sécurité par zone (rôles, partage, FLS)</li>
+        <li>Webhook Apex REST, Platform Event et Queueable conçus selon les limites de la plateforme&nbsp;; Bulk API v2 (500 000 lignes/h mesurées en sandbox, upsert sur External ID)&nbsp;; sécurité par zone (rôles, partage, FLS)</li>
       </ul>
     </div>
-
     <div class="exp-item">
-      <div class="exp-title">iDEM Connect — backend Apex — Projet RNCP 6</div>
-      <div class="exp-meta">github.com/Aiyeesha/iDEM-Connect</div>
+      <div class="exp-title">iDEM Connect — backend Apex — projet RNCP 6 <span class="ref">— <a href="https://github.com/Aiyeesha/iDEM-Connect">github.com/Aiyeesha/iDEM-Connect</a></span></div>
       <ul>
-        <li>3 règles métier en pattern trigger-handler, Batch et Scheduler de relance mensuelle ; 23 tests unitaires, 90 % de couverture</li>
+        <li>3 règles métier en trigger-handler, Batch et Scheduler de relance mensuelle&nbsp;; 23 tests, 90&nbsp;% de couverture</li>
       </ul>
     </div>
   </div>
 
   <div class="section">
     <div class="section-title">Formation</div>
-
-    <div class="edu-item">
-      <div class="edu-title">Développeur Concepteur Logiciel — Titre RNCP Niveau 6 (Bac+3/4)</div>
-      <div class="edu-meta">OpenClassrooms — Octobre 2025 — Spécialisation Salesforce (oct. 2023 à oct. 2025)</div>
-      <div class="edu-detail">Apex et Triggers, Flow Automation, modèles de données, déploiement CI/CD, sécurité</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">Technicienne Supérieure Systèmes et Réseaux — Titre RNCP Niveau 5 (Bac+2)</div>
-      <div class="edu-meta">GRETA du Val d'Oise — Octobre 2022 à Juin 2023</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">Technicienne d'Assistance Informatique — Titre RNCP Niveau 4 (Bac)</div>
-      <div class="edu-meta">GRETA du Val d'Oise, Lycée Louis Jouvet, Taverny — Janvier 2022 à Juillet 2022</div>
-    </div>
+    <div class="line"><strong>Développeur Concepteur Logiciel — RNCP 6 (Bac+3/4)</strong> · OpenClassrooms, spécialisation Salesforce · 2025</div>
+    <div class="line"><strong>Technicienne Supérieure Systèmes et Réseaux — RNCP 5 (Bac+2)</strong> · GRETA du Val d'Oise · 2022 – 2023</div>
+    <div class="line"><strong>Technicienne d'Assistance Informatique — RNCP 4</strong> · GRETA du Val d'Oise · Janvier à juillet 2022</div>
   </div>
 
   <div class="section">
     <div class="section-title">Compétences techniques</div>
-    <div class="plain-list">
-      <div class="plain-list-item"><strong>Salesforce (développement) :</strong> Sales Cloud, Service Cloud, Apex, Triggers, Batch Jobs, SOQL/SOSL, LWC, Aura, Flows, Validation Rules</div>
-      <div class="plain-list-item"><strong>Salesforce (admin et données) :</strong> Data Model, Record Types, Permission Sets, Sharing Rules, Page Layouts, Data Import</div>
-      <div class="plain-list-item"><strong>Salesforce (DevOps et outils) :</strong> Salesforce CLI, SFDX, GitHub Actions, Sandboxes, VS Code, Postman, Git</div>
-      <div class="plain-list-item"><strong>Autres technologies :</strong> Java, JavaScript, Heroku, PostgreSQL, MySQL, HTML/CSS, Python, Windows Server, AD DS, pfSense, Acronis</div>
-    </div>
+    <div class="line"><strong class="label">Développement&nbsp;:</strong> Apex (triggers, batch, queueable, scheduler), SOQL/SOSL, LWC, Aura, Flows, Validation Rules, Platform Events</div>
+    <div class="line"><strong class="label">Intégration&nbsp;:</strong> REST/SOAP (JSON, XML), Bulk API v2, Connected Apps, OAuth, Named Credentials, Heroku Connect</div>
+    <div class="line"><strong class="label">Administration et sécurité&nbsp;:</strong> Sales Cloud, Service Cloud · modèle de données, Record Types · OWD, rôles, partage, profils et permission sets, CRUD/FLS · MFA, Health Check, Setup Audit Trail</div>
+    <div class="line"><strong class="label">DevOps et données&nbsp;:</strong> Salesforce CLI/SFDX, Change Sets, sandboxes, Git, GitHub Actions · Data Loader, Data Import Wizard · VS Code, Postman · Jira, Kanban, cycle en V</div>
+    <div class="line"><strong class="label">Autres technologies&nbsp;:</strong> JavaScript, TypeScript, Node.js, Next.js, HTML/CSS, Java, Python · PostgreSQL, MySQL, Supabase · Heroku, Vercel · IA&nbsp;: Claude Code, ChatGPT, Ollama</div>
   </div>
 
   <div class="section">
-    <div class="section-title">Certifications et reconnaissances</div>
-    <div class="plain-list">
-      <div class="plain-list-item">Linguaskill Business (C1+ compréhension orale, B2 lecture) — Cambridge (avril 2021)</div>
-      <div class="plain-list-item">Trailhead Expeditioner — 94 badges, 59 775 points, 14 parcours (en cours)</div>
-      <div class="plain-list-item">Salesforce Platform Foundations et Platform Administrator — examens prévus fin décembre 2026</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Langues</div>
-    <div class="plain-list">
-      <div class="plain-list-item">Français : natif</div>
-      <div class="plain-list-item">Anglais : C1+ en compréhension orale, B2 en lecture (Linguaskill Business, Cambridge)</div>
-      <div class="plain-list-item">Espagnol : B1</div>
-      <div class="plain-list-item">Italien : A1</div>
-    </div>
+    <div class="section-title">Certifications et langues</div>
+    <div class="line"><strong class="label">Certifications&nbsp;:</strong> Salesforce Platform Foundations et Platform Administrator — examens prévus fin décembre 2026 · Trailhead Expeditioner, 94 badges (<a href="https://www.salesforce.com/trailblazer/aidahoumane">salesforce.com/trailblazer/aidahoumane</a>)</div>
+    <div class="line"><strong class="label">Langues&nbsp;:</strong> Français natif · Anglais C1+ à l'oral, B2 en lecture (Linguaskill, Cambridge) · Espagnol B1 · Italien A1</div>
   </div>
 
 </body>
