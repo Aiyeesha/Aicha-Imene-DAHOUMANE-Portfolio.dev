@@ -90,7 +90,8 @@ test.describe("A11Y-6 — modale de disponibilité", () => {
   test("bloque le défilement de l'arrière-plan pendant l'ouverture", async ({ page }) => {
     await gotoHydrated(page, "/en");
 
-    const badge = page.getByRole("button", { name: /available from/i }).first();
+    // The wording switches on AVAILABLE_FROM (lib/availability.ts).
+    const badge = page.getByRole("button", { name: /available (from|immediately)/i }).first();
     await expect(badge).toBeVisible();
     const before = await page.evaluate(() => document.body.style.overflow);
 

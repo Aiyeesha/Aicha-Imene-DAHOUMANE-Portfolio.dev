@@ -27,6 +27,7 @@ import { isAllowedOrigin, singleLine } from "@/lib/contactValidation";
 import { testimonialRatelimit, safeLimit } from "@/lib/ratelimit";
 import { headers } from "next/headers";
 import { getClientIp } from "@/lib/security/clientIp";
+import { readJsonBody } from "@/lib/security/readJsonBody";
 import {
   claimInvite,
   isInviteUsed,
@@ -88,12 +89,15 @@ export async function POST(req: NextRequest) {
   }
 
   // ── 2. Parse the JSON body ──────────────────────────────────────────────────
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
+  // Size capped before parsing (2000-character message, short fields).
+  const read = await readJsonBody(req, 32 * 1024);
+  if (!read.ok && read.error === "payload_too_large") {
+    return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  }
+  if (!read.ok || !read.data || typeof read.data !== "object") {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
+  let body = read.data as Record<string, unknown>;
 
   // ── 3. Honeypot ("website" must be missing or empty) ────────────────────────
   if (body && typeof body === "object" && (body as Record<string, unknown>).website) {

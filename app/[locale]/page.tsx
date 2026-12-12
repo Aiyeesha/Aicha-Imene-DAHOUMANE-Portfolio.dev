@@ -150,9 +150,9 @@ export default async function Home({ params }: Props) {
             <Link
               href={`/${locale}/projects`}
               className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
-              aria-label={locale === "fr" ? "Voir tous les projets" : locale === "es" ? "Ver todos los proyectos" : "View all projects"}
+              aria-label={t("common.viewAllProjects")}
             >
-              {locale === "fr" ? "Voir tous les projets →" : locale === "es" ? "Ver todos los proyectos →" : "View all projects →"}
+              {t("common.viewAllProjects")} →
             </Link>
           </div>
         </div>

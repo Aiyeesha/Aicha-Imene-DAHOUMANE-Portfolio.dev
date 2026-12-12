@@ -11,7 +11,7 @@
     "blog": "Blog",
     "workWithMe": "Me recruter",
     "menu": "Menu",
-    "tagline": "Salesforce · IT Ops",
+    "tagline": "Salesforce & Infrastructure",
     "home": "Accueil",
     "seeAllProjects": "Voir tous les projets",
     "securityClusterLink": "Cluster Sécurité ({count})",
@@ -76,7 +76,12 @@
     "resetFilters": "Réinitialiser les filtres",
     "bridgeBadge": "Pont Salesforce ⇄ Infra",
     "securityBadge": "Cybersécurité",
-    "securityBadgeSalesforce": "Sécurité Salesforce"
+    "securityBadgeSalesforce": "Sécurité Salesforce",
+    "filterByTrack": "Filtrer par parcours",
+    "tabAll": "Tous",
+    "tabBridge": "Croisés",
+    "tabSecurity": "Sécurité",
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont des projets de formation et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet et sa période."
   },
   "sections": {
     "testimonials_title": "Témoignages",
@@ -101,7 +106,9 @@
       "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku qui les consomme — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, Heroku Connect, jusqu'au runbook de déploiement.",
       "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : le trigger Apex d'External ID et la Matching Rule bloquent les doublons à la source, et l'environnement de staging existait avant la première ligne d'Apex."
     ],
-    "bridge_cta": "Voir l'étude de cas Legarant-AXG"
+    "bridge_cta": "Voir l'étude de cas Legarant-AXG",
+    "skills_itopsAlso": "Également : 3 ans de développement Salesforce en production (Apex, Flows, LWC, CI/CD), chez LD Digitales.",
+    "skills_itopsAlsoLink": "Voir le profil hybride"
   },
   "contact": {
     "nameLabel": "Nom",
@@ -175,7 +182,7 @@
       "startLabel": "Prise de poste souhaitée",
       "startPlaceholder": "Sélectionner une date",
       "start": {
-        "asap": "Dès que possible (dès décembre 2026)",
+        "asap": "Dès que possible (à partir du 7 décembre 2026)",
         "q1_2027": "Premier trimestre 2027",
         "later": "Plus tard",
         "tbd": "À définir"
@@ -231,7 +238,8 @@
     "searchNoResults": "Aucun résultat",
     "searchResultsStatus": "{count, plural, one {# résultat} other {# résultats}}, flèches haut et bas pour parcourir",
     "searchResultsLabel": "Articles trouvés",
-    "searchNoResultsFor": "Aucun résultat pour « {query} »"
+    "searchNoResultsFor": "Aucun résultat pour « {query} »",
+    "feedDescription": "Tutoriels pratiques et retours d'expérience sur Salesforce, l'administration systèmes & réseaux et le DevOps."
   },
   "blogPost": {
     "back": "Retour",
@@ -240,8 +248,8 @@
     "readingTime": "min de lecture",
     "updatedOn": "Mis à jour le",
     "author": "À propos de l'auteure",
-    "authorRoleSalesforce": "Administratrice & Développeuse Salesforce",
-    "authorRoleItops": "Administratrice systèmes & réseaux · orientée DevOps",
+    "authorRoleSalesforce": "Développeuse Salesforce & Infrastructure",
+    "authorRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "authorBioSalesforce": "Développeuse Salesforce avec un background en infrastructures IT — je construis des solutions fiables et maintenables avec Apex, Flows, LWC et CI/CD.",
     "authorBioItops": "Administratrice systèmes & réseaux orientée DevOps — monitoring, automatisation, sécurisation et infrastructure résiliente.",
     "authorProfileLink": "Voir le profil complet →",
@@ -252,7 +260,9 @@
     "copyLink": "Copier le lien",
     "copied": "Copié !",
     "series": "Série",
-    "seriesAria": "Série : {name}"
+    "seriesAria": "Série : {name}",
+    "colophonLabel": "Ce portfolio (colophon)",
+    "putIntoPractice": "Mis en pratique dans"
   },
   "blogToc": {
     "title": "Sommaire",
@@ -294,10 +304,10 @@
     "salesforce": "Salesforce"
   },
   "metadata": {
-    "title": "Aïcha Imène DAHOUMANE — Salesforce · Systèmes & Réseaux · DevOps",
-    "description": "Salesforce · Systèmes & Réseaux · DevOps en Île-de-France. Entretiens dès maintenant, disponible dès décembre 2026, en CDI.",
+    "title": "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure",
+    "description": "Développeuse Salesforce & Infrastructure en Île-de-France. Entretiens dès maintenant, disponible à partir du 7 décembre 2026, en CDI.",
     "titleItops": "Aïcha Imène DAHOUMANE — Admin Systèmes & Réseaux · DevOps",
-    "descriptionItops": "Administratrice systèmes & réseaux orientée DevOps en Île-de-France : infrastructure, automatisation, CI/CD. Disponible dès décembre 2026."
+    "descriptionItops": "Administratrice systèmes & réseaux orientée DevOps en Île-de-France : infrastructure, automatisation, CI/CD. Disponible à partir du 7 décembre 2026."
   },
   "testimonials": {
     "kicker": "Témoignages",
@@ -345,7 +355,9 @@
         "note": "Refonte d'un modèle de données de suivi apprenants (Digit Learning) — objets, automatisations, imports de masse."
       }
     ],
-    "sectorsCta": "Voir les études de cas"
+    "sectorsCta": "Voir les études de cas",
+    "practicedWhere": "Où je l'ai pratiqué :",
+    "evidence": "Preuves :"
   },
   "footer": {
     "builtWith": "Propulsé par Next.js",
@@ -369,7 +381,7 @@
     "p4": "Je donne le meilleur de moi-même dans des environnements où l'autonomie, la transparence et l'apprentissage continu sont valorisés. Mon objectif est de contribuer à des projets Salesforce et IT Ops ambitieux — en France ou à l'international, en équipe distribuée.",
     "atAGlanceTitle": "En bref",
     "basedInLabel": "Basée à",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
     "languagesLabel": "Langues",
     "languagesValue": "Français (natif), Anglais (C1+ en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
@@ -377,7 +389,7 @@
     "rolesValueSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux · Ingénieure DevOps",
     "rolesValueItops": "Administratrice systèmes & réseaux · Ingénieure DevOps · Administratrice & Développeuse Salesforce",
     "availabilityLabel": "Disponibilité",
-    "availabilityValue": "Disponible dès décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
+    "availabilityValue": "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
     "goalLabel": "Objectif",
     "goalValue": "Approfondir mon expertise Salesforce, préparer mes certifications et rejoindre une équipe où Salesforce et l'infrastructure se croisent.",
     "focusLabel": "Focus",
@@ -405,14 +417,16 @@
     "contentUnavailable": "Contenu indisponible pour le moment.",
     "positioningTitle": "Positionnement",
     "techStackTitle": "Stack technique",
-    "techStackSubtitle": "Survolez chaque badge pour voir le niveau de maîtrise et le contexte d'utilisation.",
+    "techStackSubtitle": "Survolez chaque badge pour voir où je l'ai utilisé et dans quel contexte ; un badge cliquable mène à un projet qui le montre en pratique.",
     "careerGlanceTitle": "Parcours en un coup d'œil",
     "careerGlanceSubtitle": "Formation → Stage → Alternance → CDI — une montée en compétences continue.",
     "journeyTitle": "Parcours",
     "valuesTitle": "Valeurs",
     "passionsTitle": "En dehors du travail",
     "backHome": "Retour à l'accueil",
-    "careerTimelineLabel": "Frise de carrière"
+    "careerTimelineLabel": "Frise de carrière",
+    "techStackAria": "Stack technique interactive",
+    "techYears": "{years, plural, one {# an} other {# ans}} d'expérience"
   },
   "privacy": {
     "title": "Politique de confidentialité",
@@ -448,7 +462,7 @@
     "title": "Mentions légales",
     "editorTitle": "Éditeur du site",
     "contactFallback": "le formulaire de contact du site",
-    "editorBody": "Ce site est édité par Aïcha Imène DAHOUMANE (Salesforce · Systèmes & Réseaux · DevOps), à titre personnel. Directrice de la publication : Aïcha Imène DAHOUMANE. Adresse : Val-d'Oise (95), Île-de-France, France (adresse postale communiquée sur demande). SIRET : non applicable (portfolio personnel). Contact : {email}.",
+    "editorBody": "Ce site est édité par Aïcha Imène DAHOUMANE (Développeuse Salesforce & Infrastructure), à titre personnel. Directrice de la publication : Aïcha Imène DAHOUMANE. Adresse : Val-d'Oise (95), Île-de-France, France (adresse postale communiquée sur demande). SIRET : non applicable (portfolio personnel). Contact : {email}.",
     "hostingTitle": "Hébergement",
     "hostingBody": "L'hébergement est assuré par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Site : vercel.com.",
     "ipTitle": "Propriété intellectuelle",
@@ -466,11 +480,11 @@
     "items": [
       {
         "q": "Quelle est votre disponibilité ?",
-        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible dès décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) le 30 novembre 2026 : mon préavis est en cours."
+        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) le 30 novembre 2026 : mon préavis est en cours."
       },
       {
         "q": "Quels types de contrat recherchez-vous ?",
-        "a": "Un CDI, dans tous les secteurs d'activité. Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
+        "a": "Un CDI, dans tous les secteurs d'activité (mes études de cas, menées dans le cadre de projets de formation, portent notamment sur le luxe et l'assurance). Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
       },
       {
         "q": "Quels postes visez-vous ?",
@@ -482,7 +496,7 @@
       },
       {
         "q": "Où êtes-vous basée ? Quel mode de travail ?",
-        "a": "Je suis basée dans le Val-d'Oise (95), en Île-de-France. Je vise Paris et l'Île-de-France, la région Provence-Alpes-Côte d'Azur ou une relocalisation internationale. Je travaille sur site ou en hybride ; je ne recherche pas de poste en télétravail complet."
+        "a": "Je suis basée dans le Val-d'Oise (95), en Île-de-France, et ouverte à la mobilité comme à la relocalisation, en France ou à l'international. Je privilégie le travail sur site ou en hybride ; le télétravail complet n'est pas exclu, mais ce n'est pas ma priorité."
       },
       {
         "q": "Comment se passe la suite après une prise de contact ?",
@@ -504,20 +518,20 @@
     "metaDescription": "Engagement WCAG 2.2 (niveau AA), limites connues et contact pour signaler un problème d'accessibilité."
   },
   "availModal": {
-    "badge": "Entretiens dès maintenant — Disponible dès décembre 2026",
-    "badgeRoleSalesforce": "Administratrice & Développeuse Salesforce",
+    "badge": "Entretiens dès maintenant — Disponible à partir du 7 décembre 2026",
+    "badgeRoleSalesforce": "Développeuse Salesforce & Infrastructure",
     "badgeRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "title": "Mes disponibilités",
     "delay": "Disponibilité",
-    "delayValue": "Entretiens dès maintenant · Disponible dès décembre 2026",
+    "delayValue": "Entretiens dès maintenant · Disponible à partir du 7 décembre 2026",
     "contracts": "Contrats",
     "contractValues": "CDI",
     "workMode": "Modes de travail",
-    "workModeValues": "Hybride · Sur site",
+    "workModeValues": "Hybride · Sur site · Télétravail complet possible",
     "locationMobility": "Localisation et mobilité",
-    "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Mobile : Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale",
+    "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Ouverte à la mobilité et à la relocalisation, en France comme à l'international",
     "sector": "Secteurs d'activité",
-    "sectorValues": "Tous secteurs",
+    "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation)",
     "roles": "Postes visés",
     "rolesValuesSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux · Ingénieure DevOps",
     "rolesValuesItops": "Administratrice systèmes & réseaux · Ingénieure DevOps · Administratrice & Développeuse Salesforce",
@@ -570,7 +584,7 @@
         "soloTitle": "Un profil spécialiste seul",
         "solo": "Un développeur Salesforce livre l'endpoint en s'appuyant sur un profil existant trop permissif. Une équipe infra configure l'authentification côté serveur — mais ne sait pas quel Permission Set, quelle vérification CRUD/FLS ou quelle Sharing Rule limite réellement l'accès côté Salesforce.",
         "mineTitle": "Ce que je livre",
-        "mine": "Je conçois les droits de l'intégration côté Salesforce — utilisateur d'intégration dédié, Permission Set explicite, vérifications CRUD/FLS, WITH SECURITY_ENFORCED — en même temps que l'authentification côté serveur, dans le même sprint. Les accès sont cadrés avant la mise en production, pas trois tickets plus tard.",
+        "mine": "Je conçois les droits de l'intégration côté Salesforce — utilisateur d'intégration dédié, Permission Set explicite, vérifications CRUD/FLS, requêtes en WITH USER_MODE — en même temps que l'authentification côté serveur, dans le même sprint. Les accès sont cadrés avant la mise en production, pas trois tickets plus tard.",
         "proofs": [
           {
             "label": "Projet de formation RNCP 6 — Backend Apex iDEM Connect",
@@ -703,7 +717,7 @@
       },
       {
         "title": "3. Un code Apex qui respecte les droits de l'utilisateur",
-        "scope": "with sharing, WITH SECURITY_ENFORCED, Security.stripInaccessible",
+        "scope": "with sharing, WITH USER_MODE, WITH SECURITY_ENFORCED, Security.stripInaccessible",
         "principle": "Par défaut, Apex s'exécute en mode système : sans précaution, une classe contourne le partage et la FLS. Je déclare le partage sur chaque classe et je contrôle les droits sur chaque requête et chaque écriture. Pour du code neuf, Salesforce recommande désormais WITH USER_MODE.",
         "items": [
           {
@@ -759,7 +773,9 @@
     "newTab": "nouvel onglet",
     "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "download": "Télécharger",
+    "viewAllProjects": "Voir tous les projets"
   },
   "uses": {
     "title": "Setup & Outils",
@@ -785,7 +801,7 @@
   },
   "og": {
     "workWithMeTitle": "Me recruter",
-    "workWithMeSubtitle": "Administratrice & Développeuse Salesforce · IT Ops · CDI · Tous secteurs",
+    "workWithMeSubtitle": "Développeuse Salesforce & Infrastructure · CDI · Tous secteurs",
     "usesTitle": "Setup & Outils",
     "usesSubtitle": "Outils, stacks et références en Salesforce, IT Ops et développement web",
     "sfSecurityTitle": "Sécurité Salesforce",
@@ -826,8 +842,8 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilité limitée",
     "availNo": "Non disponible",
-    "availContracts": "CDI — tous secteurs d'activité",
-    "availMode": "Val-d'Oise (95), Île-de-France · Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale · Hybride · Sur site",
+    "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation)",
+    "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
     "lookingTitle": "Ce que je recherche",
     "domainsLabel": "Postes visés",
     "ctaSubtitle": "Présentez-moi le poste en quelques lignes — je réponds sous 48 h.",
@@ -841,7 +857,7 @@
   },
   "aboutPage": {
     "metaTitle": "À propos — {name}",
-    "metaDescription": "Des systèmes & réseaux au développement Salesforce. Administratrice & Développeuse Salesforce, administratrice systèmes & réseaux et DevOps — en CDI."
+    "metaDescription": "Des systèmes & réseaux au développement Salesforce : Développeuse Salesforce & Infrastructure, administration Salesforce et DevOps — en CDI."
   },
   "projectNotFound": {
     "title": "Projet introuvable",
@@ -885,7 +901,7 @@
   "certificationsPage": {
     "rangerProgress": "Progression vers Ranger — {badges}/100 badges",
     "metaTitle": "Certifications & Diplômes — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Diplômes RNCP 4/5/6, certifications actives (Trailhead Expeditioner) et examens Salesforce Platform Foundations et Administrator planifiés en décembre 2026.",
+    "metaDescription": "Diplômes RNCP 4/5/6, certifications actives (Trailhead Expeditioner) et examens Salesforce Platform Foundations et Administrator prévus fin décembre 2026.",
     "statusEarned": "✓ Obtenu",
     "statusActive": "↻ Actif",
     "statusUpcoming": "◎ En préparation",
@@ -894,7 +910,7 @@
     "sectionActive": "Actif",
     "sectionActiveSub": "Progression continue",
     "sectionUpcoming": "En préparation",
-    "sectionUpcomingSub": "Deux examens planifiés en décembre 2026, puis 2027",
+    "sectionUpcomingSub": "Deux examens prévus fin décembre 2026, puis 2027",
     "trailheadBadges": "badges",
     "trailheadPoints": "points",
     "trailheadTrails": "parcours",
@@ -912,7 +928,7 @@
     "trainingLabel": "Formation :",
     "rangerProgressLabel": "Progression vers Ranger",
     "inProgressTitle": "En cours / Prochaines échéances",
-    "inProgressSub": "— décembre 2026, puis 2027",
+    "inProgressSub": "— fin décembre 2026, puis 2027",
     "inProgressBadge": "↻ En cours"
   },
   "statusPage": {

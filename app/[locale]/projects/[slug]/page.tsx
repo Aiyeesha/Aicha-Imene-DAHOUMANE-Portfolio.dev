@@ -54,7 +54,7 @@ const sectionAccent: Record<string, string> = {
   code:      "bg-slate-500",
 };
 
-function renderSection(section: ProjectSection, idx: number, locale: string) {
+function renderSection(section: ProjectSection, idx: number, locale: string, labels: { download: string }) {
   const accent = sectionAccent[section.type] ?? "bg-cyan-500";
 
   const wrapper = (children: React.ReactNode) => (
@@ -184,7 +184,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string) {
           {dlUrl ? (
             <a href={dlUrl} className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted underline underline-offset-4 hover:opacity-70 transition-opacity"
               target="_blank" rel="noreferrer">
-              ↓ {locale === "fr" ? "Télécharger" : locale === "es" ? "Descargar" : "Download"}
+              ↓ {labels.download}
             </a>
           ) : null}
         </>
@@ -200,7 +200,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const project = await getPublishedProjectBySlugWithAssetsCached(locale, slug);
-  if (!project) return { title: locale === "fr" ? "Projet introuvable" : locale === "es" ? "Proyecto no encontrado" : "Project not found" };
+  if (!project) return { title: (await getTranslations({ locale, namespace: "projectNotFound" }))("title") };
 
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Aïcha Imène DAHOUMANE — Salesforce & IT Ops";
   const siteUrl = getSiteUrl();
@@ -451,7 +451,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 <MdxBody />
               </div>
             ) : (
-              sections.map((section, idx) => renderSection(section, idx, locale))
+              sections.map((section, idx) => renderSection(section, idx, locale, { download: tc("download") }))
             )}
 
             {/* Gallery viewer — remaining screenshots */}

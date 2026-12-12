@@ -1,18 +1,30 @@
 #!/usr/bin/env sh
 # Pre-commit hook: scans staged changes for secrets with gitleaks
-# (https://github.com/gitleaks/gitleaks).
+# (https://github.com/gitleaks/gitleaks). gitleaks is required: without it the
+# commit is refused, so a secret cannot slip through on a machine where it was
+# never installed (CI scans again, but only after the push).
 #
 # Install:
-#   macOS  : brew install gitleaks
-#   Linux  : see https://github.com/gitleaks/gitleaks#installing
+#   macOS   : brew install gitleaks
+#   Windows : winget install gitleaks   (or: scoop install gitleaks)
+#   Linux   : see https://github.com/gitleaks/gitleaks#installing
 #
-# Bypass in an emergency only (skips every hook): git commit --no-verify
+# Deliberate bypass, for this one commit only:
+#   SKIP_GITLEAKS=1 git commit ...
+# (git commit --no-verify skips every hook, the changelog reminder included.)
 
 if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks protect --staged --redact --no-banner
+  # `gitleaks git --staged` replaces the deprecated `gitleaks protect --staged`
+  # (gitleaks 8.19+).
+  gitleaks git --staged --redact --no-banner || exit 1
+elif [ "${SKIP_GITLEAKS:-}" = "1" ]; then
+  echo "⚠️  SKIP_GITLEAKS=1 : scan de secrets ignoré pour ce commit."
 else
-  echo "⚠️  gitleaks non trouvé — scan de secrets ignoré."
-  echo "   Installez-le pour activer la protection : https://github.com/gitleaks/gitleaks"
+  echo "❌ gitleaks est introuvable : commit refusé (scan de secrets obligatoire)."
+  echo "   Installation : https://github.com/gitleaks/gitleaks#installing"
+  echo "   (macOS : brew install gitleaks · Windows : winget install gitleaks)"
+  echo "   Contournement ponctuel et délibéré : SKIP_GITLEAKS=1 git commit ..."
+  exit 1
 fi
 
 # Changelog reminder: warns (without blocking) when code or content files are

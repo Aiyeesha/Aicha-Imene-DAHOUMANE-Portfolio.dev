@@ -36,8 +36,8 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-salesforce.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-salesforce.pdf",
-    scale: 0.95,
-    title: "Aïcha Imène DAHOUMANE — Salesforce Developer — CV",
+    scale: 0.94,
+    title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -50,8 +50,8 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce.pdf",
-    scale: 0.94,
-    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce — CV",
+    scale: 0.93,
+    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -65,28 +65,28 @@ const CV_FILES = [
     html: "Aicha-Imene-DAHOUMANE-CV-es-salesforce.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-salesforce.pdf",
     scale: 0.94,
-    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce — CV",
+    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-hybrid.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-hybrid.pdf",
     scale: 0.96,
-    title: "Aïcha Imène DAHOUMANE — Administratrice & Développeuse Salesforce · Infrastructure — CV",
+    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-hybrid.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-hybrid.pdf",
     scale: 0.96,
-    title: "Aïcha Imène DAHOUMANE — Salesforce Administrator & Developer · Infrastructure — CV",
+    title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-hybrid.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-hybrid.pdf",
     scale: 0.95,
-    title: "Aïcha Imène DAHOUMANE — Administradora & Desarrolladora Salesforce · Infraestructura — CV",
+    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
   // ── ATS versions (single column, no sidebar) ─────────────────────────────
@@ -106,7 +106,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -114,7 +114,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-hybrid-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Administratrice & Développeuse Salesforce · Infrastructure — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -130,7 +130,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-salesforce-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Salesforce Developer — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -138,7 +138,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-hybrid-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Salesforce Administrator & Developer · Infrastructure — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -154,7 +154,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-salesforce-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
   {
@@ -162,7 +162,7 @@ const CV_FILES = [
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-hybrid-ats.pdf",
     scale: 1,
     margin: ATS_MARGIN,
-    title: "Aïcha Imène DAHOUMANE — Administradora & Desarrolladora Salesforce · Infraestructura — CV (ATS)",
+    title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
   },
 ];

@@ -13,6 +13,8 @@ import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { LINKEDIN_PROFILE_URL } from "@/lib/social";
+import { HEADLINE } from "@/lib/identity";
+import { trailheadProfile } from "@/content/certifications";
 
 const CV_DIR = path.join(process.cwd(), "public", "cv");
 const MESSAGES = { fr, en, es } as const;
@@ -112,3 +114,93 @@ describe("CV / site consistency", () => {
     }
   });
 });
+
+// Headline, availability and sectors (audit of November 2026).
+// The CVs are static: they must stay true on both sides of the availability
+// switch (lib/availability.ts), and carry the canonical title of their view.
+
+/** CV text without tags and entities, whitespace collapsed. */
+const text = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
+
+/** Headline element of a CV (classic: .cv-title, ATS: .title), as text. */
+const headlineOf = (html: string) => {
+  const m = html.match(/class="(?:cv-)?title">([^<]*)</);
+  return m ? text(m[1]).replace(/ — /g, " · ").trim() : "";
+};
+
+// Wording true before and after 7 December 2026 (no "from December" that
+// the site turns into "available immediately" on that day).
+const DURABLE: Record<Locale, string> = {
+  fr: "Disponible à partir du 7 décembre 2026",
+  en: "Available from 7 December 2026",
+  es: "Disponible a partir del 7 de diciembre de 2026",
+};
+const UPCOMING_ONLY: Record<Locale, RegExp> = {
+  fr: /dès décembre 2026/,
+  en: /from December 2026/,
+  es: /desde diciembre de 2026/,
+};
+
+describe("CV headline, availability and sectors", () => {
+  for (const locale of Object.keys(MESSAGES) as Locale[]) {
+    const { classic, ats } = cvFiles(locale);
+    const files = [...classic, ...ats];
+
+    it(`${locale}: each CV opens with the canonical title of its view`, () => {
+      for (const f of files) {
+        const track = f.includes("-itops") ? "itops" : "salesforce";
+        expect([f, headlineOf(read(f)).startsWith(HEADLINE[track][locale])]).toEqual([f, true]);
+      }
+    });
+
+    it(`${locale}: availability wording stays true after the switch`, () => {
+      for (const f of files) {
+        const t = text(read(f));
+        expect([f, t.includes(DURABLE[locale])]).toEqual([f, true]);
+        expect([f, UPCOMING_ONLY[locale].test(t)]).toEqual([f, false]);
+      }
+    });
+
+    it(`${locale}: sector case studies are labelled as training projects`, () => {
+      // Luxury and insurance come from training scenarios, not from a job:
+      // wherever they are cited, the wording must say so.
+      const label = { fr: "projets de formation", en: "training projects", es: "proyectos de formación" }[locale];
+      expect(MESSAGES[locale].availModal.sectorValues).toContain(label);
+      for (const f of files.filter((name) => name.includes("-hybrid"))) {
+        expect([f, read(f).includes(label)]).toEqual([f, true]);
+      }
+    });
+
+    it(`${locale}: no CV lists target sectors the site does not claim`, () => {
+      for (const f of files) {
+        expect([f, /industrie, énergie|industry, energy|industria, energía/.test(read(f))]).toEqual([f, false]);
+      }
+    });
+  }
+});
+
+// Trailhead figures are copied into the CVs by hand: they must match the
+// single source (content/certifications.ts), whatever the number format
+// ("59 775", "59,775", "59.775").
+describe("CV Trailhead figures", () => {
+  const files = fs.readdirSync(CV_DIR).filter((f) => f.endsWith(".html"));
+  const withTrailhead = files.filter((f) => /Trailhead Expeditioner/.test(read(f)));
+
+  it("at least the Salesforce and hybrid CVs cite Trailhead", () => {
+    expect(withTrailhead.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it.each(withTrailhead)("%s: badges, points and trails match trailheadProfile", (f) => {
+    const line = text(read(f)).match(/Trailhead Expeditioner[^.]*?\d[\s\S]{0,120}/)?.[0] ?? "";
+    const digits = line.replace(/(\d)[\s.,\u202f\u00a0](\d{3})/g, "$1$2");
+    expect(digits).toContain(`${trailheadProfile.badges} `);
+    expect(digits).toContain(String(trailheadProfile.points));
+    expect(digits).toContain(`${trailheadProfile.trails} `);
+  });
+});
+

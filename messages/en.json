@@ -11,7 +11,7 @@
     "blog": "Blog",
     "workWithMe": "Hire me",
     "menu": "Menu",
-    "tagline": "Salesforce · IT Ops",
+    "tagline": "Salesforce & Infrastructure",
     "home": "Home",
     "seeAllProjects": "See all projects",
     "securityClusterLink": "Security cluster ({count})",
@@ -76,7 +76,12 @@
     "resetFilters": "Reset filters",
     "bridgeBadge": "Salesforce ⇄ Infra bridge",
     "securityBadge": "Cybersecurity",
-    "securityBadgeSalesforce": "Salesforce security"
+    "securityBadgeSalesforce": "Salesforce security",
+    "filterByTrack": "Filter by track",
+    "tabAll": "All",
+    "tabBridge": "Cross-domain",
+    "tabSecurity": "Security",
+    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are training projects and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type and period."
   },
   "sections": {
     "testimonials_title": "Testimonials",
@@ -101,7 +106,9 @@
       "Legarant-AXG (my RNCP Level 6 capstone): I wrote the Apex REST endpoints on the Salesforce side and built the Heroku application that consumes them — a Node.js/PostgreSQL API, two isolated environments connected by a Heroku pipeline, Heroku Connect, down to the deployment runbook.",
       "Owning both sides removes the back-and-forth between Salesforce and DevOps teams: the Apex External ID trigger and the Matching Rule stop duplicates at the source, and the staging environment existed before the first line of Apex."
     ],
-    "bridge_cta": "See the Legarant-AXG case study"
+    "bridge_cta": "See the Legarant-AXG case study",
+    "skills_itopsAlso": "Also: 3 years of Salesforce development in production (Apex, Flows, LWC, CI/CD) at LD Digitales.",
+    "skills_itopsAlsoLink": "See the hybrid profile"
   },
   "contact": {
     "nameLabel": "Name",
@@ -175,7 +182,7 @@
       "startLabel": "Desired start date",
       "startPlaceholder": "Select a date",
       "start": {
-        "asap": "As soon as possible (from December 2026)",
+        "asap": "As soon as possible (from 7 December 2026)",
         "q1_2027": "Q1 2027",
         "later": "Later",
         "tbd": "To be defined"
@@ -231,7 +238,8 @@
     "searchNoResults": "No results",
     "searchResultsStatus": "{count, plural, one {# result} other {# results}}, use up and down arrows to browse",
     "searchResultsLabel": "Matching articles",
-    "searchNoResultsFor": "No results for “{query}”"
+    "searchNoResultsFor": "No results for “{query}”",
+    "feedDescription": "Practical tutorials and field notes on Salesforce, systems & network administration, and DevOps."
   },
   "blogPost": {
     "back": "Back",
@@ -240,7 +248,7 @@
     "readingTime": "min read",
     "updatedOn": "Updated",
     "author": "About the author",
-    "authorRoleSalesforce": "Salesforce Administrator & Developer",
+    "authorRoleSalesforce": "Salesforce & Infrastructure Developer",
     "authorRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "authorBioSalesforce": "Salesforce developer with a background in IT infrastructure — building reliable, maintainable solutions with Apex, Flows, LWC, and CI/CD.",
     "authorBioItops": "Systems & network administrator with a DevOps focus — monitoring, automation, hardening, and resilient infrastructure.",
@@ -252,7 +260,9 @@
     "copyLink": "Copy link",
     "copied": "Copied!",
     "series": "Series",
-    "seriesAria": "Series: {name}"
+    "seriesAria": "Series: {name}",
+    "colophonLabel": "This portfolio (colophon)",
+    "putIntoPractice": "Put into practice in"
   },
   "blogToc": {
     "title": "Table of contents",
@@ -294,10 +304,10 @@
     "salesforce": "Salesforce"
   },
   "metadata": {
-    "title": "Aïcha Imène DAHOUMANE — Salesforce · Systems & Networks · DevOps",
-    "description": "Salesforce · Systems & Networks · DevOps in Île-de-France. Interviews now, available from December 2026 for a permanent role.",
+    "title": "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer",
+    "description": "Salesforce & Infrastructure Developer in Île-de-France. Interviews now, available from 7 December 2026 for a permanent role.",
     "titleItops": "Aïcha Imène DAHOUMANE — Systems & Network Admin · DevOps",
-    "descriptionItops": "DevOps-oriented systems & network administrator in Île-de-France: infrastructure, automation, CI/CD. Available from December 2026."
+    "descriptionItops": "DevOps-oriented systems & network administrator in Île-de-France: infrastructure, automation, CI/CD. Available from 7 December 2026."
   },
   "testimonials": {
     "kicker": "Testimonials",
@@ -345,7 +355,9 @@
         "note": "Learner-tracking data model rework (Digit Learning) — objects, automation, bulk imports."
       }
     ],
-    "sectorsCta": "See the case studies"
+    "sectorsCta": "See the case studies",
+    "practicedWhere": "Where I've practised it:",
+    "evidence": "Evidence:"
   },
   "footer": {
     "builtWith": "Built with Next.js",
@@ -377,7 +389,7 @@
     "p4_itops": "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026 — my IT Ops & DevOps skills, built during my internships at MIDRANGE Group and in training, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",
     "basedInLabel": "Based in",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation · Hybrid · On-site",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
     "languagesLabel": "Languages",
     "languagesValue": "French (native), English (C1+ listening, B2 reading — Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
     "rolesLabel": "Target roles",
@@ -385,7 +397,7 @@
     "rolesValueSalesforce": "Salesforce Administrator & Developer · Systems & Network Administrator · DevOps Engineer",
     "rolesValueItops": "Systems & Network Administrator · DevOps Engineer · Salesforce Administrator & Developer",
     "availabilityLabel": "Availability",
-    "availabilityValue": "Available from December 2026 · Interviews now · Permanent · Any industry",
+    "availabilityValue": "Available from 7 December 2026 · Interviews now · Permanent · Any industry",
     "goalLabel": "Goal",
     "goalValue": "Deepen my Salesforce expertise, earn my certifications, and join a team where Salesforce and infrastructure meet.",
     "focusLabel": "Focus",
@@ -405,14 +417,16 @@
     "contentUnavailable": "Content not available yet.",
     "positioningTitle": "Positioning",
     "techStackTitle": "Tech stack",
-    "techStackSubtitle": "Hover each badge to see proficiency level and usage context.",
+    "techStackSubtitle": "Hover each badge to see where I used it and in what context; a clickable badge leads to a project showing it in practice.",
     "careerGlanceTitle": "Career at a glance",
     "careerGlanceSubtitle": "Training → Internship → Work-study → Full-time — continuous upskilling.",
     "journeyTitle": "Journey",
     "valuesTitle": "Values",
     "passionsTitle": "Outside of work",
     "backHome": "Back to home",
-    "careerTimelineLabel": "Career timeline"
+    "careerTimelineLabel": "Career timeline",
+    "techStackAria": "Interactive tech stack",
+    "techYears": "{years, plural, one {# yr} other {# yrs}} of experience"
   },
   "privacy": {
     "title": "Privacy policy",
@@ -448,7 +462,7 @@
     "title": "Legal notice",
     "editorTitle": "Publisher",
     "contactFallback": "the site's contact form",
-    "editorBody": "This website is published by Aïcha Imène DAHOUMANE (Salesforce · Systems & Networks · DevOps), as a personal portfolio. Publication director: Aïcha Imène DAHOUMANE. Address: Val-d'Oise (95), Île-de-France, France (postal address available on request). SIRET: not applicable (personal portfolio). Contact: {email}.",
+    "editorBody": "This website is published by Aïcha Imène DAHOUMANE (Salesforce & Infrastructure Developer), as a personal portfolio. Publication director: Aïcha Imène DAHOUMANE. Address: Val-d'Oise (95), Île-de-France, France (postal address available on request). SIRET: not applicable (personal portfolio). Contact: {email}.",
     "hostingTitle": "Hosting",
     "hostingBody": "Hosting is provided by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Website: vercel.com.",
     "ipTitle": "Intellectual property",
@@ -466,11 +480,11 @@
     "items": [
       {
         "q": "What's your availability?",
-        "a": "I'm available for interviews right away, with a start date from December 2026. I leave my Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) on November 30, 2026: my notice period is under way."
+        "a": "I'm available for interviews right away, with a start date from 7 December 2026. I leave my Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) on November 30, 2026: my notice period is under way."
       },
       {
         "q": "What contract types are you looking for?",
-        "a": "A permanent contract, in any industry. What matters to me is the role: an environment where Salesforce and infrastructure meet."
+        "a": "A permanent contract, in any industry (my case studies, carried out as training projects, cover luxury and insurance among others). What matters to me is the role: an environment where Salesforce and infrastructure meet."
       },
       {
         "q": "Which roles are you targeting?",
@@ -482,7 +496,7 @@
       },
       {
         "q": "Where are you based? Which work mode?",
-        "a": "I'm based in Val-d'Oise (95), Île-de-France. I'm looking at Paris and the Île-de-France region, the Provence-Alpes-Côte d'Azur region or international relocation. I work on-site or hybrid; I'm not looking for fully remote roles."
+        "a": "I'm based in Val-d'Oise (95), Île-de-France, and open to mobility and relocation, in France or abroad. I prefer on-site or hybrid work; fully remote is not ruled out, but it is not my priority."
       },
       {
         "q": "What happens after you're contacted?",
@@ -504,20 +518,20 @@
     "metaDescription": "WCAG 2.2 (Level AA) commitment, known limitations, and contact to report an accessibility issue."
   },
   "availModal": {
-    "badge": "Interviews now — Available from December 2026",
-    "badgeRoleSalesforce": "Salesforce Administrator & Developer",
+    "badge": "Interviews now — Available from 7 December 2026",
+    "badgeRoleSalesforce": "Salesforce & Infrastructure Developer",
     "badgeRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "title": "My availability",
     "delay": "Availability",
-    "delayValue": "Interviews now · Available from December 2026",
+    "delayValue": "Interviews now · Available from 7 December 2026",
     "contracts": "Contracts",
     "contractValues": "Permanent",
     "workMode": "Work modes",
-    "workModeValues": "Hybrid · On-site",
+    "workModeValues": "Hybrid · On-site · Fully remote possible",
     "locationMobility": "Location & mobility",
-    "locationMobilityValues": "Based in Val-d'Oise (95), Île-de-France · Mobile: Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation",
+    "locationMobilityValues": "Based in Val-d'Oise (95), Île-de-France · Open to mobility and relocation, in France or abroad",
     "sector": "Industries",
-    "sectorValues": "Any industry",
+    "sectorValues": "Any industry · case studies in luxury and insurance (training projects)",
     "roles": "Target roles",
     "rolesValuesSalesforce": "Salesforce Administrator & Developer · Systems & Network Administrator · DevOps Engineer",
     "rolesValuesItops": "Systems & Network Administrator · DevOps Engineer · Salesforce Administrator & Developer",
@@ -570,7 +584,7 @@
         "soloTitle": "A single specialist",
         "solo": "A Salesforce developer ships the endpoint relying on an existing, overly permissive profile. An infrastructure team configures server-side authentication — but doesn't know which Permission Set, which CRUD/FLS check or which Sharing Rule actually limits access on the Salesforce side.",
         "mineTitle": "What I deliver",
-        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH SECURITY_ENFORCED — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
+        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
         "proofs": [
           {
             "label": "RNCP 6 training project — iDEM Connect Apex backend",
@@ -703,7 +717,7 @@
       },
       {
         "title": "3. Apex code that respects the user's permissions",
-        "scope": "with sharing, WITH SECURITY_ENFORCED, Security.stripInaccessible",
+        "scope": "with sharing, WITH USER_MODE, WITH SECURITY_ENFORCED, Security.stripInaccessible",
         "principle": "By default, Apex runs in system mode: without care, a class bypasses sharing and FLS. I declare sharing on every class and check permissions on every query and every write. For new code, Salesforce now recommends WITH USER_MODE.",
         "items": [
           {
@@ -759,7 +773,9 @@
     "newTab": "new tab",
     "opensInNewTab": "(opens in a new tab)",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "download": "Download",
+    "viewAllProjects": "View all projects"
   },
   "uses": {
     "title": "Uses & Setup",
@@ -785,7 +801,7 @@
   },
   "og": {
     "workWithMeTitle": "Hire me",
-    "workWithMeSubtitle": "Salesforce Administrator & Developer · IT Ops · Permanent role · Any industry",
+    "workWithMeSubtitle": "Salesforce & Infrastructure Developer · Permanent role · Any industry",
     "usesTitle": "Uses & Setup",
     "usesSubtitle": "Tools, stacks and references across Salesforce, IT Ops and web development",
     "sfSecurityTitle": "Salesforce security",
@@ -826,8 +842,8 @@
     "availOpen": "Available",
     "availLimited": "Limited availability",
     "availNo": "Not available",
-    "availContracts": "Permanent contract — any industry",
-    "availMode": "Val-d'Oise (95), Île-de-France · Paris / Île-de-France, Provence-Alpes-Côte d'Azur or international relocation · Hybrid · On-site",
+    "availContracts": "Permanent contract — any industry · case studies in luxury and insurance (training projects)",
+    "availMode": "Val-d'Oise (95), Île-de-France · open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
     "lookingTitle": "What I'm looking for",
     "domainsLabel": "Target roles",
     "ctaSubtitle": "Tell me about the role in a few lines — I reply within 48 hours.",
@@ -841,7 +857,7 @@
   },
   "aboutPage": {
     "metaTitle": "About — {name}",
-    "metaDescription": "From systems & networks to Salesforce development. Salesforce Administrator & Developer, systems & network administrator and DevOps — permanent role."
+    "metaDescription": "From systems & networks to Salesforce development: Salesforce & Infrastructure Developer, Salesforce administration and DevOps — permanent role."
   },
   "projectNotFound": {
     "title": "Project not found",
@@ -885,7 +901,7 @@
   "certificationsPage": {
     "rangerProgress": "Progress to Ranger — {badges}/100 badges",
     "metaTitle": "Certifications & Diplomas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "RNCP 4/5/6 degrees, active certifications (Trailhead Expeditioner) and Salesforce Platform Foundations and Administrator exams scheduled for December 2026.",
+    "metaDescription": "RNCP 4/5/6 degrees, active certifications (Trailhead Expeditioner) and Salesforce Platform Foundations and Administrator exams planned for late December 2026.",
     "statusEarned": "✓ Completed",
     "statusActive": "↻ Active",
     "statusUpcoming": "◎ In preparation",
@@ -894,7 +910,7 @@
     "sectionActive": "Active",
     "sectionActiveSub": "Continuous learning",
     "sectionUpcoming": "In preparation",
-    "sectionUpcomingSub": "Two exams booked for December 2026, then 2027",
+    "sectionUpcomingSub": "Two exams planned for late December 2026, then 2027",
     "trailheadBadges": "badges",
     "trailheadPoints": "points",
     "trailheadTrails": "trails",
@@ -912,7 +928,7 @@
     "trainingLabel": "Training:",
     "rangerProgressLabel": "Progress to Ranger",
     "inProgressTitle": "In progress / Next up",
-    "inProgressSub": "— December 2026, then 2027",
+    "inProgressSub": "— late December 2026, then 2027",
     "inProgressBadge": "↻ In progress"
   },
   "statusPage": {

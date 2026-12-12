@@ -11,6 +11,7 @@ import { errorRatelimit, safeLimit } from "@/lib/ratelimit";
 import { log } from "@/lib/logger";
 import { isAllowedOrigin } from "@/lib/contactValidation";
 import { getClientIp } from "@/lib/security/clientIp";
+import { readJsonBody } from "@/lib/security/readJsonBody";
 
 // ── Client payload type ───────────────────────────────────────────────────────
 type ErrorReport = {
@@ -60,12 +61,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (!rateLimitOk) return new NextResponse(null, { status: 429 });
 
   // ── Parse ─────────────────────────────────────────────────────────────────
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return new NextResponse(null, { status: 400 });
-  }
+  // Size capped before parsing: a client error report is a few KB at most.
+  const read = await readJsonBody(req, 16 * 1024);
+  if (!read.ok) return new NextResponse(null, { status: read.error === "payload_too_large" ? 413 : 400 });
+  const body = read.data;
 
   if (!isValidReport(body)) {
     return new NextResponse(null, { status: 400 });

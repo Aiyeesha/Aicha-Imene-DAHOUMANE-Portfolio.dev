@@ -6,7 +6,7 @@
 // and the "Contract · Period · Location" line; `note` is shown before the
 // achievements in muted italics.
 
-import { isAvailableNow } from "@/lib/availability";
+import { isContractEnded } from "@/lib/availability";
 
 export type Locale = "en" | "fr" | "es";
 
@@ -24,11 +24,11 @@ export type ExperienceItem = {
 
 /**
  * `now` decides the wording of the current contract's note: "notice period
- * under way" until AVAILABLE_FROM (lib/availability.ts), then just the end
- * date, in step with the availability badge.
+ * under way" until CONTRACT_END (lib/availability.ts, 1 December 2026), then
+ * just the end date.
  */
 export function getExperienceItems(locale: Locale, now: Date = new Date()): ExperienceItem[] {
-  const ended = isAvailableNow(now);
+  const ended = isContractEnded(now);
   if (locale === "fr") {
     return [
       {

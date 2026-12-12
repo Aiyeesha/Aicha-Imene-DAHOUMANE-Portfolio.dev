@@ -12,6 +12,9 @@ import { readAllPosts, type BlogLocale } from "@/content/blog/fs";
 import { allPublished } from "@/lib/data/projectsSource";
 import { formatDate, translateTag } from "@/lib/blog-utils";
 import { certifications } from "@/content/certifications";
+import fr from "@/messages/fr.json";
+import en from "@/messages/en.json";
+import es from "@/messages/es.json";
 
 export type PaletteLocale = "fr" | "en" | "es";
 
@@ -143,6 +146,19 @@ function certEntries(locale: PaletteLocale): PaletteEntry[] {
   ];
 }
 
+// ── Project hints ─────────────────────────────────────────────────────────
+// Same labels as the security badges on the project cards (messages
+// projects.securityBadge / securityBadgeSalesforce): security work is named
+// as such instead of being filed under a generic "IT Ops".
+const MESSAGES = { fr, en, es } as const;
+
+function projectHint(track: string | null | undefined, isSecurity: boolean, locale: PaletteLocale): string | undefined {
+  const labels = MESSAGES[locale].projects;
+  if (track === "salesforce") return isSecurity ? labels.securityBadgeSalesforce : "Salesforce";
+  if (track === "itops") return isSecurity ? labels.securityBadge : "IT Ops";
+  return undefined;
+}
+
 // ── Index ───────────────────────────────────────────────────────────────────
 
 export function buildPaletteIndex(rawLocale: string): PaletteIndex {
@@ -151,7 +167,7 @@ export function buildPaletteIndex(rawLocale: string): PaletteIndex {
   const projects: PaletteEntry[] = allPublished(locale).map((p) => ({
     id: `project:${p.slug}`,
     title: p.title,
-    hint: p.track === "salesforce" ? "Salesforce" : p.track === "itops" ? "IT Ops" : undefined,
+    hint: projectHint(p.track, Boolean(p.is_security), locale),
     href: `/${locale}/projects/${p.slug}`,
     keywords: keywords(p.tech_stack, p.tags, p.categories),
   }));

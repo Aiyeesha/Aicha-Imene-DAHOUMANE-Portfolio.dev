@@ -11,12 +11,18 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- **Taille du corps limitée avant validation** sur `/api/contact` (32 Ko), `/api/testimonial-submit` (32 Ko) et `/api/errors` (16 Ko) : `lib/security/readJsonBody.ts` vérifie le `Content-Length` puis les octets réellement lus, et répond `413` au-delà.
+- **Filtre du proxy** : les exclusions `api` et `_next` deviennent `api/` et `_next/`, pour qu'une future page comme `/api-docs` reçoive bien la CSP ; test ajouté (`proxy-matcher.test.ts`).
+- **Hook pre-commit** : `gitleaks git --staged` remplace la commande dépréciée `gitleaks protect --staged` (détection vérifiée sur une fausse clé AWS).
+- **gitleaks obligatoire avant chaque commit** : le hook `pre-commit` refuse désormais le commit si gitleaks est absent (il se contentait d'avertir) ; contournement ponctuel et explicite avec `SKIP_GITLEAKS=1`. Prérequis ajouté à `CONTRIBUTING.md`.
 - **Compteur d'échecs admin partagé** (`lib/security/adminLockout.ts`) : appliqué aussi dans `requireAdminAuth()`, car une server action peut être appelée par un POST sur n'importe quel chemin avec l'en-tête `Next-Action`, sans passer par le proxy `/admin`. Une IP bloquée est refusée avant la vérification des identifiants, chaque échec est compté.
 - **Délai Redis dépassé = refus** sur le compteur admin : Upstash répond `success: true` avec `reason: "timeout"` après 500 ms, ce qui laissait passer un échec sans le compter.
 - **CI** : Lighthouse CI (0.16.1) devient une devDependency épinglée, verrouillée dans `package-lock.json` (plus de téléchargement non verrouillé par `npx --yes`) ; `depcheck` reste sur `npx` à version fixe, car il ne fonctionne pas avec la surcharge de sécurité `minimatch ^11` du projet ; `persist-credentials: false` sur le workflow de sécurité de publication ; `lib/security/` et `lib/env.ts` ajoutés à `CODEOWNERS`.
 
 ### Maintenance
 
+- **i18n, derniers ternaires** : les 13 textes encore écrits en `locale === "fr" ? … : …` (blog, projets, accueil, mentions légales, grille des compétences, services, flux RSS) passent dans `messages/*.json` ; le nombre d'années de la grille utilise un pluriel ICU. Un test (`i18n-no-inline-text.test.ts`) refuse tout nouveau ternaire de texte. La migration précédente n'avait visé que les variables `isFr` / `isEs`.
+- **Documentation à jour** : session de témoignage de 2 à 4 h (`SECURITY.md`), compteur admin partagé, gitleaks obligatoire et outils de CI épinglés (`README.md`, `SECURITY.md`), `lib/identity.ts`, `pick()` et règles de typographie et de longueur des descriptions (`CONTRIBUTING.md`), procédure des CV et plus de références à l'ancien outillage Supabase (`scripts/README.md`), arborescence du README (`project-details/`, `tech-stack.ts`, `lib/i18n/`).
 - **IP client** : une seule fonction `getClientIp()` (`lib/security/clientIp.ts`) pour les 10 routes, le proxy et `requireAdminAuth()`, au lieu de neuf copies ; un `x-real-ip` vide n'est plus pris pour une adresse.
 - **`/api/search`** : `dynamic = "force-dynamic"` explicite à la place d'un `revalidate` sans effet (la réponse dépend de la requête) ; le cache CDN reste assuré par `Cache-Control`.
 - **i18n, lot C** : colophon, page Statut et « Me recruter ». Plus aucun ternaire `isFr ? … : isEs ? …` dans `app/`, `components/` et `lib/` (181 migrés) : libellés dans `messages/*.json`, contenus traduits (rôles de la stack, listes, étapes de recrutement, sous-titres liés à la disponibilité) via `pick()`, formats de date via `intlLocale()`. Rendu vérifié identique (60 pages).
@@ -29,6 +35,18 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
+- **Commentaire RGPD trompeur** sur `/api/contact` : le champ `acceptedPolicy` y était décrit comme un consentement obligatoire, alors qu'il est ignoré (base légale : intérêt légitime).
+- **Captures allégées** : les deux captures du projet d'évaluation de vulnérabilités passent en WebP (1,65 Mo → 437 Ko et 1,16 Mo → 283 Ko) ; un test refuse désormais toute image de plus de 1 Mo dans `public/`.
+- **Colophon exact** : environ soixante composants sont marqués `use client` (il en annonçait trois), et toutes les pages sont rendues côté serveur à chaque requête (plus de mention SSG ni de « rendu statique » pour le blog et les projets). Un test garde ces deux affirmations vraies.
+- **Fil d'Ariane** sur les pages Mentions légales, Confidentialité et Accessibilité (composant `PageBreadcrumb`, avec ses données structurées BreadcrumbList).
+- **Chiffres Trailhead** : la page Setup les lit dans `content/certifications.ts` (`trailheadProfile`) au lieu de les recopier ; un test vérifie ceux des 12 CV qui les citent.
+- **Mode de travail** : le télétravail complet n'est plus exclu. La FAQ disait « je ne recherche pas de poste en télétravail complet » ; site, données structurées et 18 CV indiquent désormais « Hybride · Sur site · Télétravail complet possible » (« télétravail possible » sur les CV classiques, faute de place), avec l'hybride et le sur site en priorité. Échelle d'impression des CV Salesforce FR et EN réduite d'un cran pour rester sur une page.
+- **Intitulé unique** (`lib/identity.ts`) : « Développeuse Salesforce & Infrastructure » pour la vue par défaut, « Administratrice Systèmes & Réseaux · orientée DevOps » pour la vue IT Ops, repris par le titre principal, le badge de disponibilité, la carte auteur du blog, le `<title>`, le JSON-LD, l'image de partage, la barre de navigation, les mentions légales et les CV. Forme courte pour le `<title>` quand l'intitulé complet dépasse 65 caractères. Un test bloque toute dérive (`__tests__/identity.test.ts`).
+- **CV (18 HTML + 18 PDF)** : « Disponible à partir du 1er décembre 2026 », formulation vraie avant comme après la bascule du site ; intitulé canonique ; la liste « secteurs ciblés : industrie, énergie, logistique, automobile » des CV hybrides remplacée par « ouverte à tous les secteurs ». Tests ajoutés dans `cv-consistency.test.ts`.
+- **Secteurs** : « Tous secteurs · études de cas en luxe et assurance (projets de formation) » (modale de disponibilité, Me recruter, FAQ, JSON-LD, CV hybrides) : ces cas sont des scénarios de formation, pas une expérience professionnelle dans ces secteurs.
+- **`WITH USER_MODE`** cité en premier sur la page hybride et dans la couche Apex de la page Sécurité Salesforce (FR/EN/ES), conformément à la recommandation Salesforce pour le code neuf ; la preuve iDEM Connect garde ce que le projet utilise réellement.
+- **Examens** : « fin décembre 2026 » partout (page Certifications et sa description).
 - **Témoignages** : la session du formulaire dure désormais de 2 à 4 heures (créneaux de 2 h) au lieu de 30 à 60 minutes, pour qu'un auteur qui prend son temps ne reçoive pas un refus ; les erreurs sont affichées dans la langue de la page (session expirée, lien déjà utilisé, trop de tentatives, champs invalides).
 - **Formulaire de contact** : la case obligatoire « J'ai lu et j'accepte » est remplacée par une simple mention d'information, cohérente avec la base légale déclarée (intérêt légitime) ; le serveur n'exige plus d'accord.
 - **Mentions légales** : localisation au même niveau de précision que le reste du site (« Val-d'Oise (95), Île-de-France »), adresse postale sur demande.
@@ -45,6 +63,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Disponibilité au 7 décembre 2026** (au lieu du 1er) : date précise partout (« à partir du 7 décembre 2026 » sur le site, les données structurées, l'image de partage et les 18 CV ; badge « 7 déc. 2026 »), bascule automatique vers « Disponible immédiatement » le 7 décembre à minuit (Paris). La fin de contrat reste au 30 novembre et devient une étape distincte (`CONTRACT_END`, 1er décembre) : la note de préavis, la réponse de la FAQ, le paragraphe IT Ops et le sous-titre de « Me recruter » passent au passé dès le 1er décembre, tandis que la date de disponibilité reste à venir jusqu'au 7. Tests couvrant les trois périodes.
+- **Accueil plus rapide** : l'effet « machine à écrire » de la phrase d'accroche (lettre par lettre en JavaScript après l'hydratation) est remplacé par la phrase complète dans le HTML et un fondu CSS de 0,4 s. LCP mobile mesuré en labo (processeur ralenti 4×) : de 1,0–1,2 s à 0,25–0,38 s ; score Lighthouse mobile de l'accueil de 82 à 93–100. Composant `TypingText` supprimé.
+- **Palette de commandes** : les projets de sécurité portent l'indice « Cybersécurité » ou « Sécurité Salesforce » (comme les badges des cartes) au lieu de « IT Ops » ou « Salesforce ».
+- **Vue IT Ops** : une ligne rappelle les 3 ans de développement Salesforce en production, avec un lien vers le profil hybride, puisque cette vue masque les compétences Salesforce.
+- **Compétences (page À propos)** : l'échelle de niveaux auto-déclarée (Débutant → Expert) laisse place à un usage vérifiable : « En poste » (LD Digitales), « En projet » (ce site, projets de formation) ou « Stages & formation » (MIDRANGE Group, TSSR). Quand un projet publié la montre, le badge devient un lien « Voir en pratique » (10 technologies sur 23). Un test vérifie que chaque preuve mène à une page publiée.
 - **Contenu statique** lu directement en mémoire, sans aller-retour Upstash à chaque rendu.
 - **CHANGELOG** : version 2.0.0 résumée, détail archivé dans `docs/archive/`.
 

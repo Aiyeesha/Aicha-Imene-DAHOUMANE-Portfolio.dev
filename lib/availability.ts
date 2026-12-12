@@ -1,9 +1,12 @@
 // lib/availability.ts
 // Single source of truth for the start date shown across the site.
 //
-// Two phases, switched automatically by the date (pages are rendered per
+// Three phases, switched automatically by the date (pages are rendered per
 // request, so no redeploy is needed):
-// - before AVAILABLE_FROM: "interviews now, available from December 2026";
+// - before CONTRACT_END: "interviews now, available from 7 December 2026",
+//   notice period under way;
+// - from CONTRACT_END (the LD Digitales contract ended on 30 November): same
+//   availability, the notice wording becomes "ended on 30 November";
 // - from AVAILABLE_FROM on: "available immediately".
 //
 // TSX pages read availability(locale). messages/*.json cannot import code:
@@ -15,7 +18,15 @@
 // messages and the overrides until the tests pass.
 
 /** First day of availability, midnight in Paris (UTC+1 in December). */
-export const AVAILABLE_FROM = new Date("2026-12-01T00:00:00+01:00");
+export const AVAILABLE_FROM = new Date("2026-12-07T00:00:00+01:00");
+
+/** Day after the end of the LD Digitales contract (30 November 2026). */
+export const CONTRACT_END = new Date("2026-12-01T00:00:00+01:00");
+
+/** True once the current contract has ended. */
+export function isContractEnded(now: Date = new Date()): boolean {
+  return now.getTime() >= CONTRACT_END.getTime();
+}
 
 /** True once the start date is reached. */
 export function isAvailableNow(now: Date = new Date()): boolean {
@@ -24,9 +35,9 @@ export function isAvailableNow(now: Date = new Date()): boolean {
 
 /** Labels before the start date. */
 export const AVAILABILITY = {
-  fr: { from: "dès décembre 2026",     badge: "Déc. 2026", summary: "Entretiens dès maintenant · Disponible dès décembre 2026" },
-  en: { from: "from December 2026",            badge: "Dec. 2026", summary: "Interviews now · Available from December 2026" },
-  es: { from: "desde diciembre de 2026", badge: "Dic. 2026", summary: "Entrevistas desde ya · Disponible desde diciembre de 2026" },
+  fr: { from: "à partir du 7 décembre 2026", badge: "7 déc. 2026", summary: "Entretiens dès maintenant · Disponible à partir du 7 décembre 2026" },
+  en: { from: "from 7 December 2026", badge: "7 Dec. 2026", summary: "Interviews now · Available from 7 December 2026" },
+  es: { from: "a partir del 7 de diciembre de 2026", badge: "7 dic. 2026", summary: "Entrevistas desde ya · Disponible a partir del 7 de diciembre de 2026" },
 } as const;
 
 /** Labels from the start date on. */
