@@ -35,6 +35,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **`/api/revalidate`** : un corps JSON `null` ne provoque plus d'erreur 500. Premiers tests de la route (accès, paramètres, chemins invalidés).
 - **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
 - **Commentaire RGPD trompeur** sur `/api/contact` : le champ `acceptedPolicy` y était décrit comme un consentement obligatoire, alors qu'il est ignoré (base légale : intérêt légitime).
 - **Captures allégées** : les deux captures du projet d'évaluation de vulnérabilités passent en WebP (1,65 Mo → 437 Ko et 1,16 Mo → 283 Ko) ; un test refuse désormais toute image de plus de 1 Mo dans `public/`.
@@ -63,6 +64,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **18 CV : « Disponible immédiatement »** (FR/EN/ES) à la place de « à partir du 7 décembre 2026 », comme sur le site depuis cette date.
+- **9 CV ATS refaits** (Salesforce, hybride, IT Ops, en FR/EN/ES) : nouveau contenu sur une seule page, liens cliquables (e-mail, LinkedIn, portfolio, GitHub). Les CV Salesforce portent leur propre titre, en français « Développeuse Salesforce — Apex, Flows, intégrations, sécurité, CI/CD ».
+- **CV IT Ops (6 HTML + 6 PDF)** : le lien du portfolio ouvre la vue IT Ops dans la langue du CV (`/fr?track=itops`), au lieu de la vue Salesforce par défaut. Test ajouté dans `cv-consistency.test.ts`.
+- **Colophon indexable** : la balise `noindex` est retirée et la page rejoint le sitemap, dans les trois langues.
 - **Disponibilité au 7 décembre 2026** (au lieu du 1er) : date précise partout (« à partir du 7 décembre 2026 » sur le site, les données structurées, l'image de partage et les 18 CV ; badge « 7 déc. 2026 »), bascule automatique vers « Disponible immédiatement » le 7 décembre à minuit (Paris). La fin de contrat reste au 30 novembre et devient une étape distincte (`CONTRACT_END`, 1er décembre) : la note de préavis, la réponse de la FAQ, le paragraphe IT Ops et le sous-titre de « Me recruter » passent au passé dès le 1er décembre, tandis que la date de disponibilité reste à venir jusqu'au 7. Tests couvrant les trois périodes.
 - **Accueil plus rapide** : l'effet « machine à écrire » de la phrase d'accroche (lettre par lettre en JavaScript après l'hydratation) est remplacé par la phrase complète dans le HTML et un fondu CSS de 0,4 s. LCP mobile mesuré en labo (processeur ralenti 4×) : de 1,0–1,2 s à 0,25–0,38 s ; score Lighthouse mobile de l'accueil de 82 à 93–100. Composant `TypingText` supprimé.
 - **Palette de commandes** : les projets de sécurité portent l'indice « Cybersécurité » ou « Sécurité Salesforce » (comme les badges des cartes) au lieu de « IT Ops » ou « Salesforce ».

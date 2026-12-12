@@ -49,7 +49,8 @@ export async function POST(request: NextRequest) {
 
   let bodyParams: { type?: string; locale?: string; slug?: string } = {};
   try {
-    bodyParams = await request.json();
+    // `null` is valid JSON: fall back to no parameters
+    bodyParams = (await request.json()) ?? {};
   } catch {
     // Missing or non-JSON body (webhook payload): ignore
   }

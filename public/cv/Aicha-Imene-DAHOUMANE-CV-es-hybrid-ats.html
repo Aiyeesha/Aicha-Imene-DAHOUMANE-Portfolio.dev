@@ -3,197 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV — Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura (versión ATS)</title>
+  <title>CV — Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — Integraciones, seguridad, DevOps (versión ATS)</title>
   <style>
-    /* ATS CV: one column, real text, standard headings, no tables or icons.
-       A single dark-blue accent and a grey for secondary lines; both print
-       well in black and white. */
-    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #4a4a4a; --rule: #c9d3df; }
+    /* ATS CV on one page: one column, real text, standard headings, no tables
+       or icons. Page margins come from the PDF generator. */
+    :root { --ink: #1a1a1a; --accent: #1f3a5f; --muted: #555555; --rule: #9fb3c8; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10pt;
-      line-height: 1.4;
-      color: var(--ink);
-      background: white;
-      max-width: 210mm;
-      margin: 0 auto;
-      padding: 22px 30px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+      font-size: 9.8pt; line-height: 1.28; color: var(--ink); background: white;
+      max-width: 210mm; margin: 0 auto; padding: 13mm 15mm;
     }
     a { color: inherit; text-decoration: none; }
-
-    /* Header */
-    h1 { font-size: 21pt; font-weight: 700; letter-spacing: 0.3px; color: var(--accent); line-height: 1.15; }
-    .title { font-size: 11.5pt; font-weight: 700; margin-top: 3px; }
-    .contacts {
-      font-size: 9pt; color: var(--muted); line-height: 1.5;
-      margin-top: 7px; padding-bottom: 9px; border-bottom: 2px solid var(--accent);
-    }
-
-    /* Sections */
-    .section { margin-top: 13px; }
+    h1 { font-size: 17pt; font-weight: 700; line-height: 1.2; }
+    .title { font-size: 11pt; font-weight: 700; color: var(--accent); margin-top: 1.7pt; }
+    .contacts { font-size: 9pt; color: #333333; margin-top: 3pt; }
+    .section { margin-top: 6.5pt; }
     .section-title {
-      font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--accent); border-bottom: 1px solid var(--rule);
-      padding-bottom: 2px; margin-bottom: 6px;
+      font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8pt;
+      color: var(--accent); border-bottom: 0.6pt solid var(--rule);
+      padding-bottom: 1.2pt; margin-bottom: 3pt;
     }
-    p.summary { line-height: 1.45; }
-
-    /* Experience and projects */
-    .exp-item { margin-top: 8px; }
-    .exp-item:first-of-type { margin-top: 2px; }
-    .exp-title { font-weight: 700; font-size: 10.5pt; }
-    .exp-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .exp-note { font-size: 9pt; font-style: italic; color: var(--muted); margin-top: 2px; }
-    ul { padding-left: 15px; margin-top: 3px; }
-    li { margin-bottom: 1.5px; padding-left: 2px; }
-    li::marker { color: var(--accent); }
-
-    /* Education */
-    .edu-item { margin-top: 6px; }
-    .edu-item:first-of-type { margin-top: 2px; }
-    .edu-title { font-weight: 700; }
-    .edu-meta { font-size: 9pt; color: var(--muted); margin-top: 1px; }
-    .edu-detail { font-size: 9pt; margin-top: 1px; }
-
-    /* Skills, certifications, languages */
-    .plain-list-item { margin-bottom: 2.5px; }
-    .plain-list-item strong { color: var(--accent); }
-
+    .exp-item { margin-top: 4pt; }
+    .exp-title { font-weight: 700; }
+    .exp-title .ref { font-size: 9pt; color: var(--muted); }
+    .exp-meta { font-size: 9pt; color: var(--muted); }
+    ul { padding-left: 12pt; margin-top: 1.5pt; }
+    li { margin-bottom: 1pt; }
+    .line { margin-bottom: 1.5pt; }
+    .line .label { color: var(--accent); }
     @media print {
-      /* Page margins come from the PDF generator (12 mm / 14 mm on every
-         page), so page 2 gets the same top margin as page 1. */
-      body { font-size: 10pt; padding: 0; }
+      body { padding: 0; }
       @page { size: A4; }
-      /* Never split an entry across pages, and keep a heading with what
-         follows it. */
-      .exp-item, .edu-item, .plain-list-item, li, p.summary { break-inside: avoid; }
-      .section-title, .exp-title, .exp-meta, .edu-title { break-after: avoid; }
     }
   </style>
 </head>
 <body>
 
   <h1>Aïcha Imène DAHOUMANE</h1>
-  <div class="title">Desarrolladora Salesforce e Infraestructura — DevOps</div>
+  <div class="title">Desarrolladora Salesforce e Infraestructura — Integraciones, seguridad, DevOps</div>
   <div class="contacts">
     <a href="mailto:ai.dahoumane@proton.me">ai.dahoumane@proton.me</a> · <a href="https://www.linkedin.com/in/a%C3%AFcha-im%C3%A8ne-dahoumane/">linkedin.com/in/aïcha-imène-dahoumane</a> · <a href="https://aicha-imene-dahoumane-portfolio.vercel.app">aicha-imene-dahoumane-portfolio.vercel.app</a><br>
-    Trailhead: <a href="https://www.salesforce.com/trailblazer/aidahoumane">salesforce.com/trailblazer/aidahoumane</a> · Disponible a partir del 7 de diciembre de 2026 — busco un contrato indefinido<br>
-    Ubicación: Val-d'Oise (95) — Île-de-France · movilidad en Francia e internacional — Híbrido o presencial (100 % en remoto posible)
+    Val-d'Oise (95), Francia · Remoto, híbrido o presencial · Movilidad en Francia e internacional · Disponible de inmediato
   </div>
 
   <div class="section">
     <div class="section-title">Perfil</div>
-    <p class="summary">
-      Desarrolladora híbrida Salesforce e Infraestructura — 3 años de desarrollo Salesforce, respaldados por una formación y una práctica en sistemas y redes desde 2022, para entornos donde el CRM y su infraestructura deben pensarse juntos: estudios de caso en lujo y seguros (proyectos de formación); abierta a todos los sectores. Apex, Flows, LWC del lado de la plataforma; Windows Server, AD DS, pfSense, seguridad y CI/CD del lado de infraestructura. RNCP Nivel 6 — Desarrolladora Diseñadora de Software, especialización Salesforce (OpenClassrooms, oct. 2025) y RNCP Nivel 5 — Sistemas y Redes. Prueba concreta: en Legarant-AXG (seguros), entregué el endpoint Apex REST y la aplicación Heroku que lo consume — una sola persona tomando ambas decisiones a la vez, no dos competencias yuxtapuestas.
-    </p>
+    <p>Desarrolladora Salesforce desde hace 3 años en LD Digitales (formación dual y después contrato indefinido), en un equipo de dos personas: Apex y Flows, administración, seguridad, integraciones, CI/CD e informática interna. Mi formación en sistemas y redes me lleva a tratar integraciones, accesos y puestas en producción como temas de operación.</p>
   </div>
 
   <div class="section">
     <div class="section-title">Experiencia profesional</div>
-
     <div class="exp-item">
-      <div class="exp-title">Desarrolladora Salesforce (contrato indefinido) — LD Digitales</div>
-      <div class="exp-meta">Remoto — Octubre 2025 a Noviembre 2026</div>
-      <div class="exp-note">Contrato indefinido ofrecido al finalizar el contrato de formación, sin periodo de prueba.</div>
+      <div class="exp-title">Desarrolladora Salesforce — LD Digitales</div>
+      <div class="exp-meta">Remoto — Octubre de 2023 a noviembre de 2026 · formación dual y después contrato indefinido, sin periodo de prueba</div>
       <ul>
-        <li>Diseño e implementación de soluciones Salesforce avanzadas junto a los equipos de negocio</li>
-        <li>Pipelines CI/CD con Salesforce CLI y GitHub Actions (despliegues multi-entorno)</li>
-        <li>Optimización y refactorización del código Apex existente (rendimiento, mantenibilidad, seguridad)</li>
-        <li>Revisiones de código y supervisión de buenas prácticas de desarrollo</li>
+        <li>Desarrollo: 10+ clases Apex y batch jobs, 20+ Flows (−30&nbsp;% de carga manual), LWC reutilizables</li>
+        <li>Integraciones: Connected Apps (OAuth), Named Credentials, llamadas a API REST y SOAP</li>
+        <li>Seguridad: MFA y políticas de inicio de sesión; modelo de acceso (OWD, roles, uso compartido, perfiles y permission sets, CRUD/FLS en el código); controles Health Check y Setup Audit Trail</li>
+        <li>Puesta en producción: CI/CD con Salesforce CLI y GitHub Actions; revisiones de código, refactorización Apex</li>
+        <li>Administración: usuarios, informes; migraciones con Data Loader y Data Import Wizard (99,8&nbsp;% de precisión)</li>
+        <li>Informática interna: cuentas de Google Workspace y Microsoft 365, puestos de trabajo, soporte a usuarios</li>
+        <li>Copia y restauración de puestos, archivos en la nube, sitios, herramientas y datos Salesforce; procedimientos técnicos</li>
       </ul>
     </div>
-
     <div class="exp-item">
-      <div class="exp-title">Desarrolladora Salesforce (contrato de formación) — LD Digitales</div>
-      <div class="exp-meta">Remoto — Octubre 2023 a Septiembre 2025</div>
+      <div class="exp-title">Administradora de sistemas y redes en prácticas — MIDRANGE Group</div>
+      <div class="exp-meta">Presencial — Febrero a mayo de 2023 · 2 prácticas de un mes</div>
       <ul>
-        <li>10 o más clases Apex y batch jobs, 20 o más Flows (reducción de cerca de un 30 % de la carga manual), LWC reutilizables</li>
-        <li>CI/CD entre sandboxes con Salesforce CLI, migraciones de datos</li>
-        <li>Migraciones de datos (CSV, Data Import Wizard) con 99,8 % de precisión en 3 módulos principales</li>
-        <li>Documentación de escenarios de prueba, incorporación de 5 o más usuarios</li>
+        <li>Despliegue autónomo de 264 puestos Dell: 64 reinstalados por imagen (Sysprep, WDS/PXE, WinPE), 200 con Autopilot</li>
+        <li>Windows Server 2022: AD DS, DNS, DHCP, WDS, GPO; PowerShell (cuentas AD en masa, inventario); cuentas AD y acceso a Salesforce por SSO</li>
+        <li>Soporte de 50+ puestos (Datto RMM, Splashtop, Autotask); Acronis, Blancco, Webroot; simulacros de ransomware</li>
       </ul>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-title">Administradora de sistemas y redes en prácticas (dos periodos de un mes) — MIDRANGE Group</div>
-      <div class="exp-meta">Francia, Presencial — Febrero 2023 a Mayo 2023</div>
-      <ul>
-        <li>Despliegue de 264 estaciones de trabajo Dell: 64 reinstaladas por imagen (Sysprep, WDS/PXE o llave WinPE) y 200 desplegadas mediante Windows Autopilot</li>
-        <li>Administración de Windows Server 2022: AD DS, DNS, DHCP, GPO — pfSense/Squid, Acronis, Datto RMM</li>
-        <li>Supervisión de red y respuesta a incidentes de seguridad (simulacros de ransomware)</li>
-      </ul>
-      <div class="exp-note">Esta doble práctica no son dos currículums superpuestos — es la misma persona tomando ambas decisiones a la vez.</div>
     </div>
   </div>
 
   <div class="section">
     <div class="section-title">Proyectos — pruebas del cruce</div>
-
     <div class="exp-item">
-      <div class="exp-title">Legarant-AXG — Salesforce ⇄ Heroku — Proyecto final RNCP 6</div>
-      <div class="exp-meta">Seguros · github.com/Aiyeesha/legarant-axg-crm-sync</div>
+      <div class="exp-title">Legarant-AXG — Salesforce ⇄ Heroku — proyecto final RNCP 6 <span class="ref">— <a href="https://github.com/Aiyeesha/legarant-axg-crm-sync">github.com/Aiyeesha/legarant-axg-crm-sync</a></span></div>
       <ul>
-        <li>Endpoints Apex REST y la aplicación Heroku (Node.js/PostgreSQL) que los consume: 2 entornos aislados, pipeline Heroku, Heroku Connect, runbook de despliegue</li>
+        <li>Endpoints Apex REST y aplicación Heroku (Node.js, PostgreSQL) que los consume; OAuth, Heroku Connect; External ID y Matching Rule contra duplicados; runbook de puesta en producción</li>
       </ul>
     </div>
-
-
     <div class="exp-item">
-      <div class="exp-title">Seguridad de integración — iDEM Connect &amp; risque360 — RNCP 6 · personal</div>
-      <div class="exp-meta">github.com/Aiyeesha/iDEM-Connect · github.com/Aiyeesha/risque360</div>
+      <div class="exp-title">Laboratorios de sistemas, redes y seguridad <span class="ref">— <a href="https://github.com/Aiyeesha/risk-assessment-matrix">github.com/Aiyeesha/risk-assessment-matrix</a></span></div>
       <ul>
-        <li>Backend Apex con patrón trigger-handler (23 tests, 90 % de cobertura) y registro de riesgos basado en el modelado STRIDE</li>
+        <li>Infraestructura virtualizada (Windows Server, AD DS, DNS, DHCP, WDS; Ubuntu Server, Debian, Kali); pfSense, Squid, autoridad de certificación interna; refuerzo de SSH y UFW</li>
+        <li>Escenario de ransomware de principio a fin (simulación, detección en los registros, aislamiento, restauración con Acronis); registro de riesgos ISO 27005 / EBIOS RM; CVSS 4.0, CISA KEV</li>
       </ul>
     </div>
   </div>
 
   <div class="section">
     <div class="section-title">Formación</div>
-
-    <div class="edu-item">
-      <div class="edu-title">Desarrolladora Diseñadora de Software — Título RNCP Nivel 6</div>
-      <div class="edu-meta">OpenClassrooms — Octubre 2025 — Especialización Salesforce (oct. 2023 a oct. 2025)</div>
-      <div class="edu-detail">Apex y Triggers, Automatización con Flow, CI/CD, Integración de APIs, Administración de bases de datos</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">Técnica Superior en Sistemas y Redes — Título RNCP Nivel 5</div>
-      <div class="edu-meta">GRETA du Val d'Oise — Octubre 2022 a Junio 2023</div>
-    </div>
-
-    <div class="edu-item">
-      <div class="edu-title">Técnica de Asistencia Informática — Título RNCP Nivel 4</div>
-      <div class="edu-meta">GRETA du Val d'Oise, Lycée Louis Jouvet, Taverny — Enero 2022 a Julio 2022</div>
-    </div>
+    <div class="line"><strong>Desarrolladora Diseñadora de Software — RNCP Nivel 6 (Bac+3/4)</strong> · OpenClassrooms, especialización Salesforce · 2025</div>
+    <div class="line"><strong>Técnica Superior en Sistemas y Redes — RNCP Nivel 5 (Bac+2)</strong> · GRETA du Val d'Oise · 2022 – 2023</div>
+    <div class="line"><strong>Técnica de Asistencia Informática — RNCP Nivel 4</strong> · GRETA du Val d'Oise · Enero a julio de 2022</div>
   </div>
 
   <div class="section">
-    <div class="section-title">Competencias técnicas</div>
-    <div class="plain-list">
-      <div class="plain-list-item"><strong>Salesforce:</strong> Sales Cloud, Service Cloud, Apex, Triggers, Flows, LWC, SOQL/SOSL, Permission Sets, Sharing Rules</div>
-      <div class="plain-list-item"><strong>Infraestructura:</strong> Windows Server, AD DS, pfSense, Acronis, Datto RMM, antivirus (Webroot)</div>
-      <div class="plain-list-item"><strong>DevOps y CI/CD:</strong> GitHub Actions, Salesforce CLI, Git, CI/CD, Postman, VS Code</div>
-    </div>
+    <div class="section-title">Competencias</div>
+    <div class="line"><strong class="label">Salesforce:</strong> Apex (triggers, batch, queueable), Flows, LWC, SOQL/SOSL · Sales Cloud, Service Cloud</div>
+    <div class="line"><strong class="label">Seguridad Salesforce:</strong> OWD, roles, uso compartido, perfiles y permission sets, CRUD/FLS, Health Check, Setup Audit Trail</div>
+    <div class="line"><strong class="label">Integración y DevOps:</strong> Connected Apps (OAuth), Named Credentials, API REST/SOAP (JSON, XML) · Salesforce CLI, Git, GitHub Actions, Jenkins, Ansible · Heroku, Vercel, Supabase · Docker (nociones) · PowerShell, Bash</div>
+    <div class="line"><strong class="label">Sistemas y redes:</strong> Windows Server 2016/2019/2022, AD DS, DNS, DHCP, GPO, Autopilot · Linux (bases), WSL · VMware, Hyper-V, Proxmox · TCP/IP, switches, pfSense, Squid</div>
+    <div class="line"><strong class="label">Operación y herramientas:</strong> Microsoft 365, SharePoint, Google Workspace · Acronis, Datto RMM, Autotask, GLPI, Webroot · Jira, Kanban · IA: Claude Code, ChatGPT, Ollama</div>
   </div>
 
   <div class="section">
-    <div class="section-title">Certificaciones y reconocimientos</div>
-    <div class="plain-list">
-      <div class="plain-list-item">Linguaskill Business (C1+ comprensión oral, B2 lectura) — Cambridge (abril 2021)</div>
-      <div class="plain-list-item">Trailhead Expeditioner — 94 insignias, 59.775 puntos, 14 rutas (en curso)</div>
-      <div class="plain-list-item">Salesforce Platform Foundations y Platform Administrator — exámenes previstos para finales de diciembre de 2026</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Idiomas</div>
-    <div class="plain-list">
-      <div class="plain-list-item">Francés: nativo</div>
-      <div class="plain-list-item">Inglés: C1+ comprensión oral, B2 lectura (Linguaskill Business, Cambridge)</div>
-      <div class="plain-list-item">Español: B1</div>
-      <div class="plain-list-item">Italiano: A1</div>
-    </div>
+    <div class="section-title">Certificaciones e idiomas</div>
+    <div class="line"><strong class="label">Certificaciones:</strong> Platform Foundations y Platform Administrator (exámenes a finales de diciembre de 2026) · Trailhead Expeditioner, 94 insignias</div>
+    <div class="line"><strong class="label">Idiomas:</strong> Francés nativo · Inglés C1+ comprensión oral, B2 lectura (Linguaskill, Cambridge) · Español B1 · Italiano A1</div>
   </div>
 
 </body>
