@@ -14,7 +14,7 @@ const AVAILABILITY: { status: AvailabilityStatus } = {
   status: "open",
 };
 
-export default function WorkWithMeContent({ locale, availableNow }: { locale: string; availableNow: boolean }) {
+export default function WorkWithMeContent({ locale, availableNow, contractEnded }: { locale: string; availableNow: boolean; contractEnded: boolean }) {
   // Phase computed by the server (page.tsx) so server and client render the
   // same wording, even at the switch date.
   const START = availabilityLabels(locale, availableNow);
@@ -54,7 +54,9 @@ export default function WorkWithMeContent({ locale, availableNow }: { locale: st
   const labels = {
     kicker:         tw("kicker"),
     h1:             tw("h1"),
-    subtitle:       availableNow
+    // Past tense once the contract has ended (30 November); the start date
+    // (startFrom) follows the availability separately.
+    subtitle:       contractEnded
       ? pick({
           fr: `Après trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, d'octobre 2023 à novembre 2026), je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
           es: `Tras tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, de octubre de 2023 a noviembre de 2026), busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
@@ -91,9 +93,9 @@ export default function WorkWithMeContent({ locale, availableNow }: { locale: st
     }, locale),
     modeLabel:      tw("modeLabel"),
     modes:          pick({
-      fr: ["Hybride · Sur site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "Relocalisation internationale", "Tous secteurs d'activité"],
-      es: ["Híbrido · Presencial", "París / Île-de-France", "Provenza-Alpes-Costa Azul", "Traslado internacional", "Todos los sectores"],
-      en: ["Hybrid · On-site", "Paris / Île-de-France", "Provence-Alpes-Côte d'Azur", "International relocation", "Any industry"],
+      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation)"],
+      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)"],
+      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects)"],
     }, locale),
 
     processTitle:   tw("processTitle"),

@@ -38,6 +38,12 @@ describe("POST /api/contact — forme du corps", () => {
     expect((await POST(post(valid))).status).toBe(200);
   });
 
+  it("refuse (413) un corps trop volumineux avant toute validation", async () => {
+    const res = await POST(post({ ...valid, message: "x".repeat(40 * 1024) }));
+    expect(res.status).toBe(413);
+    await expect(res.json()).resolves.toMatchObject({ error: "payload_too_large" });
+  });
+
   it.each([
     ["un nom numérique", { ...valid, name: 42 }],
     ["un message objet", { ...valid, message: { x: 1 } }],

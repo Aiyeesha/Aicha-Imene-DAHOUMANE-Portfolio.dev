@@ -45,7 +45,7 @@ Screenshots are generated with `node docs/take-screenshots.js` (Playwright, 1280
 | Animations | Framer Motion (scroll-triggered, parallax, stagger, reduced-motion aware) |
 | i18n | next-intl (EN default / FR / ES) |
 | Content | Files in the repository (`content/`, MDX) — projects, blog, about, certifications; among public pages only `/status` reads the database (server-side) |
-| Backend | No database: Upstash Redis holds the uptime history, the incident dashboard and the single-use invitations. Supabase was retired in October 2026; its migrations and `db:*` scripts are kept in case the content moves back to SQL |
+| Backend | No database: Upstash Redis holds the uptime history, the incident dashboard and the single-use invitations. Supabase was retired in October 2026; its scripts and SQL history are archived in `scripts/archive/db/` and `docs/archive/supabase/` (no npm command runs them) |
 | Search | Command palette (cmdk) over a static per-locale index; blog full-text search (MiniSearch) |
 | Cache / Rate-limit | Upstash Redis (stale-while-revalidate + rate-limiting) |
 | Blog | MDX (`@next/mdx`) + gray-matter + rehype/remark + article series |
@@ -124,6 +124,7 @@ Browser
 
 - Node.js 24+
 - npm (or pnpm / bun)
+- [gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.19 or later (`brew install gitleaks`, `winget install gitleaks`): the pre-commit hook refuses a commit without it (`SKIP_GITLEAKS=1` bypasses it deliberately for one commit)
 
 ### Install & run
 
@@ -244,22 +245,27 @@ All `NEXT_PUBLIC_*` variables are exposed to the browser. Never put secrets in t
 │   │   ├── series.ts           # Article series definitions
 │   │   └── toc.ts              # Table of contents utilities
 │   ├── about.ts                # Static about content (FR / EN / ES)
-│   ├── projects.ts / projectDetails.ts  # Project cards and detail pages (source of truth)
+│   ├── projects.ts             # Project cards (source of truth)
+│   ├── projectDetails.ts       # Detail-page types; assembles project-details/<slug>.ts (one file per project)
 │   ├── projects/               # Optional MDX case studies per project slug
 │   ├── certifications.ts       # Certifications data and booked exam dates
 │   ├── experience.tsx          # Work experience accordion data
 │   ├── testimonials.ts         # Testimonials (feature-flagged)
+│   ├── tech-stack.ts           # About-page tech grid: usage (at work / in projects / internships & training) + proof links
 │   └── skills.ts / services.ts
 ├── lib/
-│   ├── data/                   # Content accessors (projects from content/, cached via Redis)
+│   ├── data/                   # Content accessors (static content from content/, read in memory)
 │   ├── search/                 # ⌘K palette index and word-based filter
-│   ├── security/               # adminAuth, testimonialInvite (HMAC links), cspReport, timingSafeEqual, jsonLdSafe, slug
+│   ├── security/               # adminAuth, adminLockout (shared admin failure counter), clientIp, testimonialInvite (HMAC links), cspReport, timingSafeEqual, jsonLdSafe, slug
+│   ├── i18n/                   # pick() for translated data, ogLocale/intlLocale, availability overrides
+│   ├── identity.ts             # Canonical job title per view (hero, badge, <title>, JSON-LD, OG image, CVs)
+│   ├── availability.ts         # Contract end (30 November) and start date with automatic switch on 7 December 2026
 │   ├── env.ts                  # Zod env validation (called from instrumentation.ts)
 │   ├── social.ts               # LinkedIn / GitHub URL sanitization (single source)
 │   ├── booking.ts              # Proton Calendar booking link (default + env override)
 │   └── ratelimit.ts / redis.ts / cache.ts  # ratelimit.ts also pseudonymises keys (HMAC)
 ├── messages/
-│   ├── en.json                 # English translations (~440 keys)
+│   ├── en.json                 # English translations (~650 keys)
 │   ├── fr.json                 # French translations (same keys)
 │   └── es.json                 # Spanish translations (same keys)
 ├── docs/archive/               # Archives: CHANGELOG 2.0.0 detail, PR descriptions, former Supabase SQL history
@@ -297,7 +303,7 @@ npm test             # Jest unit tests
 npm run test:e2e     # Playwright end-to-end tests (incl. axe accessibility checks)
 ```
 
-Content, assets and database commands (`content:*`, `assets:*`, `db:*`) are listed in [`scripts/README.md`](scripts/README.md).
+Content and asset commands (`content:*`, `assets:*`) are listed in [`scripts/README.md`](scripts/README.md).
 
 ---
 
@@ -308,12 +314,13 @@ Content, assets and database commands (`content:*`, `assets:*`, `db:*`) are list
 | HTTP headers | Per-request nonce CSP with `'strict-dynamic'`, no third-party script/style/frame origins, `frame-src 'none'`; Trusted Types in report-only; HSTS (2 yr + preload), X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP — `X-Powered-By` suppressed |
 | Data at rest | No database: Redis holds only the uptime history, the incident dashboard, single-use invitation markers and pseudonymised rate-limit counters; contact messages and testimonials are e-mailed, never stored |
 | Rate-limiting | Upstash Redis sliding window on `/api/contact`, `/api/blog/latest`, `/api/testimonial-submit`, `/api/cache/invalidate`, `/api/revalidate`, `/api/health`, `/api/errors`, `/api/csp-report` and `/admin`; identifiers HMAC-pseudonymised (no IP in clear in Redis). Behaviour during a Redis outage is documented in SECURITY.md |
-| Admin panel | HTTP Basic Auth + proxy rate-limit (5 req / 15 min / IP), never cached by the service worker |
+| Admin panel | HTTP Basic Auth + brute-force counter (5 failures / 15 min / IP, fail closed) shared by the proxy, every admin server action and the invitation route (`lib/security/adminLockout.ts`); never cached by the service worker |
 | Contact & testimonial forms | Honeypot, server-side input validation, e-mail delivery via Formhook with no storage at rest; contact checks the Origin, testimonials need a signed single-use invitation |
 | Privacy | No analytics or tracking; no third-party script; CSP reports logged without query strings |
 | Env validation | `instrumentation.ts` → `lib/env.ts` validates all env vars via Zod at server startup — catches missing secrets, invalid URLs, tokens with whitespace |
 | Credential comparison | `lib/security/timingSafeEqual.ts` — HMAC-SHA256 timing-safe comparison (Web Crypto API, Edge Runtime compatible) |
 | Crawlers | `robots.txt` disallows `/cv/` and `/admin/` |
+| Secrets in Git | gitleaks in CI and in a mandatory pre-commit hook (`.husky/pre-commit`) |
 
 See [`SECURITY.md`](SECURITY.md) for the full security policy and vulnerability disclosure process.
 Security contact: [`/.well-known/security.txt`](public/.well-known/security.txt)
