@@ -42,7 +42,7 @@ Screenshots are generated with `node docs/take-screenshots.js` (Playwright, 1280
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript 5 |
 | Styling | Tailwind CSS 4 (CSS-first `@theme` in `app/globals.css`) + next-themes (dark mode) |
 | Fonts | Space Grotesk + Inter, self-hosted variable WOFF2 (`app/fonts/`, SIL OFL 1.1) via `next/font/local` |
-| Animations | Framer Motion (scroll-triggered, parallax, stagger, reduced-motion aware) |
+| Animations | CSS transitions + IntersectionObserver (scroll-triggered reveals, counters, reduced-motion aware), no animation library |
 | i18n | next-intl (EN default / FR / ES) |
 | Content | Files in the repository (`content/`, MDX) — projects, blog, about, certifications; among public pages only `/status` reads the database (server-side) |
 | Backend | No database: Upstash Redis holds the uptime history, the incident dashboard and the single-use invitations. Supabase was retired in October 2026; its scripts and SQL history are archived in `scripts/archive/db/` and `docs/archive/supabase/` (no npm command runs them) |
@@ -65,7 +65,7 @@ Browser
   ├─ Next.js 16 (App Router — SSR + ISR)
   │     ├─ Server Components → content/ (projects, blog MDX, about, certifications)
   │     │                    → Upstash Redis (cache, rate-limit)
-  │     ├─ Client Components → Framer Motion, next-intl, track toggle, ⌘K palette
+  │     ├─ Client Components → CSS reveals, next-intl, track toggle, ⌘K palette
   │     └─ API Routes
   │           ├─ /api/contact               → Formhook (e-mail, nothing stored)
   │           ├─ /api/testimonial-submit    → Formhook (e-mail, nothing stored)
@@ -106,7 +106,7 @@ Browser
 - **Status page** — real health checks (Redis, Formhook, content integrity), uptime % over 30 days, latency sparklines (7 days); localized service names
 - **Admin dashboard** — `/admin` (HTTP Basic Auth) — project and translation checks, certifications, testimonial invitation generator, incident dashboard (`/admin/incidents`)
 - **Command palette** — `⌘K` / `Ctrl+K` — navigate sections and pages, search projects, blog posts and certifications by title or technology (word-based matching), switch track/theme/language, download CV, open LinkedIn — fully translated; the search index is loaded on first open only
-- **Animations** — Framer Motion: scroll parallax, directional reveals, stagger, AnimatedCounter, AnimatePresence on track switch
+- **Animations** — CSS transitions driven by IntersectionObserver (`Reveal`, `useRevealOnScroll`): directional reveals, timelines, `AnimatedCounter` (requestAnimationFrame); content stays visible without JavaScript
 - **Open Graph** — dynamic OG images per blog article, project page, `/about`, `/certifications`, `/hybride` and `/uses` (`next/og`)
 - **Security headers** — CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP; `X-Powered-By` suppressed
 - **RSS feeds** — `/feed.xml` (EN), `/feed-fr.xml` (FR), `/feed-es.xml` (ES)

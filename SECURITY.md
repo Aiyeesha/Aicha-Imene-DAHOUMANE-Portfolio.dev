@@ -76,7 +76,7 @@ Any inline script without a matching nonce is blocked by the browser. `'unsafe-e
 
 `'unsafe-inline'` remains in `style-src`, and is the weakest point of the policy. It is kept on purpose:
 
-- **Why it is needed** — React `style={{…}}` attributes (about twenty components: positioned menus, progress bars, gradients) and Framer Motion animations set inline `style` attributes. A nonce only covers `<style>` elements, never `style` attributes; allowing those without `'unsafe-inline'` would require `'unsafe-hashes'` and one hash per value, which dynamic values (positions, progress) make impossible.
+- **Why it is needed** — React `style={{…}}` attributes (about twenty components: positioned menus, progress bars, gradients) set inline `style` attributes. A nonce only covers `<style>` elements, never `style` attributes; allowing those without `'unsafe-inline'` would require `'unsafe-hashes'` and one hash per value, which dynamic values (positions, progress) make impossible.
 - **Residual risk** — Injected CSS cannot run JavaScript, but it can still restyle the page (UI redress) or leak data through attribute selectors that load images. Both require an attacker to inject markup first.
 - **What contains it** — No user-supplied HTML is ever rendered: content is authored in the repository (MDX, TypeScript), form inputs are sent by e-mail and never displayed, and `dangerouslySetInnerHTML` is used only for JSON-LD built with `JSON.stringify`. `img-src 'self' data:` and `connect-src 'self'` block the image or request to a third-party origin that CSS exfiltration needs.
 

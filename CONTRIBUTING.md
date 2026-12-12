@@ -152,7 +152,7 @@ The CI pipeline runs these four checks in this order (after a gitleaks scan, dep
 ### Accessibility
 - Every interactive element must be keyboard-navigable
 - Use `aria-label` on icon buttons, `aria-live` on dynamic content
-- Respect `prefers-reduced-motion` for all animations: `useReducedMotion()` or `<MotionConfig reducedMotion="user">` for Framer Motion, `motion-reduce:` variants for CSS. Keep the rendered markup identical on server and client (hide with classes rather than conditional elements) to avoid hydration mismatches
+- Respect `prefers-reduced-motion` for all animations: `motion-reduce:` variants for CSS, and `useRevealOnScroll` / `prefersReducedMotion()` (components/useRevealOnScroll.ts) for scroll-triggered entries, which skip the animation entirely. Keep the rendered markup identical on server and client (hide with classes rather than conditional elements) to avoid hydration mismatches
 - Minimum contrast ratio: 4.5:1 (WCAG AA)
 
 ### Testing

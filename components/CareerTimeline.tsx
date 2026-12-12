@@ -6,11 +6,12 @@
 // Left column: year badge, dot and connecting line. Right column: card with
 // type, title, organisation, description and tags. Types are colour-coded:
 // training (violet), internship (amber), work-study (cyan), job (emerald).
-// Entries animate in on scroll (Framer Motion), except with reduced motion.
+// Entries animate in on scroll (CSS transitions driven by useRevealOnScroll,
+// no animation library); static with reduced motion and without JavaScript.
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRevealOnScroll } from "@/components/useRevealOnScroll";
 import { useTranslations } from "next-intl";
 import { pick, type Localized } from "@/lib/i18n/pick";
 
@@ -221,17 +222,16 @@ function TimelineItem({
   milestone,
   isLast,
   locale,
-  shouldReduce,
 }: {
   milestone: Milestone;
   isLast: boolean;
   locale: string;
-  shouldReduce: boolean | null;
 }) {
   const ref  = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-8% 0px" });
+  // data-reveal on the <li> drives the children's CSS transitions
+  // (group-data-[reveal=hidden]/tl:…).
+  const reveal = useRevealOnScroll(ref);
   const cfg  = TYPE_CONFIG[milestone.type];
-  const show = shouldReduce || inView;
 
   // Localised period: shown in the left column from sm, in the card header
   // on mobile.
@@ -247,7 +247,7 @@ function TimelineItem({
       : pick(milestone.org, locale);
 
   return (
-    <li ref={ref} className="flex gap-4 md:gap-6">
+    <li ref={ref} data-reveal={reveal} className="group/tl flex gap-4 md:gap-6">
 
       {/* ── Left column: dot + line ─────────────────────────────────────── */}
       {/* max-sm:pt-5 aligns the dot with the card's type badge when the
@@ -256,45 +256,32 @@ function TimelineItem({
         {/* Year badge, hidden below sm: on mobile the column would squeeze
             (or push off-screen) the card, so the period moves to the card
             header. display: none means it is never read twice. */}
-        <motion.div
-          initial={shouldReduce ? false : { opacity: 0, scale: 0.7 }}
-          animate={show ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="mb-1.5 rounded-full bg-black/5 dark:bg-white/8 px-2 py-0.5 text-xs font-mono font-medium text-muted-2 whitespace-nowrap max-sm:hidden"
+        <div
+          className="transition duration-300 ease-out motion-reduce:transition-none group-data-[reveal=hidden]/tl:opacity-0 group-data-[reveal=hidden]/tl:scale-[0.7] mb-1.5 rounded-full bg-black/5 dark:bg-white/8 px-2 py-0.5 text-xs font-mono font-medium text-muted-2 whitespace-nowrap max-sm:hidden"
         >
           {periodLabel}
-        </motion.div>
+        </div>
 
         {/* Coloured dot */}
-        <motion.div
-          initial={shouldReduce ? false : { opacity: 0, scale: 0.5 }}
-          animate={show ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.3, ease: "easeOut", delay: 0.05 }}
-          className={`h-3 w-3 rounded-full shrink-0 shadow-xs ${cfg.dotClass}`}
+        <div
+          className={`transition duration-300 delay-50 ease-out motion-reduce:transition-none group-data-[reveal=hidden]/tl:opacity-0 group-data-[reveal=hidden]/tl:scale-50 h-3 w-3 rounded-full shrink-0 shadow-xs ${cfg.dotClass}`}
           aria-hidden="true"
         />
 
         {/* Connecting line */}
         {!isLast && (
-          <motion.div
-            initial={shouldReduce ? false : { scaleY: 0 }}
-            animate={show ? { scaleY: 1 } : {}}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-            style={{ originY: 0 }}
-            className={`mt-1.5 w-px flex-1 min-h-12 ${cfg.lineClass}`}
+          <div
+            className={`origin-top transition-transform duration-500 delay-100 ease-out motion-reduce:transition-none group-data-[reveal=hidden]/tl:scale-y-0 mt-1.5 w-px flex-1 min-h-12 ${cfg.lineClass}`}
             aria-hidden="true"
           />
         )}
       </div>
 
       {/* ── Right column: card ──────────────────────────────────────────── */}
-      <motion.div
-        initial={shouldReduce ? false : { opacity: 0, x: 16 }}
-        animate={show ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.4, ease: "easeOut", delay: 0.08 }}
+      <div
         // min-w-0 lets the flex item shrink below its longest content;
         // break-words wraps long words and identifiers on mobile.
-        className={`min-w-0 flex-1 break-words rounded-2xl border border-black/8 dark:border-white/8 bg-white dark:bg-white/2 p-4 md:p-5 ${isLast ? "mb-0" : "mb-6"}`}
+        className={`transition duration-400 delay-75 ease-out motion-reduce:transition-none group-data-[reveal=hidden]/tl:opacity-0 group-data-[reveal=hidden]/tl:translate-x-4 min-w-0 flex-1 break-words rounded-2xl border border-black/8 dark:border-white/8 bg-white dark:bg-white/2 p-4 md:p-5 ${isLast ? "mb-0" : "mb-6"}`}
         style={cfg.borderStyle}
       >
         {/* Header: type + title */}
@@ -357,7 +344,7 @@ function TimelineItem({
             ))}
           </div>
         )}
-      </motion.div>
+      </div>
     </li>
   );
 }
@@ -365,7 +352,6 @@ function TimelineItem({
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function CareerTimeline({ locale }: { locale: string }) {
-  const shouldReduce = useReducedMotion();
   const t = useTranslations("about");
 
   return (
@@ -376,7 +362,6 @@ export default function CareerTimeline({ locale }: { locale: string }) {
           milestone={m}
           isLast={i === MILESTONES.length - 1}
           locale={locale}
-          shouldReduce={shouldReduce}
         />
       ))}
     </ol>
