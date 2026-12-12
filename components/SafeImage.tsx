@@ -48,7 +48,7 @@ export default function SafeImage({ src, alt, fill = true, sizes, className, pri
       className={className}
       priority={priority}
       loading={loading}
-      // Optimised by next/image (AVIF/WebP, right size); SVGs are served as is.
+      // Optimised by next/image (WebP, right size); SVGs are served as is.
       unoptimized={src.endsWith(".svg")}
       onError={() => setFailed(true)}
     />
