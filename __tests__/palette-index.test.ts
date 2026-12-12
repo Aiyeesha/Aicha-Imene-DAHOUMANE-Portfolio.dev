@@ -52,6 +52,16 @@ describe("lib/search/paletteIndex", () => {
     }
   });
 
+  it("nomme les projets de sécurité comme les badges des cartes", () => {
+    const { projects } = buildPaletteIndex("fr");
+    const hint = (slug: string) => projects.find((p) => p.id === `project:${slug}`)?.hint;
+    expect(hint("homelab-cowrie-honeypot")).toBe("Cybersécurité");
+    expect(hint("idemconnect-apex-backend")).toBe("Sécurité Salesforce");
+    expect(hint("it-ops-acronis-backup")).toBe("IT Ops");
+    expect(hint("avenir-telecom-lightning-app")).toBe("Salesforce");
+    expect(buildPaletteIndex("en").projects.find((p) => p.id === "project:homelab-cowrie-honeypot")?.hint).toBe("Cybersecurity");
+  });
+
   it("se replie sur l'anglais pour une langue inconnue", () => {
     const index = buildPaletteIndex("de");
     expect(index.projects.every((p) => p.href.startsWith("/en/"))).toBe(true);

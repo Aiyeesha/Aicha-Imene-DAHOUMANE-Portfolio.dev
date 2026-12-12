@@ -20,19 +20,16 @@ import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { isAvailableNow } from "@/lib/availability";
 import { availableNowMessages } from "@/lib/i18n/availableNowOverrides";
+import { HEADLINE } from "@/lib/identity";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
 type OgLocale = "fr" | "en" | "es";
 
-// Target roles: the Salesforce CV title ("Administratrice & Développeuse
-// Salesforce", public/cv/*-salesforce.html) first, then the IT Ops skills.
-// One image serves both tracks, so both stay named.
-const ROLES: Record<OgLocale, string> = {
-  fr: "Administratrice & Développeuse Salesforce · Systèmes & Réseaux · DevOps",
-  en: "Salesforce Administrator & Developer · Systems & Networks · DevOps",
-  es: "Administradora & Desarrolladora Salesforce · Sistemas y Redes · DevOps",
-};
+// Title: the canonical one of the default view (lib/identity.ts), the same
+// as the hero, the badge and the CVs. One image serves both tracks: the two
+// tag rows below name both skill sets.
+const ROLES: Record<OgLocale, string> = HEADLINE.salesforce;
 
 const LOCATION: Record<OgLocale, string> = {
   fr: "Île-de-France · Paris",

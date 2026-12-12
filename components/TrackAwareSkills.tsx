@@ -3,8 +3,12 @@
 // TrackAwareSkills.tsx
 // --------------------
 // Skill groups for the active track (Salesforce / IT Ops), each with an
-// inline SVG icon.
+// inline SVG icon. The IT Ops view hides the Salesforce groups, so it ends
+// with a one-line reminder of the Salesforce experience (the hybrid profile is
+// the point of the site) and a link to /hybride.
 
+import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useTrack } from "@/app/[locale]/providers";
 import Reveal from "@/components/Reveal";
 import { getSkillGroups, type Locale } from "@/content/skills";
@@ -96,6 +100,7 @@ const ITOPS_ICONS = [
 
 export default function TrackAwareSkills({ locale }: { locale: Locale }) {
   const { track } = useTrack();
+  const t = useTranslations("sections");
   const dataLocale: Locale = locale === "fr" ? "fr" : locale === "es" ? "es" : "en";
   const groups = getSkillGroups(dataLocale, track);
 
@@ -134,6 +139,16 @@ export default function TrackAwareSkills({ locale }: { locale: Locale }) {
           </div>
         </Reveal>
       ))}
+
+      {/* IT Ops view: reminder of the Salesforce half of the profile */}
+      {track === "itops" && (
+        <p className="text-sm text-muted md:col-span-2">
+          {t("skills_itopsAlso")}{" "}
+          <Link href={`/${dataLocale}/hybride`} className="font-medium underline underline-offset-4">
+            {t("skills_itopsAlsoLink")}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

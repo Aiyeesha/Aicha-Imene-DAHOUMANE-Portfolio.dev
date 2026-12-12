@@ -6,7 +6,8 @@
 // (Salesforce / IT Ops).
 //
 // Animations are plain CSS:
-//   - entrance: avatar then text (hero-avatar-in / hero-text-in, globals.css);
+//   - entrance: avatar then text (hero-avatar-in / hero-text-in, globals.css),
+//     and a short fade on the hook (hero-tagline-in);
 //   - track switch: CSS fade on the dynamic content;
 //   - avatar parallax: small vertical shift over the first 400px of scroll
 //     (passive listener + requestAnimationFrame);
@@ -17,7 +18,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrack } from "./providers";
-import { TypingText } from "@/components/TypingText";
 import BookingLink from "@/components/BookingLink";
 // Availability badge: rendered on the server (part of the initial HTML);
 // the modal content it opens is loaded on demand inside the component.
@@ -154,12 +154,12 @@ export default function TrackAwareHero() {
           className={trackSwitched ? "motion-safe:animate-[fadeIn_0.3s_ease_forwards]" : undefined}
           suppressHydrationWarning
         >
-            {/* Short hook, typing effect */}
-            <p className={`text-sm font-medium ${track === "salesforce" ? "text-cyan-800 dark:text-cyan-300" : "text-violet-800 dark:text-violet-300"}`}>
-              <TypingText
-                text={track === "salesforce" ? t("hero.value_salesforce") : t("hero.value_itops")}
-                speed={28}
-              />
+            {/* Short hook: full text in the server HTML, short CSS fade
+                (hero-tagline-in, globals.css). It replaced a JS typing effect
+                that grew the text letter by letter after hydration and pushed
+                the mobile LCP back by about 0.7 s. */}
+            <p className={`hero-tagline-in text-sm font-medium ${track === "salesforce" ? "text-cyan-800 dark:text-cyan-300" : "text-violet-800 dark:text-violet-300"}`}>
+              {track === "salesforce" ? t("hero.value_salesforce") : t("hero.value_itops")}
             </p>
 
             {/* H1 with animated gradient */}
