@@ -143,14 +143,20 @@ const nextConfig = {
   },
 
   images: {
-    // AVIF first (25-50% lighter than WebP), WebP fallback, negotiated
-    // through Accept.
-    formats: ["image/avif", "image/webp"],
+    // Each image × width × format is one billed transformation (Vercel Hobby:
+    // 5,000 per 30 days). With about 220 images, 13 widths in AVIF and WebP
+    // could reach 5,800; 8 widths in WebP only stay under 1,800.
+    // WebP only: about 15% heavier than AVIF at the same width.
+    formats: ["image/webp"],
     // 30-day cache for optimised images (the default is 60s, which forces
     // frequent re-optimisation).
     minimumCacheTTL: 2592000, // 30 days
-    // Default sizes plus 480px (common on mobile).
-    deviceSizes: [480, 640, 750, 828, 1080, 1200, 1920],
+    // Widths for images sized in vw (cards, covers, galleries).
+    deviceSizes: [640, 828, 1200, 1920],
+    // Widths for small images: avatar, logos, gallery thumbnails, at 1x and 2x.
+    // Keep 128: the company logos (TrustedBy.tsx, 120px, width: auto) take the
+    // size of the file served and would double without it.
+    imageSizes: [48, 128, 256, 384],
     // No remote image host: every image is served from public/ (a wildcard
     // would turn the optimiser into a relay for third-party content).
     remotePatterns: [],
