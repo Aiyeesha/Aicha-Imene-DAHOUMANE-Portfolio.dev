@@ -78,7 +78,7 @@ export default function BlogTrackFilter({ posts, locale, selectedTag, totalPosts
           className="mt-10 block card p-8 hover:bg-black/10 dark:hover:bg-white/5 soft-ring"
         >
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
               {t("featured")}
             </span>
             <TrackBadge track={detectTrack(featuredPost.tags)} />
