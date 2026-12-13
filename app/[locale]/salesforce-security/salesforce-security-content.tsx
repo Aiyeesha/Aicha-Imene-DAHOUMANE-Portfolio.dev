@@ -89,12 +89,12 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
         <h2 id="section-links" className="text-lg font-semibold mb-3">{t("linksTitle")}</h2>
         <ul className="space-y-2 text-sm">
           <li>
-            <Link href={`/${locale}/hybride`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+            <Link href={`/${locale}/hybride`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
               {t("linkHybrid")}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/certifications`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+            <Link href={`/${locale}/certifications`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
               {t("linkCerts")}
             </Link>
           </li>

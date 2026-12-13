@@ -161,7 +161,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string, lab
                 <span>
                   {href ? (
                     <a href={href} target="_blank" rel="noreferrer"
-                      className="font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
+                      className="tap-target font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
                       {item.label}
                     </a>
                   ) : (
