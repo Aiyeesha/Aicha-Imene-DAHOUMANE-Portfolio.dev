@@ -9,6 +9,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Jetons de couleur** : les composants n'écrivent plus de teinte Tailwind brute pour les accents et les états. `app/globals.css` définit `salesforce` (cyan) et `itops` (violet) pour les accents des deux profils, `salesforce-deep` (bleu) et `itops-deep` (pourpre) pour les fins de dégradé, et `success`, `warning`, `danger`, `info` pour les états (disponibilité, formulaires, page de statut, erreurs, administration, statuts de certification) ; chaque jeton pointe vers sa teinte Tailwind, nuance par nuance. Environ 650 classes et 22 couleurs `rgba()` reliées aux jetons. Les couleurs de catégorie (badges de nature, frise de carrière, types de section, émetteurs de certifications) gardent volontairement leur teinte. Rendu vérifié identique sur 23 480 éléments (15 pages, clair et sombre, deux profils), aux arrondis Tailwind 3 → 4 près ; seuls les rouges d'erreur passent au rose des autres erreurs. Un test (`color-tokens.test.ts`) refuse le retour de `cyan` ou `violet` en dur.
+
 ### Added
 
 - **Trois projets OpenClassrooms republiés** : Heme Biotech (débogage et refactorisation Java), Parkit (tests Java et TDD) et Poch'Lib (SPA front-end). Images remises dans `public/projects/`, slugs ajoutés à `PUBLISHED_PROJECT_SLUGS`, et points forts traduits en français et en espagnol (`projectHighlights.ts`).

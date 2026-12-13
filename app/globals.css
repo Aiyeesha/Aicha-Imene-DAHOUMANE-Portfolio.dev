@@ -24,6 +24,110 @@
 
   --animate-marquee: marquee 35s linear infinite;
 
+  /* ── Colour tokens ─────────────────────────────────────────────────────
+     Components use these names (text-salesforce-700, bg-success-500/10…),
+     never a raw Tailwind hue, so a colour changes here in one place.
+     Each token points at a Tailwind palette, shade by shade.
+     Category colours that must stay distinct (project nature badges, career
+     timeline kinds, project section types, certification issuers) keep
+     their own hue on purpose and are not tokens. */
+  /* Accent of the Salesforce track (the default view): links, buttons, highlights. */
+  --color-salesforce-50: var(--color-cyan-50);
+  --color-salesforce-100: var(--color-cyan-100);
+  --color-salesforce-200: var(--color-cyan-200);
+  --color-salesforce-300: var(--color-cyan-300);
+  --color-salesforce-400: var(--color-cyan-400);
+  --color-salesforce-500: var(--color-cyan-500);
+  --color-salesforce-600: var(--color-cyan-600);
+  --color-salesforce-700: var(--color-cyan-700);
+  --color-salesforce-800: var(--color-cyan-800);
+  --color-salesforce-900: var(--color-cyan-900);
+  --color-salesforce-950: var(--color-cyan-950);
+  /* Darker end of the Salesforce gradients (avatar frame, author card). */
+  --color-salesforce-deep-50: var(--color-blue-50);
+  --color-salesforce-deep-100: var(--color-blue-100);
+  --color-salesforce-deep-200: var(--color-blue-200);
+  --color-salesforce-deep-300: var(--color-blue-300);
+  --color-salesforce-deep-400: var(--color-blue-400);
+  --color-salesforce-deep-500: var(--color-blue-500);
+  --color-salesforce-deep-600: var(--color-blue-600);
+  --color-salesforce-deep-700: var(--color-blue-700);
+  --color-salesforce-deep-800: var(--color-blue-800);
+  --color-salesforce-deep-900: var(--color-blue-900);
+  --color-salesforce-deep-950: var(--color-blue-950);
+  /* Accent of the IT Ops track. */
+  --color-itops-50: var(--color-violet-50);
+  --color-itops-100: var(--color-violet-100);
+  --color-itops-200: var(--color-violet-200);
+  --color-itops-300: var(--color-violet-300);
+  --color-itops-400: var(--color-violet-400);
+  --color-itops-500: var(--color-violet-500);
+  --color-itops-600: var(--color-violet-600);
+  --color-itops-700: var(--color-violet-700);
+  --color-itops-800: var(--color-violet-800);
+  --color-itops-900: var(--color-violet-900);
+  --color-itops-950: var(--color-violet-950);
+  /* Darker end of the IT Ops gradients. */
+  --color-itops-deep-50: var(--color-purple-50);
+  --color-itops-deep-100: var(--color-purple-100);
+  --color-itops-deep-200: var(--color-purple-200);
+  --color-itops-deep-300: var(--color-purple-300);
+  --color-itops-deep-400: var(--color-purple-400);
+  --color-itops-deep-500: var(--color-purple-500);
+  --color-itops-deep-600: var(--color-purple-600);
+  --color-itops-deep-700: var(--color-purple-700);
+  --color-itops-deep-800: var(--color-purple-800);
+  --color-itops-deep-900: var(--color-purple-900);
+  --color-itops-deep-950: var(--color-purple-950);
+  /* State: available, operational, obtained, sent. */
+  --color-success-50: var(--color-emerald-50);
+  --color-success-100: var(--color-emerald-100);
+  --color-success-200: var(--color-emerald-200);
+  --color-success-300: var(--color-emerald-300);
+  --color-success-400: var(--color-emerald-400);
+  --color-success-500: var(--color-emerald-500);
+  --color-success-600: var(--color-emerald-600);
+  --color-success-700: var(--color-emerald-700);
+  --color-success-800: var(--color-emerald-800);
+  --color-success-900: var(--color-emerald-900);
+  --color-success-950: var(--color-emerald-950);
+  /* State: in preparation, degraded, needs attention. */
+  --color-warning-50: var(--color-amber-50);
+  --color-warning-100: var(--color-amber-100);
+  --color-warning-200: var(--color-amber-200);
+  --color-warning-300: var(--color-amber-300);
+  --color-warning-400: var(--color-amber-400);
+  --color-warning-500: var(--color-amber-500);
+  --color-warning-600: var(--color-amber-600);
+  --color-warning-700: var(--color-amber-700);
+  --color-warning-800: var(--color-amber-800);
+  --color-warning-900: var(--color-amber-900);
+  --color-warning-950: var(--color-amber-950);
+  /* State: error, outage, unavailable. */
+  --color-danger-50: var(--color-rose-50);
+  --color-danger-100: var(--color-rose-100);
+  --color-danger-200: var(--color-rose-200);
+  --color-danger-300: var(--color-rose-300);
+  --color-danger-400: var(--color-rose-400);
+  --color-danger-500: var(--color-rose-500);
+  --color-danger-600: var(--color-rose-600);
+  --color-danger-700: var(--color-rose-700);
+  --color-danger-800: var(--color-rose-800);
+  --color-danger-900: var(--color-rose-900);
+  --color-danger-950: var(--color-rose-950);
+  /* State: neutral information (maintenance). */
+  --color-info-50: var(--color-blue-50);
+  --color-info-100: var(--color-blue-100);
+  --color-info-200: var(--color-blue-200);
+  --color-info-300: var(--color-blue-300);
+  --color-info-400: var(--color-blue-400);
+  --color-info-500: var(--color-blue-500);
+  --color-info-600: var(--color-blue-600);
+  --color-info-700: var(--color-blue-700);
+  --color-info-800: var(--color-blue-800);
+  --color-info-900: var(--color-blue-900);
+  --color-info-950: var(--color-blue-950);
+
   @keyframes marquee {
     0% {
       transform: translateX(0%);
@@ -166,9 +270,9 @@ html.dark .card:hover {
    whatever the active track. Cyan→violet gradient, distinct from the
    single-track tones. */
 .badge-bridge {
-  @apply border-transparent bg-linear-to-r from-cyan-500/15 to-violet-500/15 text-slate-800;
-  @apply dark:from-cyan-400/20 dark:to-violet-400/20 dark:text-white;
-  border-image: linear-gradient(to right, rgb(34 211 238 / 0.5), rgb(167 139 250 / 0.5)) 1;
+  @apply border-transparent bg-linear-to-r from-salesforce-500/15 to-itops-500/15 text-slate-800;
+  @apply dark:from-salesforce-400/20 dark:to-itops-400/20 dark:text-white;
+  border-image: linear-gradient(to right, color-mix(in oklab, var(--color-salesforce-400) 50%, transparent), color-mix(in oklab, var(--color-itops-400) 50%, transparent)) 1;
 }
 /* "Security" badge: cybersecurity / Blue Team project, across tracks
    (is_security). Amber, distinct from the red used for outages. */
@@ -272,7 +376,7 @@ footer,
   transition: opacity 0.35s ease;
   background: radial-gradient(
     380px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(6, 182, 212, 0.11),
+    color-mix(in oklab, var(--color-salesforce-500) 11%, transparent),
     transparent 70%
   );
 }
@@ -403,25 +507,25 @@ footer,
   transition: background 0.6s ease;
   /* Salesforce (default): cyan */
   background:
-    radial-gradient(900px 500px at 10% 10%, rgba(34,211,238,0.10), transparent 60%),
-    radial-gradient(700px 450px at 90% 20%, rgba(168,85,247,0.05), transparent 60%);
+    radial-gradient(900px 500px at 10% 10%, color-mix(in oklab, var(--color-salesforce-400) 10%, transparent), transparent 60%),
+    radial-gradient(700px 450px at 90% 20%, color-mix(in oklab, var(--color-itops-deep-500) 5%, transparent), transparent 60%);
 }
 html.dark .page-gradient {
   background:
-    radial-gradient(900px 500px at 10% 10%, rgba(34,211,238,0.14), transparent 60%),
-    radial-gradient(700px 450px at 90% 20%, rgba(168,85,247,0.06), transparent 60%);
+    radial-gradient(900px 500px at 10% 10%, color-mix(in oklab, var(--color-salesforce-400) 14%, transparent), transparent 60%),
+    radial-gradient(700px 450px at 90% 20%, color-mix(in oklab, var(--color-itops-deep-500) 6%, transparent), transparent 60%);
 }
 
 /* IT Ops: violet */
 html[data-track="itops"] .page-gradient {
   background:
-    radial-gradient(900px 500px at 10% 10%, rgba(139,92,246,0.10), transparent 60%),
-    radial-gradient(700px 450px at 90% 20%, rgba(168,85,247,0.12), transparent 60%);
+    radial-gradient(900px 500px at 10% 10%, color-mix(in oklab, var(--color-itops-500) 10%, transparent), transparent 60%),
+    radial-gradient(700px 450px at 90% 20%, color-mix(in oklab, var(--color-itops-deep-500) 12%, transparent), transparent 60%);
 }
 html.dark[data-track="itops"] .page-gradient {
   background:
-    radial-gradient(900px 500px at 10% 10%, rgba(139,92,246,0.14), transparent 60%),
-    radial-gradient(700px 450px at 90% 20%, rgba(168,85,247,0.16), transparent 60%);
+    radial-gradient(900px 500px at 10% 10%, color-mix(in oklab, var(--color-itops-500) 14%, transparent), transparent 60%),
+    radial-gradient(700px 450px at 90% 20%, color-mix(in oklab, var(--color-itops-deep-500) 16%, transparent), transparent 60%);
 }
 
 /* Navbar "pill" indicator. Position and size come from the Tailwind
@@ -430,13 +534,13 @@ html.dark[data-track="itops"] .page-gradient {
    4 utilities live in a cascade layer) and lifted the pill 18 px too high. */
 .nav-pill {
   border-radius: 9999px;
-  background: rgba(34, 211, 238, 0.10);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  filter: drop-shadow(0 0 16px rgba(34,211,238,0.12));
+  background: color-mix(in oklab, var(--color-salesforce-400) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-salesforce-400) 22%, transparent);
+  filter: drop-shadow(0 0 16px color-mix(in oklab, var(--color-salesforce-400) 12%, transparent));
 }
 html.dark .nav-pill {
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: color-mix(in oklab, var(--color-salesforce-400) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-salesforce-400) 25%, transparent);
 }
 
 /* Minimal MDX typography */
@@ -486,7 +590,7 @@ html.dark .mdx th, html.dark .mdx td { border-bottom-color: rgba(255,255,255,0.1
 .mdx blockquote {
   margin: 1.25rem 0;
   padding: 0.75rem 1rem;
-  border-left: 3px solid rgba(34,211,238,0.5);
+  border-left: 3px solid color-mix(in oklab, var(--color-salesforce-400) 50%, transparent);
   background: rgba(0,0,0,0.03);
   border-radius: 0 0.5rem 0.5rem 0;
   color: rgba(10,15,30,0.75);
@@ -640,27 +744,27 @@ html.dark code[data-line-numbers] > [data-line]::before {
 }
 /* Highlighted line (```ts {2-4}) */
 [data-line][data-highlighted-line] {
-  background: rgba(14,116,144,0.08);
+  background: color-mix(in oklab, var(--color-salesforce-700) 8%, transparent);
   border-left: 2px solid rgb(14,116,144);
   padding-left: calc(0.75rem - 2px);
   margin-left: -0.75rem;
   display: block;
 }
 html.dark [data-line][data-highlighted-line] {
-  background: rgba(165,243,252,0.06);
-  border-left-color: rgba(165,243,252,0.5);
+  background: color-mix(in oklab, var(--color-salesforce-200) 6%, transparent);
+  border-left-color: color-mix(in oklab, var(--color-salesforce-200) 50%, transparent);
 }
 
 .mdx-link {
   /* At least 24px tall when alone on a line (WCAG 2.2 SC 2.5.8): the padding
      grows the hit area of an inline link without moving the text. */
   padding-block: 2px;
-  color: rgb(14 116 144); /* cyan-700-ish */
+  color: var(--color-salesforce-700);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-html.dark .mdx-link { color: rgb(165 243 252); }
+html.dark .mdx-link { color: var(--color-salesforce-200); }
 
 /* Text helpers for light/dark consistency */
 .text-strong { @apply text-slate-900 dark:text-white/90; }

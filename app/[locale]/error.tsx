@@ -57,7 +57,7 @@ function Icon500() {
       height="48"
       viewBox="0 0 48 48"
       fill="none"
-      className="mx-auto text-rose-500/50 dark:text-rose-400/40"
+      className="mx-auto text-danger-500/50 dark:text-danger-400/40"
     >
       <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="2" />
       <path
@@ -97,7 +97,7 @@ export default function LocaleError({
 
         <Icon500 />
 
-        <p className="mt-4 text-8xl font-black text-rose-500/25 dark:text-rose-400/20 select-none leading-none">
+        <p className="mt-4 text-8xl font-black text-danger-500/25 dark:text-danger-400/20 select-none leading-none">
           {c.code}
         </p>
 
@@ -116,7 +116,7 @@ export default function LocaleError({
           <button
             type="button"
             onClick={reset}
-            className="rounded-full bg-cyan-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
+            className="rounded-full bg-salesforce-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
           >
             {c.retry}
           </button>

@@ -94,7 +94,7 @@ export default function TrackAwareHero() {
           transforms that do not override each other. */}
       <div ref={parallaxRef} className="mx-auto lg:mx-0">
        <div className="hero-avatar-in">
-        <div className={`rounded-2xl p-[3px] shadow-xl ${track === "salesforce" ? "bg-linear-to-br from-cyan-400 via-cyan-500 to-blue-600 shadow-cyan-500/20 dark:shadow-cyan-400/15" : "bg-linear-to-br from-violet-400 via-violet-500 to-purple-700 shadow-violet-500/20 dark:shadow-violet-400/15"}`}>
+        <div className={`rounded-2xl p-[3px] shadow-xl ${track === "salesforce" ? "bg-linear-to-br from-salesforce-400 via-salesforce-500 to-salesforce-deep-600 shadow-salesforce-500/20 dark:shadow-salesforce-400/15" : "bg-linear-to-br from-itops-400 via-itops-500 to-itops-deep-700 shadow-itops-500/20 dark:shadow-itops-400/15"}`}>
           <div className="relative h-[140px] w-[140px] sm:h-[240px] sm:w-[240px] overflow-hidden rounded-2xl bg-[#0d1b2e]">
             <Image
               src={src}
@@ -138,7 +138,7 @@ export default function TrackAwareHero() {
               Salesforce + infrastructure + security combined, on both tracks. */}
           <Link
             href={`/${locale}/hybride`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/20 dark:border-cyan-400/20 bg-linear-to-r from-cyan-500/10 to-violet-500/10 px-3 py-1 text-xs text-muted hover:from-cyan-500/20 hover:to-violet-500/20 transition-colors soft-ring"
+            className="inline-flex items-center gap-1.5 rounded-full border border-salesforce-500/20 dark:border-salesforce-400/20 bg-linear-to-r from-salesforce-500/10 to-itops-500/10 px-3 py-1 text-xs text-muted hover:from-salesforce-500/20 hover:to-itops-500/20 transition-colors soft-ring"
           >
             🔗 {t("nav.hybrid")} →
           </Link>
@@ -158,19 +158,19 @@ export default function TrackAwareHero() {
                 (hero-tagline-in, globals.css). It replaced a JS typing effect
                 that grew the text letter by letter after hydration and pushed
                 the mobile LCP back by about 0.7 s. */}
-            <p className={`hero-tagline-in text-sm font-medium ${track === "salesforce" ? "text-cyan-800 dark:text-cyan-300" : "text-violet-800 dark:text-violet-300"}`}>
+            <p className={`hero-tagline-in text-sm font-medium ${track === "salesforce" ? "text-salesforce-800 dark:text-salesforce-300" : "text-itops-800 dark:text-itops-300"}`}>
               {track === "salesforce" ? t("hero.value_salesforce") : t("hero.value_itops")}
             </p>
 
             {/* H1 with animated gradient */}
             <h1 className="mt-2 font-display text-3xl sm:text-5xl font-semibold leading-tight tracking-tight">
-              <span className={`block animate-gradient-x bg-clip-text text-transparent bg-linear-to-r ${track === "salesforce" ? "from-slate-900 via-cyan-600 to-slate-900 dark:from-white dark:via-cyan-300 dark:to-white" : "from-slate-900 via-violet-600 to-slate-900 dark:from-white dark:via-violet-300 dark:to-white"}`}>
+              <span className={`block animate-gradient-x bg-clip-text text-transparent bg-linear-to-r ${track === "salesforce" ? "from-slate-900 via-salesforce-600 to-slate-900 dark:from-white dark:via-salesforce-300 dark:to-white" : "from-slate-900 via-itops-600 to-slate-900 dark:from-white dark:via-itops-300 dark:to-white"}`}>
                 {track === "salesforce" ? t("hero.title_salesforce") : t("hero.title_itops")}
               </span>
               {/* Hidden separator so screen readers and search engines do not
                   read the two spans as one word */}
               <span className="sr-only"> — </span>
-              <span className={`mt-1 block text-xl sm:text-2xl font-medium ${track === "salesforce" ? "text-cyan-700 dark:text-cyan-300" : "text-violet-700 dark:text-violet-300"}`}>
+              <span className={`mt-1 block text-xl sm:text-2xl font-medium ${track === "salesforce" ? "text-salesforce-700 dark:text-salesforce-300" : "text-itops-700 dark:text-itops-300"}`}>
                 {track === "salesforce" ? t("hero.subtitle_salesforce") : t("hero.subtitle_itops")}
               </span>
             </h1>
@@ -181,7 +181,7 @@ export default function TrackAwareHero() {
                 mobile to avoid a duplicate. */}
             <div className="mt-4 sm:hidden">
               <a
-                className={`inline-flex rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+                className={`inline-flex rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
                 href="#contact"
               >
                 {t("cta.workWithMe")}
@@ -215,7 +215,7 @@ export default function TrackAwareHero() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {/* Primary CTA: scroll to the contact section */}
           <a
-            className={`hidden sm:inline-block rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+            className={`hidden sm:inline-block rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
             href="#contact"
           >
             {t("cta.workWithMe")}

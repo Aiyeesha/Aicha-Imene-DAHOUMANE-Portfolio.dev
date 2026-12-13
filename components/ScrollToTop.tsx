@@ -42,8 +42,8 @@ export default function ScrollToTop() {
         "bg-white/80 dark:bg-[#070B1A]/80 backdrop-blur-sm",
         "shadow-md text-slate-700 dark:text-white/70",
         track === "salesforce"
-          ? "hover:bg-cyan-500 hover:text-black hover:border-cyan-500"
-          : "hover:bg-violet-500 hover:text-black hover:border-violet-500",
+          ? "hover:bg-salesforce-500 hover:text-black hover:border-salesforce-500"
+          : "hover:bg-itops-500 hover:text-black hover:border-itops-500",
         "transition-all duration-300 soft-ring",
         // Shown / hidden with a CSS transition
         visible

@@ -39,24 +39,24 @@ export default function AvailabilityModal() {
         onPointerEnter={preloadDialog}
         onFocus={preloadDialog}
         className="group flex items-center gap-2 rounded-full px-2 py-1 -mx-2 -my-1
-          hover:bg-emerald-500/10 focus-visible:outline-hidden focus-visible:ring-2
-          focus-visible:ring-emerald-400/60 transition-colors soft-ring"
+          hover:bg-success-500/10 focus-visible:outline-hidden focus-visible:ring-2
+          focus-visible:ring-success-400/60 transition-colors soft-ring"
         aria-haspopup="dialog"
       >
         {/* Pulsing green dot */}
         <span className="relative flex h-2.5 w-2.5 shrink-0">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-400 opacity-75 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-500" />
         </span>
-        <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-400
+        <span className="text-sm font-semibold text-success-700 dark:text-success-400
           group-hover:underline group-hover:underline-offset-2 transition-all">
           {t("badge")}
         </span>
         {/* "Clickable" hint */}
         <span
           aria-hidden="true"
-          className="text-[10px] text-emerald-600/60 dark:text-emerald-400/50
-            group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors"
+          className="text-[10px] text-success-600/60 dark:text-success-400/50
+            group-hover:text-success-600 dark:group-hover:text-success-400 transition-colors"
         >
           ℹ
         </span>

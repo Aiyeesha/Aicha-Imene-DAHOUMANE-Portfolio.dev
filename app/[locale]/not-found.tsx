@@ -58,7 +58,7 @@ function Icon404() {
       height="48"
       viewBox="0 0 48 48"
       fill="none"
-      className="mx-auto text-cyan-500/50 dark:text-cyan-400/40"
+      className="mx-auto text-salesforce-500/50 dark:text-salesforce-400/40"
     >
       <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="2" />
       <path d="M24 24 L32 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -90,7 +90,7 @@ export default function LocaleNotFound() {
 
         <Icon404 />
 
-        <p className="mt-4 text-8xl font-black text-cyan-700 dark:text-cyan-300 select-none leading-none">
+        <p className="mt-4 text-8xl font-black text-salesforce-700 dark:text-salesforce-300 select-none leading-none">
           {c.code}
         </p>
 
@@ -101,7 +101,7 @@ export default function LocaleNotFound() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href={`/${locale}`}
-            className="rounded-full bg-cyan-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
+            className="rounded-full bg-salesforce-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
           >
             {c.cta}
           </a>
@@ -126,7 +126,7 @@ export default function LocaleNotFound() {
                 aria-current={code === locale ? "true" : undefined}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   code === locale
-                    ? "bg-cyan-500 text-black"
+                    ? "bg-salesforce-500 text-black"
                     : "border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10"
                 }`}
               >

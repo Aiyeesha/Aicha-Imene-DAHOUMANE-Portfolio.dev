@@ -14,8 +14,8 @@ export default async function ColophonContent({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "colophonPage" });
 
   // Salesforce by default, IT Ops through the `itops:` variant.
-  const arrowClass  = "text-cyan-500 dark:text-cyan-400 itops:text-violet-500 itops:dark:text-violet-400";
-  const ctaBtnClass = "bg-cyan-500 text-black hover:opacity-90 itops:bg-violet-600 itops:text-white";
+  const arrowClass  = "text-salesforce-500 dark:text-salesforce-400 itops:text-itops-500 itops:dark:text-itops-400";
+  const ctaBtnClass = "bg-salesforce-500 text-black hover:opacity-90 itops:bg-itops-600 itops:text-white";
 
   const labels = {
     breadcrumbHome: t("breadcrumbHome"),

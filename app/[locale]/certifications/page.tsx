@@ -77,17 +77,17 @@ async function StatusBadge({ status, locale }: StatusBadgeProps) {
     completed: {
       label: t("statusEarned"),
       className:
-        "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800",
+        "bg-success-100 text-success-800 dark:bg-success-900/30 dark:text-success-300 border border-success-200 dark:border-success-800",
     },
     active: {
       label: t("statusActive"),
       className:
-        "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800",
+        "bg-salesforce-100 text-salesforce-800 dark:bg-salesforce-900/30 dark:text-salesforce-300 border border-salesforce-200 dark:border-salesforce-800",
     },
     upcoming: {
       label: t("statusUpcoming"),
       className:
-        "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800",
+        "bg-warning-100 text-warning-800 dark:bg-warning-900/30 dark:text-warning-300 border border-warning-200 dark:border-warning-800",
     },
   };
 
@@ -193,7 +193,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       credentialUrl: undefined,
       diplomaUrl: "/certifications/tai-greta-diploma.pdf",
       initials: "TAI",
-      color: "bg-violet-700",
+      color: "bg-itops-700",
       logoUrl: "/certifications/tai-badge.png",
     },
     {
@@ -510,7 +510,7 @@ export default async function CertificationsPage({ params }: PageProps) {
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
 
               {/* Trailhead icon */}
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-cyan-500 to-blue-600 text-lg font-bold text-white">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-salesforce-500 to-salesforce-deep-600 text-lg font-bold text-white">
                 ☁
               </div>
 
@@ -550,7 +550,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                     <span className="text-xs text-muted-2">
                       {t("rangerProgress", { badges: trailheadProfile.badges })}
                     </span>
-                    <span className="text-xs font-medium text-cyan-700 dark:text-cyan-300">
+                    <span className="text-xs font-medium text-salesforce-700 dark:text-salesforce-300">
                       {trailheadProfile.badges}%
                     </span>
                   </div>
@@ -563,7 +563,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                     className="h-1.5 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"
                   >
                     <div
-                      className="h-full rounded-full bg-cyan-500"
+                      className="h-full rounded-full bg-salesforce-500"
                       style={{ width: `${trailheadProfile.badges}%` }}
                     />
                   </div>
@@ -625,7 +625,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                 <p className="mt-4 text-sm text-muted leading-relaxed">{cert.description}</p>
                 <div className="mt-4 flex items-center gap-2">
                   {cert.isActive ? (
-                    <span className="inline-flex items-center rounded-full bg-cyan-100 dark:bg-cyan-900/30 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+                    <span className="inline-flex items-center rounded-full bg-salesforce-100 dark:bg-salesforce-900/30 px-2.5 py-0.5 text-xs font-medium text-salesforce-800 dark:text-salesforce-300 border border-salesforce-200 dark:border-salesforce-800">
                       {t("inProgressBadge")}
                     </span>
                   ) : cert.isPlanned ? (
@@ -633,7 +633,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                       {t("plannedBadge")}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900/30 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">
+                    <span className="inline-flex items-center rounded-full bg-warning-100 dark:bg-warning-900/30 px-2.5 py-0.5 text-xs font-medium text-warning-800 dark:text-warning-300">
                       {labels.activelyPreparing}
                     </span>
                   )}

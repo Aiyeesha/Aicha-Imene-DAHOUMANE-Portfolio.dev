@@ -29,13 +29,13 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
 
       {/* Header */}
       <header className="mb-10">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest bg-linear-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest bg-linear-to-r from-salesforce-600 to-itops-600 dark:from-salesforce-400 dark:to-itops-400 bg-clip-text text-transparent">
           {t("eyebrow")}
         </p>
         <h1 className="text-4xl font-display font-semibold tracking-tight">{t("h1")}</h1>
         <p className="mt-4 text-base text-muted leading-relaxed">{t("lead")}</p>
         {/* Nature of the evidence, stated up front */}
-        <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/6 px-4 py-3 text-sm text-muted leading-relaxed">
+        <p className="mt-4 rounded-xl border border-warning-500/30 bg-warning-500/6 px-4 py-3 text-sm text-muted leading-relaxed">
           {t("honesty")}
         </p>
       </header>
@@ -63,7 +63,7 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
                 {layer.items.map((item) => (
                   <li
                     key={item.text}
-                    className="rounded-xl border border-cyan-500/20 dark:border-cyan-400/20 bg-linear-to-br from-cyan-500/6 to-violet-500/6 p-4"
+                    className="rounded-xl border border-salesforce-500/20 dark:border-salesforce-400/20 bg-linear-to-br from-salesforce-500/6 to-itops-500/6 p-4"
                   >
                     <p className="text-sm text-muted leading-relaxed">{item.text}</p>
                     <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">

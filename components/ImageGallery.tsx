@@ -61,7 +61,7 @@ export default function ImageGallery({
               className={[
                 "relative h-16 w-28 shrink-0 overflow-hidden rounded-xl border transition-colors",
                 i === idx
-                  ? "border-cyan-400/50"
+                  ? "border-salesforce-400/50"
                   : "border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20"
               ].join(" ")}
               aria-label={t("a11y.showImage", { index: i + 1 })}

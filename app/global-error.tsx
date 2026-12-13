@@ -50,7 +50,7 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => reset()}
-              className="rounded-full bg-cyan-700 px-5 py-2 text-sm font-medium text-white hover:bg-cyan-800"
+              className="rounded-full bg-salesforce-700 px-5 py-2 text-sm font-medium text-white hover:bg-salesforce-800"
             >
               {c.retry}
             </button>
