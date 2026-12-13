@@ -94,26 +94,18 @@ const UNPUBLISHED_BLOG_REDIRECTS = [
   })),
 ];
 
-// Projects removed from the gallery (status "draft" in content/projects.ts):
-// a duplicate redirects to the project that contains it, the others to the
-// gallery.
+// Projects removed from the gallery (status "draft" in content/projects.ts)
+// that a published project now contains: permanent (308) redirect to it.
+// Other drafts are not listed: their page returns a real 404, which tells
+// search engines the URL is gone (a redirect to the gallery is a soft 404).
 const UNPUBLISHED_PROJECTS = [
-  ["it-ops-email-config", null],
-  ["it-ops-wifi-config", null],
-  ["it-ops-hardware-procurement", null],
-  ["hardware-upgrade-hp-laptop", null],
-  ["it-ops-disk-backup", null],
   ["it-ops-workstation-setup", "workstation-mass-deployment"],
   ["it-ops-roaming-profiles", "it-ops-virtualization-lab"],
-  ["hemebiotech-java-debug", null],
-  ["pochlib-ui", null],
-  ["parkit-java-testing", null],
-  ["nextjs-admin-dashboard", null],
 ];
 const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) => ({
   source: `/:locale(en|fr|es)/projects/${slug}`,
-  destination: target ? `/:locale/projects/${target}` : "/:locale/projects",
-  permanent: false,
+  destination: `/:locale/projects/${target}`,
+  permanent: true,
 }));
 
 const nextConfig = {

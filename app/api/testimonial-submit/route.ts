@@ -76,18 +76,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "forbidden_origin" }, { status: 403 });
   }
 
-  // ── 1. Per-IP rate limit ────────────────────────────────────────────────────
-  const headersList = await headers();
-  const ip = getClientIp(headersList);
-
-  const { success: rateLimitOk } = await safeLimit(testimonialRatelimit, ip);
-  if (!rateLimitOk) {
-    return NextResponse.json(
-      { error: "Too many submissions. Please try again later." },
-      { status: 429 }
-    );
-  }
-
   // ── 2. Parse the JSON body ──────────────────────────────────────────────────
   // Size capped before parsing (2000-character message, short fields).
   const read = await readJsonBody(req, 32 * 1024);
@@ -172,6 +160,21 @@ export async function POST(req: NextRequest) {
     } catch {
       return NextResponse.json({ error: "Invalid photo URL format." }, { status: 400 });
     }
+  }
+
+  // ── 5b. Per-IP rate limit ───────────────────────────────────────────────────
+  // Counted only once the request is complete and valid: an invited author
+  // who fixes a typo (empty name, message too short) does not lose a try.
+  // Requests without a valid signed invitation were already refused above.
+  const headersList = await headers();
+  const ip = getClientIp(headersList);
+
+  const { success: rateLimitOk } = await safeLimit(testimonialRatelimit, ip);
+  if (!rateLimitOk) {
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again later." },
+      { status: 429 }
+    );
   }
 
   // ── 6. Single use: atomic claim before delivery ──────────────────────────────

@@ -19,7 +19,6 @@
 
 import {
   SAAS_EMBARGO_SLUGS,
-  SAAS_EMBARGO_UNTIL,
   localeParityGaps,
   saasEmbargoViolations,
 } from "../../lib/contentChecks";
@@ -30,7 +29,7 @@ let failed = false;
 const embargo = saasEmbargoViolations();
 if (embargo.length > 0) {
   failed = true;
-  console.error(`\n✗ SaaS embargo violation (must stay unpublished, without live URL, until ${SAAS_EMBARGO_UNTIL}):`);
+  console.error(`\n✗ SaaS embargo violation (must stay unpublished, without live URL):`);
   for (const v of embargo) console.error(`  - ${v.slug}: status=${v.status}, liveUrl=${v.liveUrl ?? "none"}`);
 } else {
   console.log(`✓ SaaS embargo: no violations (${SAAS_EMBARGO_SLUGS.join(", ")}).`);

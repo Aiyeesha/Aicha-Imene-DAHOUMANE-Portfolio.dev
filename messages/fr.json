@@ -836,7 +836,7 @@
     "modeLabel": "Mode et secteurs",
     "processTitle": "Comment se passe un recrutement avec moi",
     "ctaTitle": "Un poste à pourvoir ?",
-    "kicker": "Recrutement · Paris / Île-de-France · Mobilité",
+    "kicker": "Ouverte aux opportunités · Paris / Île-de-France · Mobilité",
     "h1": "Me recruter",
     "availTitle": "Disponibilité",
     "availOpen": "Disponible",
@@ -929,7 +929,8 @@
     "rangerProgressLabel": "Progression vers Ranger",
     "inProgressTitle": "En cours / Prochaines échéances",
     "inProgressSub": "— fin décembre 2026, puis 2027",
-    "inProgressBadge": "↻ En cours"
+    "inProgressBadge": "↻ En cours",
+    "plannedBadge": "Prochaine étape"
   },
   "statusPage": {
     "staleWarning": "Avertissement : données de monitoring potentiellement obsolètes ({hours} h). Le cron de vérification n'a peut-être pas tourné récemment.",

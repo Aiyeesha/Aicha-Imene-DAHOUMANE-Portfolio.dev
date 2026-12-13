@@ -836,7 +836,7 @@
     "modeLabel": "Modalidad y sectores",
     "processTitle": "Cómo es un proceso de selección conmigo",
     "ctaTitle": "¿Tienes un puesto por cubrir?",
-    "kicker": "Selección · París / Île-de-France · Movilidad",
+    "kicker": "Abierta a oportunidades · París / Île-de-France · Movilidad",
     "h1": "Contratarme",
     "availTitle": "Disponibilidad",
     "availOpen": "Disponible",
@@ -929,7 +929,8 @@
     "rangerProgressLabel": "Progreso hacia Ranger",
     "inProgressTitle": "En curso / Próximos plazos",
     "inProgressSub": "— finales de diciembre de 2026, después 2027",
-    "inProgressBadge": "↻ En curso"
+    "inProgressBadge": "↻ En curso",
+    "plannedBadge": "Siguiente paso"
   },
   "statusPage": {
     "staleWarning": "Advertencia: los datos de monitoreo podrían estar desactualizados ({hours} h). Es posible que el cron de verificación no se haya ejecutado recientemente.",
