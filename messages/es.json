@@ -393,9 +393,9 @@
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1+ comprensión oral, B2 lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
-    "rolesValue": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes · Ingeniera DevOps",
-    "rolesValueSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes · Ingeniera DevOps",
-    "rolesValueItops": "Administradora de sistemas y redes · Ingeniera DevOps · Administradora & Desarrolladora Salesforce",
+    "rolesValue": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes orientada a DevOps",
+    "rolesValueSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes orientada a DevOps",
+    "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora & Desarrolladora Salesforce",
     "availabilityLabel": "Disponibilidad",
     "availabilityValue": "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya · Indefinido · Todos los sectores",
     "goalLabel": "Objetivo",
@@ -488,7 +488,7 @@
       },
       {
         "q": "¿A qué puestos aspiras?",
-        "a": "Tres puestos claramente definidos: desarrolladora o administradora Salesforce, administradora de sistemas y redes, e ingeniera DevOps. Mi perfil híbrido aporta todo su valor donde estos ámbitos se cruzan — integraciones Salesforce, puestas en producción automatizadas y la infraestructura que las sostiene."
+        "a": "Dos puestos claramente definidos: desarrolladora o administradora Salesforce, y administradora de sistemas y redes orientada a DevOps (CI/CD, automatización, scripting). Mi perfil híbrido aporta todo su valor donde estos ámbitos se cruzan — integraciones Salesforce, puestas en producción automatizadas y la infraestructura que las sostiene."
       },
       {
         "q": "¿Tienes alguna certificación Salesforce?",
@@ -533,8 +533,8 @@
     "sector": "Sectores de actividad",
     "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
     "roles": "Puestos buscados",
-    "rolesValuesSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes · Ingeniera DevOps",
-    "rolesValuesItops": "Administradora de sistemas y redes · Ingeniera DevOps · Administradora & Desarrolladora Salesforce",
+    "rolesValuesSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes orientada a DevOps",
+    "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora & Desarrolladora Salesforce",
     "cta": "Ponte en contacto →"
   },
   "hybrid": {
