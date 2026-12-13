@@ -23,6 +23,7 @@ import { LINKEDIN_URL } from "@/lib/social";
 import { jsonLdStringify } from "@/lib/security/jsonLdSafe";
 import { oneBySlug } from "@/lib/data/projectsSource";
 import { pageTitle, clampDescription, rssAlternates } from "@/lib/seo";
+import { seoTitle } from "@/content/seoTitles";
 
 type Params = { locale: "en" | "fr" | "es"; slug: string };
 
@@ -49,7 +50,8 @@ export async function generateMetadata(
   if (!meta) return { title: "Not found" };
 
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Aïcha Imène DAHOUMANE — Salesforce & IT Ops";
-  const title = meta.title;
+  // Short <title> when the post title is too long (content/seoTitles.ts).
+  const title = seoTitle("blog", slug, locale) ?? meta.title;
   // Description capped at 160 characters (lib/seo.ts).
   const description = clampDescription(meta.excerpt || meta.title);
   const siteUrl = getSiteUrl();
@@ -279,7 +281,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <ul className="mt-3 space-y-2">
                 {practiceLinks.map((l) => (
                   <li key={l.href} className="text-sm">
-                    <Link href={l.href} className="font-medium underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+                    <Link href={l.href} className="tap-target font-medium underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
                       {l.label}
                     </Link>
                     {l.nature && <span className="text-muted"> — {l.nature}</span>}

@@ -83,7 +83,7 @@ export default async function AccessibilityPage({
             {t.rich("helpBody", {
               // Contact section of the home page
               form: (chunks) => (
-                <a href={`/${locale}#contact`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+                <a href={`/${locale}#contact`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
                   {chunks}
                 </a>
               ),
@@ -95,7 +95,7 @@ export default async function AccessibilityPage({
                 {t.rich("helpEmail", {
                   email: CONTACT_EMAIL,
                   mail: (chunks) => (
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
                       {chunks}
                     </a>
                   ),

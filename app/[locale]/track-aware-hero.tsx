@@ -231,7 +231,7 @@ export default function TrackAwareHero() {
           <button
             type="button"
             onClick={() => setTrack(track === "salesforce" ? "itops" : "salesforce")}
-            className="underline underline-offset-2 hover:text-muted transition-colors soft-ring rounded-sm"
+            className="tap-target underline underline-offset-2 hover:text-muted transition-colors soft-ring rounded-sm"
           >
             {track === "salesforce"
               ? t("hero.switchToItops")

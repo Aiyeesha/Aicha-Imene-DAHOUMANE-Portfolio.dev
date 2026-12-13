@@ -34,8 +34,8 @@ describe("lib/contentChecks", () => {
     expect(securityProjectCount()).toBeGreaterThan(0);
   });
 
-  it("respecte l'embargo des SaaS jusqu'en 2027", () => {
-    expect(saasEmbargoViolations(new Date("2026-10-31T00:00:00Z"))).toEqual([]);
+  it("respecte l'embargo des SaaS, sans date de fin", () => {
+    expect(saasEmbargoViolations()).toEqual([]);
     expect(SAAS_EMBARGO_SLUGS.length).toBeGreaterThan(0);
   });
 

@@ -9,9 +9,10 @@
 jest.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-real-ip": "203.0.113.7" }),
 }));
+const safeLimit = jest.fn(async () => ({ success: true, reset: Date.now() + 1000 }));
 jest.mock("@/lib/ratelimit", () => ({
   testimonialRatelimit: {},
-  safeLimit: async () => ({ success: true, reset: Date.now() + 1000 }),
+  safeLimit: () => safeLimit(),
 }));
 jest.mock("@/lib/logger", () => ({ log: { info: jest.fn(), error: jest.fn() } }));
 jest.mock("@/lib/security/testimonialInvite", () => ({
@@ -94,5 +95,19 @@ describe("POST /api/testimonial-submit", () => {
   it("refuse une photo qui n'est pas en https", async () => {
     const res = await POST(post({ ...valid, photo_url: "javascript:alert(1)" }));
     expect(res.status).toBe(400);
+  });
+
+  it("ne décompte pas le quota pour une saisie invalide", async () => {
+    safeLimit.mockClear();
+    const res = await POST(post({ ...valid, full_name: "" }));
+    expect(res.status).toBe(400);
+    expect(safeLimit).not.toHaveBeenCalled();
+  });
+
+  it("refuse en 429 une saisie valide au-delà du quota", async () => {
+    safeLimit.mockResolvedValueOnce({ success: false, reset: Date.now() + 1000 });
+    const res = await POST(post(valid));
+    expect(res.status).toBe(429);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 });

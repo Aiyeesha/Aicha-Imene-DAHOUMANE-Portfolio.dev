@@ -33,7 +33,7 @@ export default async function PageBreadcrumb({ locale, path, label }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }} />
       <nav aria-label={tc("breadcrumb")} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {tc("home")}
         </Link>
         <span aria-hidden="true">›</span>
