@@ -191,7 +191,7 @@ export default function TrackAwareServices({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 onClick={() => handleDiscuss(c.title)}
-                className={`text-sm font-medium ${effectiveTrack === "salesforce" ? "text-cyan-700 dark:text-cyan-300" : "text-violet-700 dark:text-violet-300"} hover:underline underline-offset-4 soft-ring rounded-sm transition-opacity hover:opacity-80`}
+                className={`text-sm font-medium ${effectiveTrack === "salesforce" ? "text-cyan-700 dark:text-cyan-300" : "text-violet-700 dark:text-violet-300"} tap-target hover:underline underline-offset-4 soft-ring rounded-sm transition-opacity hover:opacity-80`}
               >
                 {t("services.discuss")} →
               </button>

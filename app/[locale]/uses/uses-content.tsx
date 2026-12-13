@@ -157,7 +157,7 @@ export default async function UsesContent({ locale }: { locale: string }) {
     <div className="mx-auto max-w-4xl px-4 py-10">
 
       <nav aria-label={tc("breadcrumb")} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {tc("home")}
         </Link>
         <span aria-hidden="true">›</span>

@@ -20,7 +20,7 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
     <div className="mx-auto max-w-3xl px-4 py-10">
       {/* Breadcrumb */}
       <nav aria-label={breadLabel} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {t("breadcrumbHome")}
         </Link>
         <span aria-hidden="true">›</span>

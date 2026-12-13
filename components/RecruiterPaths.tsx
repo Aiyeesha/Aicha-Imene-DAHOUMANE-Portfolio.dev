@@ -96,7 +96,7 @@ export default function RecruiterPaths() {
                   target="_blank"
                   rel="noreferrer"
                   title={t("cvAtsTitle")}
-                  className="self-center text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
+                  className="tap-target self-center text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
                 >
                   {t("cvAts")}
                 </a>

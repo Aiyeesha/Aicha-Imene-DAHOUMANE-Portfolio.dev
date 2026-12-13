@@ -16,6 +16,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- **CV et diplômes non indexables** : `X-Robots-Tag: noindex, nofollow` sur `/cv/*` (PDF et HTML) et sur les PDF de `/certifications/`. `/cv/` est retiré du `Disallow` de `robots.txt` : un robot qui n'a pas le droit de lire un fichier ne voit pas son en-tête `noindex`, et pouvait indexer l'adresse d'un CV lié depuis le site.
 - **Embargo SaaS sans date de fin** : `saasEmbargoViolations()` ne se désactive plus au 1er janvier 2027 ; `content:safety` bloque la publication des projets SaaS personnels sans limite de durée.
 - **Images des projets en brouillon retirées de `public/`** : déplacées dans `content/unpublished-assets/` (non servi), avec un test qui refuse tout dossier de `public/projects/` sans projet publié.
 
@@ -43,6 +44,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Zones cliquables en mobile** : 30 liens et boutons isolés faisaient moins de 24 px de haut à 375 px de large (WCAG 2.2, critère 2.5.8) : fil d'Ariane, « Version ATS », « Voir le profil IT Ops / Salesforce », liens du colophon, retour aux projets, etc. Une classe `tap-target` (marge intérieure de 5 px compensée par une marge extérieure négative) agrandit la zone sans déplacer le texte ; `.mdx-link` gagne 2 px. Mesure refaite sur 16 pages : 0 cible restante.
 - **Images vides en production** : le quota d'optimisation d'images Vercel (Hobby) étant épuisé, `/_next/image` répondait `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` et les couvertures et vignettes de projets restaient vides. `images.unoptimized: true` sert désormais les fichiers de `public/`, déjà optimisés en WebP et limités à 1 Mo.
 - **Badge de disponibilité** : il n'affiche plus le titre du profil, déjà présent dans le `<h1>` juste en dessous ; seul « Disponible immédiatement » reste (clés `badgeRoleSalesforce` / `badgeRoleItops` retirées).
 - **Introduction du profil IT Ops** : elle reprenait mot pour mot celle du profil Salesforce ; elle parle désormais d'exploitation (264 postes déployés, triage de la supervision de plus de 550 appareils, CI, supervision et procédures d'incident sur mes propres services), en FR, EN et ES.
