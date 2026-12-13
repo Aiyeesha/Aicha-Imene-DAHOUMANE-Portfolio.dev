@@ -275,6 +275,17 @@ const nextConfig = {
           },
         ],
       },
+      // ── Personal documents: CVs and diploma scans, never indexed ────────
+      // noindex works only if crawlers may fetch the file and read this
+      // header, so /cv/ is no longer disallowed in app/robots.ts.
+      {
+        source: "/cv/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/certifications/:file(.*\\.pdf)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       // ── Static HTML outside proxy.ts (CV pages, offline fallback) ─────────
       // proxy.ts (per-request nonce CSP) skips them; they only use an inline
       // <style> and, for the classic CVs, the Inter font files in
