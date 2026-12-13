@@ -9,7 +9,14 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Étude de cas « Ce portfolio, exploité comme un service en production »** (`/projects/portfolio-devops-operations`, FR/EN/ES, profil IT Ops) : intégration continue (gitleaks, lint, types, tests, build, Playwright, budget Lighthouse, CodeQL, Scorecard), CSP par requête, supervision quotidienne par la tâche cron et la page de statut, détection de dérive entre la production et `main`, tableau de bord d'incidents et ses 6 playbooks, avec une section « Choix & limites ». Elle remplace la supervision Datto RMM parmi les trois projets de l'accueil IT Ops.
+
 ### Security
+
+- **Embargo SaaS sans date de fin** : `saasEmbargoViolations()` ne se désactive plus au 1er janvier 2027 ; `content:safety` bloque la publication des projets SaaS personnels sans limite de durée.
+- **Images des projets en brouillon retirées de `public/`** : déplacées dans `content/unpublished-assets/` (non servi), avec un test qui refuse tout dossier de `public/projects/` sans projet publié.
 
 - **Taille du corps limitée avant validation** sur `/api/contact` (32 Ko), `/api/testimonial-submit` (32 Ko) et `/api/errors` (16 Ko) : `lib/security/readJsonBody.ts` vérifie le `Content-Length` puis les octets réellement lus, et répond `413` au-delà.
 - **Filtre du proxy** : les exclusions `api` et `_next` deviennent `api/` et `_next/`, pour qu'une future page comme `/api-docs` reçoive bien la CSP ; test ajouté (`proxy-matcher.test.ts`).
@@ -35,6 +42,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Projets en brouillon** : leurs pages renvoient une vraie 404 au lieu d'une redirection 307 vers la galerie (fausse 404 pour les moteurs) ; les deux projets fusionnés dans un autre redirigent en 308 (permanent). Test mis à jour.
+- **Quota des témoignages** : la limite de 3 envois par 24 h n'est décomptée qu'après validation de la saisie ; une faute de frappe ne bloque plus la personne invitée. Deux tests ajoutés.
+- **« Me recruter »** : le sur-titre « Hiring » / « Recrutement » / « Selección », qui laissait croire que c'était moi qui recrutais, devient « Open to work » / « Ouverte aux opportunités » / « Abierta a oportunidades ».
+- **Certifications** : App Builder, Platform Developer et Security+ (2027) affichent un badge « Prochaine étape » ; « Préparation active » est réservé aux deux examens de fin décembre 2026.
 - **`/api/revalidate`** : un corps JSON `null` ne provoque plus d'erreur 500. Premiers tests de la route (accès, paramètres, chemins invalidés).
 - **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
 - **Commentaire RGPD trompeur** sur `/api/contact` : le champ `acceptedPolicy` y était décrit comme un consentement obligatoire, alors qu'il est ignoré (base légale : intérêt légitime).
