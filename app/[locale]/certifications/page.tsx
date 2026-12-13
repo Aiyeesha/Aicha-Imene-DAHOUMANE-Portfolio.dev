@@ -276,6 +276,8 @@ export default async function CertificationsPage({ params }: PageProps) {
     logoUrl?: string;
     track: "salesforce" | "comptia";
     isActive?: boolean;
+    /** Planned for later, not yet in preparation: neutral badge. */
+    isPlanned?: boolean;
   };
 
   const upcomingItems: UpcomingItem[] = [
@@ -317,6 +319,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       name: "Salesforce Platform App Builder",
       issuer: "Salesforce",
       target: "2027",
+      isPlanned: true,
       description: pick({
         fr: "Conception et déploiement d’applications personnalisées sur la plateforme Salesforce avec les outils low-code.",
         es: "Diseño y despliegue de aplicaciones personalizadas en la plataforma Salesforce con herramientas low-code.",
@@ -332,6 +335,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       name: "Salesforce Platform Developer",
       issuer: "Salesforce",
       target: "2027",
+      isPlanned: true,
       description: pick({
         fr: "Développement Salesforce : Apex, SOQL, Lightning Web Components, tests unitaires et bonnes pratiques.",
         es: "Desarrollo Salesforce: Apex, SOQL, Lightning Web Components, pruebas unitarias y buenas prácticas.",
@@ -348,6 +352,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       name: "CompTIA Security+ (SY0-701)",
       issuer: "CompTIA",
       target: "2027",
+      isPlanned: true,
       description: pick({
         fr: "Certification cybersécurité de référence : menaces, architecture de sécurité, gestion des identités et réponse aux incidents.",
         es: "Certificación de ciberseguridad de referencia: amenazas, arquitectura de seguridad, gestión de identidades y respuesta a incidentes.",
@@ -622,6 +627,10 @@ export default async function CertificationsPage({ params }: PageProps) {
                   {cert.isActive ? (
                     <span className="inline-flex items-center rounded-full bg-cyan-100 dark:bg-cyan-900/30 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
                       {t("inProgressBadge")}
+                    </span>
+                  ) : cert.isPlanned ? (
+                    <span className="inline-flex items-center rounded-full bg-slate-100 dark:bg-white/5 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-300 border border-black/10 dark:border-white/10">
+                      {t("plannedBadge")}
                     </span>
                   ) : (
                     <span className="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900/30 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">

@@ -836,7 +836,7 @@
     "modeLabel": "Work mode and industries",
     "processTitle": "How hiring me works",
     "ctaTitle": "Hiring for a role?",
-    "kicker": "Hiring · Paris / Île-de-France · Open to relocation",
+    "kicker": "Open to work · Paris / Île-de-France · Open to relocation",
     "h1": "Hire me",
     "availTitle": "Availability",
     "availOpen": "Available",
@@ -929,7 +929,8 @@
     "rangerProgressLabel": "Progress to Ranger",
     "inProgressTitle": "In progress / Next up",
     "inProgressSub": "— late December 2026, then 2027",
-    "inProgressBadge": "↻ In progress"
+    "inProgressBadge": "↻ In progress",
+    "plannedBadge": "Next step"
   },
   "statusPage": {
     "staleWarning": "Warning: monitoring data may be stale ({hours} h old). The check cron may not have run recently.",

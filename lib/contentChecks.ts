@@ -71,17 +71,15 @@ export function projectTranslationGaps(): TranslationGap[] {
 // ── Publication rules (also run by npm run content:safety) ──────────────────
 
 /**
- * The author's own SaaS products: never published nor given a live URL
- * before this date, whoever edits content/projects.ts. Add any future
- * product slug as soon as its first entry exists, even as a draft.
+ * The author's own SaaS products: never published nor given a live URL,
+ * whoever edits content/projects.ts. The rule has no end date. Add any
+ * future product slug as soon as its first entry exists, even as a draft.
  */
 export const SAAS_EMBARGO_SLUGS = ["orgdocs-saas", "sfrelease-saas"] as const;
-export const SAAS_EMBARGO_UNTIL = "2027-01-01";
 
 export type EmbargoViolation = { slug: string; status: string; liveUrl: string | null };
 
-export function saasEmbargoViolations(now: Date = new Date()): EmbargoViolation[] {
-  if (now >= new Date(SAAS_EMBARGO_UNTIL)) return [];
+export function saasEmbargoViolations(): EmbargoViolation[] {
   return CARD_PROJECTS
     .filter((p) => (SAAS_EMBARGO_SLUGS as readonly string[]).includes(p.slug))
     .filter((p) => (p.status ?? "published") === "published" || Boolean(p.liveUrl))
