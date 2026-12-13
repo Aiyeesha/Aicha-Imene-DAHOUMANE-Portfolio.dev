@@ -64,6 +64,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Postes visés : deux au lieu de trois** (FR/EN/ES) : « Ingénieure DevOps » est retiré ; le DevOps devient l'orientation du poste systèmes & réseaux (« Administratrice systèmes & réseaux orientée DevOps »), comme dans l'intitulé de la vue IT Ops. Profil, modale de disponibilité, page « Me recruter » et FAQ.
 - **Moins de versions par image** : `next/image` ne produit plus que du WebP, en 8 largeurs au lieu de 13 en AVIF et WebP. Le nombre maximal de transformations passe d'environ 5 800 à 1 700, sous le quota gratuit de Vercel (5 000 par 30 jours) ; en contrepartie, jusqu'à 60 Ko d'images en plus sur les pages mesurées.
 - **18 CV : « Disponible immédiatement »** (FR/EN/ES) à la place de « à partir du 7 décembre 2026 », comme sur le site depuis cette date.
 - **9 CV ATS refaits** (Salesforce, hybride, IT Ops, en FR/EN/ES) : nouveau contenu sur une seule page, liens cliquables (e-mail, LinkedIn, portfolio, GitHub). Les CV Salesforce portent leur propre titre, en français « Développeuse Salesforce — Apex, Flows, intégrations, sécurité, CI/CD ».
