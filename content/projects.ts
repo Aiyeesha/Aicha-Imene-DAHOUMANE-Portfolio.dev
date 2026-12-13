@@ -109,7 +109,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 200,
-    "status": "draft"
+    "status": "published"
   },
   {
     "slug": "homelab-cowrie-honeypot",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 210,
-    "status": "draft"
+    "status": "published"
   },
   {
     "slug": "pochlib-ui",
@@ -478,7 +478,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 220,
-    "status": "draft"
+    "status": "published"
   },
   {
     "slug": "python-network-scanner",
