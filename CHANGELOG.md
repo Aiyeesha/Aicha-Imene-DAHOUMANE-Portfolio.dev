@@ -42,6 +42,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Introduction du profil IT Ops** : elle reprenait mot pour mot celle du profil Salesforce ; elle parle désormais d'exploitation (264 postes déployés, triage de la supervision de plus de 550 appareils, CI, supervision et procédures d'incident sur mes propres services), en FR, EN et ES.
+- **FAQ** : « (alternance puis CDI, depuis octobre 2023) a pris fin » devient « (alternance à partir d'octobre 2023, puis CDI) a pris fin » dans les trois langues ; en anglais, la réponse sur la certification n'aligne plus deux parenthèses à la suite.
 - **Projets en brouillon** : leurs pages renvoient une vraie 404 au lieu d'une redirection 307 vers la galerie (fausse 404 pour les moteurs) ; les deux projets fusionnés dans un autre redirigent en 308 (permanent). Test mis à jour.
 - **Quota des témoignages** : la limite de 3 envois par 24 h n'est décomptée qu'après validation de la saisie ; une faute de frappe ne bloque plus la personne invitée. Deux tests ajoutés.
 - **« Me recruter »** : le sur-titre « Hiring » / « Recrutement » / « Selección », qui laissait croire que c'était moi qui recrutais, devient « Open to work » / « Ouverte aux opportunités » / « Abierta a oportunidades ».

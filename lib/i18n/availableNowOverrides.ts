@@ -19,7 +19,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Entretiens dès maintenant, disponible à partir du 7 décembre 2026", to: "Disponible immédiatement" },
     { key: "metadata.descriptionItops", from: "Disponible à partir du 7 décembre 2026", to: "Disponible immédiatement" },
     { key: "profile.availabilityValue", from: "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant", to: "Disponible immédiatement" },
-    { key: "faq.items.0.a", value: "Je suis disponible immédiatement, pour des entretiens comme pour une prise de poste. Mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) a pris fin le 30 novembre 2026." },
+    { key: "faq.items.0.a", value: "Je suis disponible immédiatement, pour des entretiens comme pour une prise de poste. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin le 30 novembre 2026." },
     { key: "availModal.badge", value: "Disponible immédiatement" },
     { key: "availModal.delayValue", value: "Disponible immédiatement" },
   ],
@@ -28,7 +28,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Interviews now, available from 7 December 2026", to: "Available immediately" },
     { key: "metadata.descriptionItops", from: "Available from 7 December 2026", to: "Available immediately" },
     { key: "profile.availabilityValue", from: "Available from 7 December 2026 · Interviews now", to: "Available immediately" },
-    { key: "faq.items.0.a", value: "I'm available immediately, both for interviews and to start. My Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) ended on November 30, 2026." },
+    { key: "faq.items.0.a", value: "I'm available immediately, both for interviews and to start. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended on November 30, 2026." },
     { key: "availModal.badge", value: "Available immediately" },
     { key: "availModal.delayValue", value: "Available immediately" },
   ],
@@ -37,7 +37,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Entrevistas desde ya, disponible a partir del 7 de diciembre de 2026", to: "Disponible de inmediato" },
     { key: "metadata.descriptionItops", from: "Disponible a partir del 7 de diciembre de 2026", to: "Disponible de inmediato" },
     { key: "profile.availabilityValue", from: "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya", to: "Disponible de inmediato" },
-    { key: "faq.items.0.a", value: "Estoy disponible de inmediato, tanto para entrevistas como para incorporarme. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, desde octubre de 2023) terminó el 30 de noviembre de 2026." },
+    { key: "faq.items.0.a", value: "Estoy disponible de inmediato, tanto para entrevistas como para incorporarme. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó el 30 de noviembre de 2026." },
     { key: "availModal.badge", value: "Disponible de inmediato" },
     { key: "availModal.delayValue", value: "Disponible de inmediato" },
   ],
@@ -53,15 +53,15 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
 export const CONTRACT_ENDED_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
   fr: [
     { key: "profile.p4_itops", from: "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'au 30 novembre 2026", to: "Trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, jusqu'en novembre 2026)" },
-    { key: "faq.items.0.a", value: "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) a pris fin le 30 novembre 2026." },
+    { key: "faq.items.0.a", value: "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin le 30 novembre 2026." },
   ],
   en: [
     { key: "profile.p4_itops", from: "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026", to: "Three years of Salesforce development at LD Digitales (work-study, then full-time, until November 2026)" },
-    { key: "faq.items.0.a", value: "I'm available for interviews right away, with a start date from 7 December 2026. My Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) ended on November 30, 2026." },
+    { key: "faq.items.0.a", value: "I'm available for interviews right away, with a start date from 7 December 2026. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended on November 30, 2026." },
   ],
   es: [
     { key: "profile.p4_itops", from: "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026", to: "Tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, hasta noviembre de 2026)" },
-    { key: "faq.items.0.a", value: "Estoy disponible para entrevistas desde ya, con incorporación a partir del 7 de diciembre de 2026. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, desde octubre de 2023) terminó el 30 de noviembre de 2026." },
+    { key: "faq.items.0.a", value: "Estoy disponible para entrevistas desde ya, con incorporación a partir del 7 de diciembre de 2026. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó el 30 de noviembre de 2026." },
   ],
 };
 
