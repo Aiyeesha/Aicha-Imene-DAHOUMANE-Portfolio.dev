@@ -144,7 +144,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
       <p className="mb-10 text-sm">
         <Link
           href={`/${locale}/salesforce-security`}
-          className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
+          className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
         >
           {t("sfSecurityLink")}
         </Link>

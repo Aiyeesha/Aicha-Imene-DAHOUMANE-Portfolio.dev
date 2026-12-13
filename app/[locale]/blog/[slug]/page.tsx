@@ -281,7 +281,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <ul className="mt-3 space-y-2">
                 {practiceLinks.map((l) => (
                   <li key={l.href} className="text-sm">
-                    <Link href={l.href} className="font-medium underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+                    <Link href={l.href} className="tap-target font-medium underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
                       {l.label}
                     </Link>
                     {l.nature && <span className="text-muted"> — {l.nature}</span>}
