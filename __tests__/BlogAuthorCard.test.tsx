@@ -105,17 +105,17 @@ describe("BlogAuthorCard", () => {
     expect(link).toHaveAttribute("target", "_blank");
   });
 
-  it("la bordure est cyan en mode salesforce", () => {
+  it("la bordure prend l'accent Salesforce en mode salesforce", () => {
     mockTrack.current = "salesforce";
     const { container } = render(<BlogAuthorCard {...defaultProps} />);
     const card = container.firstChild as HTMLElement;
-    expect(card.className).toMatch(/border-cyan/);
+    expect(card.className).toMatch(/border-salesforce/);
   });
 
-  it("la bordure est violet en mode itops", () => {
+  it("la bordure prend l'accent IT Ops en mode itops", () => {
     mockTrack.current = "itops";
     const { container } = render(<BlogAuthorCard {...defaultProps} />);
     const card = container.firstChild as HTMLElement;
-    expect(card.className).toMatch(/border-violet/);
+    expect(card.className).toMatch(/border-itops/);
   });
 });

@@ -47,8 +47,8 @@ const LOCALE_NAMES: { en: Record<string, string>; fr: Record<string, string>; es
 
 // ── Section accent colours ────────────────────────────────────────────────────
 const sectionAccent: Record<string, string> = {
-  bullets:   "bg-cyan-500",
-  text:      "bg-violet-500",
+  bullets:   "bg-salesforce-500",
+  text:      "bg-itops-500",
   metrics:   "bg-emerald-500",
   timeline:  "bg-amber-500",
   resources: "bg-sky-500",
@@ -56,7 +56,7 @@ const sectionAccent: Record<string, string> = {
 };
 
 function renderSection(section: ProjectSection, idx: number, locale: string, labels: { download: string }) {
-  const accent = sectionAccent[section.type] ?? "bg-cyan-500";
+  const accent = sectionAccent[section.type] ?? "bg-salesforce-500";
 
   const wrapper = (children: React.ReactNode) => (
     <div key={idx} className="card p-6 md:p-7">
@@ -74,7 +74,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string, lab
         <ul className="space-y-3">
           {section.items.map((item, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" aria-hidden />
+              <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-salesforce-500" aria-hidden />
               <span className="text-sm text-muted leading-relaxed">{item}</span>
             </li>
           ))}
@@ -105,7 +105,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string, lab
             {section.items.map((item, i) => (
               <div key={i} className="rounded-xl border border-black/8 dark:border-white/8 bg-black/2 dark:bg-white/2 p-4">
                 {/* cyan-700 in light mode for 3:1 contrast (large bold text) */}
-                <div className="text-2xl font-bold text-cyan-700 dark:text-cyan-500 tabular-nums">{item.value}</div>
+                <div className="text-2xl font-bold text-salesforce-700 dark:text-salesforce-500 tabular-nums">{item.value}</div>
                 <div className="mt-1 text-sm font-medium text-strong">{item.label}</div>
                 {item.note ? <div className="mt-1 text-xs text-muted-2">{item.note}</div> : null}
               </div>
@@ -161,7 +161,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string, lab
                 <span>
                   {href ? (
                     <a href={href} target="_blank" rel="noreferrer"
-                      className="tap-target font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
+                      className="tap-target font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-salesforce-600 dark:hover:text-salesforce-300 transition-colors">
                       {item.label}
                     </a>
                   ) : (
@@ -361,7 +361,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         {/* ── BACK ─────────────────────────────────────────────────────────── */}
         <Link
           href={`/${locale}/projects`}
-          className="tap-target inline-flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
+          className="tap-target inline-flex items-center gap-1.5 text-sm text-muted hover:text-salesforce-600 dark:hover:text-salesforce-300 transition-colors soft-ring rounded-full"
         >
           ← {t("backToProjects")}
         </Link>
@@ -393,7 +393,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             the data layer, so it's made visible here rather than letting a
             visitor mistake unrelated-locale content for a native page. */}
         {project.locale !== locale && (
-          <div className="mt-8 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
+          <div className="mt-8 rounded-xl border border-warning-500/20 bg-warning-500/10 px-4 py-3 text-sm text-warning-800 dark:text-warning-300">
             {t("localeFallback", { language: pick(LOCALE_NAMES, locale)[project.locale] ?? project.locale })}
           </div>
         )}
@@ -553,7 +553,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                       href={liveHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3 text-sm font-semibold text-black hover:opacity-90 transition-opacity soft-ring"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-salesforce-500 px-4 py-3 text-sm font-semibold text-black hover:opacity-90 transition-opacity soft-ring"
                     >
                       <span aria-hidden>↗</span>
                       {t("liveDemo")}
@@ -565,7 +565,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               {/* Back link — repeated for easy access on long pages */}
               <Link
                 href={`/${locale}/projects`}
-                className="tap-target flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
+                className="tap-target flex items-center gap-1.5 text-sm text-muted hover:text-salesforce-600 dark:hover:text-salesforce-300 transition-colors soft-ring rounded-full"
               >
                 ← {t("allProjects")}
               </Link>

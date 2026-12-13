@@ -19,9 +19,9 @@ export default function TrackToggle() {
   const btnBase =
     "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors soft-ring";
   const activeItops =
-    "bg-white dark:bg-white/10 font-semibold text-violet-700 dark:text-violet-200 ring-1 ring-violet-500/40 shadow-xs";
+    "bg-white dark:bg-white/10 font-semibold text-itops-700 dark:text-itops-200 ring-1 ring-itops-500/40 shadow-xs";
   const activeSalesforce =
-    "bg-white dark:bg-white/10 font-semibold text-cyan-700 dark:text-cyan-200 ring-1 ring-cyan-500/40 shadow-xs";
+    "bg-white dark:bg-white/10 font-semibold text-salesforce-700 dark:text-salesforce-200 ring-1 ring-salesforce-500/40 shadow-xs";
   const inactive =
     "text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white";
 
@@ -40,7 +40,7 @@ export default function TrackToggle() {
       >
         <span
           aria-hidden="true"
-          className={`h-1.5 w-1.5 rounded-full ${track === "itops" ? "bg-violet-500" : "bg-current opacity-30"}`}
+          className={`h-1.5 w-1.5 rounded-full ${track === "itops" ? "bg-itops-500" : "bg-current opacity-30"}`}
         />
         {t("tracks.itops")}
       </button>
@@ -53,7 +53,7 @@ export default function TrackToggle() {
       >
         <span
           aria-hidden="true"
-          className={`h-1.5 w-1.5 rounded-full ${track === "salesforce" ? "bg-cyan-500" : "bg-current opacity-30"}`}
+          className={`h-1.5 w-1.5 rounded-full ${track === "salesforce" ? "bg-salesforce-500" : "bg-current opacity-30"}`}
         />
         {t("tracks.salesforce")}
       </button>

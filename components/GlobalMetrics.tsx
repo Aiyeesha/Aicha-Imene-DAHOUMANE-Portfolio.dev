@@ -54,7 +54,7 @@ export default function GlobalMetrics() {
                 {t(labelKey)}
               </dt>
               {/* Animated number */}
-              <dd className="text-3xl font-display font-bold text-cyan-600 dark:text-cyan-400 tabular-nums">
+              <dd className="text-3xl font-display font-bold text-salesforce-600 dark:text-salesforce-400 tabular-nums">
                 <AnimatedCounter value={value} suffix={suffix} />
               </dd>
             </Reveal>

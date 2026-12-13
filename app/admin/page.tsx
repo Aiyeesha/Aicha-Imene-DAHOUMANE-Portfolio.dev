@@ -56,15 +56,15 @@ function StatCard({ label, value, sub, color = "slate" }: {
 }) {
   const colors: Record<string, string> = {
     slate:   "border-white/10 bg-white/4",
-    cyan:    "border-cyan-500/30 bg-cyan-500/10",
-    emerald: "border-emerald-500/30 bg-emerald-500/10",
-    violet:  "border-violet-500/30 bg-violet-500/10",
-    amber:   "border-amber-500/30 bg-amber-500/10",
-    rose:    "border-rose-500/30 bg-rose-500/10",
+    cyan:    "border-salesforce-500/30 bg-salesforce-500/10",
+    emerald: "border-success-500/30 bg-success-500/10",
+    violet:  "border-itops-500/30 bg-itops-500/10",
+    amber:   "border-warning-500/30 bg-warning-500/10",
+    rose:    "border-danger-500/30 bg-danger-500/10",
   };
   const textColors: Record<string, string> = {
-    slate: "text-slate-100", cyan: "text-cyan-300", emerald: "text-emerald-300",
-    violet: "text-violet-300", amber: "text-amber-300", rose: "text-rose-300",
+    slate: "text-slate-100", cyan: "text-salesforce-300", emerald: "text-success-300",
+    violet: "text-itops-300", amber: "text-warning-300", rose: "text-danger-300",
   };
 
   return (
@@ -121,14 +121,14 @@ export default async function AdminPage() {
   }
 
   const statusBadge = (s: string) => ({
-    published: "bg-emerald-500/15 text-emerald-400",
-    draft:     "bg-amber-500/15 text-amber-400",
+    published: "bg-success-500/15 text-success-400",
+    draft:     "bg-warning-500/15 text-warning-400",
     archived:  "bg-slate-500/15 text-slate-400",
   }[s] ?? "bg-slate-500/15 text-slate-400");
 
   const trackBadge = (t: string | null) =>
-    t === "salesforce" ? "bg-cyan-500/15 text-cyan-400"
-    : t === "itops"    ? "bg-violet-500/15 text-violet-400"
+    t === "salesforce" ? "bg-salesforce-500/15 text-salesforce-400"
+    : t === "itops"    ? "bg-itops-500/15 text-itops-400"
     :                    "bg-slate-500/15 text-slate-400";
 
   // Same order as the site: featured first, then sort order
@@ -146,7 +146,7 @@ export default async function AdminPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin/incidents"
-              className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+              className="rounded-lg border border-salesforce-500/30 bg-salesforce-500/10 px-3 py-1.5 text-xs font-medium text-salesforce-400 hover:bg-salesforce-500/20 transition-colors"
             >
               → Dashboard incidents
             </Link>
@@ -182,9 +182,9 @@ export default async function AdminPage() {
 
         {/* Track breakdown */}
         <div className="mt-4 flex gap-4 text-sm text-slate-400">
-          <span className="text-cyan-400">Salesforce : {projectsSalesforce}</span>
+          <span className="text-salesforce-400">Salesforce : {projectsSalesforce}</span>
           <span className="text-slate-600">·</span>
-          <span className="text-violet-400">IT Ops : {projectsItops}</span>
+          <span className="text-itops-400">IT Ops : {projectsItops}</span>
           <span className="text-slate-600">·</span>
           <span>Archivés : {projectsArchived}</span>
         </div>
@@ -199,7 +199,7 @@ export default async function AdminPage() {
           />
           <div className="flex flex-wrap gap-2">
             {blog.missingFr.map((slug) => (
-              <span key={slug} className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs text-amber-400 font-mono">
+              <span key={slug} className="rounded-full bg-warning-500/10 border border-warning-500/20 px-3 py-1 text-xs text-warning-400 font-mono">
                 {slug}
               </span>
             ))}
@@ -242,7 +242,7 @@ export default async function AdminPage() {
                     <td className="px-4 py-3">
                       <Badge
                         label={g.reason === "missing" ? "manquant" : "= EN"}
-                        color={g.reason === "missing" ? "bg-rose-500/15 text-rose-400" : "bg-amber-500/15 text-amber-400"}
+                        color={g.reason === "missing" ? "bg-danger-500/15 text-danger-400" : "bg-warning-500/15 text-warning-400"}
                       />
                     </td>
                   </tr>
@@ -281,7 +281,7 @@ export default async function AdminPage() {
                         href={`/en/projects/${p.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-medium text-slate-200 hover:text-cyan-400 transition-colors truncate block group-hover:underline"
+                        className="font-medium text-slate-200 hover:text-salesforce-400 transition-colors truncate block group-hover:underline"
                       >
                         {p.title ?? p.slug} <span className="opacity-0 group-hover:opacity-60 text-xs">↗</span>
                       </a>

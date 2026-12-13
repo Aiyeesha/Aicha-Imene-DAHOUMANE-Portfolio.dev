@@ -32,23 +32,23 @@ export default async function SeriesBanner({ position, locale }: Props) {
   return (
     <aside
       aria-label={t("seriesAria", { name: serieName })}
-      className="mt-6 rounded-2xl border border-cyan-200 dark:border-cyan-800/50 bg-cyan-50/60 dark:bg-cyan-950/30 px-5 py-4"
+      className="mt-6 rounded-2xl border border-salesforce-200 dark:border-salesforce-800/50 bg-salesforce-50/60 dark:bg-salesforce-950/30 px-5 py-4"
     >
       {/* Header: icon + series name + position */}
       <div className="flex flex-wrap items-center gap-2">
         {/* Series icon */}
         <span aria-hidden="true" className="text-base">📚</span>
 
-        <span className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+        <span className="text-xs font-semibold uppercase tracking-wider text-salesforce-700 dark:text-salesforce-400">
           {t("series")}
         </span>
 
-        <span className="text-sm font-semibold text-cyan-900 dark:text-cyan-200">
+        <span className="text-sm font-semibold text-salesforce-900 dark:text-salesforce-200">
           {serieName}
         </span>
 
         {/* Position badge */}
-        <span className="ml-auto shrink-0 rounded-full bg-cyan-100 dark:bg-cyan-900/50 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-300">
+        <span className="ml-auto shrink-0 rounded-full bg-salesforce-100 dark:bg-salesforce-900/50 px-2.5 py-0.5 text-xs font-medium text-salesforce-800 dark:text-salesforce-300">
           {position1} / {total}
         </span>
       </div>
@@ -56,10 +56,10 @@ export default async function SeriesBanner({ position, locale }: Props) {
       {/* Progress bar */}
       <div
         aria-hidden="true"
-        className="mt-3 h-1 w-full overflow-hidden rounded-full bg-cyan-200/60 dark:bg-cyan-800/40"
+        className="mt-3 h-1 w-full overflow-hidden rounded-full bg-salesforce-200/60 dark:bg-salesforce-800/40"
       >
         <div
-          className="h-full rounded-full bg-cyan-500 dark:bg-cyan-400 transition-all"
+          className="h-full rounded-full bg-salesforce-500 dark:bg-salesforce-400 transition-all"
           style={{ width: `${(position1 / total) * 100}%` }}
         />
       </div>
@@ -71,12 +71,12 @@ export default async function SeriesBanner({ position, locale }: Props) {
           {prevMeta ? (
             <Link
               href={`/${locale}/blog/${prevSlug}`}
-              className="flex flex-col gap-0.5 rounded-xl px-3 py-2 hover:bg-cyan-100/60 dark:hover:bg-cyan-900/30 transition-colors"
+              className="flex flex-col gap-0.5 rounded-xl px-3 py-2 hover:bg-salesforce-100/60 dark:hover:bg-salesforce-900/30 transition-colors"
             >
-              <span className="text-xs text-cyan-700 dark:text-cyan-400">
+              <span className="text-xs text-salesforce-700 dark:text-salesforce-400">
                 ← {tc("previous")}
               </span>
-              <span className="font-medium text-cyan-900 dark:text-cyan-200 line-clamp-2 leading-snug">
+              <span className="font-medium text-salesforce-900 dark:text-salesforce-200 line-clamp-2 leading-snug">
                 {prevMeta.title}
               </span>
             </Link>
@@ -88,12 +88,12 @@ export default async function SeriesBanner({ position, locale }: Props) {
           {nextMeta ? (
             <Link
               href={`/${locale}/blog/${nextSlug}`}
-              className="flex flex-col gap-0.5 rounded-xl px-3 py-2 text-right hover:bg-cyan-100/60 dark:hover:bg-cyan-900/30 transition-colors"
+              className="flex flex-col gap-0.5 rounded-xl px-3 py-2 text-right hover:bg-salesforce-100/60 dark:hover:bg-salesforce-900/30 transition-colors"
             >
-              <span className="text-xs text-cyan-700 dark:text-cyan-400">
+              <span className="text-xs text-salesforce-700 dark:text-salesforce-400">
                 {tc("next")} →
               </span>
-              <span className="font-medium text-cyan-900 dark:text-cyan-200 line-clamp-2 leading-snug">
+              <span className="font-medium text-salesforce-900 dark:text-salesforce-200 line-clamp-2 leading-snug">
                 {nextMeta.title}
               </span>
             </Link>

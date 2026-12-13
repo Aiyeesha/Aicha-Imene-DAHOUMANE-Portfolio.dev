@@ -89,14 +89,14 @@ export default function TestimonialInviteGenerator() {
           type="button"
           disabled={isPending}
           onClick={handleGenerate}
-          className="rounded-lg bg-cyan-700 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-600 transition-colors disabled:opacity-50"
+          className="rounded-lg bg-salesforce-700 px-4 py-2 text-sm font-medium text-white hover:bg-salesforce-600 transition-colors disabled:opacity-50"
         >
           {isPending ? "Génération…" : "Générer un lien d'invitation"}
         </button>
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-400">{error}</p>
+        <p role="alert" className="mt-3 text-sm text-danger-400">{error}</p>
       )}
 
       {url && (

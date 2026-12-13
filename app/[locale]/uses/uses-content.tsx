@@ -119,23 +119,23 @@ export default async function UsesContent({ locale }: { locale: string }) {
   // Open-source badge follows the track (Salesforce by default, IT Ops via
   // the `itops:` variant)
   const openSourceBadge =
-    "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 itops:bg-violet-500/10 itops:text-violet-700 itops:dark:text-violet-300";
+    "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300 itops:bg-itops-500/10 itops:text-itops-700 itops:dark:text-itops-300";
 
   const BADGE_CLASSES: Record<string, string> = {
     free:           "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     "open-source":  openSourceBadge,
     paid:           "bg-slate-500/10   text-slate-600   dark:text-slate-300",
-    book:           "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    book:           "bg-itops-500/10 text-itops-700 dark:text-itops-300",
   };
 
   // Card and link hover. dark:hover:border-* is needed, otherwise
   // dark:border-white/10 wins and the accent border never shows in dark mode.
   const cardHover  =
-    "hover:border-cyan-400/40 dark:hover:border-cyan-400/40 " +
-    "itops:hover:border-violet-400/40 itops:dark:hover:border-violet-400/40";
+    "hover:border-salesforce-400/40 dark:hover:border-salesforce-400/40 " +
+    "itops:hover:border-itops-400/40 itops:dark:hover:border-itops-400/40";
   const linkHover  =
-    "hover:border-cyan-400/40 dark:hover:border-cyan-400/40 hover:text-cyan-700 dark:hover:text-cyan-300 " +
-    "itops:hover:border-violet-400/40 itops:dark:hover:border-violet-400/40 itops:hover:text-violet-700 itops:dark:hover:text-violet-300";
+    "hover:border-salesforce-400/40 dark:hover:border-salesforce-400/40 hover:text-salesforce-700 dark:hover:text-salesforce-300 " +
+    "itops:hover:border-itops-400/40 itops:dark:hover:border-itops-400/40 itops:hover:text-itops-700 itops:dark:hover:text-itops-300";
 
   const labels = {
     title:      t("title"),

@@ -9,17 +9,17 @@ import { INCIDENT_TYPE_LABELS } from "@/lib/incidentPlaybooks";
 import { assertAdminOrNotFound } from "@/lib/security/adminAuth";
 
 const SEVERITY_BADGE: Record<string, string> = {
-  S1: "bg-rose-500/15 text-rose-400",
-  S2: "bg-amber-500/15 text-amber-400",
-  S3: "bg-cyan-500/15 text-cyan-400",
+  S1: "bg-danger-500/15 text-danger-400",
+  S2: "bg-warning-500/15 text-warning-400",
+  S3: "bg-salesforce-500/15 text-salesforce-400",
   S4: "bg-slate-500/15 text-slate-400",
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  open: "bg-rose-500/15 text-rose-400",
-  investigating: "bg-amber-500/15 text-amber-400",
-  contained: "bg-violet-500/15 text-violet-400",
-  resolved: "bg-emerald-500/15 text-emerald-400",
+  open: "bg-danger-500/15 text-danger-400",
+  investigating: "bg-warning-500/15 text-warning-400",
+  contained: "bg-itops-500/15 text-itops-400",
+  resolved: "bg-success-500/15 text-success-400",
   closed: "bg-slate-500/15 text-slate-400",
 };
 
@@ -57,7 +57,7 @@ export default async function IncidentsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/admin" className="text-xs text-slate-500 hover:text-cyan-400">
+          <Link href="/admin" className="text-xs text-slate-500 hover:text-salesforce-400">
             ← Retour au dashboard
           </Link>
           <h1 className="mt-1 text-xl font-semibold text-slate-100">
@@ -69,7 +69,7 @@ export default async function IncidentsPage() {
               href="https://github.com/Aiyeesha/incident-response-playbook"
               target="_blank"
               rel="noreferrer"
-              className="text-cyan-400 hover:underline"
+              className="text-salesforce-400 hover:underline"
             >
               incident-response-playbook
             </a>
@@ -78,7 +78,7 @@ export default async function IncidentsPage() {
         </div>
         <Link
           href="/admin/incidents/new"
-          className="rounded-lg bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-400 hover:bg-cyan-500/25 transition-colors"
+          className="rounded-lg bg-salesforce-500/15 px-4 py-2 text-sm font-medium text-salesforce-400 hover:bg-salesforce-500/25 transition-colors"
         >
           + Nouvel incident
         </Link>
@@ -111,7 +111,7 @@ export default async function IncidentsPage() {
                     <td className="px-4 py-3 max-w-[240px]">
                       <Link
                         href={`/admin/incidents/${incident.id}`}
-                        className="font-medium text-slate-200 hover:text-cyan-400 transition-colors truncate block"
+                        className="font-medium text-slate-200 hover:text-salesforce-400 transition-colors truncate block"
                       >
                         {incident.title}
                       </Link>

@@ -27,16 +27,16 @@ export default function BlogAuthorCard({ authorName, avatarUrl, locale, linkedIn
   const badgeIsSalesforce = (articleTrack ?? track) === "salesforce";
 
   const badgeClass = isSalesforce
-    ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300"
-    : "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300";
+    ? "border-salesforce-500/30 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300"
+    : "border-itops-500/30 bg-itops-500/10 text-itops-700 dark:text-itops-300";
 
   const borderClass = isSalesforce
-    ? "border-cyan-500/20"
-    : "border-violet-500/20";
+    ? "border-salesforce-500/20"
+    : "border-itops-500/20";
 
   const roleClass = isSalesforce
-    ? "text-cyan-700 dark:text-cyan-400"
-    : "text-violet-700 dark:text-violet-400";
+    ? "text-salesforce-700 dark:text-salesforce-400"
+    : "text-itops-700 dark:text-itops-400";
 
   const trackLabel = badgeIsSalesforce ? "Salesforce" : "IT Ops";
 
@@ -45,7 +45,7 @@ export default function BlogAuthorCard({ authorName, avatarUrl, locale, linkedIn
 
       {/* Top row: avatar + identity + track badge */}
       <div className="flex items-center gap-4">
-        <div className={`shrink-0 rounded-full p-[2.5px] ${isSalesforce ? "bg-linear-to-br from-cyan-400 via-sky-500 to-blue-600" : "bg-linear-to-br from-violet-400 via-purple-500 to-violet-600"}`}>
+        <div className={`shrink-0 rounded-full p-[2.5px] ${isSalesforce ? "bg-linear-to-br from-salesforce-400 via-sky-500 to-salesforce-deep-600" : "bg-linear-to-br from-itops-400 via-itops-deep-500 to-itops-600"}`}>
           <Image
             src={avatarUrl}
             alt={authorName}
@@ -80,7 +80,7 @@ export default function BlogAuthorCard({ authorName, avatarUrl, locale, linkedIn
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <Link
           href={`/${locale}/about`}
-          className={`inline-flex items-center gap-1 rounded-full border px-4 py-1.5 text-xs font-medium soft-ring transition-colors hover:opacity-80 ${isSalesforce ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300" : "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300"}`}
+          className={`inline-flex items-center gap-1 rounded-full border px-4 py-1.5 text-xs font-medium soft-ring transition-colors hover:opacity-80 ${isSalesforce ? "border-salesforce-500/30 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300" : "border-itops-500/30 bg-itops-500/10 text-itops-700 dark:text-itops-300"}`}
         >
           {t("authorProfileLink")}
         </Link>

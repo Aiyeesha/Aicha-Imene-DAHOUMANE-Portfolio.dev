@@ -29,7 +29,7 @@ export default function ChecklistItem({
         onChange={() =>
           startTransition(() => toggleChecklistItemAction(id, isDone, incidentId))
         }
-        className="mt-0.5 h-4 w-4 rounded-sm border-white/20 bg-transparent accent-cyan-500"
+        className="mt-0.5 h-4 w-4 rounded-sm border-white/20 bg-transparent accent-salesforce-500"
       />
       <span className={isDone ? "text-slate-500 line-through" : "text-slate-200"}>
         {label}

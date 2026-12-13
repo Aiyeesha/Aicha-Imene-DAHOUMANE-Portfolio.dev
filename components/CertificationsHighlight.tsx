@@ -98,7 +98,7 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
       <ul className="mt-4 grid gap-4 md:grid-cols-3">
         {/* 1. Earned diplomas */}
         <li className="card p-5">
-          <span className={`${pill} bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800`}>
+          <span className={`${pill} bg-success-100 text-success-800 border-success-200 dark:bg-success-900/30 dark:text-success-300 dark:border-success-800`}>
             {t.earned}
           </span>
           <ul className="mt-3 grid gap-3">
@@ -113,7 +113,7 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
 
         {/* 2. Trailhead profile */}
         <li className="card p-5">
-          <span className={`${pill} bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-900/30 dark:text-cyan-300 dark:border-cyan-800`}>
+          <span className={`${pill} bg-salesforce-100 text-salesforce-800 border-salesforce-200 dark:bg-salesforce-900/30 dark:text-salesforce-300 dark:border-salesforce-800`}>
             {t.active}
           </span>
           <p className="mt-3 text-sm font-semibold">{t.trailheadRank}</p>
@@ -134,7 +134,7 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
 
         {/* 3. Booked exams */}
         <li className="card p-5">
-          <span className={`${pill} bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800`}>
+          <span className={`${pill} bg-warning-100 text-warning-800 border-warning-200 dark:bg-warning-900/30 dark:text-warning-300 dark:border-warning-800`}>
             {t.booked}
           </span>
           <ul className="mt-3 grid gap-3">
