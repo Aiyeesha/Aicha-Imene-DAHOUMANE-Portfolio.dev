@@ -135,6 +135,14 @@ const nextConfig = {
   },
 
   images: {
+    // Served as is from public/, without the Vercel image optimiser: the
+    // Hobby quota of transformations ran out (December 2026) and every
+    // /_next/image request then answered 402, which left project covers and
+    // gallery thumbnails empty in production. The files are already WebP
+    // (or small PNG) optimised by scripts/assets/optimize-images.mjs, under
+    // 1 MB each (public-image-weight.test.ts), and cached by the CDN.
+    // The settings below apply again if this flag is ever removed.
+    unoptimized: true,
     // Each image × width × format is one billed transformation (Vercel Hobby:
     // 5,000 per 30 days). With about 220 images, 13 widths in AVIF and WebP
     // could reach 5,800; 8 widths in WebP only stay under 1,800.

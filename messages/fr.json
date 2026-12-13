@@ -519,8 +519,6 @@
   },
   "availModal": {
     "badge": "Entretiens dès maintenant — Disponible à partir du 7 décembre 2026",
-    "badgeRoleSalesforce": "Développeuse Salesforce & Infrastructure",
-    "badgeRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "title": "Mes disponibilités",
     "delay": "Disponibilité",
     "delayValue": "Entretiens dès maintenant · Disponible à partir du 7 décembre 2026",

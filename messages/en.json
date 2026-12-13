@@ -519,8 +519,6 @@
   },
   "availModal": {
     "badge": "Interviews now — Available from 7 December 2026",
-    "badgeRoleSalesforce": "Salesforce & Infrastructure Developer",
-    "badgeRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "title": "My availability",
     "delay": "Availability",
     "delayValue": "Interviews now · Available from 7 December 2026",
