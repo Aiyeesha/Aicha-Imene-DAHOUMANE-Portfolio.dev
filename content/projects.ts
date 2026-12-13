@@ -1774,7 +1774,7 @@ export const projects: Project[] = [
     "updatedAt": "2026-12-13",
     "highlights": [
       "5 automated workflows: CI, CodeQL, Scorecard, content safety, drift check",
-      "Daily monitoring of 3 services, public status page, webhook alerts",
+      "4 daily health checks, public status page, webhook alerts",
       "Incident dashboard with checklists from 6 written playbooks"
     ],
     "featured": true,

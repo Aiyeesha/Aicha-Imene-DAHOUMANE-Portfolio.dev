@@ -53,9 +53,9 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
     {
       slug: "portfolio-devops-operations",
       result: {
-        fr: "5 workflows automatisés, 3 services supervisés chaque jour, 6 playbooks d'incident",
-        en: "5 automated workflows, 3 services monitored daily, 6 incident playbooks",
-        es: "5 workflows automatizados, 3 servicios supervisados a diario, 6 playbooks de incidentes",
+        fr: "5 workflows automatisés, 4 contrôles de santé quotidiens, 6 playbooks d'incident",
+        en: "5 automated workflows, 4 daily health checks, 6 incident playbooks",
+        es: "5 workflows automatizados, 4 comprobaciones de salud diarias, 6 playbooks de incidentes",
       },
     },
     {
