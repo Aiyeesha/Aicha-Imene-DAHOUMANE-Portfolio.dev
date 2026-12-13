@@ -44,6 +44,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Titres de page trop longs** : 39 titres d'articles et de projets dépassaient 65 caractères (jusqu'à 107) et étaient tronqués par Google. `content/seoTitles.ts` leur donne un titre court, utilisé seulement pour `<title>` et `og:title` ; le titre affiché dans la page reste complet. Un test (`seo-titles.test.ts`) refuse tout titre d'article ou de projet de plus de 65 caractères.
 - **Zones cliquables en mobile** : 30 liens et boutons isolés faisaient moins de 24 px de haut à 375 px de large (WCAG 2.2, critère 2.5.8) : fil d'Ariane, « Version ATS », « Voir le profil IT Ops / Salesforce », liens du colophon, retour aux projets, etc. Une classe `tap-target` (marge intérieure de 5 px compensée par une marge extérieure négative) agrandit la zone sans déplacer le texte ; `.mdx-link` gagne 2 px. Mesure refaite sur 16 pages : 0 cible restante.
 - **Images vides en production** : le quota d'optimisation d'images Vercel (Hobby) étant épuisé, `/_next/image` répondait `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` et les couvertures et vignettes de projets restaient vides. `images.unoptimized: true` sert désormais les fichiers de `public/`, déjà optimisés en WebP et limités à 1 Mo.
 - **Badge de disponibilité** : il n'affiche plus le titre du profil, déjà présent dans le `<h1>` juste en dessous ; seul « Disponible immédiatement » reste (clés `badgeRoleSalesforce` / `badgeRoleItops` retirées).
