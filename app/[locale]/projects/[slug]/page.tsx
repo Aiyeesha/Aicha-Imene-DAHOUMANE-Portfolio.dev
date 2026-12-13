@@ -14,6 +14,7 @@ import { jsonLdStringify } from "@/lib/security/jsonLdSafe";
 import { getBadgeClass, tBadge } from "@/i18n/projectTaxonomy";
 import { resolveProjectMdxLocale } from "@/lib/data/projectMdx";
 import { pageTitle, clampDescription } from "@/lib/seo";
+import { seoTitle } from "@/content/seoTitles";
 
 // Revalidate project pages every 5 minutes
 export const revalidate = 300;
@@ -160,7 +161,7 @@ function renderSection(section: ProjectSection, idx: number, locale: string, lab
                 <span>
                   {href ? (
                     <a href={href} target="_blank" rel="noreferrer"
-                      className="font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
+                      className="tap-target font-medium text-strong underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
                       {item.label}
                     </a>
                   ) : (
@@ -206,7 +207,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const siteUrl = getSiteUrl();
 
   // Shared title template and bounded description (lib/seo.ts).
-  const title = pageTitle(project.title);
+  // Short <title> when the project title is too long (content/seoTitles.ts).
+  const title = pageTitle(seoTitle("project", slug, locale) ?? project.title);
   const description = clampDescription(project.hero_subtitle ?? project.summary ?? project.title);
   const canonical = `${siteUrl}/${locale}/projects/${slug}`;
 
@@ -359,7 +361,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         {/* ── BACK ─────────────────────────────────────────────────────────── */}
         <Link
           href={`/${locale}/projects`}
-          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
+          className="tap-target inline-flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
         >
           ← {t("backToProjects")}
         </Link>
@@ -563,7 +565,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               {/* Back link — repeated for easy access on long pages */}
               <Link
                 href={`/${locale}/projects`}
-                className="flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
+                className="tap-target flex items-center gap-1.5 text-sm text-muted hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors soft-ring rounded-full"
               >
                 ← {t("allProjects")}
               </Link>

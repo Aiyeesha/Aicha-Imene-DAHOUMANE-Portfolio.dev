@@ -21,7 +21,7 @@
     "title": "Salesforce & Infrastructure Developer",
     "subtitle": "Apex · LWC · Integrations · Systems",
     "intro_salesforce": "An incident rarely stays in one layer: a broken integration, a misconfigured server, a deployment with no safety net. I've worked across all three — Salesforce, systems and networks, CI/CD — and that's what lets me bridge the teams behind them.",
-    "intro_itops": "An incident rarely stays in one layer: a broken integration, a misconfigured server, a deployment with no safety net. I've worked across all three — Salesforce, systems and networks, CI/CD — and that's what lets me bridge the teams behind them.",
+    "intro_itops": "In operations, an incident rarely stays on one machine: a badly deployed workstation, a failing backup, a deployment with no way back. I learned the job at an MSP — 264 Dell devices deployed, daily monitoring triage across 550+ devices — and I apply the same discipline to my own services: CI, daily monitoring, incident procedures.",
     "avatar_alt": "Illustration of Aïcha Imène DAHOUMANE at her desk, surrounded by the Salesforce and Linux logos and the tools she uses",
     "title_salesforce": "Salesforce & Infrastructure Developer",
     "subtitle_salesforce": "From the CRM to the servers, networks and pipelines around it.",
@@ -492,7 +492,7 @@
       },
       {
         "q": "Do you have a Salesforce certification?",
-        "a": "Not yet, but the Salesforce Platform Foundations and Platform Administrator exams are planned for late December 2026, then Platform App Builder and Platform Developer in 2027. Already earned and verifiable: the RNCP Level 6 'Développeur Concepteur Logiciel' diploma (French national qualification register, bachelor's level) (Salesforce specialization, 2025) and an active Trailhead profile (Expeditioner rank, 94 badges, 59,775 points). The Legarant-AXG case study, where the Apex trigger and the Heroku deployment are built by the same person, shows concretely what I can do."
+        "a": "Not yet, but the Salesforce Platform Foundations and Platform Administrator exams are planned for late December 2026, then Platform App Builder and Platform Developer in 2027. Already earned and verifiable: the RNCP Level 6 'Développeur Concepteur Logiciel' diploma (French national qualification register, bachelor's level; Salesforce specialization, 2025) and an active Trailhead profile (Expeditioner rank, 94 badges, 59,775 points). The Legarant-AXG case study, where the Apex trigger and the Heroku deployment are built by the same person, shows concretely what I can do."
       },
       {
         "q": "Where are you based? Which work mode?",
@@ -519,8 +519,6 @@
   },
   "availModal": {
     "badge": "Interviews now — Available from 7 December 2026",
-    "badgeRoleSalesforce": "Salesforce & Infrastructure Developer",
-    "badgeRoleItops": "Systems & Network Administrator · DevOps-oriented",
     "title": "My availability",
     "delay": "Availability",
     "delayValue": "Interviews now · Available from 7 December 2026",
@@ -836,7 +834,7 @@
     "modeLabel": "Work mode and industries",
     "processTitle": "How hiring me works",
     "ctaTitle": "Hiring for a role?",
-    "kicker": "Hiring · Paris / Île-de-France · Open to relocation",
+    "kicker": "Open to work · Paris / Île-de-France · Open to relocation",
     "h1": "Hire me",
     "availTitle": "Availability",
     "availOpen": "Available",
@@ -929,7 +927,8 @@
     "rangerProgressLabel": "Progress to Ranger",
     "inProgressTitle": "In progress / Next up",
     "inProgressSub": "— late December 2026, then 2027",
-    "inProgressBadge": "↻ In progress"
+    "inProgressBadge": "↻ In progress",
+    "plannedBadge": "Next step"
   },
   "statusPage": {
     "staleWarning": "Warning: monitoring data may be stale ({hours} h old). The check cron may not have run recently.",

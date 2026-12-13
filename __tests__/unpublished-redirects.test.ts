@@ -3,7 +3,7 @@
  */
 // __tests__/unpublished-redirects.test.ts
 // next.config.mjs redirects the pages of UNPUBLISHED projects (UNPUBLISHED_PROJECTS)
-// to the gallery or to the project that replaces them. A project that is published
+// to the project that replaces them; other drafts return a 404. A project that is published
 // again must leave that list, otherwise its card is visible but its page silently
 // redirects to another project (regression seen on python-password-checker).
 
@@ -34,6 +34,10 @@ describe("next.config.mjs — redirections des projets dépubliés", () => {
   it("ne redirige aucun projet publié", () => {
     const published = redirects.filter(([slug]) => statusBySlug.get(slug) === "published").map(([slug]) => slug);
     expect(published).toEqual([]);
+  });
+
+  it("ne liste que des projets remplacés (les autres brouillons renvoient 404)", () => {
+    expect(redirects.filter(([, target]) => target === null)).toEqual([]);
   });
 
   it("redirige toujours vers un projet publié", () => {

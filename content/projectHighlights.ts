@@ -382,6 +382,54 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "Suite de validación de API (Postman) para la puesta en producción"
     ]
   },
+  "portfolio-devops-operations": {
+    "fr": [
+      "5 workflows automatisés : CI, CodeQL, Scorecard, sûreté du contenu, détection de dérive",
+      "4 contrôles de santé quotidiens, page de statut publique, alertes par webhook",
+      "Tableau de bord d'incidents avec checklists issues de 6 playbooks écrits"
+    ],
+    "es": [
+      "5 workflows automatizados: CI, CodeQL, Scorecard, seguridad del contenido, detección de desvíos",
+      "4 comprobaciones de salud diarias, página de estado pública, alertas por webhook",
+      "Panel de incidentes con checklists de 6 playbooks escritos"
+    ]
+  },
+  "hemebiotech-java-debug": {
+    "fr": [
+      "Bug corrigé par une agrégation Map.merge() dans une TreeMap, qui règle à la fois le comptage et le tri alphabétique dans une seule structure",
+      "Refactorisation en 4 classes et 2 interfaces (ISymptomReader / ISymptomWriter) : lecture, comptage et écriture séparés",
+      "Javadoc complète et dépôt GitHub public (fork du modèle OpenClassrooms)"
+    ],
+    "es": [
+      "Error corregido con una agregación Map.merge() dentro de un TreeMap, que resuelve a la vez el recuento y el orden alfabético en una sola estructura",
+      "Refactorización en 4 clases y 2 interfaces (ISymptomReader / ISymptomWriter): lectura, recuento y escritura separados",
+      "Javadoc completa y repositorio GitHub público (fork de la plantilla de OpenClassrooms)"
+    ]
+  },
+  "parkit-java-testing": {
+    "fr": [
+      "Fonctionnalités livrées en TDD (gratuité et règle de remise)",
+      "Suite de tests unitaires et d'intégration (JUnit / Mockito)",
+      "Rapports JaCoCo / Surefire comme preuve de la couverture et des exécutions"
+    ],
+    "es": [
+      "Funcionalidades entregadas en TDD (gratuidad y regla de descuento)",
+      "Batería de pruebas unitarias y de integración (JUnit / Mockito)",
+      "Informes JaCoCo / Surefire como prueba de la cobertura y de las ejecuciones"
+    ]
+  },
+  "pochlib-ui": {
+    "fr": [
+      "SPA mobile-first construite à partir de maquettes et de spécifications fonctionnelles, sans framework JavaScript",
+      "Intégration de l'API Google Books (Fetch) et persistance de la liste avec sessionStorage",
+      "Code découpé en 3 modules ES6 (application.js, search.js, util.js) et SASS structuré"
+    ],
+    "es": [
+      "SPA mobile-first construida a partir de maquetas y especificaciones funcionales, sin framework de JavaScript",
+      "Integración de la API de Google Books (Fetch) y persistencia de la lista con sessionStorage",
+      "Código dividido en 3 módulos ES6 (application.js, search.js, util.js) y SASS estructurado"
+    ]
+  },
   "cicd-pipeline-setup": {
     "fr": [
       "Stratégie de branches et promotions entre environnements",

@@ -9,7 +9,16 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Trois projets OpenClassrooms republiés** : Heme Biotech (débogage et refactorisation Java), Parkit (tests Java et TDD) et Poch'Lib (SPA front-end). Images remises dans `public/projects/`, slugs ajoutés à `PUBLISHED_PROJECT_SLUGS`, et points forts traduits en français et en espagnol (`projectHighlights.ts`).
+- **Étude de cas « Ce portfolio, exploité comme un service en production »** (`/projects/portfolio-devops-operations`, FR/EN/ES, profil IT Ops) : intégration continue (gitleaks, lint, types, tests, build, Playwright, budget Lighthouse, CodeQL, Scorecard), CSP par requête, supervision quotidienne par la tâche cron et la page de statut, détection de dérive entre la production et `main`, tableau de bord d'incidents et ses 6 playbooks, avec une section « Choix & limites » et 4 captures prises en production (page de statut, exécutions GitHub Actions, contrôle de dérive, réponse de `/api/health`). Elle remplace la supervision Datto RMM parmi les trois projets de l'accueil IT Ops.
+
 ### Security
+
+- **CV et diplômes non indexables** : `X-Robots-Tag: noindex, nofollow` sur `/cv/*` (PDF et HTML) et sur les PDF de `/certifications/`. `/cv/` est retiré du `Disallow` de `robots.txt` : un robot qui n'a pas le droit de lire un fichier ne voit pas son en-tête `noindex`, et pouvait indexer l'adresse d'un CV lié depuis le site.
+- **Embargo SaaS sans date de fin** : `saasEmbargoViolations()` ne se désactive plus au 1er janvier 2027 ; `content:safety` bloque la publication des projets SaaS personnels sans limite de durée.
+- **Images des projets en brouillon retirées de `public/`** : déplacées dans `content/unpublished-assets/` (non servi), avec un test qui refuse tout dossier de `public/projects/` sans projet publié.
 
 - **Taille du corps limitée avant validation** sur `/api/contact` (32 Ko), `/api/testimonial-submit` (32 Ko) et `/api/errors` (16 Ko) : `lib/security/readJsonBody.ts` vérifie le `Content-Length` puis les octets réellement lus, et répond `413` au-delà.
 - **Filtre du proxy** : les exclusions `api` et `_next` deviennent `api/` et `_next/`, pour qu'une future page comme `/api-docs` reçoive bien la CSP ; test ajouté (`proxy-matcher.test.ts`).
@@ -35,6 +44,18 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Date de l'article sur les stages MIDRANGE** : daté de septembre 2023 (`date: 2023-09-25`) au lieu de septembre 2026, avec `updatedDate: 2026-09-25` pour la version actuelle (qui regroupe les anciens runbooks et fait le lien avec Salesforce), dans les trois langues.
+- **Captures du README** : accueil Salesforce et IT Ops, blog, article, À propos et profil hybride reprises sur la version actuelle (badge sans titre en double, nouvelle introduction IT Ops, ordre des articles).
+- **Titres de page trop longs** : 39 titres d'articles et de projets dépassaient 65 caractères (jusqu'à 107) et étaient tronqués par Google. `content/seoTitles.ts` leur donne un titre court, utilisé seulement pour `<title>` et `og:title` ; le titre affiché dans la page reste complet. Un test (`seo-titles.test.ts`) refuse tout titre d'article ou de projet de plus de 65 caractères.
+- **Zones cliquables en mobile** : 77 liens et boutons isolés faisaient moins de 24 px de haut à 375 px de large (WCAG 2.2, critère 2.5.8) : fil d'Ariane, « Version ATS », « Voir le profil IT Ops / Salesforce », ressources des pages projets, projets liés en fin d'article, liens du colophon, retour aux projets, etc. Une classe `tap-target` (marge intérieure de 5 px compensée par une marge extérieure négative) agrandit la zone sans déplacer le texte ; `.mdx-link` gagne 2 px. Mesure refaite sur les 183 URL du sitemap, ainsi qu'avec le menu mobile et la palette ouverts : 0 cible restante.
+- **Images vides en production** : le quota d'optimisation d'images Vercel (Hobby) étant épuisé, `/_next/image` répondait `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` et les couvertures et vignettes de projets restaient vides. `images.unoptimized: true` sert désormais les fichiers de `public/`, déjà optimisés en WebP et limités à 1 Mo.
+- **Badge de disponibilité** : il n'affiche plus le titre du profil, déjà présent dans le `<h1>` juste en dessous ; seul « Disponible immédiatement » reste (clés `badgeRoleSalesforce` / `badgeRoleItops` retirées).
+- **Introduction du profil IT Ops** : elle reprenait mot pour mot celle du profil Salesforce ; elle parle désormais d'exploitation (264 postes déployés, triage de la supervision de plus de 550 appareils, CI, supervision et procédures d'incident sur mes propres services), en FR, EN et ES.
+- **FAQ** : « (alternance puis CDI, depuis octobre 2023) a pris fin » devient « (alternance à partir d'octobre 2023, puis CDI) a pris fin » dans les trois langues ; en anglais, la réponse sur la certification n'aligne plus deux parenthèses à la suite.
+- **Projets en brouillon** : leurs pages renvoient une vraie 404 au lieu d'une redirection 307 vers la galerie (fausse 404 pour les moteurs) ; les deux projets fusionnés dans un autre redirigent en 308 (permanent). Test mis à jour.
+- **Quota des témoignages** : la limite de 3 envois par 24 h n'est décomptée qu'après validation de la saisie ; une faute de frappe ne bloque plus la personne invitée. Deux tests ajoutés.
+- **« Me recruter »** : le sur-titre « Hiring » / « Recrutement » / « Selección », qui laissait croire que c'était moi qui recrutais, devient « Open to work » / « Ouverte aux opportunités » / « Abierta a oportunidades ».
+- **Certifications** : App Builder, Platform Developer et Security+ (2027) affichent un badge « Prochaine étape » ; « Préparation active » est réservé aux deux examens de fin décembre 2026.
 - **`/api/revalidate`** : un corps JSON `null` ne provoque plus d'erreur 500. Premiers tests de la route (accès, paramètres, chemins invalidés).
 - **Mobilité** : « basée en Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international » remplace la liste « Paris / Île-de-France, Provence-Alpes-Côte d'Azur ou relocalisation internationale » (fenêtre de disponibilité, À propos, FAQ, Me recruter, données structurées, 18 CV ; « Île-de-France · mobilité France et international » sur les CV, faute de place).
 - **Commentaire RGPD trompeur** sur `/api/contact` : le champ `acceptedPolicy` y était décrit comme un consentement obligatoire, alors qu'il est ignoré (base légale : intérêt légitime).

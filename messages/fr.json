@@ -21,7 +21,7 @@
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
     "intro_salesforce": "Un incident traverse rarement une seule couche : une intégration qui casse, un serveur mal configuré, un déploiement sans filet. J'ai pratiqué les trois — Salesforce, systèmes et réseaux, CI/CD — et c'est ce qui me permet de faire le lien entre les équipes qui les portent.",
-    "intro_itops": "Un incident traverse rarement une seule couche : une intégration qui casse, un serveur mal configuré, un déploiement sans filet. J'ai pratiqué les trois — Salesforce, systèmes et réseaux, CI/CD — et c'est ce qui me permet de faire le lien entre les équipes qui les portent.",
+    "intro_itops": "En exploitation, un incident se joue rarement sur une seule machine : un poste mal déployé, une sauvegarde qui échoue, un déploiement sans retour arrière. J'ai appris le terrain en ESN — 264 postes Dell déployés, triage quotidien de la supervision de plus de 550 appareils — et j'applique la même rigueur à mes propres services : CI, supervision quotidienne, procédures d'incident.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
     "subtitle_salesforce": "Du CRM aux serveurs, réseaux et pipelines qui l'entourent.",
@@ -519,8 +519,6 @@
   },
   "availModal": {
     "badge": "Entretiens dès maintenant — Disponible à partir du 7 décembre 2026",
-    "badgeRoleSalesforce": "Développeuse Salesforce & Infrastructure",
-    "badgeRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "title": "Mes disponibilités",
     "delay": "Disponibilité",
     "delayValue": "Entretiens dès maintenant · Disponible à partir du 7 décembre 2026",
@@ -836,7 +834,7 @@
     "modeLabel": "Mode et secteurs",
     "processTitle": "Comment se passe un recrutement avec moi",
     "ctaTitle": "Un poste à pourvoir ?",
-    "kicker": "Recrutement · Paris / Île-de-France · Mobilité",
+    "kicker": "Ouverte aux opportunités · Paris / Île-de-France · Mobilité",
     "h1": "Me recruter",
     "availTitle": "Disponibilité",
     "availOpen": "Disponible",
@@ -929,7 +927,8 @@
     "rangerProgressLabel": "Progression vers Ranger",
     "inProgressTitle": "En cours / Prochaines échéances",
     "inProgressSub": "— fin décembre 2026, puis 2027",
-    "inProgressBadge": "↻ En cours"
+    "inProgressBadge": "↻ En cours",
+    "plannedBadge": "Prochaine étape"
   },
   "statusPage": {
     "staleWarning": "Avertissement : données de monitoring potentiellement obsolètes ({hours} h). Le cron de vérification n'a peut-être pas tourné récemment.",

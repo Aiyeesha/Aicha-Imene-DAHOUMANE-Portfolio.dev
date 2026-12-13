@@ -75,6 +75,7 @@ import ltp_apex_backend_prototype from "@/content/project-details/ltp-apex-backe
 import fasha_apex_backend_optimization from "@/content/project-details/fasha-apex-backend-optimization";
 import legarant_axg_salesforce_deployment from "@/content/project-details/legarant-axg-salesforce-deployment";
 import cicd_pipeline_setup from "@/content/project-details/cicd-pipeline-setup";
+import portfolio_devops_operations from "@/content/project-details/portfolio-devops-operations";
 import industrak_salesforce from "@/content/project-details/industrak-salesforce";
 import nova_manufacturing_classic_to_lightning from "@/content/project-details/nova-manufacturing-classic-to-lightning";
 
@@ -123,6 +124,7 @@ export const projectDetails: ProjectDetails[] = [
   fasha_apex_backend_optimization,
   legarant_axg_salesforce_deployment,
   cicd_pipeline_setup,
+  portfolio_devops_operations,
   industrak_salesforce,
   nova_manufacturing_classic_to_lightning,
 ];

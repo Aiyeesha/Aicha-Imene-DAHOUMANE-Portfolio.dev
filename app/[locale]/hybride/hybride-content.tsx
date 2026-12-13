@@ -43,7 +43,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
     <div className="mx-auto max-w-3xl px-4 py-10">
       {/* Breadcrumb */}
       <nav aria-label={labels.breadLabel} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {t("breadcrumbHome")}
         </Link>
         <span aria-hidden="true">›</span>
@@ -144,7 +144,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
       <p className="mb-10 text-sm">
         <Link
           href={`/${locale}/salesforce-security`}
-          className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
+          className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
         >
           {t("sfSecurityLink")}
         </Link>

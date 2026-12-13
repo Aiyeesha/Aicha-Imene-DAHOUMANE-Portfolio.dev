@@ -20,7 +20,7 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
     <div className="mx-auto max-w-3xl px-4 py-10">
       {/* Breadcrumb */}
       <nav aria-label={breadLabel} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {t("breadcrumbHome")}
         </Link>
         <span aria-hidden="true">›</span>
@@ -89,12 +89,12 @@ export default async function SalesforceSecurityContent({ locale }: { locale: st
         <h2 id="section-links" className="text-lg font-semibold mb-3">{t("linksTitle")}</h2>
         <ul className="space-y-2 text-sm">
           <li>
-            <Link href={`/${locale}/hybride`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+            <Link href={`/${locale}/hybride`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
               {t("linkHybrid")}
             </Link>
           </li>
           <li>
-            <Link href={`/${locale}/certifications`} className="underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
+            <Link href={`/${locale}/certifications`} className="tap-target underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm">
               {t("linkCerts")}
             </Link>
           </li>

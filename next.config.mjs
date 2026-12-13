@@ -94,26 +94,18 @@ const UNPUBLISHED_BLOG_REDIRECTS = [
   })),
 ];
 
-// Projects removed from the gallery (status "draft" in content/projects.ts):
-// a duplicate redirects to the project that contains it, the others to the
-// gallery.
+// Projects removed from the gallery (status "draft" in content/projects.ts)
+// that a published project now contains: permanent (308) redirect to it.
+// Other drafts are not listed: their page returns a real 404, which tells
+// search engines the URL is gone (a redirect to the gallery is a soft 404).
 const UNPUBLISHED_PROJECTS = [
-  ["it-ops-email-config", null],
-  ["it-ops-wifi-config", null],
-  ["it-ops-hardware-procurement", null],
-  ["hardware-upgrade-hp-laptop", null],
-  ["it-ops-disk-backup", null],
   ["it-ops-workstation-setup", "workstation-mass-deployment"],
   ["it-ops-roaming-profiles", "it-ops-virtualization-lab"],
-  ["hemebiotech-java-debug", null],
-  ["pochlib-ui", null],
-  ["parkit-java-testing", null],
-  ["nextjs-admin-dashboard", null],
 ];
 const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) => ({
   source: `/:locale(en|fr|es)/projects/${slug}`,
-  destination: target ? `/:locale/projects/${target}` : "/:locale/projects",
-  permanent: false,
+  destination: `/:locale/projects/${target}`,
+  permanent: true,
 }));
 
 const nextConfig = {
@@ -143,6 +135,14 @@ const nextConfig = {
   },
 
   images: {
+    // Served as is from public/, without the Vercel image optimiser: the
+    // Hobby quota of transformations ran out (December 2026) and every
+    // /_next/image request then answered 402, which left project covers and
+    // gallery thumbnails empty in production. The files are already WebP
+    // (or small PNG) optimised by scripts/assets/optimize-images.mjs, under
+    // 1 MB each (public-image-weight.test.ts), and cached by the CDN.
+    // The settings below apply again if this flag is ever removed.
+    unoptimized: true,
     // Each image × width × format is one billed transformation (Vercel Hobby:
     // 5,000 per 30 days). With about 220 images, 13 widths in AVIF and WebP
     // could reach 5,800; 8 widths in WebP only stay under 1,800.
@@ -274,6 +274,17 @@ const nextConfig = {
             value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
+      },
+      // ── Personal documents: CVs and diploma scans, never indexed ────────
+      // noindex works only if crawlers may fetch the file and read this
+      // header, so /cv/ is no longer disallowed in app/robots.ts.
+      {
+        source: "/cv/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/certifications/:file(.*\\.pdf)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       // ── Static HTML outside proxy.ts (CV pages, offline fallback) ─────────
       // proxy.ts (per-request nonce CSP) skips them; they only use an inline

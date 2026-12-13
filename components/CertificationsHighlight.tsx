@@ -125,7 +125,7 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
             href={trailheadProfile.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
+            className="tap-target mt-2 inline-block text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
           >
             {t.trailheadSub}
             <span aria-hidden="true"> ↗</span>

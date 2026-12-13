@@ -21,7 +21,7 @@
     "title": "Desarrolladora Salesforce e Infraestructura",
     "subtitle": "Apex · LWC · Integraciones · Sistemas",
     "intro_salesforce": "Un incidente rara vez se queda en una sola capa: una integración que falla, un servidor mal configurado, un despliegue sin red de seguridad. He trabajado en las tres — Salesforce, sistemas y redes, CI/CD — y eso me permite hacer de puente entre los equipos que las gestionan.",
-    "intro_itops": "Un incidente rara vez se queda en una sola capa: una integración que falla, un servidor mal configurado, un despliegue sin red de seguridad. He trabajado en las tres — Salesforce, sistemas y redes, CI/CD — y eso me permite hacer de puente entre los equipos que las gestionan.",
+    "intro_itops": "En operaciones, un incidente rara vez se queda en una sola máquina: un equipo mal desplegado, una copia de seguridad que falla, un despliegue sin vuelta atrás. Aprendí el oficio en una empresa de servicios gestionados — 264 equipos Dell desplegados, triaje diario de la supervisión de más de 550 equipos — y aplico el mismo rigor a mis propios servicios: CI, supervisión diaria, procedimientos de incidentes.",
     "avatar_alt": "Ilustración de Aïcha Imène DAHOUMANE en su puesto de trabajo, rodeada de los logotipos de Salesforce, Linux y de las herramientas que utiliza",
     "title_salesforce": "Desarrolladora Salesforce e Infraestructura",
     "subtitle_salesforce": "Del CRM a los servidores, redes y pipelines que lo rodean.",
@@ -519,8 +519,6 @@
   },
   "availModal": {
     "badge": "Entrevistas desde ya — Disponible a partir del 7 de diciembre de 2026",
-    "badgeRoleSalesforce": "Desarrolladora Salesforce e Infraestructura",
-    "badgeRoleItops": "Administradora de Sistemas y Redes · orientada a DevOps",
     "title": "Mi disponibilidad",
     "delay": "Disponibilidad",
     "delayValue": "Entrevistas desde ya · Disponible a partir del 7 de diciembre de 2026",
@@ -836,7 +834,7 @@
     "modeLabel": "Modalidad y sectores",
     "processTitle": "Cómo es un proceso de selección conmigo",
     "ctaTitle": "¿Tienes un puesto por cubrir?",
-    "kicker": "Selección · París / Île-de-France · Movilidad",
+    "kicker": "Abierta a oportunidades · París / Île-de-France · Movilidad",
     "h1": "Contratarme",
     "availTitle": "Disponibilidad",
     "availOpen": "Disponible",
@@ -929,7 +927,8 @@
     "rangerProgressLabel": "Progreso hacia Ranger",
     "inProgressTitle": "En curso / Próximos plazos",
     "inProgressSub": "— finales de diciembre de 2026, después 2027",
-    "inProgressBadge": "↻ En curso"
+    "inProgressBadge": "↻ En curso",
+    "plannedBadge": "Siguiente paso"
   },
   "statusPage": {
     "staleWarning": "Advertencia: los datos de monitoreo podrían estar desactualizados ({hours} h). Es posible que el cron de verificación no se haya ejecutado recientemente.",

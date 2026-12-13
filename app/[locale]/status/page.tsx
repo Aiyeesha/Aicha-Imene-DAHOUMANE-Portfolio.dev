@@ -213,7 +213,7 @@ export default async function StatusPage({
 
       {/* ── Breadcrumb ────────────────────────────────────────────────────── */}
       <nav aria-label={labels.ariaLabel} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${safeLocale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${safeLocale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {labels.home}
         </Link>
         <span aria-hidden="true">›</span>
@@ -342,7 +342,7 @@ export default async function StatusPage({
           href="/api/health"
           target="_blank"
           rel="noreferrer"
-          className="text-xs text-muted-2 hover:underline soft-ring rounded-sm"
+          className="tap-target text-xs text-muted-2 hover:underline soft-ring rounded-sm"
         >
           {labels.apiLink}
         </a>

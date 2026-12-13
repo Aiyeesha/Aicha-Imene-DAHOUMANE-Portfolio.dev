@@ -146,7 +146,7 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
     <div className="mx-auto max-w-3xl px-4 py-10">
       {/* Breadcrumb */}
       <nav aria-label={labels.breadLabel} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">{labels.breadHome}</Link>
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">{labels.breadHome}</Link>
         <span aria-hidden="true">›</span>
         <span className="text-muted">{labels.h1}</span>
       </nav>

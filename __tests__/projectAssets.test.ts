@@ -7,8 +7,9 @@
 // 1. content/project-assets.json must match public/projects, otherwise an
 //    added logo would not show, or a removed one would 404 again.
 //    → on failure: `npm run assets:manifest`.
-// 2. Every gallery image referenced by content/projectDetails.ts must exist
-//    on disk, or it would bring back the 404 requests.
+// 2. Every gallery image of a published project must exist on disk, or it
+//    would bring back the 404 requests. Draft projects keep their images in
+//    content/unpublished-assets/ so that public/ serves no unpublished file.
 // 3. projectCardImage() never offers a missing URL.
 // 4. /api/asset-not-found returns a plain-text 404.
 
@@ -16,6 +17,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import manifest from "@/content/project-assets.json";
 import { projectDetails } from "@/content/projectDetails";
+import { PUBLISHED_PROJECT_SLUGS } from "@/lib/data/publishedSlugs";
 import { hasProjectLogo, projectCardImage, projectCoverPath } from "@/lib/data/projectAssets";
 import { GET, HEAD } from "@/app/api/asset-not-found/route";
 
@@ -44,14 +46,23 @@ describe("content/project-assets.json", () => {
 });
 
 describe("galeries de projet", () => {
-  it("chaque image de galerie référencée existe dans public/", () => {
+  it("chaque image de galerie d'un projet publié existe dans public/", () => {
     const missing: string[] = [];
-    for (const detail of projectDetails) {
+    for (const detail of projectDetails.filter((d) => PUBLISHED_PROJECT_SLUGS.includes(d.slug))) {
       for (const img of detail.gallery ?? []) {
         if (img.src.startsWith("/") && !existsOnDisk(img.src)) missing.push(`${detail.slug}: ${img.src}`);
       }
     }
     expect(missing).toEqual([]);
+  });
+});
+
+describe("projets en brouillon", () => {
+  it("aucun dossier de public/projects n'appartient à un projet non publié", () => {
+    const dirs = readdirSync(PROJECTS_DIR, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name);
+    expect(dirs.filter((d) => !PUBLISHED_PROJECT_SLUGS.includes(d))).toEqual([]);
   });
 });
 
