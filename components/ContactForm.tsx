@@ -195,7 +195,7 @@ export default function ContactForm() {
             required
             minLength={2}
             maxLength={80}
-            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring"
+            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
             placeholder={t("contact.namePlaceholder")}
           />
         </div>
@@ -208,7 +208,7 @@ export default function ContactForm() {
             type="email"
             autoComplete="email"
             required
-            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring"
+            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
             placeholder={t("contact.emailPlaceholder")}
           />
         </div>
@@ -222,7 +222,7 @@ export default function ContactForm() {
             required
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring scheme-light dark:scheme-dark"
+            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring scheme-light dark:scheme-dark"
           >
             <option value="general">{t("contact.topicGeneral")}</option>
             <option value="salesforce">{t("contact.topicSalesforce")}</option>
@@ -249,7 +249,7 @@ export default function ContactForm() {
                 maxLength={100}
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring"
+                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
                 placeholder={t("contact.intake.rolePlaceholder")}
               />
             </div>
@@ -261,7 +261,7 @@ export default function ContactForm() {
                 autoComplete="off"
                 value={contract}
                 onChange={(e) => setContract(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring scheme-light dark:scheme-dark"
+                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring scheme-light dark:scheme-dark"
               >
                 <option value="">{t("contact.intake.contractPlaceholder")}</option>
                 {["permanent","fixedTerm","temp","portage","other"].map((key) => (
@@ -278,7 +278,7 @@ export default function ContactForm() {
                 maxLength={80}
                 value={workplace}
                 onChange={(e) => setWorkplace(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring"
+                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
                 placeholder={t("contact.intake.workplacePlaceholder")}
               />
             </div>
@@ -290,7 +290,7 @@ export default function ContactForm() {
                 autoComplete="off"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring scheme-light dark:scheme-dark"
+                className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring scheme-light dark:scheme-dark"
               >
                 <option value="">{t("contact.intake.startPlaceholder")}</option>
                 {["asap","q1_2027","later","tbd"].map((key) => (
@@ -307,7 +307,7 @@ export default function ContactForm() {
         <div>
           <div className="flex items-baseline justify-between">
             <label htmlFor="contact-message" className="text-xs text-muted-2">{t("contact.messageLabel")}</label>
-            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-red-500" : "text-muted-2"}`}>
+            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-danger-500" : "text-muted-2"}`}>
               {msgLen}/{MSG_MAX}
             </span>
           </div>
@@ -319,7 +319,7 @@ export default function ContactForm() {
             minLength={10}
             maxLength={MSG_MAX}
             rows={5}
-            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-cyan-400/40 soft-ring"
+            className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
             placeholder={t("contact.messagePlaceholder")}
             onChange={(e) => setMsgLen(e.target.value.length)}
           />
@@ -345,7 +345,7 @@ export default function ContactForm() {
             type="submit"
             disabled={status.kind === "sending" || status.kind === "rate_limited"}
             aria-describedby="contact-form-status"
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring disabled:opacity-60 disabled:cursor-not-allowed ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+            className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring disabled:opacity-60 disabled:cursor-not-allowed ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
           >
             {status.kind === "sending" && (
               /* CSS spinner (Tailwind animate-spin) */
@@ -372,17 +372,17 @@ export default function ContactForm() {
 
           <div id="contact-form-status" aria-live="polite" aria-atomic="true" className="min-h-[20px]">
             {status.kind === "success" && (
-              <span className="inline-block text-sm text-emerald-700 dark:text-emerald-200 animate-[fadeIn_0.35s_ease_forwards]">
+              <span className="inline-block text-sm text-success-700 dark:text-success-200 animate-[fadeIn_0.35s_ease_forwards]">
                 {t("contact.success")}
               </span>
             )}
             {status.kind === "error" && (
-              <span className="text-sm text-rose-700 dark:text-rose-200">
+              <span className="text-sm text-danger-700 dark:text-danger-200">
                 {status.message}
               </span>
             )}
             {status.kind === "rate_limited" && (
-              <span className="text-sm text-amber-700 dark:text-amber-300">
+              <span className="text-sm text-warning-700 dark:text-warning-300">
                 {t("contact.errors.rate_limited_countdown", {
                   time: formatCountdown(status.retryAfterSeconds),
                 })}
@@ -401,7 +401,7 @@ export default function ContactForm() {
           <p className="mt-2 text-sm text-muted-2">{t("contact.homeIntro")}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
-              className={`rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+              className={`rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
               href={CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : "#"}
               aria-disabled={!CONTACT_EMAIL ? true : undefined}
               onClick={(e) => { if (!CONTACT_EMAIL) e.preventDefault(); }}
@@ -432,10 +432,10 @@ export default function ContactForm() {
         </div>
 
         {/* Availability badge */}
-        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-success-500/25 bg-success-500/5 px-4 py-3">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-success-500 animate-pulse" aria-hidden="true" />
           {/* emerald-800 in light mode for 4.5:1 contrast on the tinted background */}
-          <span className="text-sm text-emerald-800 dark:text-emerald-300">{t("contact.availability")}</span>
+          <span className="text-sm text-success-800 dark:text-success-300">{t("contact.availability")}</span>
         </div>
 
         {/* Direct contact */}

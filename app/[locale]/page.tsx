@@ -171,12 +171,12 @@ export default async function Home({ params }: Props) {
       <section id="bridge" className="py-14">
         <Reveal>
           <div
-            className="rounded-2xl border-transparent bg-linear-to-r from-cyan-500/10 to-violet-500/10 dark:from-cyan-400/10 dark:to-violet-400/10 p-6 md:p-8"
+            className="rounded-2xl border-transparent bg-linear-to-r from-salesforce-500/10 to-itops-500/10 dark:from-salesforce-400/10 dark:to-itops-400/10 p-6 md:p-8"
             style={{ borderImage: "linear-gradient(to right, rgb(34 211 238 / 0.4), rgb(167 139 250 / 0.4)) 1", borderWidth: "1px", borderStyle: "solid" }}
           >
             <h2 className="text-2xl font-semibold">{t("sections.bridge_title")}</h2>
             {/* Three bullets, readable in a few seconds. */}
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted leading-[1.8] marker:text-cyan-500 dark:marker:text-cyan-400">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted leading-[1.8] marker:text-salesforce-500 dark:marker:text-salesforce-400">
               {(t.raw("sections.bridge_points") as string[]).map((point) => (
                 <li key={point}>{point}</li>
               ))}

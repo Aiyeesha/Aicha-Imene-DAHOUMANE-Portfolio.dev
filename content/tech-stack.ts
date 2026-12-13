@@ -430,14 +430,14 @@ export const CATEGORY_COLORS: Record<TechCategory, {
   border: string;
 }> = {
   salesforce: {
-    bg:     "bg-cyan-500/15 dark:bg-cyan-400/10",
-    text:   "text-cyan-800 dark:text-cyan-300",
-    border: "border-cyan-500/20",
+    bg:     "bg-salesforce-500/15 dark:bg-salesforce-400/10",
+    text:   "text-salesforce-800 dark:text-salesforce-300",
+    border: "border-salesforce-500/20",
   },
   code: {
-    bg:     "bg-violet-500/15 dark:bg-violet-400/10",
-    text:   "text-violet-800 dark:text-violet-300",
-    border: "border-violet-500/20",
+    bg:     "bg-itops-500/15 dark:bg-itops-400/10",
+    text:   "text-itops-800 dark:text-itops-300",
+    border: "border-itops-500/20",
   },
   devops: {
     bg:     "bg-orange-500/15 dark:bg-orange-400/10",
@@ -445,9 +445,9 @@ export const CATEGORY_COLORS: Record<TechCategory, {
     border: "border-orange-500/20",
   },
   systems: {
-    bg:     "bg-violet-500/15 dark:bg-violet-400/10",
-    text:   "text-violet-800 dark:text-violet-300",
-    border: "border-violet-500/20",
+    bg:     "bg-itops-500/15 dark:bg-itops-400/10",
+    text:   "text-itops-800 dark:text-itops-300",
+    border: "border-itops-500/20",
   },
   data: {
     bg:     "bg-amber-500/15 dark:bg-amber-400/10",

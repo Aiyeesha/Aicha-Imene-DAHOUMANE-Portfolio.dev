@@ -43,11 +43,11 @@ function TimelineStep({
           className={`${T} duration-350 group-data-[reveal=hidden]/vt:opacity-0 group-data-[reveal=hidden]/vt:scale-[0.6]
             relative flex h-10 w-10 shrink-0 items-center justify-center
             rounded-full
-            bg-linear-to-br from-cyan-400/20 to-blue-500/20
-            border border-cyan-500/40 dark:border-cyan-400/30
+            bg-linear-to-br from-salesforce-400/20 to-salesforce-deep-500/20
+            border border-salesforce-500/40 dark:border-salesforce-400/30
             text-sm font-bold font-display
-            text-cyan-700 dark:text-cyan-300
-            shadow-xs shadow-cyan-500/10
+            text-salesforce-700 dark:text-salesforce-300
+            shadow-xs shadow-salesforce-500/10
             z-10
           `}
           aria-hidden="true"
@@ -56,7 +56,7 @@ function TimelineStep({
 
           {/* Subtle pulse on the last ("current") step */}
           {isLast && (
-            <span className="absolute inset-0 rounded-full animate-ping bg-cyan-400/20 motion-reduce:hidden" />
+            <span className="absolute inset-0 rounded-full animate-ping bg-salesforce-400/20 motion-reduce:hidden" />
           )}
         </div>
 
@@ -65,8 +65,8 @@ function TimelineStep({
           <div
             className={`origin-top transition-transform ease-out motion-reduce:transition-none duration-500 delay-150 group-data-[reveal=hidden]/vt:scale-y-0
               mt-1 w-px flex-1 min-h-10
-              bg-linear-to-b from-cyan-500/40 to-cyan-500/10
-              dark:from-cyan-400/30 dark:to-cyan-400/5
+              bg-linear-to-b from-salesforce-500/40 to-salesforce-500/10
+              dark:from-salesforce-400/30 dark:to-salesforce-400/5
             `}
             aria-hidden="true"
           />
@@ -81,7 +81,7 @@ function TimelineStep({
           // Alternating subtle background
           index % 2 === 0
             ? "bg-black/2 dark:bg-white/2"
-            : "bg-cyan-500/3 dark:bg-cyan-400/3",
+            : "bg-salesforce-500/3 dark:bg-salesforce-400/3",
           // Light border
           "border-black/8 dark:border-white/8",
           // Gap before the next step

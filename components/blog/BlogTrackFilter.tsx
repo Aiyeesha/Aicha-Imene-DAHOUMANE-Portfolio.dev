@@ -22,8 +22,8 @@ function TrackBadge({ track }: { track: "salesforce" | "itops" | null }) {
     <span className={[
       "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
       isSF
-        ? "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300"
-        : "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300"
+        ? "bg-salesforce-100 text-salesforce-800 dark:bg-salesforce-900/40 dark:text-salesforce-300"
+        : "bg-itops-100 text-itops-800 dark:bg-itops-900/40 dark:text-itops-300"
     ].join(" ")}>
       {isSF ? "Salesforce" : "IT Ops"}
     </span>
@@ -97,7 +97,7 @@ export default function BlogTrackFilter({ posts, locale, selectedTag, totalPosts
               <span key={tag} className="chip">{translateTag(tag, locale)}</span>
             ))}
           </div>
-          <div className="mt-5 text-sm text-cyan-700 dark:text-cyan-200">{t("readCta")} →</div>
+          <div className="mt-5 text-sm text-salesforce-700 dark:text-salesforce-200">{t("readCta")} →</div>
         </Link>
       )}
 
@@ -126,7 +126,7 @@ export default function BlogTrackFilter({ posts, locale, selectedTag, totalPosts
                     <span key={tag} className="chip">{translateTag(tag, locale)}</span>
                   ))}
                 </div>
-                <div className="mt-4 text-sm text-cyan-700 dark:text-cyan-200">{t("readCta")} →</div>
+                <div className="mt-4 text-sm text-salesforce-700 dark:text-salesforce-200">{t("readCta")} →</div>
               </Link>
             );
           })}

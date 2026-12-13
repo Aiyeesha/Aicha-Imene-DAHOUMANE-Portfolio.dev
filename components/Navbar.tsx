@@ -68,7 +68,7 @@ function HybridLabel({ label }: { label: string }) {
     <span className="inline-flex items-center gap-1.5">
       <span
         aria-hidden="true"
-        className="h-2 w-2 shrink-0 rounded-full bg-linear-to-r from-cyan-500 to-violet-500"
+        className="h-2 w-2 shrink-0 rounded-full bg-linear-to-r from-salesforce-500 to-itops-500"
       />
       {label}
     </span>
@@ -409,14 +409,14 @@ export default function Navbar({
   const desktopLinkClass = (id: string) =>
     `relative z-10 rounded-full px-1 min-[1850px]:px-3 py-2 text-[13px] min-[1850px]:text-sm leading-none transition-colors soft-ring ${
       desktopActiveId === id
-        ? "text-cyan-700 dark:text-cyan-200"
+        ? "text-salesforce-700 dark:text-salesforce-200"
         : "text-slate-600 hover:text-slate-900 dark:text-white/70 dark:hover:text-white"
     }`;
 
   const mobileLinkClass = (id: string) =>
     `block w-full rounded-xl px-4 py-3 text-left text-sm transition-colors soft-ring ${
       activeId === id
-        ? "bg-cyan-500/10 text-cyan-700 dark:text-cyan-200"
+        ? "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
         : "text-slate-700 hover:bg-black/5 dark:text-white/80 dark:hover:bg-white/10"
     }`;
 
@@ -468,12 +468,12 @@ export default function Navbar({
             href={`/${locale}`}
             className={`flex shrink-0 items-center gap-3 rounded-2xl border px-2.5 py-1.5 -mx-2.5 -my-1.5 transition-colors soft-ring ${
               track === "salesforce"
-                ? "border-cyan-500/20 hover:bg-cyan-500/5 dark:hover:bg-cyan-400/5"
-                : "border-violet-500/20 hover:bg-violet-500/5 dark:hover:bg-violet-400/5"
+                ? "border-salesforce-500/20 hover:bg-salesforce-500/5 dark:hover:bg-salesforce-400/5"
+                : "border-itops-500/20 hover:bg-itops-500/5 dark:hover:bg-itops-400/5"
             }`}
             aria-label={t("nav.home")}
           >
-            <div className={`relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full font-semibold ${track === "salesforce" ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-200" : "bg-violet-500/15 text-violet-700 dark:text-violet-200"}`}>
+            <div className={`relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full font-semibold ${track === "salesforce" ? "bg-salesforce-500/15 text-salesforce-700 dark:text-salesforce-200" : "bg-itops-500/15 text-itops-700 dark:text-itops-200"}`}>
               {avatarSrc ? (
                 <Image
                   src={avatarSrc}
@@ -591,7 +591,7 @@ export default function Navbar({
                             href={`/${locale}/projects`}
                             role="menuitem"
                             tabIndex={-1}
-                            className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-cyan-700 dark:text-cyan-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                            className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-salesforce-700 dark:text-salesforce-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                             onClick={() => setProjectsDropdownOpen(false)}
                           >
                             {t("nav.seeAllProjects")}
@@ -683,7 +683,7 @@ export default function Navbar({
               href={hrefFor("workWithMe")}
               aria-current={pathname === hrefFor("workWithMe") ? "page" : undefined}
               className={`hidden xl:inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${
-                track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"
+                track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"
               }`}
             >
               {t("nav.workWithMe")}
@@ -808,7 +808,7 @@ export default function Navbar({
               <div className="grid gap-2">
                 <Link
                   href={hrefFor("contact")}
-                  className={`inline-flex w-full justify-center rounded-xl px-5 py-3 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+                  className={`inline-flex w-full justify-center rounded-xl px-5 py-3 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {t("cta.workWithMe")}

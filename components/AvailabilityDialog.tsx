@@ -80,8 +80,8 @@ export default function AvailabilityDialog({ onClose }: { onClose: () => void })
   const { track } = useTrack();
 
   const isSalesforce = track === "salesforce";
-  const iconBg  = isSalesforce ? "bg-cyan-500/10 dark:bg-cyan-400/10 text-cyan-600 dark:text-cyan-400"   : "bg-violet-500/10 dark:bg-violet-400/10 text-violet-600 dark:text-violet-400";
-  const ctaCls  = isSalesforce ? "bg-cyan-500"   : "bg-violet-500";
+  const iconBg  = isSalesforce ? "bg-salesforce-500/10 dark:bg-salesforce-400/10 text-salesforce-600 dark:text-salesforce-400"   : "bg-itops-500/10 dark:bg-itops-400/10 text-itops-600 dark:text-itops-400";
+  const ctaCls  = isSalesforce ? "bg-salesforce-500"   : "bg-itops-500";
 
   const rows = [
     { icon: <IconClock />,    label: t("delay"),    value: t("delayValue")     },

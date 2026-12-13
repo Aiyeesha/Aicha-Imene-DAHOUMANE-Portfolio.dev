@@ -84,7 +84,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                 className={[
                   "w-full text-left rounded-xl border px-4 py-3 transition-colors",
                   i === index
-                    ? "border-cyan-400/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-200"
+                    ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
                     : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10 soft-ring"
                 ].join(" ")}
               >

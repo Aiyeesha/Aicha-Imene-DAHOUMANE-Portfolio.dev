@@ -188,9 +188,9 @@ const TYPE_CONFIG: Record<MilestoneType, {
 }> = {
   formation: {
     badge: { en: "Training", fr: "Formation", es: "Formación" },
-    badgeClass: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300",
-    dotClass:   "bg-violet-500 dark:bg-violet-400",
-    lineClass:  "bg-linear-to-b from-violet-400/40 to-violet-400/10",
+    badgeClass: "bg-itops-100 text-itops-800 dark:bg-itops-900/30 dark:text-itops-300",
+    dotClass:   "bg-itops-500 dark:bg-itops-400",
+    lineClass:  "bg-linear-to-b from-itops-400/40 to-itops-400/10",
     borderStyle: { borderLeft: "3px solid #8b5cf6" },
   },
   stage: {
@@ -202,9 +202,9 @@ const TYPE_CONFIG: Record<MilestoneType, {
   },
   alternance: {
     badge: { en: "Work-study", fr: "Alternance", es: "Formación dual" },
-    badgeClass: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300",
-    dotClass:   "bg-cyan-500 dark:bg-cyan-400",
-    lineClass:  "bg-linear-to-b from-cyan-400/50 to-cyan-400/10",
+    badgeClass: "bg-salesforce-100 text-salesforce-800 dark:bg-salesforce-900/30 dark:text-salesforce-300",
+    dotClass:   "bg-salesforce-500 dark:bg-salesforce-400",
+    lineClass:  "bg-linear-to-b from-salesforce-400/50 to-salesforce-400/10",
     borderStyle: { borderLeft: "3px solid #06b6d4" },
   },
   emploi: {

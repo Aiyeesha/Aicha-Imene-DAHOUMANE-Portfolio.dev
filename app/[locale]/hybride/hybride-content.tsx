@@ -52,7 +52,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
 
       {/* Header */}
       <header className="mb-10">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest bg-linear-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest bg-linear-to-r from-salesforce-600 to-itops-600 dark:from-salesforce-400 dark:to-itops-400 bg-clip-text text-transparent">
           {t("breadcrumbCurrent")}
         </p>
         <h1 className="text-4xl font-display font-semibold tracking-tight">{t("h1")}</h1>
@@ -71,7 +71,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
               className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/3 p-6"
             >
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-sm font-bold bg-linear-to-br from-cyan-500 to-violet-600 bg-clip-text text-transparent">
+                <span className="font-display text-sm font-bold bg-linear-to-br from-salesforce-500 to-itops-600 bg-clip-text text-transparent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-semibold text-slate-900 dark:text-white">{s.title}</h3>
@@ -89,8 +89,8 @@ export default async function HybrideContent({ locale }: { locale: string }) {
                   </p>
                   <p className="text-sm text-muted leading-relaxed">{s.solo}</p>
                 </div>
-                <div className="rounded-xl border border-cyan-500/20 dark:border-cyan-400/20 bg-linear-to-br from-cyan-500/6 to-violet-500/6 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-widest mb-1.5 bg-linear-to-r from-cyan-700 to-violet-700 dark:from-cyan-300 dark:to-violet-300 bg-clip-text text-transparent">
+                <div className="rounded-xl border border-salesforce-500/20 dark:border-salesforce-400/20 bg-linear-to-br from-salesforce-500/6 to-itops-500/6 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-1.5 bg-linear-to-r from-salesforce-700 to-itops-700 dark:from-salesforce-300 dark:to-itops-300 bg-clip-text text-transparent">
                     {s.mineTitle}
                   </p>
                   <p className="text-sm text-muted leading-relaxed">{s.mine}</p>
@@ -163,7 +163,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
             >
               <span
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 font-bold bg-linear-to-br from-cyan-500 to-violet-600 bg-clip-text text-transparent"
+                className="mt-0.5 shrink-0 font-bold bg-linear-to-br from-salesforce-500 to-itops-600 bg-clip-text text-transparent"
               >
                 ✕
               </span>
@@ -176,7 +176,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
       {/* CTA */}
       <section
         aria-labelledby="section-cta"
-        className="mb-10 rounded-2xl border border-cyan-500/20 dark:border-cyan-400/20 bg-linear-to-br from-cyan-500/6 to-violet-500/6 p-8 text-center"
+        className="mb-10 rounded-2xl border border-salesforce-500/20 dark:border-salesforce-400/20 bg-linear-to-br from-salesforce-500/6 to-itops-500/6 p-8 text-center"
       >
         <h2 id="section-cta" className="text-xl font-semibold text-slate-900 dark:text-white">
           {t("ctaTitle")}
@@ -185,7 +185,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href={`/${locale}#contact`}
-            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-cyan-600 to-violet-600 px-6 py-2.5 text-sm font-medium text-white hover:opacity-90 soft-ring transition-opacity"
+            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-salesforce-600 to-itops-600 px-6 py-2.5 text-sm font-medium text-white hover:opacity-90 soft-ring transition-opacity"
           >
             {t("ctaContact")}
           </Link>

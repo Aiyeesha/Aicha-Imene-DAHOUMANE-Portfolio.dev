@@ -31,7 +31,7 @@ export default async function AdminLayout({
           <span className="text-lg font-semibold tracking-tight">
             Portfolio Admin
           </span>
-          <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[11px] font-medium text-cyan-400">
+          <span className="rounded-full bg-salesforce-500/15 px-2 py-0.5 text-[11px] font-medium text-salesforce-400">
             dashboard
           </span>
         </div>

@@ -26,12 +26,12 @@ export default function AboutTrackIntro() {
 
   // Track-dependent styles
   const badgeClass = isSalesforce
-    ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300"
-    : "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300";
+    ? "border-salesforce-500/30 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300"
+    : "border-itops-500/30 bg-itops-500/10 text-itops-700 dark:text-itops-300";
 
   const borderClass = isSalesforce
-    ? "border-cyan-500/20"
-    : "border-violet-500/20";
+    ? "border-salesforce-500/20"
+    : "border-itops-500/20";
 
   const trackLabel = isSalesforce ? "Salesforce" : "IT Ops";
 
@@ -59,7 +59,7 @@ export default function AboutTrackIntro() {
       <p className="pt-1 text-sm">
         <Link
           href={`/${locale}/hybride`}
-          className="tap-target font-medium bg-linear-to-r from-cyan-700 to-violet-700 dark:from-cyan-300 dark:to-violet-300 bg-clip-text text-transparent hover:underline soft-ring rounded-sm"
+          className="tap-target font-medium bg-linear-to-r from-salesforce-700 to-itops-700 dark:from-salesforce-300 dark:to-itops-300 bg-clip-text text-transparent hover:underline soft-ring rounded-sm"
         >
           {t("nav.hybrid")} →
         </Link>

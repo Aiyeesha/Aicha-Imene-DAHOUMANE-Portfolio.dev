@@ -260,7 +260,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                   "rounded-lg px-4 py-2 text-sm font-medium transition-colors soft-ring",
                   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
                   isActive
-                    ? "bg-cyan-500/20 text-cyan-700 dark:text-cyan-200"
+                    ? "bg-salesforce-500/20 text-salesforce-700 dark:text-salesforce-200"
                     : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
                 ].join(" ")}
               >
@@ -269,7 +269,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                 <span className={[
                   "rounded-full px-1.5 py-0.5 text-xs leading-none",
                   isActive
-                    ? "bg-cyan-500/30 text-cyan-800 dark:text-cyan-100"
+                    ? "bg-salesforce-500/30 text-salesforce-800 dark:text-salesforce-100"
                     : "bg-black/10 dark:bg-white/10 text-slate-600 dark:text-white/70"
                 ].join(" ")}>
                   {count}
@@ -298,7 +298,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("search")}
           className="w-full rounded-full border border-black/10 bg-black/5 px-5 py-3 text-sm text-slate-900
-            outline-hidden placeholder:text-slate-400 hover:bg-black/10 focus:border-cyan-400/40 soft-ring
+            outline-hidden placeholder:text-slate-400 hover:bg-black/10 focus:border-salesforce-400/40 soft-ring
             dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:placeholder:text-white/40 dark:hover:bg-white/10"
         />
       </div>
@@ -313,7 +313,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
               onClick={() => setActive(c)}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm soft-ring ${
                 active === c
-                  ? "border-cyan-400/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-200"
+                  ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
                   : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10"
               }`}
             >
@@ -427,7 +427,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                 {p.status === "published" && (
                   <Link
                     href={`/${locale}/projects/${p.slug}`}
-                    className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+                    className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
                   >
                     {t("details")}
                   </Link>

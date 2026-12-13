@@ -141,8 +141,8 @@ export default function TrackAwareServices({ locale }: { locale: Locale }) {
               <div
                 className={`shrink-0 grid h-10 w-10 place-items-center rounded-xl ${
                   effectiveTrack === "salesforce"
-                    ? "bg-cyan-500/10 text-cyan-700 dark:text-cyan-200"
-                    : "bg-violet-500/10 text-violet-700 dark:text-violet-300"
+                    ? "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+                    : "bg-itops-500/10 text-itops-700 dark:text-itops-300"
                 }`}
                 aria-hidden="true"
               >
@@ -191,7 +191,7 @@ export default function TrackAwareServices({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 onClick={() => handleDiscuss(c.title)}
-                className={`text-sm font-medium ${effectiveTrack === "salesforce" ? "text-cyan-700 dark:text-cyan-300" : "text-violet-700 dark:text-violet-300"} tap-target hover:underline underline-offset-4 soft-ring rounded-sm transition-opacity hover:opacity-80`}
+                className={`text-sm font-medium ${effectiveTrack === "salesforce" ? "text-salesforce-700 dark:text-salesforce-300" : "text-itops-700 dark:text-itops-300"} tap-target hover:underline underline-offset-4 soft-ring rounded-sm transition-opacity hover:opacity-80`}
               >
                 {t("services.discuss")} →
               </button>
@@ -238,8 +238,8 @@ export default function TrackAwareServices({ locale }: { locale: Locale }) {
       <Reveal delayMs={110 + (cards.length + 1) * 60}>
         <div className={`mt-4 rounded-2xl border p-6 md:p-7 ${
           effectiveTrack === "salesforce"
-            ? "border-cyan-500/20 bg-cyan-500/4 dark:bg-cyan-400/6"
-            : "border-violet-500/20 bg-violet-500/4 dark:bg-violet-400/6"
+            ? "border-salesforce-500/20 bg-salesforce-500/4 dark:bg-salesforce-400/6"
+            : "border-itops-500/20 bg-itops-500/4 dark:bg-itops-400/6"
         }`}>
           <h3 className="font-semibold text-slate-900 dark:text-white">{t("services.maturityTitle")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted dark:text-slate-400">

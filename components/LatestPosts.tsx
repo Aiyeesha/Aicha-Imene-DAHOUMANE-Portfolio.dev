@@ -89,7 +89,7 @@ export default function LatestPosts({ className = "", locale, track }: LatestPos
       <div className="mt-5">
         <Link
           href={`/${locale}/blog`}
-          className="tap-target text-sm text-cyan-700 dark:text-cyan-200 hover:opacity-90"
+          className="tap-target text-sm text-salesforce-700 dark:text-salesforce-200 hover:opacity-90"
         >
           {t("blog.latest_cta")} →
         </Link>

@@ -15,9 +15,9 @@ import StatusSelect from "../StatusSelect";
 import { assertAdminOrNotFound } from "@/lib/security/adminAuth";
 
 const SEVERITY_BADGE: Record<string, string> = {
-  S1: "bg-rose-500/15 text-rose-400",
-  S2: "bg-amber-500/15 text-amber-400",
-  S3: "bg-cyan-500/15 text-cyan-400",
+  S1: "bg-danger-500/15 text-danger-400",
+  S2: "bg-warning-500/15 text-warning-400",
+  S3: "bg-salesforce-500/15 text-salesforce-400",
   S4: "bg-slate-500/15 text-slate-400",
 };
 
@@ -57,7 +57,7 @@ export default async function IncidentDetailPage({
   return (
     <div className="max-w-3xl space-y-8">
       <div>
-        <Link href="/admin/incidents" className="text-xs text-slate-500 hover:text-cyan-400">
+        <Link href="/admin/incidents" className="text-xs text-slate-500 hover:text-salesforce-400">
           ← Retour à la liste
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -87,7 +87,7 @@ export default async function IncidentDetailPage({
           <div className="flex items-center gap-2">
             <div className="h-2 w-40 overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full bg-cyan-500 transition-all"
+                className="h-full bg-salesforce-500 transition-all"
                 style={{ width: `${progress.percent}%` }}
               />
             </div>
