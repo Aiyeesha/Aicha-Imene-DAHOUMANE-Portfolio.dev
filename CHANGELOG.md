@@ -11,7 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- **Étude de cas « Ce portfolio, exploité comme un service en production »** (`/projects/portfolio-devops-operations`, FR/EN/ES, profil IT Ops) : intégration continue (gitleaks, lint, types, tests, build, Playwright, budget Lighthouse, CodeQL, Scorecard), CSP par requête, supervision quotidienne par la tâche cron et la page de statut, détection de dérive entre la production et `main`, tableau de bord d'incidents et ses 6 playbooks, avec une section « Choix & limites ». Elle remplace la supervision Datto RMM parmi les trois projets de l'accueil IT Ops.
+- **Étude de cas « Ce portfolio, exploité comme un service en production »** (`/projects/portfolio-devops-operations`, FR/EN/ES, profil IT Ops) : intégration continue (gitleaks, lint, types, tests, build, Playwright, budget Lighthouse, CodeQL, Scorecard), CSP par requête, supervision quotidienne par la tâche cron et la page de statut, détection de dérive entre la production et `main`, tableau de bord d'incidents et ses 6 playbooks, avec une section « Choix & limites » et 4 captures prises en production (page de statut, exécutions GitHub Actions, contrôle de dérive, réponse de `/api/health`). Elle remplace la supervision Datto RMM parmi les trois projets de l'accueil IT Ops.
 
 ### Security
 

@@ -4,7 +4,8 @@
 //
 // Every fact below is checked against the repository: .github/workflows/*,
 // vercel.json, proxy.ts, lib/health.ts, lib/uptime.ts, lib/incidents.ts,
-// lib/incidentPlaybooks.ts, instrumentation.ts. Update this page when one
+// lib/incidentPlaybooks.ts, instrumentation.ts. Screenshots: taken from
+// production on 2026-12-13 (status page, GitHub Actions, /api/health). Update this page when one
 // of them changes.
 
 import type { ProjectDetails } from "@/content/projectDetails";
@@ -15,6 +16,22 @@ const details: ProjectDetails = {
     {
       "alt": "Cover",
       "src": "/projects/portfolio-devops-operations/cover.svg"
+    },
+    {
+      "alt": "Public status page: per-service state, latency and 30-day availability",
+      "src": "/projects/portfolio-devops-operations/screenshot-1.webp"
+    },
+    {
+      "alt": "GitHub Actions: CI, CodeQL, Scorecard, content safety and drift check runs",
+      "src": "/projects/portfolio-devops-operations/screenshot-2.webp"
+    },
+    {
+      "alt": "Scheduled drift check run comparing production with main",
+      "src": "/projects/portfolio-devops-operations/screenshot-3.webp"
+    },
+    {
+      "alt": "GET /api/health JSON response with the time of the last stored cron check",
+      "src": "/projects/portfolio-devops-operations/screenshot-4.webp"
     }
   ],
   "locales": {
@@ -54,7 +71,7 @@ const details: ProjectDetails = {
           "title": "Monitoring and alerting",
           "items": [
             "A Vercel cron job runs every day at 08:00 UTC, authenticated by a secret compared in constant time",
-            "It checks three services (Redis cache, contact form delivery, content integrity), each with a 4-second timeout, and stores the result in a 30-day uptime history",
+            "It runs four real checks (Redis cache, contact form delivery, content integrity, integrity of the Security project cluster), each with a 4-second timeout, and stores the result in a 30-day uptime history",
             "A public status page and a JSON health endpoint show the current state and the 30-day availability",
             "When a service is not operational, an alert is posted to a webhook; unexpected server errors raise a rate-limited alert too",
             "A daily workflow checks that production runs the latest commit of main, and that the monitoring data is less than 48 hours old"
@@ -76,6 +93,7 @@ const details: ProjectDetails = {
             "The per-request CSP nonce makes every page dynamic: no page is served from the CDN cache. I accept a slower first byte in exchange for a strict script policy; a hash-based policy on static pages is the next step I would evaluate",
             "Styles still allow 'unsafe-inline', a common trade-off with the styling stack",
             "Monitoring runs once a day: enough for a portfolio, not for a service with an availability commitment",
+            "The status page also lists the website, the blog and the service worker with a fixed status: they mean \"the server answers\", not a dedicated probe",
             "The incident dashboard is designed for one administrator, not for concurrent editors"
           ]
         },
@@ -84,7 +102,7 @@ const details: ProjectDetails = {
           "title": "In figures",
           "items": [
             { "label": "Automated workflows", "value": "5", "note": "CI, CodeQL, Scorecard, content safety, drift check" },
-            { "label": "Services checked every day", "value": "3", "note": "30-day uptime history" },
+            { "label": "Real checks every day", "value": "4", "note": "30-day uptime history" },
             { "label": "Incident playbooks", "value": "6", "note": "Prefilled checklists" }
           ]
         }
@@ -126,7 +144,7 @@ const details: ProjectDetails = {
           "title": "Supervision et alertes",
           "items": [
             "Une tâche cron Vercel s'exécute chaque jour à 08:00 UTC, authentifiée par un secret comparé en temps constant",
-            "Elle contrôle trois services (cache Redis, envoi du formulaire de contact, intégrité du contenu), chacun avec un délai de 4 secondes, et enregistre le résultat dans un historique de disponibilité de 30 jours",
+            "Elle exécute quatre contrôles réels (cache Redis, envoi du formulaire de contact, intégrité du contenu, intégrité du groupe de projets Sécurité), chacun avec un délai de 4 secondes, et enregistre le résultat dans un historique de disponibilité de 30 jours",
             "Une page de statut publique et un endpoint JSON de santé affichent l'état courant et la disponibilité sur 30 jours",
             "Quand un service n'est pas opérationnel, une alerte part vers un webhook ; les erreurs serveur inattendues déclenchent aussi une alerte, limitée en débit",
             "Un workflow quotidien vérifie que la production exécute le dernier commit de main et que les données de supervision ont moins de 48 heures"
@@ -148,6 +166,7 @@ const details: ProjectDetails = {
             "Le nonce CSP par requête rend chaque page dynamique : aucune page n'est servie depuis le cache du CDN. J'accepte un premier octet plus lent en échange d'une politique de scripts stricte ; une politique par hash sur des pages statiques est la prochaine piste que j'évaluerais",
             "Les styles autorisent encore 'unsafe-inline', un compromis courant avec la chaîne de styles utilisée",
             "La supervision tourne une fois par jour : suffisant pour un portfolio, pas pour un service avec un engagement de disponibilité",
+            "La page de statut affiche aussi le site, le blog et le service worker avec un statut fixe : il signifie « le serveur répond », pas une sonde dédiée",
             "Le tableau de bord d'incidents est conçu pour une seule administratrice, pas pour plusieurs éditeurs simultanés"
           ]
         },
@@ -156,7 +175,7 @@ const details: ProjectDetails = {
           "title": "En chiffres",
           "items": [
             { "label": "Workflows automatisés", "value": "5", "note": "CI, CodeQL, Scorecard, sûreté du contenu, détection de dérive" },
-            { "label": "Services contrôlés chaque jour", "value": "3", "note": "Historique de disponibilité sur 30 jours" },
+            { "label": "Contrôles réels chaque jour", "value": "4", "note": "Historique de disponibilité sur 30 jours" },
             { "label": "Playbooks d'incident", "value": "6", "note": "Checklists préremplies" }
           ]
         }
@@ -198,7 +217,7 @@ const details: ProjectDetails = {
           "title": "Supervisión y alertas",
           "items": [
             "Una tarea cron de Vercel se ejecuta cada día a las 08:00 UTC, autenticada con un secreto comparado en tiempo constante",
-            "Comprueba tres servicios (caché Redis, envío del formulario de contacto, integridad del contenido), cada uno con un tiempo límite de 4 segundos, y guarda el resultado en un historial de disponibilidad de 30 días",
+            "Ejecuta cuatro comprobaciones reales (caché Redis, envío del formulario de contacto, integridad del contenido, integridad del grupo de proyectos de Seguridad), cada una con un tiempo límite de 4 segundos, y guarda el resultado en un historial de disponibilidad de 30 días",
             "Una página de estado pública y un endpoint JSON de salud muestran el estado actual y la disponibilidad en 30 días",
             "Cuando un servicio no está operativo, se envía una alerta a un webhook; los errores de servidor inesperados también generan una alerta, con límite de frecuencia",
             "Un workflow diario comprueba que producción ejecuta el último commit de main y que los datos de supervisión tienen menos de 48 horas"
@@ -220,6 +239,7 @@ const details: ProjectDetails = {
             "El nonce de CSP por petición hace que cada página sea dinámica: ninguna página se sirve desde la caché del CDN. Acepto un primer byte más lento a cambio de una política de scripts estricta; una política por hash en páginas estáticas es el siguiente paso que evaluaría",
             "Los estilos todavía permiten 'unsafe-inline', un compromiso habitual con la cadena de estilos utilizada",
             "La supervisión se ejecuta una vez al día: suficiente para un portfolio, no para un servicio con un compromiso de disponibilidad",
+            "La página de estado también muestra el sitio, el blog y el service worker con un estado fijo: significa «el servidor responde», no una sonda dedicada",
             "El panel de incidentes está pensado para una sola administradora, no para varios editores a la vez"
           ]
         },
@@ -228,7 +248,7 @@ const details: ProjectDetails = {
           "title": "En cifras",
           "items": [
             { "label": "Workflows automatizados", "value": "5", "note": "CI, CodeQL, Scorecard, seguridad del contenido, detección de desvíos" },
-            { "label": "Servicios comprobados cada día", "value": "3", "note": "Historial de disponibilidad de 30 días" },
+            { "label": "Comprobaciones reales cada día", "value": "4", "note": "Historial de disponibilidad de 30 días" },
             { "label": "Playbooks de incidentes", "value": "6", "note": "Checklists rellenadas" }
           ]
         }
