@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Commit, CI, deploy, monitor, incident">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#0e3a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" fill="#e2e8f0" text-anchor="middle">
+    <g stroke="#22d3ee" stroke-width="4" fill="none">
+      <path d="M250 315 H330 M500 315 H580 M750 315 H830"/>
+      <path d="M1000 360 C1000 520 200 520 165 360" stroke-dasharray="10 10" stroke="#94a3b8"/>
+    </g>
+    <g fill="#22d3ee">
+      <path d="M330 305 l14 10 -14 10z M580 305 l14 10 -14 10z M830 305 l14 10 -14 10z"/>
+    </g>
+    <g fill="#1e293b" stroke="#22d3ee" stroke-width="3">
+      <rect x="80" y="255" width="170" height="120" rx="18"/>
+      <rect x="345" y="255" width="155" height="120" rx="18"/>
+      <rect x="595" y="255" width="155" height="120" rx="18"/>
+      <rect x="845" y="255" width="155" height="120" rx="18"/>
+    </g>
+    <text x="165" y="325">commit</text>
+    <text x="422" y="325">CI</text>
+    <text x="672" y="325">deploy</text>
+    <text x="922" y="325">monitor</text>
+    <text x="600" y="505" fill="#94a3b8" font-size="22">incident → playbook → fix</text>
+    <g fill="#10b981">
+      <circle cx="422" cy="215" r="10"/>
+      <circle cx="672" cy="215" r="10"/>
+      <circle cx="922" cy="215" r="10"/>
+    </g>
+    <text x="600" y="130" font-size="40" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="600">lint · tests · CSP · cron · status · drift</text>
+  </g>
+</svg>

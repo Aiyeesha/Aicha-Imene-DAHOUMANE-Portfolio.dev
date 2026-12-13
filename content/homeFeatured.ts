@@ -51,19 +51,19 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
   itops: [
     LEGARANT,
     {
+      slug: "portfolio-devops-operations",
+      result: {
+        fr: "5 workflows automatisés, 3 services supervisés chaque jour, 6 playbooks d'incident",
+        en: "5 automated workflows, 3 services monitored daily, 6 incident playbooks",
+        es: "5 workflows automatizados, 3 servicios supervisados a diario, 6 playbooks de incidentes",
+      },
+    },
+    {
       slug: "workstation-mass-deployment",
       result: {
         fr: "264 postes Dell : 64 réimagés (Sysprep), 200 enrôlés via Windows Autopilot",
         en: "264 Dell devices: 64 re-imaged (Sysprep), 200 enrolled through Windows Autopilot",
         es: "264 equipos Dell: 64 reinstalados (Sysprep), 200 inscritos mediante Windows Autopilot",
-      },
-    },
-    {
-      slug: "it-ops-rmm-supervision",
-      result: {
-        fr: "Plus de 550 appareils clients supervisés au quotidien",
-        en: "550+ client devices monitored daily",
-        es: "Más de 550 equipos de clientes supervisados a diario",
       },
     },
   ],
