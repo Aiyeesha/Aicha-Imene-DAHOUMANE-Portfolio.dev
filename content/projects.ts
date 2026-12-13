@@ -1739,6 +1739,49 @@ export const projects: Project[] = [
     "isSecurity": true
   },
   {
+    "slug": "portfolio-devops-operations",
+    "nature": "personal",
+    "title": "This portfolio, run like a production service",
+    "excerpt": "The site you are reading, operated like a production service: CI with security gates, a strict per-request CSP, daily monitoring with a public status page, production drift detection and an incident runbook.",
+    "track": "itops",
+    "categories": [
+      "DevOps",
+      "Monitoring",
+      "Security"
+    ],
+    "tags": [
+      "CI/CD",
+      "GitHub Actions",
+      "Monitoring",
+      "Security"
+    ],
+    "badge": {
+      "tone": "personal",
+      "label": "PERSONAL PROJECT"
+    },
+    "repoUrl": "https://github.com/Aiyeesha/Aicha-Imene-DAHOUMANE-Portfolio.dev",
+    "liveUrl": "https://aicha-imene-dahoumane-portfolio.vercel.app",
+    "techStack": [
+      "GitHub Actions",
+      "Vercel",
+      "Next.js",
+      "Upstash Redis",
+      "Playwright",
+      "Lighthouse CI",
+      "CodeQL",
+      "gitleaks"
+    ],
+    "updatedAt": "2026-12-13",
+    "highlights": [
+      "5 automated workflows: CI, CodeQL, Scorecard, content safety, drift check",
+      "Daily monitoring of 3 services, public status page, webhook alerts",
+      "Incident dashboard with checklists from 6 written playbooks"
+    ],
+    "featured": true,
+    "sortOrder": 7,
+    "status": "published"
+  },
+  {
     "slug": "cicd-pipeline-setup",
     "nature": "personal",
     "title": "CI/CD Pipeline — Multi-environment Salesforce Deployment",

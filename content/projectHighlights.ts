@@ -382,6 +382,18 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "Suite de validación de API (Postman) para la puesta en producción"
     ]
   },
+  "portfolio-devops-operations": {
+    "fr": [
+      "5 workflows automatisés : CI, CodeQL, Scorecard, sûreté du contenu, détection de dérive",
+      "Supervision quotidienne de 3 services, page de statut publique, alertes par webhook",
+      "Tableau de bord d'incidents avec checklists issues de 6 playbooks écrits"
+    ],
+    "es": [
+      "5 workflows automatizados: CI, CodeQL, Scorecard, seguridad del contenido, detección de desvíos",
+      "Supervisión diaria de 3 servicios, página de estado pública, alertas por webhook",
+      "Panel de incidentes con checklists de 6 playbooks escritos"
+    ]
+  },
   "cicd-pipeline-setup": {
     "fr": [
       "Stratégie de branches et promotions entre environnements",
