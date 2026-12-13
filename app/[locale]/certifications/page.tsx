@@ -391,7 +391,7 @@ export default async function CertificationsPage({ params }: PageProps) {
         aria-label={t("breadcrumb")}
         className="mb-6 flex items-center gap-2 text-sm text-muted-2"
       >
-        <Link href={`/${safeLocale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${safeLocale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {labels.breadcrumbHome}
         </Link>
         <span aria-hidden="true">›</span>

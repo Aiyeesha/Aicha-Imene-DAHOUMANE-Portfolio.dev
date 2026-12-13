@@ -124,7 +124,7 @@ export default async function AboutPage({ params }: PageProps) {
 
       {/* Breadcrumb back to home */}
       <nav aria-label={t("breadcrumbAria")} className="mb-6 flex items-center gap-2 text-sm text-muted-2">
-        <Link href={`/${safeLocale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${safeLocale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {t("breadcrumbHome")}
         </Link>
         <span aria-hidden="true">›</span>

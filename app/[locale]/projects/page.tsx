@@ -95,7 +95,7 @@ export default async function ProjectsPage({ params }: PageProps) {
         aria-label={tc("breadcrumb")}
         className="mb-6 flex items-center gap-2 text-sm text-muted-2"
       >
-        <Link href={`/${locale}`} className="hover:underline soft-ring rounded-sm px-1">
+        <Link href={`/${locale}`} className="tap-target hover:underline soft-ring rounded-sm px-1">
           {L.breadcrumbHome}
         </Link>
         <span aria-hidden="true">›</span>
@@ -128,13 +128,13 @@ export default async function ProjectsPage({ params }: PageProps) {
           <details> keeps the content in the DOM without weighing on the page. */}
       {projects.length > 0 && (
         <details className="mt-12 rounded-2xl border border-black/10 dark:border-white/10 px-5 py-4">
-          <summary className="cursor-pointer text-sm font-medium soft-ring rounded-sm">
+          <summary className="tap-target cursor-pointer text-sm font-medium soft-ring rounded-sm">
             {L.indexTitle}
           </summary>
           <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
             {projects.map((p) => (
               <li key={p.slug}>
-                <Link href={`/${locale}/projects/${p.slug}`} className="hover:underline soft-ring rounded-sm">
+                <Link href={`/${locale}/projects/${p.slug}`} className="tap-target hover:underline soft-ring rounded-sm">
                   {p.title}
                 </Link>
               </li>
