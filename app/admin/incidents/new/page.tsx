@@ -24,7 +24,7 @@ export default async function NewIncidentPage() {
   return (
     <div className="max-w-xl space-y-6">
       <div>
-        <Link href="/admin/incidents" className="text-xs text-slate-500 hover:text-cyan-400">
+        <Link href="/admin/incidents" className="text-xs text-slate-500 hover:text-salesforce-400">
           ← Retour à la liste
         </Link>
         <h1 className="mt-1 text-xl font-semibold text-slate-100">Nouvel incident</h1>
@@ -107,7 +107,7 @@ export default async function NewIncidentPage() {
 
         <button
           type="submit"
-          className="rounded-lg bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-400 hover:bg-cyan-500/25 transition-colors"
+          className="rounded-lg bg-salesforce-500/15 px-4 py-2 text-sm font-medium text-salesforce-400 hover:bg-salesforce-500/25 transition-colors"
         >
           Créer l&apos;incident
         </button>

@@ -31,7 +31,7 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
         </nav>
 
         <div className="mt-5 border-t border-black/10 pt-4 dark:border-white/10">
-          <Link href={`/${locale}/blog`} className="text-xs text-cyan-700 dark:text-cyan-200 hover:opacity-90">
+          <Link href={`/${locale}/blog`} className="text-xs text-salesforce-700 dark:text-salesforce-200 hover:opacity-90">
             ← {t("blogToc.backToList")}
           </Link>
         </div>

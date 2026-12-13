@@ -14,7 +14,7 @@ export default async function ProjectNotFound() {
     <div className="py-16 md:py-24">
       <div className="container mx-auto max-w-4xl px-4 text-center">
 
-        <p className="text-8xl font-black text-cyan-500/20 dark:text-cyan-400/15 select-none leading-none">
+        <p className="text-8xl font-black text-salesforce-500/20 dark:text-salesforce-400/15 select-none leading-none">
           404
         </p>
 
@@ -27,7 +27,7 @@ export default async function ProjectNotFound() {
 
         <Link
           href={`/${locale}/projects`}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-salesforce-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 transition-opacity"
         >
           {t("seeAll")}
         </Link>
@@ -42,9 +42,9 @@ export default async function ProjectNotFound() {
                 <Link
                   key={project.id}
                   href={`/${locale}/projects/${project.slug}`}
-                  className="card p-5 text-left hover:border-cyan-500/30 transition-colors group"
+                  className="card p-5 text-left hover:border-salesforce-500/30 transition-colors group"
                 >
-                  <p className="text-sm font-semibold text-strong group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
+                  <p className="text-sm font-semibold text-strong group-hover:text-salesforce-600 dark:group-hover:text-salesforce-300 transition-colors line-clamp-2 leading-snug">
                     {project.title}
                   </p>
                   {project.summary && (

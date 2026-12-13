@@ -118,8 +118,8 @@ export default function TrackAwareSkills({ locale }: { locale: Locale }) {
               <div
                 className={`grid h-8 w-8 place-items-center rounded-lg shrink-0 ${
                   track === "salesforce"
-                    ? "bg-cyan-500/10 text-cyan-700 dark:text-cyan-200"
-                    : "bg-violet-500/10 text-violet-700 dark:text-violet-300"
+                    ? "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+                    : "bg-itops-500/10 text-itops-700 dark:text-itops-300"
                 }`}
                 aria-hidden="true"
                 suppressHydrationWarning

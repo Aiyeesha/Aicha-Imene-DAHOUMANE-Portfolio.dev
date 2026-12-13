@@ -55,8 +55,8 @@ export default function RecruiterPaths() {
           // show which profile is active.
           const isActive = !isHybrid && track === p.id;
           const cls = isHybrid
-            ? `${cardBase} border-violet-500/30 bg-linear-to-br from-cyan-500/10 to-violet-500/10 dark:from-cyan-400/10 dark:to-violet-400/10`
-            : `${cardBase} ${isActive ? "border-cyan-500/40" : "border-black/10 dark:border-white/10"} bg-white dark:bg-white/3`;
+            ? `${cardBase} border-itops-500/30 bg-linear-to-br from-salesforce-500/10 to-itops-500/10 dark:from-salesforce-400/10 dark:to-itops-400/10`
+            : `${cardBase} ${isActive ? "border-salesforce-500/40" : "border-black/10 dark:border-white/10"} bg-white dark:bg-white/3`;
 
           return (
             <li key={p.id} className={cls}>

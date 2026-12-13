@@ -205,10 +205,10 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 px-6 py-8 text-center"
+        className="rounded-2xl border border-success-200 dark:border-success-800 bg-success-50 dark:bg-success-900/20 px-6 py-8 text-center"
       >
         <p className="text-2xl">✓</p>
-        <p className="mt-3 font-medium text-emerald-800 dark:text-emerald-300">
+        <p className="mt-3 font-medium text-success-800 dark:text-success-300">
           {l.success}
         </p>
       </div>
@@ -239,7 +239,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
         {/* Full name */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-full_name`} className="text-sm font-medium">
-            {l.full_name} <span className="text-rose-500" aria-label={l.required}>*</span>
+            {l.full_name} <span className="text-danger-500" aria-label={l.required}>*</span>
           </label>
           <input
             id={`${uid}-full_name`}
@@ -250,14 +250,14 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
             autoComplete="name"
             value={fields.full_name}
             onChange={handleChange}
-            className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+            className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
           />
         </div>
 
         {/* Role */}
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-role`} className="text-sm font-medium">
-            {l.role} <span className="text-rose-500" aria-label={l.required}>*</span>
+            {l.role} <span className="text-danger-500" aria-label={l.required}>*</span>
           </label>
           <input
             id={`${uid}-role`}
@@ -267,7 +267,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
             maxLength={120}
             value={fields.role}
             onChange={handleChange}
-            className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+            className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
           />
         </div>
       </div>
@@ -285,14 +285,14 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
           autoComplete="organization"
           value={fields.company}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
         />
       </div>
 
       {/* Relationship */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${uid}-relation_type`} className="text-sm font-medium">
-          {l.relation_type} <span className="text-rose-500" aria-label={l.required}>*</span>
+          {l.relation_type} <span className="text-danger-500" aria-label={l.required}>*</span>
         </label>
         <select
           id={`${uid}-relation_type`}
@@ -300,7 +300,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
           required
           value={fields.relation_type}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
         >
           <option value="" disabled>—</option>
           {l.relation_opts.map((opt) => (
@@ -321,14 +321,14 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
           maxLength={200}
           value={fields.collaboration_context}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
         />
       </div>
 
       {/* Message */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${uid}-message`} className="text-sm font-medium">
-          {l.message} <span className="text-rose-500" aria-label={l.required}>*</span>
+          {l.message} <span className="text-danger-500" aria-label={l.required}>*</span>
         </label>
         <textarea
           id={`${uid}-message`}
@@ -339,7 +339,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
           rows={7}
           value={fields.message}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40 resize-y"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40 resize-y"
         />
         {/* Character counter */}
         <p className="text-xs text-muted-2 text-right">
@@ -360,21 +360,21 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
           placeholder="https://..."
           value={fields.photo_url}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
         />
       </div>
 
       {/* Language */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${uid}-locale`} className="text-sm font-medium">
-          {l.lang} <span className="text-rose-500" aria-label={l.required}>*</span>
+          {l.lang} <span className="text-danger-500" aria-label={l.required}>*</span>
         </label>
         <select
           id={`${uid}-locale`}
           name="locale"
           value={fields.locale}
           onChange={handleChange}
-          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-cyan-500/40"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-salesforce-500/40"
         >
           <option value="en">{l.lang_en}</option>
           <option value="fr">{l.lang_fr}</option>
@@ -384,7 +384,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
 
       {/* Form-level error */}
       {formState === "error" && errorMsg && (
-        <p role="alert" className="rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-xl bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 px-4 py-3 text-sm text-danger-700 dark:text-danger-300">
           {errorMsg}
         </p>
       )}
@@ -394,7 +394,7 @@ export default function TestimonialSubmitForm({ sessionKey, invite, exp, locale 
         <button
           type="submit"
           disabled={formState === "loading"}
-          className="rounded-full bg-cyan-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50 soft-ring transition-opacity"
+          className="rounded-full bg-salesforce-500 px-6 py-2.5 text-sm font-medium text-black hover:opacity-90 disabled:opacity-50 soft-ring transition-opacity"
         >
           {formState === "loading" ? l.submitting : l.submit}
         </button>

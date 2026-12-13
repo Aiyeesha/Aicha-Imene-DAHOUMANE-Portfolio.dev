@@ -144,7 +144,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
             ) : null}
 
             {/* Quantified result, from the project's own published content */}
-            <p className={`mt-3 border-l-2 pl-3 text-sm font-semibold leading-snug ${track === "salesforce" ? "border-cyan-500" : "border-violet-500"}`}>
+            <p className={`mt-3 border-l-2 pl-3 text-sm font-semibold leading-snug ${track === "salesforce" ? "border-salesforce-500" : "border-itops-500"}`}>
               {p.result}
             </p>
 
@@ -162,7 +162,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
             <div className="mt-auto pt-6 flex items-center gap-2 flex-wrap">
               <Link
                 href={`/${locale}/projects/${p.slug}`}
-                className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-cyan-500" : "bg-violet-500"}`}
+                className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
               >
                 {t("projects.details")}
               </Link>

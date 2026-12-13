@@ -32,21 +32,21 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
   // ── Track accent colours ──────────────────────────────────────────────────
   const accent = isSf
     ? {
-        kicker:     "text-cyan-700 dark:text-cyan-400", // cyan-600 on white is 3.68:1
-        domainBadge:"bg-cyan-500/10 border-cyan-200 dark:border-cyan-800 text-cyan-700 dark:text-cyan-300",
-        stepNum:    "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-        stepBadge:  "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-        ctaSection: "border-cyan-200 dark:border-cyan-800 bg-cyan-500/5 dark:bg-cyan-500/10",
+        kicker:     "text-salesforce-700 dark:text-salesforce-400", // cyan-600 on white is 3.68:1
+        domainBadge:"bg-salesforce-500/10 border-salesforce-200 dark:border-salesforce-800 text-salesforce-700 dark:text-salesforce-300",
+        stepNum:    "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300",
+        stepBadge:  "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-300",
+        ctaSection: "border-salesforce-200 dark:border-salesforce-800 bg-salesforce-500/5 dark:bg-salesforce-500/10",
         // cyan-700: white text on cyan-600 is only 3.68:1 (AA needs 4.5:1)
-        ctaBtn:     "bg-cyan-700 hover:bg-cyan-800 text-white",
+        ctaBtn:     "bg-salesforce-700 hover:bg-salesforce-800 text-white",
       }
     : {
-        kicker:     "text-violet-600 dark:text-violet-400",
-        domainBadge:"bg-violet-500/10 border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300",
-        stepNum:    "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-        stepBadge:  "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-        ctaSection: "border-violet-200 dark:border-violet-800 bg-violet-500/5 dark:bg-violet-500/10",
-        ctaBtn:     "bg-violet-600 hover:bg-violet-700 text-white",
+        kicker:     "text-itops-600 dark:text-itops-400",
+        domainBadge:"bg-itops-500/10 border-itops-200 dark:border-itops-800 text-itops-700 dark:text-itops-300",
+        stepNum:    "bg-itops-500/10 text-itops-700 dark:text-itops-300",
+        stepBadge:  "bg-itops-500/10 text-itops-700 dark:text-itops-300",
+        ctaSection: "border-itops-200 dark:border-itops-800 bg-itops-500/5 dark:bg-itops-500/10",
+        ctaBtn:     "bg-itops-600 hover:bg-itops-700 text-white",
       };
 
   // ── "Hire me" content (permanent role, as on the CVs).
@@ -132,12 +132,12 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
   const statusLabel = AVAILABILITY.status === "open" ? labels.availOpen
     : AVAILABILITY.status === "limited" ? labels.availLimited : labels.availNo;
   const statusColor = AVAILABILITY.status === "open"
-    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+    ? "bg-success-500/10 text-success-700 dark:text-success-300 border-success-200 dark:border-success-800"
     : AVAILABILITY.status === "limited"
-      ? "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800"
-      : "bg-red-500/10 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800";
-  const dotColor = AVAILABILITY.status === "open" ? "bg-emerald-500"
-    : AVAILABILITY.status === "limited" ? "bg-amber-500" : "bg-red-500";
+      ? "bg-warning-500/10 text-warning-700 dark:text-warning-300 border-warning-200 dark:border-warning-800"
+      : "bg-danger-500/10 text-danger-700 dark:text-danger-300 border-danger-200 dark:border-danger-800";
+  const dotColor = AVAILABILITY.status === "open" ? "bg-success-500"
+    : AVAILABILITY.status === "limited" ? "bg-warning-500" : "bg-danger-500";
 
   // The breadcrumb JSON-LD is emitted by page.tsx.
   const cvUrl = `/cv/Aicha-Imene-DAHOUMANE-CV-${lang}-hybrid.pdf`;

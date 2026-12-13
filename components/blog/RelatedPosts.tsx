@@ -16,8 +16,8 @@ function TrackDot({ tags }: { tags: string[] }) {
       className={[
         "inline-block h-2 w-2 rounded-full shrink-0",
         track === "salesforce"
-          ? "bg-cyan-400"
-          : "bg-violet-400"
+          ? "bg-salesforce-400"
+          : "bg-itops-400"
       ].join(" ")}
     />
   );

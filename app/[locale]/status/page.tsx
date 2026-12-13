@@ -58,27 +58,27 @@ const STATUS_CONFIG: Record<
 > = {
   operational: {
     label:  { en: "Operational", fr: "Opérationnel", es: "Operativo" },
-    dot:    "bg-emerald-500",
-    badge:  "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    banner: "border-emerald-500/20 bg-emerald-500/5",
+    dot:    "bg-success-500",
+    badge:  "bg-success-500/10 text-success-700 dark:text-success-300",
+    banner: "border-success-500/20 bg-success-500/5",
   },
   degraded: {
     label:  { en: "Degraded", fr: "Dégradé", es: "Degradado" },
-    dot:    "bg-amber-400",
-    badge:  "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    banner: "border-amber-400/20 bg-amber-400/5",
+    dot:    "bg-warning-400",
+    badge:  "bg-warning-500/10 text-warning-700 dark:text-warning-300",
+    banner: "border-warning-400/20 bg-warning-400/5",
   },
   outage: {
     label:  { en: "Outage", fr: "Panne", es: "Interrupción" },
-    dot:    "bg-rose-500",
-    badge:  "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-    banner: "border-rose-500/20 bg-rose-500/5",
+    dot:    "bg-danger-500",
+    badge:  "bg-danger-500/10 text-danger-700 dark:text-danger-300",
+    banner: "border-danger-500/20 bg-danger-500/5",
   },
   maintenance: {
     label:  { en: "Maintenance", fr: "Maintenance", es: "Mantenimiento" },
-    dot:    "bg-blue-400",
-    badge:  "bg-blue-500/10 text-blue-700 dark:text-blue-300",
-    banner: "border-blue-400/20 bg-blue-400/5",
+    dot:    "bg-info-400",
+    badge:  "bg-info-500/10 text-info-700 dark:text-info-300",
+    banner: "border-info-400/20 bg-info-400/5",
   },
 };
 
@@ -227,7 +227,7 @@ export default async function StatusPage({
       {isStale && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-3 rounded-xl border border-amber-400/30 bg-amber-400/8 px-4 py-3 text-sm text-amber-700 dark:text-amber-300"
+          className="mb-6 flex items-start gap-3 rounded-xl border border-warning-400/30 bg-warning-400/8 px-4 py-3 text-sm text-warning-700 dark:text-warning-300"
         >
           <span aria-hidden="true" className="mt-0.5 flex-none text-base">⚠</span>
           <span>{labels.staleWarning}</span>

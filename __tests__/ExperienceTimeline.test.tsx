@@ -45,7 +45,7 @@ describe("ExperienceTimeline", () => {
     const heading = screen.getByRole("heading", { level: 3 });
     expect(heading).toHaveTextContent("Développeuse Salesforce");
     const company = within(heading).getByText("LD Digitales");
-    expect(company).toHaveClass("text-cyan-700");
+    expect(company).toHaveClass("text-salesforce-700");
   });
 
   it("affiche la ligne « Contrat · Période · Lieu »", () => {
