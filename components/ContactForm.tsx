@@ -307,7 +307,7 @@ export default function ContactForm() {
         <div>
           <div className="flex items-baseline justify-between">
             <label htmlFor="contact-message" className="text-xs text-muted-2">{t("contact.messageLabel")}</label>
-            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-danger-500" : "text-muted-2"}`}>
+            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-danger-700 dark:text-danger-300" : "text-muted-2"}`}>
               {msgLen}/{MSG_MAX}
             </span>
           </div>

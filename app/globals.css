@@ -922,8 +922,12 @@ section[tabindex="-1"]:focus { outline: none; }
 
 /* Touch target of at least 24px for a small standalone link or button
    (WCAG 2.2 SC 2.5.8). The padding grows the hit area; the negative margin
-   cancels it in the layout, so the element does not move. */
-.tap-target {
-  padding-block: 5px;
-  margin-block: -5px;
+   cancels it in the layout, so the element does not move.
+   In the components layer, so a margin utility (mt-*) on the same element
+   still wins over the negative margin. */
+@layer components {
+  .tap-target {
+    padding-block: 5px;
+    margin-block: -5px;
+  }
 }

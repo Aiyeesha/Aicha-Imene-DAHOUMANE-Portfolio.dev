@@ -267,7 +267,11 @@ const nextConfig = {
       // have no Cache-Control by default: 1 day here, not immutable (no hash
       // in their URL, so an updated /avatar.webp must be picked up).
       {
-        source: "/(:path*\\.(?:webp|png|jpg|jpeg|svg|ico|gif|avif|woff2|woff|ttf|otf|pdf))",
+        // Same named-parameter form as the rewrite above: the former
+        // "/(:path*\\.(…))" group never matched, so production served these
+        // files with Vercel's default "max-age=0, must-revalidate".
+        // /_next/ is excluded: its hashed files stay immutable.
+        source: "/:asset((?!_next/).*\\.(?:webp|png|jpe?g|svg|ico|gif|avif|woff2?|ttf|otf|pdf))",
         headers: [
           {
             key: "Cache-Control",
@@ -283,7 +287,8 @@ const nextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        source: "/certifications/:file(.*\\.pdf)",
+        // Diploma scans: the PDFs and the Linguaskill page image.
+        source: "/certifications/:file(.*\\.(?:pdf|webp))",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       // ── Static HTML outside proxy.ts (CV pages, offline fallback) ─────────

@@ -5,13 +5,11 @@ name: Content Publish Safety
 # content/projectDetails.ts) breaks neither publication rule:
 #   1. No project published without a title in en, fr and es, otherwise the
 #      FR or ES site silently diverges.
-#   2. No SaaS product of the author (SAAS_EMBARGO_SLUGS in
-#      lib/contentChecks.ts) is published or has a live URL before 2027.
+#   2. No SaaS product of the author (SAAS_EMBARGO_SLUG_HASHES in
+#      lib/contentChecks.ts) is published or has a live URL.
 #
 # The same rules run on every pull request through
-# __tests__/content-checks.test.ts; this scheduled run also catches the
-# embargo date passing. No secret is needed (the former version read the
-# Supabase copy, see scripts/archive/check-publish-safety-supabase.ts).
+# __tests__/content-checks.test.ts. No secret is needed.
 
 on:
   schedule:
