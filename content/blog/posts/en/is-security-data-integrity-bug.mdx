@@ -2,10 +2,13 @@
 title: "A Silent Data-Integrity Bug in My Own Security-Tagging Pipeline"
 excerpt: "How a re-seed script could have silently wiped the flag behind this site's Security cluster — the root cause, the fix, and the monitoring check that now guards against it."
 date: "2026-08-12"
+updatedDate: "2026-12-14"
 tags: ["IT Ops", "Security", "Supabase", "Data Integrity", "Monitoring"]
 featured: false
 projects: ["colophon"]
 ---
+
+> **Update (December 14, 2026):** this site no longer uses Supabase. Projects are now edited directly in `content/projects.ts`, which became the single source of truth, and the "Security cluster integrity" check on `/status` reads that file. The post describes the August 2026 architecture; the reasoning (make a regression visible rather than memorable) still holds.
 
 This site's project data lives in two places: Supabase (the source of truth at runtime) and two generated TypeScript files, `content/projects.ts` and `content/projectDetails.ts`, kept as a local fallback. Two scripts keep them in sync: `scripts/export-projects-from-supabase.ts` pulls Supabase → files, `scripts/seed.ts` pushes files → Supabase.
 

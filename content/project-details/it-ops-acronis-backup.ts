@@ -203,7 +203,7 @@ const details: ProjectDetails = {
           "type": "resources",
           "items": [
             {
-              "href": "https://www.acronis.com/en-us/products/cyber-backup/",
+              "href": "https://www.acronis.com/en-us/products/cyber-protect/",
               "label": "Acronis Cyber Backup"
             },
             {
@@ -389,7 +389,7 @@ const details: ProjectDetails = {
           "type": "resources",
           "items": [
             {
-              "href": "https://www.acronis.com/fr-fr/products/cyber-backup/",
+              "href": "https://www.acronis.com/fr-fr/products/cyber-protect/",
               "label": "Acronis Cyber Backup"
             },
             {
@@ -575,7 +575,7 @@ const details: ProjectDetails = {
           "type": "resources",
           "items": [
             {
-              "href": "https://www.acronis.com/es-es/products/cyber-backup/",
+              "href": "https://www.acronis.com/es-es/products/cyber-protect/",
               "label": "Acronis Cyber Backup"
             },
             {

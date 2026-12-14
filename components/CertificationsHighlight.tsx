@@ -121,11 +121,12 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
             <span><strong className="text-lg tabular-nums">{fmt(trailheadProfile.badges)}</strong> {t.badges}</span>
             <span><strong className="text-lg tabular-nums">{fmt(trailheadProfile.points)}</strong> {t.points}</span>
           </p>
+          {/* mt-[3px] + the 5px padding of tap-target = the former 8px gap. */}
           <a
             href={trailheadProfile.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="tap-target mt-2 inline-block text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
+            className="tap-target mt-[3px] inline-block text-xs text-muted-2 underline underline-offset-4 hover:opacity-80 soft-ring rounded-sm"
           >
             {t.trailheadSub}
             <span aria-hidden="true"> ↗</span>

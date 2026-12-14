@@ -22,7 +22,7 @@ const PUBLIC_DIR = join(ROOT, "public", "projects");
 const BUCKET = "projects";
 
 // Slugs never surfaced on the portfolio — do not migrate their assets.
-const SKIP_SLUGS = new Set(["orgdocs-saas", "sfrelease-saas", "bdr-prospection-tool", "crm-healthcare-salesforce"]);
+const SKIP_SLUGS = new Set(["bdr-prospection-tool", "crm-healthcare-salesforce"]);
 const SKIP_FILE = (name) => name.endsWith(".tmp") || name.endsWith(".emptyFolderPlaceholder");
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -187,8 +187,8 @@ function buildProjectRow(params: {
     sort_order: Number.isFinite(base.sortOrder) ? (base.sortOrder as number) : 0,
 
     // Keep the real status from content/projects.ts (draft stays draft):
-    // hard-coding "published" would republish draft projects (including
-    // orgdocs-saas / sfrelease-saas, embargoed until 2027) on every reseed.
+    // hard-coding "published" would republish draft projects, including
+    // embargoed ones, on every reseed.
     status: (base.status as string) || "draft",
     is_bridge: Boolean(base.isBridge),
     is_security: Boolean(base.isSecurity),

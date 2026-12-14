@@ -6,6 +6,8 @@ import { useState } from "react";
 type Props = {
   src: string;
   alt: string;
+  /** Language of the alt text when it differs from the page's. */
+  lang?: string;
   fill?: boolean;
   sizes?: string;
   className?: string;
@@ -34,7 +36,7 @@ const Placeholder = () => (
   </div>
 );
 
-export default function SafeImage({ src, alt, fill = true, sizes, className, priority, loading }: Props) {
+export default function SafeImage({ src, alt, lang, fill = true, sizes, className, priority, loading }: Props) {
   const [failed, setFailed] = useState(false);
 
   if (failed) return <Placeholder />;
@@ -43,6 +45,7 @@ export default function SafeImage({ src, alt, fill = true, sizes, className, pri
     <Image
       src={src}
       alt={alt}
+      lang={lang}
       fill={fill}
       sizes={sizes}
       className={className}

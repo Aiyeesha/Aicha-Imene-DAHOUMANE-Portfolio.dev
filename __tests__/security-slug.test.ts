@@ -5,7 +5,7 @@
 import { isValidSlug } from "@/lib/security/slug";
 
 describe("isValidSlug", () => {
-  it.each(["flow-orchestration", "orgdocs-saas", "a", "post-2026", "42"])(
+  it.each(["flow-orchestration", "flow-builder-guide", "a", "post-2026", "42"])(
     "accepts %s",
     (slug) => {
       expect(isValidSlug(slug)).toBe(true);
