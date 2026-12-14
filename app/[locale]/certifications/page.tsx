@@ -245,7 +245,7 @@ export default async function CertificationsPage({ params }: PageProps) {
     },
     {
       id: "linguaskill-cambridge",
-      name: "Linguaskill Business — C1+",
+      name: "Linguaskill Business — C1",
       issuer: "Cambridge Assessment English",
       earnedDate: pick({ fr: "Avr. 2021", es: "Abr. 2021", en: "Apr 2021" }, locale),
       level: pick({ fr: "Score 180+ (C1+) écoute · 179 (B2) lecture", es: "Puntuación 180+ (C1+) comprensión oral · 179 (B2) comprensión lectora", en: "Score 180+ (C1+) listening · 179 (B2) reading" }, locale),
@@ -256,7 +256,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       }, locale),
       skills: ["Business English", "Listening Comprehension", "Reading Comprehension", "Professional Communication"],
       diplomaUrl: "/certifications/Certification_LINGUASKILL_Page_1.webp",
-      initials: "C1+",
+      initials: "C1",
       color: "bg-rose-700",
       logoUrl: "/certifications/linguaskill-badge.png",
     },

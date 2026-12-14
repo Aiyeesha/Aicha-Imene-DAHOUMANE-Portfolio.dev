@@ -16,7 +16,7 @@
 
 import Link from "next/link";
 import { useTrack } from "@/app/[locale]/providers";
-import { SCHEDULED_EXAMS, examTargetLabel, trailheadProfile } from "@/content/certifications";
+import { SCHEDULED_EXAMS, areScheduledExamsPast, examTargetLabel, trailheadProfile } from "@/content/certifications";
 
 type Locale = "fr" | "en" | "es";
 
@@ -27,6 +27,7 @@ const L = {
     earned: "✓ Obtenu",
     active: "↻ Actif",
     booked: "📅 Programmés",
+    taken: "⏳ Résultats à venir",
     rncp6: "Titre RNCP niveau 6 — Développeur Concepteur Logiciel",
     rncp6Sub: "OpenClassrooms · spécialisation Salesforce · 2025",
     rncp5: "Titre RNCP niveau 5 — Technicienne Supérieure Systèmes & Réseaux",
@@ -42,6 +43,7 @@ const L = {
     earned: "✓ Earned",
     active: "↻ Active",
     booked: "📅 Booked",
+    taken: "⏳ Results pending",
     rncp6: "RNCP Level 6 — Développeur Concepteur Logiciel (software design & development)",
     rncp6Sub: "OpenClassrooms · Salesforce specialization · 2025",
     rncp5: "RNCP Level 5 — Higher Technician in Systems & Networks",
@@ -57,6 +59,7 @@ const L = {
     earned: "✓ Obtenido",
     active: "↻ Activo",
     booked: "📅 Programados",
+    taken: "⏳ Resultados pendientes",
     rncp6: "Título RNCP nivel 6 — Développeur Concepteur Logiciel (diseño y desarrollo de software)",
     rncp6Sub: "OpenClassrooms · especialización Salesforce · 2025",
     rncp5: "Título RNCP nivel 5 — Técnica Superior en Sistemas y Redes",
@@ -136,7 +139,8 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
         {/* 3. Booked exams */}
         <li className="card p-5">
           <span className={`${pill} bg-warning-100 text-warning-800 border-warning-200 dark:bg-warning-900/30 dark:text-warning-300 dark:border-warning-800`}>
-            {t.booked}
+            {/* "Booked" until the last exam, then "results pending" (same switch as the labels below). */}
+            {areScheduledExamsPast() ? t.taken : t.booked}
           </span>
           <ul className="mt-3 grid gap-3">
             {exams.map((e) => (
