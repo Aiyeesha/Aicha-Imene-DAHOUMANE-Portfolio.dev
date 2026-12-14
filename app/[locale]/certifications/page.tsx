@@ -1,7 +1,7 @@
 // certifications/page.tsx
 // -----------------------
 // "Certifications & diplomas" page in three sections:
-//   1. Completed (green ✓): RNCP diplomas + Linguaskill
+//   1. Completed (green ✓): RNCP diplomas + Linguaskill + Inside LVMH
 //   2. Active (cyan ↻): Trailhead Ranger
 //   3. In preparation (amber ◎): Salesforce, CompTIA Security+
 // Data: content/certifications.ts (static).
@@ -259,6 +259,27 @@ export default async function CertificationsPage({ params }: PageProps) {
       initials: "C1+",
       color: "bg-rose-700",
       logoUrl: "/certifications/linguaskill-badge.png",
+    },
+    {
+      id: "inside-lvmh",
+      name: "Inside LVMH Certificate",
+      issuer: "LVMH",
+      earnedDate: pick({ fr: "14 déc. 2026", es: "14 de dic. de 2026", en: "Dec 14, 2026" }, locale),
+      level: pick({
+        fr: "Spécialisation Creation & Branding, Retail & Client Experience",
+        es: "Especialización Creation & Branding, Retail & Client Experience",
+        en: "Specialization: Creation & Branding, Retail & Client Experience",
+      }, locale),
+      description: pick({
+        fr: "Programme en ligne du groupe LVMH : l'écosystème LVMH, les fondamentaux de l'industrie du luxe et ses enjeux, avec une spécialisation en création et image de marque, retail et expérience client.",
+        es: "Programa en línea del grupo LVMH: el ecosistema LVMH, los fundamentos de la industria del lujo y sus retos, con una especialización en creación e imagen de marca, retail y experiencia de cliente.",
+        en: "LVMH's online programme: the LVMH ecosystem, the fundamentals of the luxury industry and its key challenges, with a specialization in creation & branding, retail and client experience.",
+      }, locale),
+      skills: ["Luxury Industry", "LVMH Ecosystem", "Creation & Branding", "Retail", "Client Experience"],
+      diplomaUrl: "/certifications/inside-lvmh-certificate.pdf",
+      initials: "LVMH",
+      color: "bg-slate-800",
+      logoUrl: "/certifications/inside-lvmh-badge.png",
     },
   ];
 

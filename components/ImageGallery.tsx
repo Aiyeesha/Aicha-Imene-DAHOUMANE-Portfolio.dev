@@ -1,11 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import SafeImage from "@/components/SafeImage";
-import { isGenericAlt } from "@/lib/galleryAlt";
+import { isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
 
-export type GalleryImage = { src: string; alt: string };
+/** alt is English; altFr / altEs translate it (lib/galleryAlt.ts). */
+export type GalleryImage = { src: string; alt: string; altFr?: string; altEs?: string };
 
 /**
  * ImageGallery
@@ -26,11 +27,12 @@ export default function ImageGallery({
   className?: string;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
   const safeImages = useMemo(() => images.filter(Boolean), [images]);
-  const altFor = (img: GalleryImage, i: number) =>
+  const altFor = (img: GalleryImage, i: number): { alt: string; lang?: string } =>
     isGenericAlt(img.alt)
-      ? t("a11y.galleryImageAlt", { title, index: i + 1, total: safeImages.length })
-      : img.alt;
+      ? { alt: t("a11y.galleryImageAlt", { title, index: i + 1, total: safeImages.length }) }
+      : localizedAlt(img, locale);
   const [idx, setIdx] = useState(0);
 
   if (safeImages.length === 0) return null;
@@ -43,7 +45,7 @@ export default function ImageGallery({
         <div className="relative aspect-video w-full">
           <SafeImage
             src={current.src}
-            alt={altFor(current, safeImages.indexOf(current))}
+            {...altFor(current, safeImages.indexOf(current))}
             sizes="(max-width: 768px) 100vw, 900px"
             className="object-contain bg-white/90 dark:bg-white/10"
             priority={idx === 0}

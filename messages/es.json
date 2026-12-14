@@ -174,7 +174,6 @@
         "permanent": "Indefinido",
         "fixedTerm": "Temporal",
         "temp": "ETT (trabajo temporal)",
-        "portage": "Portage salarial",
         "other": "Otro / a precisar"
       },
       "workplaceLabel": "Lugar y modalidad",
@@ -484,7 +483,7 @@
       },
       {
         "q": "¿Qué tipos de contrato buscas?",
-        "a": "Un contrato indefinido, en todos los sectores de actividad (mis estudios de caso, realizados como proyectos de formación, abarcan entre otros el lujo y los seguros). Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
+        "a": "Un contrato indefinido, en todos los sectores de actividad (mis estudios de caso, realizados como proyectos de formación, abarcan entre otros el lujo y los seguros; también tengo el certificado Inside LVMH, especialización Creation & Branding, Retail & Client Experience). Lo que me importa es el puesto: un entorno donde Salesforce e infraestructura se cruzan."
       },
       {
         "q": "¿A qué puestos aspiras?",
@@ -529,7 +528,7 @@
     "locationMobility": "Ubicación y movilidad",
     "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Abierta a la movilidad y a la reubicación, en Francia o en el extranjero",
     "sector": "Sectores de actividad",
-    "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
+    "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH",
     "roles": "Puestos buscados",
     "rolesValuesSalesforce": "Administradora & Desarrolladora Salesforce · Administradora de sistemas y redes orientada a DevOps",
     "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora & Desarrolladora Salesforce",
@@ -840,7 +839,7 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilidad limitada",
     "availNo": "No disponible",
-    "availContracts": "Contrato indefinido — todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)",
+    "availContracts": "Contrato indefinido — todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH",
     "availMode": "Val-d'Oise (95), Île-de-France · abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Híbrido · Presencial · 100 % en remoto posible",
     "lookingTitle": "Lo que busco",
     "domainsLabel": "Puestos buscados",

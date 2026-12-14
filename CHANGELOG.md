@@ -9,17 +9,31 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Cache des fichiers de `public/`** : la règle `Cache-Control` (1 jour + `stale-while-revalidate`) de `next.config.mjs` ne correspondait à aucune URL, la production servait `max-age=0`. Motif corrigé, `/_next/` exclu (reste `immutable`).
+- **Lien Trailhead décalé** : `.tap-target` passe dans `@layer components`, pour qu'un utilitaire de marge (`mt-*`) l'emporte sur sa marge négative.
+- **Contraste** : onglet de filtre actif de `/projects` (`salesforce-800`) et compteur de dépassement du formulaire de contact (`danger-700`, `danger-300` en sombre).
+
 ### Changed
 
+- **Formulaire de contact** : l'option « Portage salarial » est retirée du type de contrat (restent CDI, CDD, intérim, autre), en cohérence avec la recherche d'un CDI.
+- **Liens externes morts remplacés** : Acronis Cyber Backup → Cyber Protect (FR/EN/ES), règles Apex de PMD et Datto RMM sur `/uses`, Blancco Drive Eraser (pages FR/ES supprimées par l'éditeur → page EN), Security Compliance Toolkit de Microsoft dans l'article FR sur le durcissement de Windows Server (documentation `learn.microsoft.com`). Tous testés en 200.
+- **Article « bug d'intégrité de données »** : note de mise à jour (FR/EN/ES, `updatedDate` 2026-12-14) indiquant que le site n'utilise plus Supabase et que `content/projects.ts` est la seule source de vérité.
+- **Textes alternatifs des galeries traduisibles** : `altFr` / `altEs` à côté de `alt` (`lib/galleryAlt.ts`) ; sans traduction, l'anglais est conservé et marqué `lang="en"`. Captures de l'étude de cas DevOps traduites ; libellé « Type » de la fiche projet traduit (« Tipo » en ES).
 - **Jetons de couleur** : les composants n'écrivent plus de teinte Tailwind brute pour les accents et les états. `app/globals.css` définit `salesforce` (cyan) et `itops` (violet) pour les accents des deux profils, `salesforce-deep` (bleu) et `itops-deep` (pourpre) pour les fins de dégradé, et `success`, `warning`, `danger`, `info` pour les états (disponibilité, formulaires, page de statut, erreurs, administration, statuts de certification) ; chaque jeton pointe vers sa teinte Tailwind, nuance par nuance. Environ 650 classes et 22 couleurs `rgba()` reliées aux jetons. Les couleurs de catégorie (badges de nature, frise de carrière, types de section, émetteurs de certifications) gardent volontairement leur teinte. Rendu vérifié identique sur 23 480 éléments (15 pages, clair et sombre, deux profils), aux arrondis Tailwind 3 → 4 près ; seuls les rouges d'erreur passent au rose des autres erreurs. Un test (`color-tokens.test.ts`) refuse le retour de `cyan` ou `violet` en dur.
 
 ### Added
 
+- **Runbook d'exploitation** (`docs/RUNBOOK.md`) : site indisponible, contrôle de santé en échec, supervision périmée, dérive de la production, rapports CSP, secret divulgué. Référencé par l'étude de cas DevOps, qui l'annonçait.
+- **`/favicon.ico`** (16, 32 et 48 px, généré depuis `icon-192.png`) : il répondait 404.
 - **Trois projets OpenClassrooms republiés** : Heme Biotech (débogage et refactorisation Java), Parkit (tests Java et TDD) et Poch'Lib (SPA front-end). Images remises dans `public/projects/`, slugs ajoutés à `PUBLISHED_PROJECT_SLUGS`, et points forts traduits en français et en espagnol (`projectHighlights.ts`).
 - **Étude de cas « Ce portfolio, exploité comme un service en production »** (`/projects/portfolio-devops-operations`, FR/EN/ES, profil IT Ops) : intégration continue (gitleaks, lint, types, tests, build, Playwright, budget Lighthouse, CodeQL, Scorecard), CSP par requête, supervision quotidienne par la tâche cron et la page de statut, détection de dérive entre la production et `main`, tableau de bord d'incidents et ses 6 playbooks, avec une section « Choix & limites » et 4 captures prises en production (page de statut, exécutions GitHub Actions, contrôle de dérive, réponse de `/api/health`). Elle remplace la supervision Datto RMM parmi les trois projets de l'accueil IT Ops.
 
 ### Security
 
+- **Projets personnels retirés du dépôt public** : les instantanés SQL de l'ancienne base (`about_goals_certifications_snapshot.sql`, `projects_full_snapshot.sql`) et l'ancien script `check-publish-safety-supabase.ts` sont supprimés ; les noms sont effacés du changelog d'archive et des scripts. L'embargo compare désormais des empreintes SHA-256 (`SAAS_EMBARGO_SLUG_HASHES`) au lieu de slugs en clair.
+- **Scan du diplôme Linguaskill non indexable** : `X-Robots-Tag: noindex, nofollow` étendu aux `.webp` de `/certifications/`.
 - **CV et diplômes non indexables** : `X-Robots-Tag: noindex, nofollow` sur `/cv/*` (PDF et HTML) et sur les PDF de `/certifications/`. `/cv/` est retiré du `Disallow` de `robots.txt` : un robot qui n'a pas le droit de lire un fichier ne voit pas son en-tête `noindex`, et pouvait indexer l'adresse d'un CV lié depuis le site.
 - **Embargo SaaS sans date de fin** : `saasEmbargoViolations()` ne se désactive plus au 1er janvier 2027 ; `content:safety` bloque la publication des projets SaaS personnels sans limite de durée.
 - **Images des projets en brouillon retirées de `public/`** : déplacées dans `content/unpublished-assets/` (non servi), avec un test qui refuse tout dossier de `public/projects/` sans projet publié.

@@ -10,3 +10,18 @@ const GENERIC_ALT = /^(cover|screenshot\s*\d*)$/i;
 export function isGenericAlt(alt: string | null | undefined): boolean {
   return !alt || GENERIC_ALT.test(alt.trim());
 }
+
+/** A hand-written alt text: English, plus optional FR / ES translations. */
+export type LocalizedAltSource = { alt: string; altFr?: string; altEs?: string };
+
+/**
+ * The alt text to render in `locale`, with the language it is written in.
+ * A translation wins; without one, the English text is kept and marked
+ * lang="en", so a screen reader reads it with the right voice instead of
+ * reading English words with a French or Spanish one.
+ */
+export function localizedAlt(img: LocalizedAltSource, locale: string): { alt: string; lang?: "en" } {
+  if (locale === "fr" && img.altFr) return { alt: img.altFr };
+  if (locale === "es" && img.altEs) return { alt: img.altEs };
+  return locale === "en" ? { alt: img.alt } : { alt: img.alt, lang: "en" };
+}

@@ -174,7 +174,6 @@
         "permanent": "Permanent",
         "fixedTerm": "Fixed-term",
         "temp": "Temp (agency)",
-        "portage": "Umbrella company (portage)",
         "other": "Other / to be discussed"
       },
       "workplaceLabel": "Location and work mode",
@@ -484,7 +483,7 @@
       },
       {
         "q": "What contract types are you looking for?",
-        "a": "A permanent contract, in any industry (my case studies, carried out as training projects, cover luxury and insurance among others). What matters to me is the role: an environment where Salesforce and infrastructure meet."
+        "a": "A permanent contract, in any industry (my case studies, carried out as training projects, cover luxury and insurance among others; I also hold the Inside LVMH Certificate, specialization Creation & Branding, Retail & Client Experience). What matters to me is the role: an environment where Salesforce and infrastructure meet."
       },
       {
         "q": "Which roles are you targeting?",
@@ -529,7 +528,7 @@
     "locationMobility": "Location & mobility",
     "locationMobilityValues": "Based in Val-d'Oise (95), Île-de-France · Open to mobility and relocation, in France or abroad",
     "sector": "Industries",
-    "sectorValues": "Any industry · case studies in luxury and insurance (training projects)",
+    "sectorValues": "Any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate",
     "roles": "Target roles",
     "rolesValuesSalesforce": "Salesforce Administrator & Developer · DevOps-oriented Systems & Network Administrator",
     "rolesValuesItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator & Developer",
@@ -840,7 +839,7 @@
     "availOpen": "Available",
     "availLimited": "Limited availability",
     "availNo": "Not available",
-    "availContracts": "Permanent contract — any industry · case studies in luxury and insurance (training projects)",
+    "availContracts": "Permanent contract — any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate",
     "availMode": "Val-d'Oise (95), Île-de-France · open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
     "lookingTitle": "What I'm looking for",
     "domainsLabel": "Target roles",

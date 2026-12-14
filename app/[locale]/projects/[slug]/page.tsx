@@ -4,7 +4,7 @@ import { ogLocale, ogAlternateLocales } from "@/lib/i18n/ogLocale";
 import { getPublishedProjectBySlugWithAssetsCached } from "@/lib/data/projectBySlug.cached";
 import { notFound } from "next/navigation";
 import ImageGallery from "@/components/ImageGallery";
-import { isGenericAlt } from "@/lib/galleryAlt";
+import { isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
 import Image from "next/image";
 import ProjectClientLogo from "@/components/ProjectClientLogo";
 import Link from "next/link";
@@ -261,6 +261,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const t  = await getTranslations({ locale, namespace: "projectPage" });
   const tc = await getTranslations({ locale, namespace: "common" });
   const tn = await getTranslations({ locale, namespace: "nav" });
+  const tp = await getTranslations({ locale, namespace: "projects" });
   const safeLocale = locale === "fr" ? "fr" : locale === "es" ? "es" : "en";
 
   const breadcrumbSchema = {
@@ -338,6 +339,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   // Cover = first gallery image. Remaining go to the gallery viewer.
   const coverImage  = gallery[0] ?? null;
+  const coverAlt: { alt: string; lang?: string } = !coverImage
+    ? { alt: "" }
+    : isGenericAlt(coverImage.alt)
+      ? { alt: `${project.title} — ${t("coverAlt")}` }
+      : localizedAlt(coverImage, locale);
   const galleryRest = gallery.slice(1);
 
 
@@ -372,9 +378,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <div className="relative aspect-video w-full">
               <Image
                 src={coverImage.src}
-                alt={isGenericAlt(coverImage.alt)
-                  ? `${project.title} — ${t("coverAlt")}`
-                  : coverImage.alt}
+                alt={coverAlt.alt}
+                lang={coverAlt.lang}
                 fill
                 sizes="(max-width: 768px) 100vw, 1200px"
                 className="object-contain bg-white/90 dark:bg-white/5"
@@ -482,7 +487,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
                 {badge && (
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-muted-2 mb-2">Type</p>
+                    <p className="text-xs uppercase tracking-wider text-muted-2 mb-2">{tp("typeLabel")}</p>
                     <span className={badgeClass}>{tBadge(badge.label, safeLocale)}</span>
                   </div>
                 )}

@@ -174,7 +174,6 @@
         "permanent": "CDI",
         "fixedTerm": "CDD",
         "temp": "Intérim",
-        "portage": "Portage salarial",
         "other": "Autre / à préciser"
       },
       "workplaceLabel": "Lieu et mode de travail",
@@ -484,7 +483,7 @@
       },
       {
         "q": "Quels types de contrat recherchez-vous ?",
-        "a": "Un CDI, dans tous les secteurs d'activité (mes études de cas, menées dans le cadre de projets de formation, portent notamment sur le luxe et l'assurance). Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
+        "a": "Un CDI, dans tous les secteurs d'activité (mes études de cas, menées dans le cadre de projets de formation, portent notamment sur le luxe et l'assurance ; je suis aussi titulaire du certificat Inside LVMH, spécialisation Creation & Branding, Retail & Client Experience). Ce qui compte pour moi, c'est le poste : un environnement où Salesforce et l'infrastructure se croisent."
       },
       {
         "q": "Quels postes visez-vous ?",
@@ -529,7 +528,7 @@
     "locationMobility": "Localisation et mobilité",
     "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Ouverte à la mobilité et à la relocalisation, en France comme à l'international",
     "sector": "Secteurs d'activité",
-    "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation)",
+    "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
     "roles": "Postes visés",
     "rolesValuesSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
     "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice & Développeuse Salesforce",
@@ -840,7 +839,7 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilité limitée",
     "availNo": "Non disponible",
-    "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation)",
+    "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
     "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
     "lookingTitle": "Ce que je recherche",
     "domainsLabel": "Postes visés",

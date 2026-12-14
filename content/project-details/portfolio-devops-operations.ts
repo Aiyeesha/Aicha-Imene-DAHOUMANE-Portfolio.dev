@@ -19,18 +19,26 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Public status page: per-service state, latency and 30-day availability",
+      "altFr": "Page de statut publique : état de chaque service, latence et disponibilité sur 30 jours",
+      "altEs": "Página de estado pública: estado de cada servicio, latencia y disponibilidad a 30 días",
       "src": "/projects/portfolio-devops-operations/screenshot-1.webp"
     },
     {
       "alt": "GitHub Actions: CI, CodeQL, Scorecard, content safety and drift check runs",
+      "altFr": "GitHub Actions : exécutions de la CI, de CodeQL, de Scorecard, du contrôle de contenu et du contrôle de dérive",
+      "altEs": "GitHub Actions: ejecuciones de la CI, CodeQL, Scorecard, el control de contenido y el control de desvíos",
       "src": "/projects/portfolio-devops-operations/screenshot-2.webp"
     },
     {
       "alt": "Scheduled drift check run comparing production with main",
+      "altFr": "Exécution planifiée du contrôle de dérive comparant la production à main",
+      "altEs": "Ejecución programada del control de desvíos que compara producción con main",
       "src": "/projects/portfolio-devops-operations/screenshot-3.webp"
     },
     {
       "alt": "GET /api/health JSON response with the time of the last stored cron check",
+      "altFr": "Réponse JSON de GET /api/health avec l'heure du dernier contrôle cron enregistré",
+      "altEs": "Respuesta JSON de GET /api/health con la hora del último control cron registrado",
       "src": "/projects/portfolio-devops-operations/screenshot-4.webp"
     }
   ],
@@ -83,6 +91,7 @@ const details: ProjectDetails = {
           "items": [
             "A private incident dashboard, protected by Basic authentication with a brute-force lockout that refuses access when its counter is unavailable",
             "Each incident gets a severity, a status and a checklist prefilled from one of six written playbooks (my public incident-response-playbook repository)",
+            "An operations runbook in the repository (docs/RUNBOOK.md): site down, failed health check, stale monitoring, production drift, CSP reports and a leaked secret, each with its steps and the rollback first",
             "A daily content check blocks the publication of anything that must stay private"
           ]
         },
@@ -156,6 +165,7 @@ const details: ProjectDetails = {
           "items": [
             "Un tableau de bord d'incidents privé, protégé par authentification Basic avec un verrou anti-force brute qui refuse l'accès si son compteur est indisponible",
             "Chaque incident a une gravité, un statut et une checklist préremplie à partir de l'un des six playbooks écrits (mon dépôt public incident-response-playbook)",
+            "Un runbook d'exploitation dans le dépôt (docs/RUNBOOK.md) : site indisponible, contrôle de santé en échec, supervision périmée, dérive de la production, rapports CSP et secret divulgué, chacun avec ses étapes et le retour arrière en premier",
             "Un contrôle quotidien du contenu bloque la publication de ce qui doit rester privé"
           ]
         },
@@ -229,6 +239,7 @@ const details: ProjectDetails = {
           "items": [
             "Un panel de incidentes privado, protegido con autenticación Basic y un bloqueo contra fuerza bruta que deniega el acceso si su contador no está disponible",
             "Cada incidente tiene una gravedad, un estado y una checklist rellenada a partir de uno de los seis playbooks escritos (mi repositorio público incident-response-playbook)",
+            "Un runbook de operaciones en el repositorio (docs/RUNBOOK.md): sitio caído, control de salud fallido, supervisión desactualizada, desvío de producción, informes CSP y secreto filtrado, cada uno con sus pasos y la reversión primero",
             "Un control diario del contenido bloquea la publicación de lo que debe seguir siendo privado"
           ]
         },

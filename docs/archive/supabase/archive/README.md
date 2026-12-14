@@ -7,9 +7,7 @@ applied and are kept for history only. Do not re-run them: they would
 overwrite the current copy of the content in Supabase.
 
 - `one-off/` — one-off fixes (case studies, galleries, sort order, old slugs).
-- `seeds/` — initial project rows and full snapshots of the former tables
-  (`about_pages`, `goals_2026`, `certifications`, the latter dropped by
-  migration `20260809074953`).
+- `seeds/` — initial project rows of the former tables.
 
 The site no longer uses Supabase (retired in October 2026). The whole
 `supabase/` folder, `supabase/migrations/` and
