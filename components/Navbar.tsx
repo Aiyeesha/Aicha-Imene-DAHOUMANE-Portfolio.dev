@@ -30,6 +30,7 @@ import {
   primaryNavIds,
   type PrimaryNavId,
 } from "@/lib/navigation";
+import { AVATAR_URL } from "@/lib/avatar";
 
 /** Small ⌘K / Ctrl K button that opens the command palette. */
 function CommandPaletteTrigger() {
@@ -99,7 +100,7 @@ export default function Navbar({
 
   const pathname = usePathname();
   const locale = (pathname.split("/")[1] || routing.defaultLocale) as AppLocale;
-  const [avatarSrc, setAvatarSrc] = useState<string | null>(process.env.NEXT_PUBLIC_AVATAR_URL || "/avatar.webp");
+  const [avatarSrc, setAvatarSrc] = useState<string | null>(AVATAR_URL);
 
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const spyActiveId = useActiveSection(

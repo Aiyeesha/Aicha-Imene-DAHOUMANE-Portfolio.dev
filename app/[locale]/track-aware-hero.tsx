@@ -22,6 +22,7 @@ import BookingLink from "@/components/BookingLink";
 // Availability badge: rendered on the server (part of the initial HTML);
 // the modal content it opens is loaded on demand inside the component.
 import AvailabilityModal from "@/components/AvailabilityModal";
+import { AVATAR_URL } from "@/lib/avatar";
 
 
 // ── Entrance ────────────────────────────────────────────────────────────────
@@ -68,7 +69,7 @@ export default function TrackAwareHero() {
 
   // Avatar: env var or local image
   const avatarUrl = useMemo(
-    () => process.env.NEXT_PUBLIC_AVATAR_URL || "/avatar.webp",
+    () => AVATAR_URL,
     []
   );
   const [src, setSrc] = useState<string>(avatarUrl);
