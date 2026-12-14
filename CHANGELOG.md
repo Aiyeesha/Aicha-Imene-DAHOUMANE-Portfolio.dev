@@ -17,6 +17,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Formulaire de contact** : l'option « Portage salarial » est retirée du type de contrat (restent CDI, CDD, intérim, autre), en cohérence avec la recherche d'un CDI.
 - **Liens externes morts remplacés** : Acronis Cyber Backup → Cyber Protect (FR/EN/ES), règles Apex de PMD et Datto RMM sur `/uses`, Blancco Drive Eraser (pages FR/ES supprimées par l'éditeur → page EN), Security Compliance Toolkit de Microsoft dans l'article FR sur le durcissement de Windows Server (documentation `learn.microsoft.com`). Tous testés en 200.
 - **Article « bug d'intégrité de données »** : note de mise à jour (FR/EN/ES, `updatedDate` 2026-12-14) indiquant que le site n'utilise plus Supabase et que `content/projects.ts` est la seule source de vérité.
 - **Textes alternatifs des galeries traduisibles** : `altFr` / `altEs` à côté de `alt` (`lib/galleryAlt.ts`) ; sans traduction, l'anglais est conservé et marqué `lang="en"`. Captures de l'étude de cas DevOps traduites ; libellé « Type » de la fiche projet traduit (« Tipo » en ES).

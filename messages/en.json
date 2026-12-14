@@ -174,7 +174,6 @@
         "permanent": "Permanent",
         "fixedTerm": "Fixed-term",
         "temp": "Temp (agency)",
-        "portage": "Umbrella company (portage)",
         "other": "Other / to be discussed"
       },
       "workplaceLabel": "Location and work mode",

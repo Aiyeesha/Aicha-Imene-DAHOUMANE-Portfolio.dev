@@ -264,7 +264,7 @@ export default function ContactForm() {
                 className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring scheme-light dark:scheme-dark"
               >
                 <option value="">{t("contact.intake.contractPlaceholder")}</option>
-                {["permanent","fixedTerm","temp","portage","other"].map((key) => (
+                {["permanent","fixedTerm","temp","other"].map((key) => (
                   <option key={key} value={key}>{t(`contact.intake.contract.${key}`)}</option>
                 ))}
               </select>
