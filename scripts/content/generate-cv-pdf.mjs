@@ -42,7 +42,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-itops.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-itops.pdf",
-    scale: 0.89,
+    scale: 0.88,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Systèmes & Réseaux — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
@@ -56,7 +56,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-itops.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-itops.pdf",
-    scale: 0.87,
+    scale: 0.85,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Sistemas y Redes — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
@@ -95,7 +95,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-itops-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-itops-ats.pdf",
-    scale: 1,
+    scale: 0.99,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Systèmes & Réseaux — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -103,7 +103,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.pdf",
-    scale: 1,
+    scale: 0.99,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -119,7 +119,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-itops-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-itops-ats.pdf",
-    scale: 1,
+    scale: 0.98,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Systems & Networks — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -127,7 +127,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-salesforce-ats.pdf",
-    scale: 0.99,
+    scale: 0.97,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Salesforce Developer — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -143,7 +143,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-itops-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-itops-ats.pdf",
-    scale: 0.98,
+    scale: 0.97,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — IT Ops / Sistemas y Redes — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -151,7 +151,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-salesforce-ats.pdf",
-    scale: 0.97,
+    scale: 0.96,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
