@@ -22,6 +22,14 @@ import { showTestimonials } from "@/content/testimonials";
 import { BOOKING_URL } from "@/lib/booking";
 import usePlatformShortcut from "@/lib/usePlatformShortcut";
 import { openCommandPalette } from "@/lib/commandPaletteEvents";
+import {
+  HOME_SECTION_IDS,
+  NAV_PAGE_PATHS,
+  PRIMARY_CTA_ID,
+  PRIMARY_NAV_IDS,
+  primaryNavIds,
+  type PrimaryNavId,
+} from "@/lib/navigation";
 
 /** Small ⌘K / Ctrl K button that opens the command palette. */
 function CommandPaletteTrigger() {
@@ -44,19 +52,15 @@ function CommandPaletteTrigger() {
   );
 }
 
-const SECTION_IDS = ["skills","experience","testimonials","projects","blog","contact"] as const;
-// workWithMe (recruiter summary page) is listed in the mobile menu only;
-// services live on that page (#services).
-const PAGE_IDS = ["about","hybrid","certifications","uses","workWithMe","services"] as const;
-type NavId = (typeof SECTION_IDS)[number] | (typeof PAGE_IDS)[number];
+// Entries, order and labels come from lib/navigation.ts, shared with the
+// command palette. "workWithMe" is the primary call to action, not a list entry.
+type NavId = PrimaryNavId | typeof PRIMARY_CTA_ID;
 
 const MENU_ID = "mobile-menu";
 const BRAND_INITIALS = (process.env.NEXT_PUBLIC_BRAND_INITIALS || "A").toUpperCase();
 
-// Items shown in the desktop nav. "hybrid" takes the slot of "uses":
-// showing both overflows the nav. /uses stays reachable from the mobile
-// menu, the command palette and the footer.
-const DESKTOP_IDS_STATIC = new Set(["about", "hybrid", "skills", "experience", "certifications", "services", "testimonials", "projects", "blog", "contact"]);
+// Desktop and mobile show the same entries (lib/navigation.ts).
+const DESKTOP_IDS_STATIC = new Set<string>(PRIMARY_NAV_IDS);
 
 // Marker for the "Hybrid profile" link, the most prominent nav entry: a small
 // cyan→violet dot (the /hybride page's gradient, the two tracks combined)
@@ -99,7 +103,7 @@ export default function Navbar({
 
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const spyActiveId = useActiveSection(
-    isHome ? SECTION_IDS.filter((id) => id !== "testimonials" || showTestimonials) : []
+    isHome ? HOME_SECTION_IDS.filter((id) => id !== "testimonials" || showTestimonials) : []
   );
 
   // null on pages without a nav entry (status, colophon, legal…), so no item
@@ -114,17 +118,15 @@ export default function Navbar({
           ? "hybrid"
           : pathname.startsWith(`/${locale}/certifications`)
             ? "certifications"
-            : pathname.startsWith(`/${locale}/uses`)
-              ? "uses"
-              : pathname.startsWith(`/${locale}/work-with-me`)
-                ? "workWithMe"
-                : null;
+            : pathname.startsWith(`/${locale}/work-with-me`)
+              ? "workWithMe"
+              : null;
 
   const activeId = isHome ? spyActiveId : routeActiveId;
 
   // Sections missing from the desktop nav map to the closest preceding visible
   // item, so the pill always sits on something visible.
-  const SECTION_ORDER = [...SECTION_IDS] as string[];
+  const SECTION_ORDER = [...HOME_SECTION_IDS] as string[];
   const desktopActiveId: string = (() => {
     if (activeId === null) return "";
     const id = activeId;
@@ -401,7 +403,7 @@ export default function Navbar({
   // Entries that open a separate page (not a home anchor) use <Link> rather
   // than an in-page anchor. No ↗ icon: by convention it means "external
   // link", which these are not.
-  const PAGE_LINKS = new Set<string>(["about", "hybrid", "certifications", "uses", "workWithMe", "services", "blog", "projects"]);
+  const PAGE_LINKS = new Set<string>(["about", "hybrid", "certifications", "workWithMe", "blog", "projects"]);
 
   // Compact padding and font size up to 1850px: French and Spanish labels are
   // longer and would overflow. 1850px is where everything fits once the
@@ -421,32 +423,21 @@ export default function Navbar({
     }`;
 
   const hrefFor = (id: NavId): string => {
-    if (id === "about") return `/${locale}/about`;
-    if (id === "hybrid") return `/${locale}/hybride`;
-    if (id === "certifications") return `/${locale}/certifications`;
-    if (id === "uses") return `/${locale}/uses`;
-    if (id === "workWithMe") return `/${locale}/work-with-me`;
-    if (id === "services") return `/${locale}/work-with-me#services`;
+    if (id === "about" || id === "hybrid" || id === "certifications" || id === PRIMARY_CTA_ID) {
+      return `/${locale}${NAV_PAGE_PATHS[id]}`;
+    }
     if (isHome) return `#${id}`;
     if (id === "blog") return `/${locale}/blog`;
     if (id === "projects") return `/${locale}/projects`;
     return `/${locale}#${id}`;
   };
 
-  const sections: { id: NavId; label: string }[] = [
-    { id: "about", label: t("nav.about") },
-    { id: "hybrid", label: t("nav.hybrid") },
-    { id: "skills", label: t("nav.skills") },
-    { id: "experience", label: t("nav.experience") },
-    { id: "certifications", label: t("nav.certifications") },
-    { id: "uses", label: t("footer.uses") },
-    { id: "workWithMe", label: t("nav.workWithMe") },
-    { id: "services", label: t("nav.services") },
-    ...(showTestimonials ? [{ id: "testimonials" as NavId, label: t("nav.testimonials") }] : []),
-    { id: "projects", label: t("nav.projects") },
-    { id: "blog", label: t("nav.blog") },
-    { id: "contact", label: t("nav.contact") }
-  ];
+  // Same entries, order and labels on desktop, in the mobile drawer and in
+  // the command palette (lib/navigation.ts).
+  const sections: { id: NavId; label: string }[] = primaryNavIds(showTestimonials).map((id) => ({
+    id,
+    label: t(`nav.${id}`),
+  }));
 
   const DESKTOP_IDS = DESKTOP_IDS_STATIC;
   const desktopSections = sections.filter((s) => DESKTOP_IDS.has(s.id));
@@ -680,13 +671,13 @@ export default function Navbar({
                 menu and the footer on desktop. Track colour, like the mobile
                 drawer's main button; aria-current on its own page. */}
             <Link
-              href={hrefFor("workWithMe")}
-              aria-current={pathname === hrefFor("workWithMe") ? "page" : undefined}
+              href={hrefFor(PRIMARY_CTA_ID)}
+              aria-current={pathname === hrefFor(PRIMARY_CTA_ID) ? "page" : undefined}
               className={`hidden xl:inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${
                 track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"
               }`}
             >
-              {t("nav.workWithMe")}
+              {t(`nav.${PRIMARY_CTA_ID}`)}
             </Link>
 
             {/* Hamburger button, below xl */}
@@ -764,12 +755,8 @@ export default function Navbar({
             </div>
 
             <div className="mt-4 space-y-2">
-              {/* Left out to avoid duplicates: "Contact" (the drawer's main
-                  button just below, "Me contacter", leads to the same form)
-                  and "Expertises" (a section of the "Me recruter" page listed
-                  just above it). Both stay in the desktop nav and the command
-                  palette. */}
-              {sections.filter((s) => s.id !== "contact" && s.id !== "services").map((s) => {
+              {/* Same entries as the desktop nav (lib/navigation.ts). */}
+              {sections.map((s) => {
                 const cls = `${mobileLinkClass(s.id)} flex items-center justify-between`;
                 const isPageLink = PAGE_LINKS.has(s.id) && !(isHome && (s.id === "blog" || s.id === "projects"));
 
@@ -806,12 +793,14 @@ export default function Navbar({
 
             <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10">
               <div className="grid gap-2">
+                {/* Primary call to action, the same as the desktop header's. */}
                 <Link
-                  href={hrefFor("contact")}
+                  href={hrefFor(PRIMARY_CTA_ID)}
+                  aria-current={pathname === hrefFor(PRIMARY_CTA_ID) ? "page" : undefined}
                   className={`inline-flex w-full justify-center rounded-xl px-5 py-3 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
                   onClick={() => setMobileOpen(false)}
                 >
-                  {t("cta.workWithMe")}
+                  {t(`nav.${PRIMARY_CTA_ID}`)}
                 </Link>
 
                 {/* Booking link (lib/booking.ts), hidden when not configured */}
