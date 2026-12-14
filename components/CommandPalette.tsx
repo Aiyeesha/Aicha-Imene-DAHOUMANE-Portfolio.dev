@@ -228,7 +228,6 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
     links:       t("links"),
     skills:      tNav("skills"),
     experience:  tNav("experience"),
-    services:    tNav("services"),
     testimonials: tNav("testimonials"),
     projects:    tNav("projects"),
     blog:        tNav("blog"),
@@ -237,7 +236,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
     certifications: tNav("certifications"),
     allProjects: t("allProjects"),
     workWithMe:  t("workWithMe"),
-    hybride:     t("hybride"),
+    hybrid:      tNav("hybrid"),
     sfSecurity:  t("sfSecurity"),
     blogAll:     t("blogAll"),
     uses:        t("uses"),
@@ -356,15 +355,16 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
             {/* ── Pages ──────────────────────────────────────────────── */}
             <Command.Group heading={L.pages}>
               {[
+                // Main pages first, in the order and with the labels of the
+                // site menu (lib/navigation.ts); then secondary pages.
                 { href: `/${locale}/about`,           label: L.about,           icon: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
+                { href: `/${locale}/hybride`,         label: L.hybrid,           icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" },
                 { href: `/${locale}/certifications`,  label: L.certifications,  icon: "M12 15l8-8-3-3-5 5-2-2-3 3z M20 7l-8 8-4-4" },
                 { href: `/${locale}/projects`,        label: L.allProjects,     icon: "M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" },
                 { href: `/${locale}/blog`,            label: L.blogAll,          icon: "M4 6h16M4 12h8m-8 6h16" },
-                { href: `/${locale}/uses`,            label: L.uses, icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
-                { href: `/${locale}/hybride`,         label: L.hybride,          icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" },
-                { href: `/${locale}/salesforce-security`,         label: L.sfSecurity,          icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" },
-                { href: `/${locale}/work-with-me#services`, label: L.services, icon: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" },
                 { href: `/${locale}/work-with-me`,   label: L.workWithMe,       icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" },
+                { href: `/${locale}/salesforce-security`,         label: L.sfSecurity,          icon: "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" },
+                { href: `/${locale}/uses`,            label: L.uses, icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
                 { href: `/${locale}/colophon`,        label: L.colophon,         icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" },
               ].map(({ href, label, icon }) => (
                 <Command.Item
