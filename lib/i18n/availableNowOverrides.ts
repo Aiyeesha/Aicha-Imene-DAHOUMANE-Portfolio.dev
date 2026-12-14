@@ -13,6 +13,9 @@ import { isAvailableNow, isContractEnded, type AvailabilityLocale } from "@/lib/
 
 type Rule = { key: string } & ({ from: string; to: string } | { value: string });
 
+/** A rewrite rule, shared with lib/i18n/examTakenOverrides.ts. */
+export type OverrideRule = Rule;
+
 export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
   fr: [
     { key: "contact.intake.start.asap", from: "(à partir du 7 décembre 2026)", to: "(disponible immédiatement)" },

@@ -101,9 +101,9 @@ const EARNED_CERTS: CertDef[] = [
   {
     id: "linguaskill-cambridge",
     name: {
-      fr: "Linguaskill Business — C1+",
-      en: "Linguaskill Business — C1+",
-      es: "Linguaskill Business — C1+",
+      fr: "Linguaskill Business — C1",
+      en: "Linguaskill Business — C1",
+      es: "Linguaskill Business — C1",
     },
     issuer: "Cambridge Assessment English",
     extra: ["English", "Anglais", "Inglés"],
