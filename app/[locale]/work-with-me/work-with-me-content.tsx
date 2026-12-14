@@ -94,9 +94,9 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
     }, locale),
     modeLabel:      tw("modeLabel"),
     modes:          pick({
-      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation)"],
-      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación)"],
-      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects)"],
+      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH"],
+      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH"],
+      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate"],
     }, locale),
 
     processTitle:   tw("processTitle"),

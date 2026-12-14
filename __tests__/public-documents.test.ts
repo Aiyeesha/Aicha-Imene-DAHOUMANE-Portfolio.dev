@@ -25,6 +25,8 @@ const REVIEWED: Record<string, string> = {
   "public/certifications/openclassrooms-dcl-diploma.pdf": "8b847a1ccd06eff13d9c015df6e7c2cad5861f3a611485b4e4ed9af6a66e9931",
   // Linguaskill: birth date, username, reference and candidate number masked.
   "public/certifications/Certification_LINGUASKILL.pdf": "107f821d51f9a8370dbd13e4e4caad5bfebfa4596223cde1b46d31e01e0ad37e",
+  // Inside LVMH: certificate id masked; rebuilt as an image-only PDF.
+  "public/certifications/inside-lvmh-certificate.pdf": "00c127f3feb56c1c8c8d6e4f95af6c54a69d688a5657a3e1816eb06febdc8607",
 };
 
 function listPdfs(dir: string, out: string[] = []): string[] {

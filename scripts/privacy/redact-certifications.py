@@ -17,7 +17,7 @@
 #
 # The originals folder must contain:
 #   tssr-greta-diploma.pdf, tai-greta-diploma.pdf, openclassrooms-dcl-diploma.pdf,
-#   Certification_LINGUASKILL_Page_1.png
+#   Certification_LINGUASKILL_Page_1.png, inside-lvmh-certificate.pdf
 # Outputs: <name>.png / .webp / .pdf (image-only PDF, no text layer),
 #   Certification_LINGUASKILL_Page_1.png / .webp, and the *-badge.png
 #   thumbnails shown on the Certifications page.
@@ -61,6 +61,10 @@ DOCS = {
       (26, 645, 176, 670),    # diploma id
       (422, 535, 592, 594),   # signature
   ]),
+  # Original: Inside LVMH export renamed inside-lvmh-certificate.pdf
+  "inside-lvmh-certificate": dict(src="pdf", page=0, ref=(781, 540), boxes=[
+      (276, 483, 498, 502),   # certificate id
+  ]),
 }
 
 for name, d in DOCS.items():
@@ -88,6 +92,7 @@ BADGES = {
   "systems-networks-badge": "tssr-greta-diploma.png",
   "tai-badge": "tai-greta-diploma.png",
   "linguaskill-badge": "Certification_LINGUASKILL_Page_1.png",
+  "inside-lvmh-badge": "inside-lvmh-certificate.png",
 }
 for badge, src in BADGES.items():
     im = Image.open(f"{OUT}/{src}").convert("RGB")
