@@ -17,6 +17,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Performance : traductions envoyées au navigateur** : `NextIntlClientProvider` ne reçoit plus le catalogue complet (~65 Ko par langue) mais les 25 namespaces lus par les Client Components (`lib/i18n/clientMessages.ts`). HTML allégé d'environ 30 Ko sur chaque page (`/fr` : 202 → 170 Ko). Un test (`i18n-client-namespaces.test.ts`) suit les fichiers `"use client"` et leurs imports, et échoue si le code client lit un namespace absent de la liste.
 - **CV : certificat Inside LVMH** (Creation & Branding, Retail & Client Experience, déc. 2026) ajouté aux 18 CV : rubrique Certifications des CV Salesforce et hybride, rubrique Formation des CV IT Ops (qui n'ont pas de rubrique Certifications). PDF régénérés ; l'échelle de 8 CV est réduite de 1 à 2 points pour qu'ils tiennent toujours sur une page.
 - **Formulaire de contact** : l'option « Portage salarial » est retirée du type de contrat (restent CDI, CDD, intérim, autre), en cohérence avec la recherche d'un CDI.
 - **Liens externes morts remplacés** : Acronis Cyber Backup → Cyber Protect (FR/EN/ES), règles Apex de PMD et Datto RMM sur `/uses`, Blancco Drive Eraser (pages FR/ES supprimées par l'éditeur → page EN), Security Compliance Toolkit de Microsoft dans l'article FR sur le durcissement de Windows Server (documentation `learn.microsoft.com`). Tous testés en 200.
