@@ -260,7 +260,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                   "rounded-lg px-4 py-2 text-sm font-medium transition-colors soft-ring",
                   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
                   isActive
-                    ? "bg-salesforce-500/20 text-salesforce-700 dark:text-salesforce-200"
+                    ? "bg-salesforce-500/20 text-salesforce-800 dark:text-salesforce-200"
                     : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
                 ].join(" ")}
               >

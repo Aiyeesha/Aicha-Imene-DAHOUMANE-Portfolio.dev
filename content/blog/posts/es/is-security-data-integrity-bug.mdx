@@ -2,10 +2,13 @@
 title: "Un bug silencioso de integridad de datos en mi propio pipeline de etiquetado de seguridad"
 excerpt: "Cómo un script de reimportación podría haber borrado silenciosamente el flag detrás del cluster Security del sitio — la causa raíz, la corrección y el chequeo de monitorización que ahora protege contra ello."
 date: "2026-08-12"
+updatedDate: "2026-12-14"
 tags: ["IT Ops", "Security", "Supabase", "Data Integrity", "Monitoring"]
 featured: false
 projects: ["colophon"]
 ---
+
+> **Actualización (14 de diciembre de 2026):** este sitio ya no usa Supabase. Los proyectos se editan ahora directamente en `content/projects.ts`, que pasó a ser la única fuente de verdad, y el control "Security cluster integrity" de `/status` lee ese archivo. El artículo describe la arquitectura de agosto de 2026; el razonamiento (hacer visible una regresión en lugar de confiar en la memoria) sigue siendo válido.
 
 Los datos de proyectos de este sitio viven en dos lugares: Supabase (la fuente de verdad en tiempo de ejecución) y dos archivos TypeScript generados, `content/projects.ts` y `content/projectDetails.ts`, conservados como respaldo local. Dos scripts mantienen la sincronización: `scripts/export-projects-from-supabase.ts` extrae Supabase → archivos, `scripts/seed.ts` empuja archivos → Supabase.
 

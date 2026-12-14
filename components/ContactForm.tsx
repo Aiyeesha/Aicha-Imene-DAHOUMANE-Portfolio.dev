@@ -264,7 +264,7 @@ export default function ContactForm() {
                 className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring scheme-light dark:scheme-dark"
               >
                 <option value="">{t("contact.intake.contractPlaceholder")}</option>
-                {["permanent","fixedTerm","temp","portage","other"].map((key) => (
+                {["permanent","fixedTerm","temp","other"].map((key) => (
                   <option key={key} value={key}>{t(`contact.intake.contract.${key}`)}</option>
                 ))}
               </select>
@@ -307,7 +307,7 @@ export default function ContactForm() {
         <div>
           <div className="flex items-baseline justify-between">
             <label htmlFor="contact-message" className="text-xs text-muted-2">{t("contact.messageLabel")}</label>
-            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-danger-500" : "text-muted-2"}`}>
+            <span className={`text-xs tabular-nums ${msgLen > MSG_MAX ? "text-danger-700 dark:text-danger-300" : "text-muted-2"}`}>
               {msgLen}/{MSG_MAX}
             </span>
           </div>

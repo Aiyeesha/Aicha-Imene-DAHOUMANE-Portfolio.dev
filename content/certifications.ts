@@ -48,6 +48,15 @@ export const certifications: Certification[] = [
     earnedDate: 'Apr 2021',
     description: 'Cambridge Business English certification. Score: 180+ (C1+) in listening comprehension, 179 (B2) in reading comprehension. Issued via Astrolabe Formation PFD.',
     skills: ['Business English', 'Listening Comprehension', 'Reading Comprehension', 'Professional Communication']
+  },
+  {
+    id: 'inside-lvmh',
+    name: 'Inside LVMH Certificate — Creation & Branding, Retail & Client Experience',
+    issuer: 'LVMH',
+    badgeUrl: '/certifications/inside-lvmh-badge.png',
+    earnedDate: 'Dec 2026',
+    description: "LVMH's online programme: the LVMH ecosystem, the fundamentals of the luxury industry and its key challenges, with a specialization in creation & branding, retail and client experience.",
+    skills: ['Luxury Industry', 'LVMH Ecosystem', 'Creation & Branding', 'Retail', 'Client Experience']
   }
 ];
 

@@ -11,6 +11,7 @@
 //   - projectTranslationGaps: FR/ES title or subtitle missing, or identical
 //     to the English one (never translated).
 
+import { createHash } from "node:crypto";
 import { allPublished, type ProjectLocale } from "@/lib/data/projectsSource";
 import { projects as CARD_PROJECTS } from "@/content/projects";
 import { projectDetails } from "@/content/projectDetails";
@@ -71,17 +72,28 @@ export function projectTranslationGaps(): TranslationGap[] {
 // ── Publication rules (also run by npm run content:safety) ──────────────────
 
 /**
- * The author's own SaaS products: never published nor given a live URL,
- * whoever edits content/projects.ts. The rule has no end date. Add any
- * future product slug as soon as its first entry exists, even as a draft.
+ * The author's own side projects that must never appear on the site: never
+ * published nor given a live URL, whoever edits content/projects.ts. The rule
+ * has no end date.
+ *
+ * The repository is public, so the slugs are stored as SHA-256 hashes, never
+ * in clear. To add one: node -e "console.log(require('crypto').createHash('sha256').update('<slug>').digest('hex'))"
  */
-export const SAAS_EMBARGO_SLUGS = ["orgdocs-saas", "sfrelease-saas"] as const;
+export const SAAS_EMBARGO_SLUG_HASHES = [
+  "3b7d8b6cd1ddfd38572391a4ccf9574ef9abb6f2485a3eaea0c13ce87e8de60a",
+  "d8afd5ce529d219dc65a9ea5120e03437009fdde45ad70b9890341c4ad163692",
+] as const;
+
+export function isEmbargoedSlug(slug: string): boolean {
+  const hash = createHash("sha256").update(slug).digest("hex");
+  return (SAAS_EMBARGO_SLUG_HASHES as readonly string[]).includes(hash);
+}
 
 export type EmbargoViolation = { slug: string; status: string; liveUrl: string | null };
 
 export function saasEmbargoViolations(): EmbargoViolation[] {
   return CARD_PROJECTS
-    .filter((p) => (SAAS_EMBARGO_SLUGS as readonly string[]).includes(p.slug))
+    .filter((p) => isEmbargoedSlug(p.slug))
     .filter((p) => (p.status ?? "published") === "published" || Boolean(p.liveUrl))
     .map((p) => ({ slug: p.slug, status: p.status ?? "published", liveUrl: p.liveUrl ?? null }));
 }

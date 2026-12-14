@@ -10,15 +10,14 @@
  *   3. retired terms: nothing removed on purpose comes back in messages,
  *      content, components or pages (lib/retiredTerms.ts).
  *
- * Read-only, needs no secret. The former version, which read the Supabase
- * `projects` table, is kept in scripts/archive/check-publish-safety-supabase.ts.
+ * Read-only, needs no secret.
  *
  * Usage:
  *   npm run content:safety
  */
 
 import {
-  SAAS_EMBARGO_SLUGS,
+  SAAS_EMBARGO_SLUG_HASHES,
   localeParityGaps,
   saasEmbargoViolations,
 } from "../../lib/contentChecks";
@@ -32,7 +31,7 @@ if (embargo.length > 0) {
   console.error(`\n✗ SaaS embargo violation (must stay unpublished, without live URL):`);
   for (const v of embargo) console.error(`  - ${v.slug}: status=${v.status}, liveUrl=${v.liveUrl ?? "none"}`);
 } else {
-  console.log(`✓ SaaS embargo: no violations (${SAAS_EMBARGO_SLUGS.join(", ")}).`);
+  console.log(`✓ SaaS embargo: no violations (${SAAS_EMBARGO_SLUG_HASHES.length} slugs checked).`);
 }
 
 const parity = localeParityGaps();

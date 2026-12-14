@@ -45,11 +45,11 @@ describe("ContactForm — champs recruteur", () => {
     expect(document.getElementById("contact-budget")).toBeNull();
   });
 
-  it("propose CDI, CDD, intérim et portage comme types de contrat", () => {
+  it("propose CDI, CDD et intérim comme types de contrat", () => {
     render(<ContactForm />);
     const contract = document.getElementById("contact-contract") as HTMLSelectElement;
     const values = Array.from(contract.options).map((o) => o.value);
-    expect(values).toEqual(["", "permanent", "fixedTerm", "temp", "portage", "other"]);
+    expect(values).toEqual(["", "permanent", "fixedTerm", "temp", "other"]);
   });
 
   it("réserve l'espace du préfixe de contexte dans le maximum du message (régression message_too_long)", async () => {

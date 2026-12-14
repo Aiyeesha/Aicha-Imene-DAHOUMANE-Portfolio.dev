@@ -285,7 +285,7 @@ const details: ProjectDetails = {
               "label": "Dell ImageAssist"
             },
             {
-              "href": "https://www.blancco.com/fr/products/drive-eraser/",
+              "href": "https://www.blancco.com/products/drive-eraser/",
               "label": "Blancco Drive Eraser"
             },
             {
@@ -397,7 +397,7 @@ const details: ProjectDetails = {
               "label": "Dell ImageAssist"
             },
             {
-              "href": "https://www.blancco.com/es/products/drive-eraser/",
+              "href": "https://www.blancco.com/products/drive-eraser/",
               "label": "Blancco Drive Eraser"
             },
             {

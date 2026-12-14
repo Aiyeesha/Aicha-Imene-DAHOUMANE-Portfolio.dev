@@ -6,8 +6,9 @@
 // health checks and of /admin (lib/contentChecks.ts).
 
 import {
-  SAAS_EMBARGO_SLUGS,
+  SAAS_EMBARGO_SLUG_HASHES,
   featuredWithoutContent,
+  isEmbargoedSlug,
   isLanguageNeutral,
   localeParityGaps,
   saasEmbargoViolations,
@@ -36,7 +37,12 @@ describe("lib/contentChecks", () => {
 
   it("respecte l'embargo des SaaS, sans date de fin", () => {
     expect(saasEmbargoViolations()).toEqual([]);
-    expect(SAAS_EMBARGO_SLUGS.length).toBeGreaterThan(0);
+    expect(SAAS_EMBARGO_SLUG_HASHES.length).toBeGreaterThan(0);
+  });
+
+  it("stocke les slugs sous embargo en empreintes SHA-256, jamais en clair", () => {
+    for (const h of SAAS_EMBARGO_SLUG_HASHES) expect(h).toMatch(/^[0-9a-f]{64}$/);
+    expect(isEmbargoedSlug("flow-orchestration")).toBe(false);
   });
 
   it("publie chaque projet dans les trois langues", () => {
