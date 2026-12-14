@@ -13,6 +13,7 @@ import CursorSpotlight from "@/components/CursorSpotlight";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/social";
 import { getFeaturedProjectsForNav, getSecurityClusterCount } from "@/lib/data/projects";
+import { pickClientMessages } from "@/lib/i18n/clientMessages";
 
 /**
  * Locale layout
@@ -65,7 +66,9 @@ export default async function LocaleLayout({
   const initialTrack = trackCookie === "itops" ? "itops" : "salesforce";
 
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
+    // Only the namespaces Client Components read are serialized into the page
+    // (see lib/i18n/clientMessages.ts); Server Components use the full catalog.
+    <NextIntlClientProvider messages={pickClientMessages(messages)} locale={locale}>
       {/* initialTrack comes from the cookie ("salesforce" when missing).
           Providers falls back to localStorage on mount only for first-time
           visitors without a cookie. */}
