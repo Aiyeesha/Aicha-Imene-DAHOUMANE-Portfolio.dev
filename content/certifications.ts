@@ -41,7 +41,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'linguaskill-cambridge',
-    name: 'Linguaskill Business — C1+ listening · B2 reading',
+    name: 'Linguaskill Business — C1',
     issuer: 'Cambridge Assessment English',
     badgeUrl: '/certifications/linguaskill-badge.png',
     credentialUrl: 'https://results.linguaskill.com',
@@ -82,6 +82,16 @@ export function isExamPast(exam: ScheduledExam, now: Date = new Date()): boolean
   const dayAfter = new Date(`${exam.iso}T00:00:00+01:00`);
   dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
   return now.getTime() >= dayAfter.getTime();
+}
+
+/**
+ * True once every booked exam is over (Paris time). From then on, the dated
+ * "exams planned for late December 2026" wordings of messages/*.json are
+ * rewritten to "taken, results pending" (lib/i18n/examTakenOverrides.ts),
+ * like the availability date (lib/availability.ts).
+ */
+export function areScheduledExamsPast(now: Date = new Date()): boolean {
+  return Object.values(SCHEDULED_EXAMS).every((exam) => isExamPast(exam, now));
 }
 
 /** "Examen prévu fin décembre 2026", or "Examen passé fin décembre 2026, résultat à venir" afterwards. */
