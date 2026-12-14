@@ -174,7 +174,6 @@
         "permanent": "CDI",
         "fixedTerm": "CDD",
         "temp": "Intérim",
-        "portage": "Portage salarial",
         "other": "Autre / à préciser"
       },
       "workplaceLabel": "Lieu et mode de travail",

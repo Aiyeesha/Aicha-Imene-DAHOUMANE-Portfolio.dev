@@ -54,7 +54,7 @@ const read = (file: string) => fs.readFileSync(path.join(CV_DIR, file), "utf-8")
 describe("CV / site consistency", () => {
   for (const locale of Object.keys(MESSAGES) as Locale[]) {
     const { classic, ats } = cvFiles(locale);
-    // Site wording of the contract types, e.g. "CDI · CDD · Intérim · Portage salarial"
+    // Site wording of the contract types, e.g. "CDI"
     const siteContracts = MESSAGES[locale].availModal.contractValues;
 
     it(`${locale}: 3 classic and 3 ATS CVs are checked`, () => {
