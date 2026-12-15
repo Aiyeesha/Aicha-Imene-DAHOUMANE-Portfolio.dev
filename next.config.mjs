@@ -111,6 +111,15 @@ const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) 
 const nextConfig = {
   // Drop X-Powered-By: Next.js (framework fingerprinting)
   poweredByHeader: false,
+  // The global stylesheet (Tailwind, ~146 KB raw / ~21 KB br) is inlined in a
+  // <style> tag instead of a render-blocking <link>: first paint no longer
+  // waits for a second round trip. Measured on /fr with a slow-4G mobile
+  // profile (7 loads, medians): FCP 3.65 s -> 2.97 s, LCP 4.10 s -> 3.70 s.
+  // Trade-off: the CSS is not cached on its own and is repeated in the
+  // initial RSC payload (HTML ~32 KB -> ~60 KB br, about the same bytes as
+  // HTML + stylesheet before). Client-side navigations do not carry it.
+  // Allowed by the CSP: style-src already has 'unsafe-inline' (proxy.ts).
+  experimental: { inlineCss: true },
 
   // No production source maps (the default, made explicit for security
   // scanners and against config regressions).

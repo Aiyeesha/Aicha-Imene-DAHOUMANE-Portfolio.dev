@@ -20,7 +20,7 @@ const CACHE_NAME = `portfolio-pwa-${CACHE_VERSION}`;
 // Assets precached on install (minimal shell)
 const PRECACHE_URLS = [
   "/offline.html",
-  "/avatar.webp",
+  "/avatar-480.webp",
   "/icon-192.png",
   "/icon-512.png",
 ];

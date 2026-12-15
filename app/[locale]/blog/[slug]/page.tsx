@@ -24,6 +24,7 @@ import { jsonLdStringify } from "@/lib/security/jsonLdSafe";
 import { oneBySlug } from "@/lib/data/projectsSource";
 import { pageTitle, clampDescription, rssAlternates } from "@/lib/seo";
 import { seoTitle } from "@/content/seoTitles";
+import { AVATAR_URL } from "@/lib/avatar";
 
 type Params = { locale: "en" | "fr" | "es"; slug: string };
 
@@ -150,7 +151,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const { default: Post } = await import(`@/content/blog/posts/${locale}/${slug}.mdx`);
 
   const authorName   = process.env.NEXT_PUBLIC_OG_NAME    || "Aïcha Imène DAHOUMANE";
-  const avatarUrl    = process.env.NEXT_PUBLIC_AVATAR_URL  || "/avatar.webp";
+  const avatarUrl    = AVATAR_URL;
   const linkedInUrl  = LINKEDIN_URL;
 
   // ── JSON-LD ────────────────────────────────────────────────────────────────
