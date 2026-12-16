@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Captures de projets : masquage renforcé** : 51 images reprises. Les zones floutées ou pixelisées sont remplacées par des aplats opaques, et quelques zones qui n'étaient pas masquées le sont désormais. `screenshot-2.webp` (déploiement de postes) est un vrai WebP.
 - **Cache des fichiers de `public/`** : la règle `Cache-Control` (1 jour + `stale-while-revalidate`) de `next.config.mjs` ne correspondait à aucune URL, la production servait `max-age=0`. Motif corrigé, `/_next/` exclu (reste `immutable`).
 - **Lien Trailhead décalé** : `.tap-target` passe dans `@layer components`, pour qu'un utilitaire de marge (`mt-*`) l'emporte sur sa marge négative.
 - **Contraste** : onglet de filtre actif de `/projects` (`salesforce-800`) et compteur de dépassement du formulaire de contact (`danger-700`, `danger-300` en sombre).
