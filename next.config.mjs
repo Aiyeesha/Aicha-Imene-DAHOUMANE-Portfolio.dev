@@ -111,11 +111,11 @@ const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) 
 const nextConfig = {
   // Drop X-Powered-By: Next.js (framework fingerprinting)
   poweredByHeader: false,
-  // No experimental.inlineCss: tried in December 2026 (#217). In production,
-  // Lighthouse mobile on /fr went from 93-95 to 81-88 (TBT 80-140 ms ->
-  // 180-460 ms, LCP unchanged or worse): the CSS was repeated three times in
-  // the HTML (35 KB -> 65 KB br), which slowed the server response and
-  // parsing. The stylesheet stays an external, cacheable <link>.
+  // No experimental.inlineCss: tried and removed in December 2026 (#217, #218).
+  // It repeats the CSS three times in the HTML (/fr: 34 KB -> 65 KB br) and is
+  // still experimental. Its effect on speed is unproven: Lighthouse mobile
+  // scores dropped while it was on, but did not recover once it was removed.
+  // Before retrying, compare both builds in alternating runs on one machine.
 
   // No production source maps (the default, made explicit for security
   // scanners and against config regressions).
