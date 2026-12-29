@@ -374,13 +374,13 @@
     "kicker": "Perfil",
     "title": "De sistemas y redes al desarrollo Salesforce",
     "p1": "Desarrolladora Salesforce con 3 años de experiencia profesional y una sólida base en infraestructura IT — cimientos que marcan la diferencia en proyectos complejos.",
-    "p2": "Empecé mi carrera en el área de infraestructura — dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023) como administradora júnior de sistemas y redes: soporte a más de 50 puestos de trabajo, despliegue de 264 equipos Dell (200 de ellos mediante Windows Autopilot), administración de Windows Server 2022 (AD DS, DNS, DHCP, GPO), pfSense/Squid, Acronis, Datto RMM. Esta experiencia práctica me enseñó cómo se comportan los sistemas en la realidad y por qué unos cimientos sólidos son fundamentales.",
+    "p2": "Empecé mi carrera en el área de infraestructura — dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023) como administradora júnior de sistemas y redes: soporte a más de 50 puestos de trabajo, despliegue de 264 equipos Dell (200 de ellos mediante Windows Autopilot), administración de Windows Server 2022 (AD DS, DNS, DHCP, GPO), Acronis, Datto RMM. Esta experiencia práctica me enseñó cómo se comportan los sistemas en la realidad y por qué unos cimientos sólidos son fundamentales.",
     "p3": "De oct. 2023 a sept. 2025 trabajé como Desarrolladora Salesforce en LD Digitales (remoto), a la vez que obtenía el título de Desarrolladora Diseñadora de Software (RNCP Nivel 6) en OpenClassrooms. Construí y mantuve más de 10 clases Apex, creé más de 20 Flows de automatización (reduciendo la carga manual en cerca de un 30 %), diseñé componentes LWC reutilizables e implementé pipelines de CI/CD con Salesforce CLI.",
     "p4": "Doy lo mejor de mí en entornos que valoran la autonomía, la transparencia y el aprendizaje continuo. Mi objetivo es contribuir a proyectos Salesforce e IT Ops ambiciosos — en Francia o a nivel internacional, en equipos distribuidos.",
     "p1_salesforce": "Desarrolladora y administradora Salesforce: diseño soluciones fiables, seguras y mantenibles, con un fuerte enfoque en la experiencia de usuario y la calidad de la entrega.",
     "p2_salesforce": "Trabajo con Apex, Flows, modelos de datos, seguridad (permission sets, sharing) y pipelines de CI/CD (Salesforce CLI, GitHub Actions) para llevar el código a producción de forma limpia.",
     "p3_salesforce": "Mi base en sistemas y DevOps me permite abordar Salesforce con mentalidad de operaciones: observabilidad, gestión de riesgos, documentación y automatización, para que las soluciones se mantengan sólidas con el tiempo.",
-    "p4_salesforce": "Desarrolladora Salesforce a tiempo completo en LD Digitales de octubre de 2025 a noviembre de 2026, tras dos años de formación dual en la misma empresa: 3 años de experiencia Salesforce en producción. El proyecto Legarant-AXG (Heroku Connect, gestión de entornos, despliegues en producción trazables) sigue siendo la prueba más directa de ese cruce Salesforce/infraestructura: no una capa de aplicación sobre una infraestructura que gestiona otra persona, sino la misma persona a ambos lados. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel», especialización Salesforce (OpenClassrooms, 2025), y un perfil Trailhead activo (rango Expeditioner, 94 badges) — los exámenes Salesforce Platform Foundations y Platform Administrator están previstos para finales de diciembre de 2026, seguidos de Platform App Builder y Platform Developer en 2027.",
+    "p4_salesforce": "Desarrolladora Salesforce a tiempo completo en LD Digitales de octubre de 2025 a noviembre de 2026, tras dos años de formación dual en la misma empresa: 3 años de experiencia Salesforce en producción. El proyecto Legarant-AXG (Heroku Connect, gestión de entornos, despliegues en producción trazables) sigue siendo la prueba más directa de ese cruce Salesforce/infraestructura: no una capa de aplicación sobre una infraestructura que gestiona otra persona, sino la misma persona a ambos lados. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel», especialización Salesforce (OpenClassrooms, 2025), y un perfil Trailhead activo (rango Expeditioner, 94 badges) — los exámenes Salesforce Platform Foundations y Platform Administrator están programados (finales de diciembre de 2026 y enero de 2027), seguidos de Platform App Builder y Platform Developer en 2027.",
     "p1_itops": "IT Ops y DevOps: durante mis dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023), supervisé en remoto más de 550 equipos con Datto RMM, clasifiqué y seguí 316 tickets de soporte en Autotask (resolviendo yo misma una parte en remoto) y desplegué 264 puestos Dell (64 reinstalados desde una imagen Sysprep tras un borrado certificado NIST 800-88, 200 mediante Windows Autopilot).",
     "p2_itops": "Durante mi formación TAI y TSSR (Greta du Val-d'Oise), instalé y administré entornos Windows Server — AD DS, DNS, DHCP, GPO, filtrado pfSense/Squid, virtualización — documentando cada procedimiento en forma de runbook.",
     "p3_itops": "Presto especial atención a la continuidad del servicio: 85 alertas de copia de seguridad Acronis clasificadas durante las prácticas.",
@@ -490,7 +490,7 @@
       },
       {
         "q": "¿Tienes alguna certificación Salesforce?",
-        "a": "Todavía no, pero los exámenes Salesforce Platform Foundations y Platform Administrator están previstos para finales de diciembre de 2026, después Platform App Builder y Platform Developer en 2027. Ya obtenidos y verificables: el título RNCP nivel 6 «Développeur Concepteur Logiciel» (registro nacional francés de cualificaciones, nivel grado; especialización Salesforce, 2025) y un perfil Trailhead activo (rango Expeditioner, 94 insignias, 59.775 puntos). El caso de estudio Legarant-AXG, donde el trigger Apex y el despliegue Heroku los realiza la misma persona, muestra de forma concreta lo que sé hacer."
+        "a": "Todavía no, pero los exámenes Salesforce Platform Foundations y Platform Administrator están programados (finales de diciembre de 2026 y enero de 2027), después Platform App Builder y Platform Developer en 2027. Ya obtenidos y verificables: el título RNCP nivel 6 «Développeur Concepteur Logiciel» (registro nacional francés de cualificaciones, nivel grado; especialización Salesforce, 2025) y un perfil Trailhead activo (rango Expeditioner, 94 insignias, 59.775 puntos). El caso de estudio Legarant-AXG, donde el trigger Apex y el despliegue Heroku los realiza la misma persona, muestra de forma concreta lo que sé hacer."
       },
       {
         "q": "¿Dónde estás ubicada? ¿Qué modalidad de trabajo?",
@@ -811,8 +811,8 @@
     "badgeEarned": "Obtenido",
     "badgeActive": "Activo",
     "badgePreparing": "En preparación",
-    "certSubtitleTaken": "RNCP 4 · RNCP 5 · RNCP 6 · Trailhead Expeditioner · Exámenes Salesforce Platform Foundations y Administrator realizados (dic. 2026)",
-    "certSubtitleScheduled": "RNCP 4 · RNCP 5 · RNCP 6 · Trailhead Expeditioner · Exámenes Salesforce Platform Foundations y Administrator programados (dic. 2026)"
+    "certSubtitleTaken": "RNCP 4 · RNCP 5 · RNCP 6 · Trailhead Expeditioner · Exámenes Salesforce Platform Foundations y Administrator realizados (dic. 2026 y ene. 2027)",
+    "certSubtitleScheduled": "RNCP 4 · RNCP 5 · RNCP 6 · Trailhead Expeditioner · Exámenes Salesforce Platform Foundations y Administrator programados (dic. 2026 y ene. 2027)"
   },
   "testimonialPage": {
     "metaTitle": "Comparte tu testimonio — Aïcha Imène DAHOUMANE",
@@ -896,7 +896,7 @@
   "certificationsPage": {
     "rangerProgress": "Progreso hacia Ranger — {badges}/100 badges",
     "metaTitle": "Certificaciones y diplomas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Diplomas RNCP 4/5/6, certificaciones activas (Trailhead Expeditioner) y exámenes Salesforce Platform Foundations y Administrator a finales de diciembre de 2026.",
+    "metaDescription": "Diplomas RNCP 4/5/6, Trailhead Expeditioner y exámenes Salesforce Platform Foundations y Administrator programados (diciembre de 2026 y enero de 2027).",
     "statusEarned": "✓ Obtenido",
     "statusActive": "↻ Activo",
     "statusUpcoming": "◎ En preparación",
@@ -905,7 +905,7 @@
     "sectionActive": "Activo",
     "sectionActiveSub": "Aprendizaje continuo",
     "sectionUpcoming": "En preparación",
-    "sectionUpcomingSub": "Dos exámenes previstos para finales de diciembre de 2026, después 2027",
+    "sectionUpcomingSub": "Dos exámenes programados (finales de diciembre de 2026 y enero de 2027); los siguientes, más adelante en 2027",
     "trailheadBadges": "badges",
     "trailheadPoints": "puntos",
     "trailheadTrails": "trails",
@@ -923,7 +923,7 @@
     "trainingLabel": "Formación:",
     "rangerProgressLabel": "Progreso hacia Ranger",
     "inProgressTitle": "En curso / Próximos plazos",
-    "inProgressSub": "— finales de diciembre de 2026, después 2027",
+    "inProgressSub": "— finales de diciembre de 2026 y enero de 2027; los siguientes, más adelante en 2027",
     "inProgressBadge": "↻ En curso",
     "plannedBadge": "Siguiente paso"
   },

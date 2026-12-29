@@ -208,9 +208,9 @@ export default async function CertificationsPage({ params }: PageProps) {
       trainingPeriod: pick({ fr: "oct. 2022 – juin 2023", es: "oct. 2022 – jun. 2023", en: "Oct 2022 – Jun 2023" }, locale),
       level: pick({ fr: "Titre RNCP niveau 5 (Bac+2)", es: "Título RNCP nivel 5 (equivalente a Bac+2)", en: "RNCP Level 5 (Bac+2)" }, locale),
       description: pick({
-        fr: "Administration systèmes & réseaux. Deux stages d'un mois chez MIDRANGE Group : déploiement de 264 postes Dell (dont 200 via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
-        es: "Administración de sistemas y redes. Dos prácticas de un mes en MIDRANGE Group: despliegue de 264 equipos Dell (200 de ellos vía Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
-        en: "Systems & network administration. Two one-month internships at MIDRANGE Group: deployment of 264 Dell workstations (200 of them via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
+        fr: "Administration systèmes & réseaux. Deux stages d'un mois chez MIDRANGE Group : déploiement de 264 postes Dell (dont 200 via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid pratiqués en lab personnel.",
+        es: "Administración de sistemas y redes. Dos prácticas de un mes en MIDRANGE Group: despliegue de 264 equipos Dell (200 de ellos vía Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid practicados en laboratorio personal.",
+        en: "Systems & network administration. Two one-month internships at MIDRANGE Group: deployment of 264 Dell workstations (200 of them via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid practised in personal labs.",
       }, locale),
       skills: ["Windows Server 2022", "Active Directory", "DNS / DHCP / WDS", "GPO", "PXE", "VMware Workstation 17", "pfSense", "Squid Proxy", "Acronis Cyber Protect", "Datto RMM", "Windows Autopilot"],
       credentialUrl: undefined,

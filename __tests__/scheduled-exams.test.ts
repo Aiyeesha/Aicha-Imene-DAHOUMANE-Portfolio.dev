@@ -6,6 +6,7 @@
 import { SCHEDULED_EXAMS, examTargetLabel, isExamPast } from "@/content/certifications";
 
 const exam = SCHEDULED_EXAMS.platformFoundations; // 2026-12-29
+const admin = SCHEDULED_EXAMS.platformAdministrator; // 2027-01-13
 
 describe("isExamPast", () => {
   it("is false on the exam day itself (Paris time)", () => {
@@ -31,10 +32,30 @@ describe("examTargetLabel", () => {
   });
 });
 
+describe("Platform Administrator (January 2027)", () => {
+  // Regression: the exam was moved to January, but the site still said late
+  // December and would have announced it as taken two weeks early.
+  it("is still planned after Platform Foundations and in early January", () => {
+    for (const now of ["2026-12-31T12:00:00Z", "2027-01-13T22:59:00Z"]) {
+      expect(isExamPast(admin, new Date(now))).toBe(false);
+    }
+    const now = new Date("2026-12-31T12:00:00Z");
+    expect(examTargetLabel(admin, "fr", now)).toBe("Examen prévu en janvier 2027");
+    expect(examTargetLabel(admin, "en", now)).toBe("Exam planned for January 2027");
+    expect(examTargetLabel(admin, "es", now)).toBe("Examen previsto para enero de 2027");
+  });
+  it("reads naturally once taken", () => {
+    const now = new Date("2027-01-14T12:00:00Z");
+    expect(examTargetLabel(admin, "fr", now)).toBe("Examen passé en janvier 2027 — résultat à venir");
+    expect(examTargetLabel(admin, "en", now)).toBe("Exam taken in January 2027 — result pending");
+    expect(examTargetLabel(admin, "es", now)).toBe("Examen realizado en enero de 2027 — resultado pendiente");
+  });
+});
+
 describe("no exact exam date is published", () => {
   it("labels never show the day of the exam", () => {
     for (const e of Object.values(SCHEDULED_EXAMS)) {
-      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b(29|30)\b/);
+      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b(29|30|13)\b/);
     }
   });
 });
