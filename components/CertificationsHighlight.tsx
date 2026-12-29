@@ -4,8 +4,8 @@
 // Compact "Certifications" block on the home page, below the experience
 // timeline: the key proofs without a click, with a link to /certifications
 // for the details. Three cards:
-//   1. Earned: the RNCP 6 and RNCP 5 titles, ordered by the active track
-//      (Salesforce: RNCP 6 first; IT Ops: RNCP 5 Systems & Networks first).
+//   1. Earned: Platform Foundations and the RNCP 6 and 5 titles, ordered by
+//      the active track (Salesforce: Foundations first; IT Ops: RNCP 5 Systems & Networks first).
 //   2. Trailhead: rank, badges and points.
 //   3. Booked exams: dates from SCHEDULED_EXAMS, worded by examTargetLabel()
 //      (after the exam day: "exam taken, result pending").
@@ -26,8 +26,10 @@ const L = {
     title: "Certifications",
     earned: "✓ Obtenu",
     active: "↻ Actif",
-    booked: "📅 Programmés",
-    taken: "⏳ Résultats à venir",
+    booked: "📅 Programmé",
+    taken: "⏳ Résultat à venir",
+    foundations: "Salesforce Certified Platform Foundations",
+    foundationsSub: "Salesforce · déc. 2026",
     rncp6: "Titre RNCP niveau 6 — Développeur Concepteur Logiciel",
     rncp6Sub: "OpenClassrooms · spécialisation Salesforce · 2025",
     rncp5: "Titre RNCP niveau 5 — Technicienne Supérieure Systèmes & Réseaux",
@@ -43,7 +45,9 @@ const L = {
     earned: "✓ Earned",
     active: "↻ Active",
     booked: "📅 Booked",
-    taken: "⏳ Results pending",
+    taken: "⏳ Result pending",
+    foundations: "Salesforce Certified Platform Foundations",
+    foundationsSub: "Salesforce · Dec 2026",
     rncp6: "RNCP Level 6 — Développeur Concepteur Logiciel (software design & development)",
     rncp6Sub: "OpenClassrooms · Salesforce specialization · 2025",
     rncp5: "RNCP Level 5 — Higher Technician in Systems & Networks",
@@ -58,8 +62,10 @@ const L = {
     title: "Certificaciones",
     earned: "✓ Obtenido",
     active: "↻ Activo",
-    booked: "📅 Programados",
-    taken: "⏳ Resultados pendientes",
+    booked: "📅 Programado",
+    taken: "⏳ Resultado pendiente",
+    foundations: "Salesforce Certified Platform Foundations",
+    foundationsSub: "Salesforce · dic. 2026",
     rncp6: "Título RNCP nivel 6 — Développeur Concepteur Logiciel (diseño y desarrollo de software)",
     rncp6Sub: "OpenClassrooms · especialización Salesforce · 2025",
     rncp5: "Título RNCP nivel 5 — Técnica Superior en Sistemas y Redes",
@@ -79,13 +85,13 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
   const t = L[locale];
   const { track } = useTrack();
 
-  // Diplomas: the one closest to the active track first.
+  // Earned titles: the ones closest to the active track first.
+  const foundations = { title: t.foundations, sub: t.foundationsSub };
   const rncp6 = { title: t.rncp6, sub: t.rncp6Sub };
   const rncp5 = { title: t.rncp5, sub: t.rncp5Sub };
-  const diplomas = track === "itops" ? [rncp5, rncp6] : [rncp6, rncp5];
+  const diplomas = track === "itops" ? [rncp5, rncp6, foundations] : [foundations, rncp6, rncp5];
 
   const exams = [
-    { name: "Salesforce Platform Foundations", label: examTargetLabel(SCHEDULED_EXAMS.platformFoundations, locale) },
     { name: "Salesforce Platform Administrator", label: examTargetLabel(SCHEDULED_EXAMS.platformAdministrator, locale) },
   ];
 

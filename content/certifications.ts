@@ -40,6 +40,17 @@ export const certifications: Certification[] = [
     skills: ['Windows 10', 'VirtualBox (formation 2022)', 'Active Directory', 'Roaming Profiles', 'WiFi Configuration', 'AOMEI Partition Assistant', 'Hardware Diagnosis', 'User Support', 'Messaging Configuration']
   },
   {
+    id: 'sf-platform-foundations',
+    name: 'Salesforce Certified Platform Foundations',
+    issuer: 'Salesforce',
+    badgeUrl: '/certifications/salesforce.svg',
+    // credentialUrl: add the public verification link once Salesforce has
+    // published the credential (about 48 h after the exam).
+    earnedDate: 'Dec 2026',
+    description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
+    skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
+  },
+  {
     id: 'linguaskill-cambridge',
     name: 'Linguaskill Business — C1',
     issuer: 'Cambridge Assessment English',
@@ -68,8 +79,7 @@ export const certifications: Certification[] = [
 // record the result (FAQ, About page, this file).
 export const SCHEDULED_EXAMS = {
   // `iso` stays exact (it drives the switch below) but is never displayed:
-  // the site and the CVs only say "late December 2026" / "January 2027".
-  platformFoundations:   { iso: "2026-12-29", fr: "fin décembre 2026", en: "late December 2026", es: "finales de diciembre de 2026" },
+  // the site and the CVs only say "January 2027".
   platformAdministrator: { iso: "2027-01-13", fr: "en janvier 2027", en: "January 2027", es: "enero de 2027" },
 } as const;
 
@@ -77,7 +87,7 @@ export type ScheduledExam = (typeof SCHEDULED_EXAMS)[keyof typeof SCHEDULED_EXAM
 
 /** True once the exam day is over in Paris time (the exam centre's zone). */
 export function isExamPast(exam: ScheduledExam, now: Date = new Date()): boolean {
-  // Day after the exam, 00:00 Europe/Paris. CET (UTC+1) applies in December;
+  // Day after the exam, 00:00 Europe/Paris. CET (UTC+1) applies in winter;
   // a fixed offset is enough for winter dates and avoids a timezone library.
   const dayAfter = new Date(`${exam.iso}T00:00:00+01:00`);
   dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
@@ -86,7 +96,7 @@ export function isExamPast(exam: ScheduledExam, now: Date = new Date()): boolean
 
 /**
  * True once every booked exam is over (Paris time). From then on, the dated
- * "exams scheduled (late December 2026 and January 2027)" wordings of messages/*.json are
+ * "exam scheduled for January 2027" wordings of messages/*.json are
  * rewritten to "taken, results pending" (lib/i18n/examTakenOverrides.ts),
  * like the availability date (lib/availability.ts).
  */
@@ -94,16 +104,15 @@ export function areScheduledExamsPast(now: Date = new Date()): boolean {
   return Object.values(SCHEDULED_EXAMS).every((exam) => isExamPast(exam, now));
 }
 
-/** "Examen prévu fin décembre 2026", or "Examen passé fin décembre 2026, résultat à venir" afterwards. */
+/** "Examen prévu en janvier 2027", or "Examen passé en janvier 2027 — résultat à venir" afterwards. */
 export function examTargetLabel(exam: ScheduledExam, locale: string, now: Date = new Date()): string {
   const past = isExamPast(exam, now);
   if (locale === "fr") return past ? `Examen passé ${exam.fr} — résultat à venir` : `Examen prévu ${exam.fr}`;
-  if (locale === "es") return past ? `Examen realizado ${exam.es.startsWith("finales") ? "a" : "en"} ${exam.es} — resultado pendiente` : `Examen previsto para ${exam.es}`;
+  if (locale === "es") return past ? `Examen realizado en ${exam.es} — resultado pendiente` : `Examen previsto para ${exam.es}`;
   return past ? `Exam taken in ${exam.en} — result pending` : `Exam planned for ${exam.en}`;
 }
 
 export const upcomingCertifications: string[] = [
-  'Salesforce Platform Foundations — examen prévu fin décembre 2026',
   'Salesforce Platform Administrator — examen prévu en janvier 2027',
   'Salesforce Platform App Builder — 2027',
   'Salesforce Platform Developer (ex-Platform Developer I) — 2027',

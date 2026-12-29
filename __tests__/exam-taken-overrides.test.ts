@@ -1,6 +1,6 @@
 // __tests__/exam-taken-overrides.test.ts
 // The day after the last booked exam, lib/i18n/examTakenOverrides.ts rewrites
-// the "scheduled (late December 2026 and January 2027)" wordings of messages/*.json into
+// the "scheduled for January 2027" wordings of messages/*.json into
 // "taken, results pending" (same mechanism as the availability date). These
 // tests keep the rules in step with the messages and check the switch date.
 
@@ -16,9 +16,9 @@ const MESSAGES: Record<AvailabilityLocale, unknown> = { fr, en, es };
 
 // Wordings that only make sense before the exams.
 const PLANNED: Record<AvailabilityLocale, RegExp> = {
-  fr: /programmés \(|prévus fin décembre 2026|Préparation active/,
-  en: /exams (are )?scheduled \((late )?December|planned for late December 2026|Actively preparing/i,
-  es: /programados \((finales de )?diciembre|previstos para finales de diciembre de 2026|Preparación activa/,
+  fr: /programmée?s? (\(|en janvier 2027)|Un examen programmé|— janvier 2027|Préparation active/,
+  en: /scheduled for January 2027|— January 2027|Actively preparing/i,
+  es: /programados? para enero de 2027|— enero de 2027|Preparación activa/,
 };
 
 // "Taken / results pending" wording, expected after the switch.
@@ -46,7 +46,6 @@ const AFTER = new Date("2027-01-13T23:00:00Z");
 describe("exam switch date", () => {
   it("waits until every booked exam is over", () => {
     expect(areScheduledExamsPast(BEFORE)).toBe(false);
-    // Foundations (December 29) is over, Administrator (January 13) is not.
     expect(areScheduledExamsPast(new Date("2026-12-31T12:00:00Z"))).toBe(false);
     expect(areScheduledExamsPast(ON_LAST_EXAM_DAY)).toBe(false);
     expect(areScheduledExamsPast(AFTER)).toBe(true);

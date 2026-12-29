@@ -35,7 +35,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-salesforce.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-salesforce.pdf",
-    scale: 0.97,
+    scale: 0.96,
     title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV",
     author: "Aïcha Imène DAHOUMANE",
   },
@@ -77,7 +77,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-en-hybrid.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-en-hybrid.pdf",
-    scale: 0.98,
+    scale: 0.97,
     title: "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer — CV",
     author: "Aïcha Imène DAHOUMANE",
   },

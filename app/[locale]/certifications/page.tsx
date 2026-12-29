@@ -244,6 +244,24 @@ export default async function CertificationsPage({ params }: PageProps) {
       logoUrl: "/certifications/dev-concepteur-badge.png",
     },
     {
+      id: "sf-platform-foundations",
+      name: "Salesforce Certified Platform Foundations",
+      issuer: "Salesforce",
+      earnedDate: pick({ fr: "29 déc. 2026", es: "29 de dic. de 2026", en: "Dec 29, 2026" }, locale),
+      level: pick({ fr: "Certification officielle Salesforce", es: "Certificación oficial de Salesforce", en: "Official Salesforce certification" }, locale),
+      description: pick({
+        fr: "Fondamentaux de la plateforme Salesforce : écosystème, navigation, modèle de données, rapports et tableaux de bord.",
+        es: "Fundamentos de la plataforma Salesforce: ecosistema, navegación, modelo de datos, informes y paneles.",
+        en: "Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.",
+      }, locale),
+      skills: ["Salesforce Ecosystem", "Navigation", "Data Model", "Reports & Dashboards"],
+      // Add the public verification link once Salesforce has published it.
+      credentialUrl: undefined,
+      initials: "PF",
+      color: "bg-sky-700",
+      logoUrl: "/certifications/salesforce.svg",
+    },
+    {
       id: "linguaskill-cambridge",
       name: "Linguaskill Business — C1",
       issuer: "Cambridge Assessment English",
@@ -283,8 +301,8 @@ export default async function CertificationsPage({ params }: PageProps) {
     },
   ];
 
-  // Upcoming certifications: only the near-term ones are listed (two booked
-  // Salesforce exams in December 2026, then 2027). Certifications postponed with no date
+  // Upcoming certifications: only the near-term ones are listed (one booked
+  // Salesforce exam in January 2027, then the rest of 2027). Certifications postponed with no date
   // are deliberately not shown; a long list of intentions hurts credibility.
   type UpcomingItem = {
     id: string;
@@ -305,21 +323,6 @@ export default async function CertificationsPage({ params }: PageProps) {
     // ── Booked exams (dates in content/certifications.ts), then 2027 ────────
     // Wording matches the FAQ and the About page: update all three after
     // each result.
-    {
-      id: "sf-platform-foundations",
-      name: "Salesforce Platform Foundations",
-      issuer: "Salesforce",
-      target: examTargetLabel(SCHEDULED_EXAMS.platformFoundations, locale),
-      description: pick({
-        fr: "Fondamentaux de la plateforme Salesforce : navigation, objets standard, sécurité de base et automatisations simples.",
-        es: "Fundamentos de la plataforma Salesforce: navegación, objetos estándar, seguridad básica y automatizaciones simples.",
-        en: "Salesforce platform fundamentals: navigation, standard objects, basic security and simple automations.",
-      }, locale),
-      initials: "PF",
-      color: "bg-sky-700",
-      logoUrl: "/certifications/salesforce.svg",
-      track: "salesforce",
-    },
     {
       id: "sf-platform-administrator",
       name: "Salesforce Platform Administrator",

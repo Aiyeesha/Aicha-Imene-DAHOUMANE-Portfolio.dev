@@ -5,37 +5,29 @@
 
 import { SCHEDULED_EXAMS, examTargetLabel, isExamPast } from "@/content/certifications";
 
-const exam = SCHEDULED_EXAMS.platformFoundations; // 2026-12-29
+import { certifications, upcomingCertifications } from "@/content/certifications";
+
 const admin = SCHEDULED_EXAMS.platformAdministrator; // 2027-01-13
 
 describe("isExamPast", () => {
-  it("is false on the exam day itself (Paris time)", () => {
-    expect(isExamPast(exam, new Date("2026-12-29T22:59:00Z"))).toBe(false); // 23:59 Paris
-  });
-  it("is true from midnight Paris time the day after", () => {
-    expect(isExamPast(exam, new Date("2026-12-29T23:00:00Z"))).toBe(true); // 00:00 Paris
+  it("is false on the exam day itself, true from midnight Paris time the day after", () => {
+    expect(isExamPast(admin, new Date("2027-01-13T22:59:00Z"))).toBe(false); // 23:59 Paris
+    expect(isExamPast(admin, new Date("2027-01-13T23:00:00Z"))).toBe(true); // 00:00 Paris
   });
 });
 
-describe("examTargetLabel", () => {
-  const before = new Date("2026-12-01T12:00:00Z");
-  const after = new Date("2027-01-02T12:00:00Z");
-  it("shows 'late December 2026' before the exam, never the exact date", () => {
-    expect(examTargetLabel(exam, "fr", before)).toBe("Examen prévu fin décembre 2026");
-    expect(examTargetLabel(exam, "en", before)).toBe("Exam planned for late December 2026");
-    expect(examTargetLabel(exam, "es", before)).toBe("Examen previsto para finales de diciembre de 2026");
-  });
-  it("switches to 'result pending' afterwards", () => {
-    expect(examTargetLabel(exam, "fr", after)).toBe("Examen passé fin décembre 2026 — résultat à venir");
-    expect(examTargetLabel(exam, "en", after)).toBe("Exam taken in late December 2026 — result pending");
-    expect(examTargetLabel(exam, "es", after)).toBe("Examen realizado a finales de diciembre de 2026 — resultado pendiente");
+describe("Platform Foundations (earned December 2026)", () => {
+  it("is listed as earned, no longer as upcoming", () => {
+    expect(certifications.some((c) => c.id === "sf-platform-foundations")).toBe(true);
+    expect(upcomingCertifications.join()).not.toMatch(/Foundations/);
+    expect(Object.keys(SCHEDULED_EXAMS)).toEqual(["platformAdministrator"]);
   });
 });
 
 describe("Platform Administrator (January 2027)", () => {
   // Regression: the exam was moved to January, but the site still said late
   // December and would have announced it as taken two weeks early.
-  it("is still planned after Platform Foundations and in early January", () => {
+  it("is still planned in early January and on the exam day", () => {
     for (const now of ["2026-12-31T12:00:00Z", "2027-01-13T22:59:00Z"]) {
       expect(isExamPast(admin, new Date(now))).toBe(false);
     }
@@ -55,7 +47,7 @@ describe("Platform Administrator (January 2027)", () => {
 describe("no exact exam date is published", () => {
   it("labels never show the day of the exam", () => {
     for (const e of Object.values(SCHEDULED_EXAMS)) {
-      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b(29|30|13)\b/);
+      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b13\b/);
     }
   });
 });
