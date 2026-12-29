@@ -257,6 +257,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       skills: ["Salesforce Ecosystem", "Navigation", "Data Model", "Reports & Dashboards"],
       // Add the public verification link once Salesforce has published it.
       credentialUrl: undefined,
+      diplomaUrl: "/certifications/sf-platform-foundations-certificate.pdf",
       initials: "PF",
       color: "bg-sky-700",
       logoUrl: "/certifications/salesforce.svg",

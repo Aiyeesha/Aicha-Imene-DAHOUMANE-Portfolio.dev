@@ -27,6 +27,8 @@ const REVIEWED: Record<string, string> = {
   "public/certifications/Certification_LINGUASKILL.pdf": "107f821d51f9a8370dbd13e4e4caad5bfebfa4596223cde1b46d31e01e0ad37e",
   // Inside LVMH: certificate id masked; rebuilt as an image-only PDF.
   "public/certifications/inside-lvmh-certificate.pdf": "00c127f3feb56c1c8c8d6e4f95af6c54a69d688a5657a3e1816eb06febdc8607",
+  // Salesforce Platform Foundations: credential id masked; image-only PDF.
+  "public/certifications/sf-platform-foundations-certificate.pdf": "290c42b0407c447d6d011b9c7e4acfd9ee5827f473bed1aeda86f414f95c8168",
 };
 
 function listPdfs(dir: string, out: string[] = []): string[] {
