@@ -45,6 +45,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
           "Supervision des bonnes pratiques de développement : CI/CD, revues de code et gestion des performances.",
           "Accompagnement et formation des collègues et apprenants sur les outils et méthodes Salesforce.",
           "Coordination avec les équipes produit et marketing pour aligner les solutions techniques sur les besoins métier.",
+          "Rédaction de procédures techniques et contribution à la base de connaissances interne.",
         ],
       },
       {
@@ -76,7 +77,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
           "Support de proximité et à distance d’un parc de 50+ postes de travail et portables.",
           "Installation et maintenance de logiciels (Blancco, Acronis, Datto RMM).",
           "Supervision de l’infrastructure réseau et réponse à des incidents de sécurité, dont des exercices de type ransomware.",
-          "Rédaction de procédures et contribution à une base de connaissances sur les incidents récurrents.",
+          "Déploiement de 264 postes Dell : 64 réimagés (Sysprep, WDS/PXE) et 200 via Windows Autopilot.",
         ],
       },
     ];
@@ -98,6 +99,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
           "Aplicación de buenas prácticas de ingeniería: CI/CD, revisiones de código y supervisión del rendimiento.",
           "Acompañamiento y formación de compañeros y aprendices en herramientas y metodologías Salesforce.",
           "Coordinación con los equipos de Producto y Marketing para alinear las soluciones técnicas con los objetivos de negocio.",
+          "Redacción de procedimientos técnicos y contribución a la base de conocimiento interna.",
         ],
       },
       {
@@ -129,7 +131,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
           "Soporte presencial y remoto de un parque de más de 50 puestos de trabajo y portátiles.",
           "Instalación y mantenimiento de software (Blancco, Acronis, Datto RMM).",
           "Supervisión de la infraestructura de red y respuesta a incidentes de seguridad, incluidos simulacros de tipo ransomware.",
-          "Redacción de procedimientos y contribución a una base de conocimiento sobre incidentes recurrentes.",
+          "Despliegue de 264 puestos Dell: 64 reinstalados por imagen (Sysprep, WDS/PXE) y 200 con Windows Autopilot.",
         ],
       },
     ];
@@ -151,6 +153,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         "Enforced engineering best practices: CI/CD, code reviews, and performance monitoring.",
         "Coached teammates and learners on Salesforce tooling and methods.",
         "Coordinated with Product and Marketing to align technical delivery with business goals.",
+        "Wrote technical procedures and contributed to the internal knowledge base.",
       ],
     },
     {
@@ -182,7 +185,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         "On-site and remote support for a fleet of 50+ workstations and laptops.",
         "Installed and maintained software using tools like Blancco, Acronis and Datto RMM.",
         "Monitored network infrastructure and responded to security incidents, including ransomware drills.",
-        "Wrote procedures and contributed to a knowledge base for recurring incidents.",
+        "Deployed 264 Dell workstations: 64 re-imaged (Sysprep, WDS/PXE) and 200 through Windows Autopilot.",
       ],
     },
   ];
