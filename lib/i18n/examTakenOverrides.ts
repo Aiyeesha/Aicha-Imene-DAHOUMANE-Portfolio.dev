@@ -4,9 +4,9 @@
 // availability date rewrites its messages (lib/i18n/availableNowOverrides.ts).
 // Pages are rendered per request, so the switch needs no redeploy.
 //
-// messages/*.json keep the "planned for late December 2026" wording; from the
-// day after the last exam, these rules turn it into "taken in late December
-// 2026, results pending". The exam cards themselves already switch through
+// messages/*.json keep the "scheduled for January 2027" wording; from the
+// day after the last exam, these rules turn it into "taken in January 2027,
+// result pending". The exam cards themselves already switch through
 // examTargetLabel(), and the badges through areScheduledExamsPast().
 //
 // Once a result is known, record it (content/certifications.ts, FAQ, About
@@ -23,49 +23,61 @@ export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> =
   fr: [
     {
       key: "profile.p4_salesforce",
-      from: "sont prévus fin décembre 2026, suivis de",
-      to: "ont été passés fin décembre 2026 (résultats à venir) et seront suivis de",
+      from: "l'examen Platform Administrator est programmé en janvier 2027, suivi de",
+      to: "l'examen Platform Administrator a été passé en janvier 2027 (résultat à venir) et sera suivi de",
     },
     {
       key: "faq.items.3.a",
-      from: "Pas encore, mais les examens Salesforce Platform Foundations et Platform Administrator sont prévus fin décembre 2026, puis",
-      to: "Pas encore : j'ai passé les examens Salesforce Platform Foundations et Platform Administrator fin décembre 2026 et j'attends les résultats ; suivront",
+      from: "L'examen Platform Administrator est programmé en janvier 2027, puis",
+      to: "L'examen Platform Administrator a été passé en janvier 2027 (résultat à venir) ; suivront",
     },
-    { key: "certificationsPage.metaDescription", from: "prévus fin décembre 2026.", to: "passés fin décembre 2026 (résultats à venir)." },
-    { key: "certificationsPage.sectionUpcomingSub", value: "Deux examens passés fin décembre 2026 (résultats à venir), puis 2027" },
-    { key: "certificationsPage.inProgressSub", value: "— examens passés fin décembre 2026, résultats à venir ; puis 2027" },
+    {
+      key: "certificationsPage.metaDescription",
+      from: "programmé en janvier 2027.",
+      to: "passé en janvier 2027 (résultat à venir).",
+    },
+    { key: "certificationsPage.sectionUpcomingSub", value: "Un examen passé en janvier 2027 (résultat à venir), puis la suite en 2027" },
+    { key: "certificationsPage.inProgressSub", value: "— examen passé en janvier 2027, résultat à venir ; puis la suite en 2027" },
     { key: "certificationsPage.activelyPreparing", value: "Résultat à venir" },
   ],
   en: [
     {
       key: "profile.p4_salesforce",
-      from: "exams are planned for late December 2026, followed by",
-      to: "exams were taken in late December 2026 (results pending), to be followed by",
+      from: "the Platform Administrator exam is scheduled for January 2027, followed by",
+      to: "the Platform Administrator exam was taken in January 2027 (result pending), to be followed by",
     },
     {
       key: "faq.items.3.a",
-      from: "Not yet, but the Salesforce Platform Foundations and Platform Administrator exams are planned for late December 2026, then",
-      to: "Not yet: I took the Salesforce Platform Foundations and Platform Administrator exams in late December 2026 and am waiting for the results; next come",
+      from: "The Platform Administrator exam is scheduled for January 2027, then",
+      to: "The Platform Administrator exam was taken in January 2027 (result pending); next come",
     },
-    { key: "certificationsPage.metaDescription", from: "exams planned for late December 2026.", to: "exams taken in late December 2026 (results pending)." },
-    { key: "certificationsPage.sectionUpcomingSub", value: "Two exams taken in late December 2026 (results pending), then 2027" },
-    { key: "certificationsPage.inProgressSub", value: "— exams taken in late December 2026, results pending; then 2027" },
+    {
+      key: "certificationsPage.metaDescription",
+      from: "exam scheduled for January 2027.",
+      to: "exam taken in January 2027 (result pending).",
+    },
+    { key: "certificationsPage.sectionUpcomingSub", value: "One exam taken in January 2027 (result pending), more later in 2027" },
+    { key: "certificationsPage.inProgressSub", value: "— exam taken in January 2027, result pending; more later in 2027" },
     { key: "certificationsPage.activelyPreparing", value: "Result pending" },
   ],
   es: [
     {
       key: "profile.p4_salesforce",
-      from: "están previstos para finales de diciembre de 2026, seguidos de",
-      to: "se realizaron a finales de diciembre de 2026 (resultados pendientes) y les seguirán",
+      from: "el examen Platform Administrator está programado para enero de 2027, seguido de",
+      to: "el examen Platform Administrator se realizó en enero de 2027 (resultado pendiente) y le seguirán",
     },
     {
       key: "faq.items.3.a",
-      from: "Todavía no, pero los exámenes Salesforce Platform Foundations y Platform Administrator están previstos para finales de diciembre de 2026, después",
-      to: "Todavía no: realicé los exámenes Salesforce Platform Foundations y Platform Administrator a finales de diciembre de 2026 y espero los resultados; después vendrán",
+      from: "El examen Platform Administrator está programado para enero de 2027, después",
+      to: "El examen Platform Administrator se realizó en enero de 2027 (resultado pendiente); después vendrán",
     },
-    { key: "certificationsPage.metaDescription", from: "Administrator a finales de diciembre de 2026.", to: "Administrator realizados a finales de diciembre de 2026 (resultados pendientes)." },
-    { key: "certificationsPage.sectionUpcomingSub", value: "Dos exámenes realizados a finales de diciembre de 2026 (resultados pendientes), después 2027" },
-    { key: "certificationsPage.inProgressSub", value: "— exámenes realizados a finales de diciembre de 2026, resultados pendientes; después 2027" },
+    {
+      key: "certificationsPage.metaDescription",
+      from: "programado para enero de 2027.",
+      to: "realizado en enero de 2027 (resultado pendiente).",
+    },
+    { key: "certificationsPage.sectionUpcomingSub", value: "Un examen realizado en enero de 2027 (resultado pendiente); los siguientes, más adelante en 2027" },
+    { key: "certificationsPage.inProgressSub", value: "— examen realizado en enero de 2027, resultado pendiente; los siguientes, más adelante en 2027" },
     { key: "certificationsPage.activelyPreparing", value: "Resultado pendiente" },
   ],
 };

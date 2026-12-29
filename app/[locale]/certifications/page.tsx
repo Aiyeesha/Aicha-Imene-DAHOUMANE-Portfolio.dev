@@ -208,9 +208,9 @@ export default async function CertificationsPage({ params }: PageProps) {
       trainingPeriod: pick({ fr: "oct. 2022 – juin 2023", es: "oct. 2022 – jun. 2023", en: "Oct 2022 – Jun 2023" }, locale),
       level: pick({ fr: "Titre RNCP niveau 5 (Bac+2)", es: "Título RNCP nivel 5 (equivalente a Bac+2)", en: "RNCP Level 5 (Bac+2)" }, locale),
       description: pick({
-        fr: "Administration systèmes & réseaux. Deux stages d'un mois chez MIDRANGE Group : déploiement de 264 postes Dell (dont 200 via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
-        es: "Administración de sistemas y redes. Dos prácticas de un mes en MIDRANGE Group: despliegue de 264 equipos Dell (200 de ellos vía Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
-        en: "Systems & network administration. Two one-month internships at MIDRANGE Group: deployment of 264 Dell workstations (200 of them via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), pfSense/Squid, Acronis, Datto RMM.",
+        fr: "Administration systèmes & réseaux. Deux stages d'un mois chez MIDRANGE Group : déploiement de 264 postes Dell (dont 200 via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid pratiqués en lab personnel.",
+        es: "Administración de sistemas y redes. Dos prácticas de un mes en MIDRANGE Group: despliegue de 264 equipos Dell (200 de ellos vía Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid practicados en laboratorio personal.",
+        en: "Systems & network administration. Two one-month internships at MIDRANGE Group: deployment of 264 Dell workstations (200 of them via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO, WDS, PXE), Acronis, Datto RMM. pfSense/Squid practised in personal labs.",
       }, locale),
       skills: ["Windows Server 2022", "Active Directory", "DNS / DHCP / WDS", "GPO", "PXE", "VMware Workstation 17", "pfSense", "Squid Proxy", "Acronis Cyber Protect", "Datto RMM", "Windows Autopilot"],
       credentialUrl: undefined,
@@ -242,6 +242,25 @@ export default async function CertificationsPage({ params }: PageProps) {
       initials: "DCL",
       color: "bg-indigo-700",
       logoUrl: "/certifications/dev-concepteur-badge.png",
+    },
+    {
+      id: "sf-platform-foundations",
+      name: "Salesforce Certified Platform Foundations",
+      issuer: "Salesforce",
+      earnedDate: pick({ fr: "29 déc. 2026", es: "29 de dic. de 2026", en: "Dec 29, 2026" }, locale),
+      level: pick({ fr: "Certification officielle Salesforce", es: "Certificación oficial de Salesforce", en: "Official Salesforce certification" }, locale),
+      description: pick({
+        fr: "Fondamentaux de la plateforme Salesforce : écosystème, navigation, modèle de données, rapports et tableaux de bord.",
+        es: "Fundamentos de la plataforma Salesforce: ecosistema, navegación, modelo de datos, informes y paneles.",
+        en: "Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.",
+      }, locale),
+      skills: ["Salesforce Ecosystem", "Navigation", "Data Model", "Reports & Dashboards"],
+      // Public Trailblazer profile: lists the certification (Dec 2026).
+      credentialUrl: trailheadProfile.profileUrl,
+      diplomaUrl: "/certifications/sf-platform-foundations-certificate.pdf",
+      initials: "PF",
+      color: "bg-sky-700",
+      logoUrl: "/certifications/sf-platform-foundations-badge.png",
     },
     {
       id: "linguaskill-cambridge",
@@ -283,8 +302,8 @@ export default async function CertificationsPage({ params }: PageProps) {
     },
   ];
 
-  // Upcoming certifications: only the near-term ones are listed (two booked
-  // Salesforce exams in December 2026, then 2027). Certifications postponed with no date
+  // Upcoming certifications: only the near-term ones are listed (one booked
+  // Salesforce exam in January 2027, then the rest of 2027). Certifications postponed with no date
   // are deliberately not shown; a long list of intentions hurts credibility.
   type UpcomingItem = {
     id: string;
@@ -305,21 +324,6 @@ export default async function CertificationsPage({ params }: PageProps) {
     // ── Booked exams (dates in content/certifications.ts), then 2027 ────────
     // Wording matches the FAQ and the About page: update all three after
     // each result.
-    {
-      id: "sf-platform-foundations",
-      name: "Salesforce Platform Foundations",
-      issuer: "Salesforce",
-      target: examTargetLabel(SCHEDULED_EXAMS.platformFoundations, locale),
-      description: pick({
-        fr: "Fondamentaux de la plateforme Salesforce : navigation, objets standard, sécurité de base et automatisations simples.",
-        es: "Fundamentos de la plataforma Salesforce: navegación, objetos estándar, seguridad básica y automatizaciones simples.",
-        en: "Salesforce platform fundamentals: navigation, standard objects, basic security and simple automations.",
-      }, locale),
-      initials: "PF",
-      color: "bg-sky-700",
-      logoUrl: "/certifications/salesforce.svg",
-      track: "salesforce",
-    },
     {
       id: "sf-platform-administrator",
       name: "Salesforce Platform Administrator",

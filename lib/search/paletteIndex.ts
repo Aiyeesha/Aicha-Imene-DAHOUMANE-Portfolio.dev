@@ -99,6 +99,11 @@ const EARNED_CERTS: CertDef[] = [
     extra: ["DCL", "RNCP 6", "Salesforce"],
   },
   {
+    id: "sf-platform-foundations",
+    name: same("Salesforce Certified Platform Foundations"),
+    issuer: "Salesforce",
+  },
+  {
     id: "linguaskill-cambridge",
     name: {
       fr: "Linguaskill Business — C1",
@@ -111,7 +116,6 @@ const EARNED_CERTS: CertDef[] = [
 ];
 
 const UPCOMING_CERTS: CertDef[] = [
-  { id: "sf-platform-foundations", name: same("Salesforce Platform Foundations"), issuer: "Salesforce" },
   { id: "sf-platform-administrator", name: same("Salesforce Platform Administrator"), issuer: "Salesforce", extra: ["Admin"] },
   { id: "sf-platform-app-builder", name: same("Salesforce Platform App Builder"), issuer: "Salesforce" },
   { id: "sf-platform-developer-i", name: same("Salesforce Platform Developer"), issuer: "Salesforce", extra: ["Apex", "LWC", "PD1"] },

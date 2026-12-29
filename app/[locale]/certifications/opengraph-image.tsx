@@ -21,8 +21,8 @@ export default async function Image({ params }: Props) {
     .replace(/^https?:\/\//, "");
 
   const title    = t("certTitle");
-  // The Salesforce certifications are not obtained yet: the share image must
-  // say "exam scheduled" unambiguously, then "exams taken" (result pending)
+  // Platform Administrator is not obtained yet: the share image must say
+  // "exam scheduled" unambiguously, then "exam taken" (result pending)
   // once the last booked exam day is over.
   const examsTaken = isExamPast(SCHEDULED_EXAMS.platformAdministrator);
   const subtitle = examsTaken ? t("certSubtitleTaken") : t("certSubtitleScheduled");
