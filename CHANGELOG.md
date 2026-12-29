@@ -11,7 +11,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- **Certification Salesforce Platform Foundations obtenue** (29 décembre 2026) : ajoutée aux certifications acquises (accueil, page Certifications, FAQ, À propos, recherche, image de partage) et aux 12 CV Salesforce et hybrides. Certificat consultable depuis la page Certifications (identifiant masqué). Lien de vérification à ajouter après publication par Salesforce.
+- **Certification Salesforce Platform Foundations obtenue** (29 décembre 2026) : ajoutée aux certifications acquises (accueil, page Certifications, FAQ, À propos, recherche, image de partage) et aux 12 CV Salesforce et hybrides. Certificat consultable depuis la page Certifications (identifiant masqué). Badge officiel et lien de vérification vers le profil Trailblazer public.
+- **Chiffres Trailhead** actualisés : 96 badges, 60 175 points, 15 parcours (site et CV).
 - **Date de l'examen Platform Administrator** : janvier 2027 (et non fin décembre 2026) sur le site et dans les 12 CV Salesforce et hybrides. Sans ce correctif, le site aurait annoncé l'examen comme passé dès le 31 décembre.
 - **Attributions** : pfSense/Squid présentés comme pratique en lab personnel, et base de connaissances rattachée à LD Digitales, au lieu de MIDRANGE Group (À propos, parcours, certifications, CV).
 - **9 CV mis en page** : contenu aligné sur les versions ATS (sécurité, intégrations, informatique interne, labs), type de contrat retiré de l'en-tête, dépôt `risque360` inaccessible remplacé par `risk-assessment-matrix`. PDF régénérés, toujours sur une page et avec un texte plus grand.

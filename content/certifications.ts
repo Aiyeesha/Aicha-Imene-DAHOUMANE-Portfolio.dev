@@ -44,8 +44,7 @@ export const certifications: Certification[] = [
     name: 'Salesforce Certified Platform Foundations',
     issuer: 'Salesforce',
     badgeUrl: '/certifications/sf-platform-foundations-badge.png',
-    // credentialUrl: add the public verification link once Salesforce has
-    // published the credential (about 48 h after the exam).
+    credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
     earnedDate: 'Dec 2026',
     description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
     skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
@@ -121,14 +120,14 @@ export const upcomingCertifications: string[] = [
 
 export const trailheadProfile = {
   rank: "Expeditioner",
-  badges: 94,
-  points: 59775,
-  trails: 14,
+  badges: 96,
+  points: 60175,
+  trails: 15,
   superbadges: 0,
   // Final URL: trailblazer.me/id/… is a retired domain that redirects (302) here.
   profileUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
   nextRank: {
     name: "Ranger",
-    badgesNeeded: 6,
+    badgesNeeded: 4,
   },
 };

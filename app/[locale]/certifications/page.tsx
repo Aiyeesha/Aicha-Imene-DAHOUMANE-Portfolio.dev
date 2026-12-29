@@ -255,8 +255,8 @@ export default async function CertificationsPage({ params }: PageProps) {
         en: "Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.",
       }, locale),
       skills: ["Salesforce Ecosystem", "Navigation", "Data Model", "Reports & Dashboards"],
-      // Add the public verification link once Salesforce has published it.
-      credentialUrl: undefined,
+      // Public Trailblazer profile: lists the certification (Dec 2026).
+      credentialUrl: trailheadProfile.profileUrl,
       diplomaUrl: "/certifications/sf-platform-foundations-certificate.pdf",
       initials: "PF",
       color: "bg-sky-700",
