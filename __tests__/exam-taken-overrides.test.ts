@@ -1,6 +1,6 @@
 // __tests__/exam-taken-overrides.test.ts
 // The day after the last booked exam, lib/i18n/examTakenOverrides.ts rewrites
-// the "planned for late December 2026" wordings of messages/*.json into
+// the "scheduled for January 2027" wordings of messages/*.json into
 // "taken, results pending" (same mechanism as the availability date). These
 // tests keep the rules in step with the messages and check the switch date.
 
@@ -16,9 +16,9 @@ const MESSAGES: Record<AvailabilityLocale, unknown> = { fr, en, es };
 
 // Wordings that only make sense before the exams.
 const PLANNED: Record<AvailabilityLocale, RegExp> = {
-  fr: /prévus fin décembre 2026|Préparation active/,
-  en: /planned for late December 2026|Actively preparing/i,
-  es: /previstos para finales de diciembre de 2026|Preparación activa|Administrator a finales de diciembre de 2026\./,
+  fr: /programmée?s? (\(|en janvier 2027)|Un examen programmé|— janvier 2027|Préparation active/,
+  en: /scheduled for January 2027|— January 2027|Actively preparing/i,
+  es: /programados? para enero de 2027|— enero de 2027|Preparación activa/,
 };
 
 // "Taken / results pending" wording, expected after the switch.
@@ -38,23 +38,22 @@ function strings(node: unknown, path = ""): Array<[string, string]> {
 }
 
 const BEFORE = new Date("2026-12-20T12:00:00Z");
-// Platform Administrator is the last exam (2026-12-30): switch at
-// 2026-12-31 00:00 Paris time.
-const ON_LAST_EXAM_DAY = new Date("2026-12-30T22:59:59Z");
-const AFTER = new Date("2026-12-30T23:00:00Z");
+// Platform Administrator is the last exam (2027-01-13): switch at
+// 2027-01-14 00:00 Paris time.
+const ON_LAST_EXAM_DAY = new Date("2027-01-13T22:59:59Z");
+const AFTER = new Date("2027-01-13T23:00:00Z");
 
 describe("exam switch date", () => {
   it("waits until every booked exam is over", () => {
     expect(areScheduledExamsPast(BEFORE)).toBe(false);
-    // Foundations (29th) is over, Administrator (30th) is not.
-    expect(areScheduledExamsPast(new Date("2026-12-30T12:00:00Z"))).toBe(false);
+    expect(areScheduledExamsPast(new Date("2026-12-31T12:00:00Z"))).toBe(false);
     expect(areScheduledExamsPast(ON_LAST_EXAM_DAY)).toBe(false);
     expect(areScheduledExamsPast(AFTER)).toBe(true);
   });
 
   it("follows the dates of SCHEDULED_EXAMS", () => {
     const last = Object.values(SCHEDULED_EXAMS).map((e) => e.iso).sort().at(-1);
-    expect(last).toBe("2026-12-30");
+    expect(last).toBe("2027-01-13");
   });
 });
 

@@ -17,7 +17,8 @@
 #
 # The originals folder must contain:
 #   tssr-greta-diploma.pdf, tai-greta-diploma.pdf, openclassrooms-dcl-diploma.pdf,
-#   Certification_LINGUASKILL_Page_1.png, inside-lvmh-certificate.pdf
+#   Certification_LINGUASKILL_Page_1.png, inside-lvmh-certificate.pdf,
+#   sf-platform-foundations-certificate.pdf
 # Outputs: <name>.png / .webp / .pdf (image-only PDF, no text layer),
 #   Certification_LINGUASKILL_Page_1.png / .webp, and the *-badge.png
 #   thumbnails shown on the Certifications page.
@@ -64,6 +65,10 @@ DOCS = {
   # Original: Inside LVMH export renamed inside-lvmh-certificate.pdf
   "inside-lvmh-certificate": dict(src="pdf", page=0, ref=(781, 540), boxes=[
       (276, 483, 498, 502),   # certificate id
+  ]),
+  # Original: Salesforce export renamed sf-platform-foundations-certificate.pdf
+  "sf-platform-foundations-certificate": dict(src="pdf", page=0, ref=(1920, 1080), boxes=[
+      (896, 948, 1024, 982),  # credential id
   ]),
 }
 
