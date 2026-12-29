@@ -260,7 +260,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/sf-platform-foundations-certificate.pdf",
       initials: "PF",
       color: "bg-sky-700",
-      logoUrl: "/certifications/salesforce.svg",
+      logoUrl: "/certifications/sf-platform-foundations-badge.png",
     },
     {
       id: "linguaskill-cambridge",

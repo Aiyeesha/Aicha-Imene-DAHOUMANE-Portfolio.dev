@@ -43,7 +43,7 @@ export const certifications: Certification[] = [
     id: 'sf-platform-foundations',
     name: 'Salesforce Certified Platform Foundations',
     issuer: 'Salesforce',
-    badgeUrl: '/certifications/salesforce.svg',
+    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
     // credentialUrl: add the public verification link once Salesforce has
     // published the credential (about 48 h after the exam).
     earnedDate: 'Dec 2026',
