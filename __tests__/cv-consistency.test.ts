@@ -2,7 +2,7 @@
 // The CVs in public/cv/*.html (sources of the PDFs, see
 // scripts/content/generate-cv-pdf.mjs) are hand-written HTML: nothing ties
 // them to the site. This test fails when a fact a recruiter can compare
-// drifts between the two: the contract sought, end of the work-study
+// drifts between the two: no contract sought in the CVs, end of the work-study
 // contract, and how the workstation deployment is described.
 //
 // After changing a CV's HTML, regenerate the PDFs with `npm run content:cv`.
@@ -30,14 +30,13 @@ const WORK_STUDY_PERIOD: Record<Locale, { classic: string; ats: string }> = {
   es: { classic: "Oct. 2023 — Sept. 2025", ats: "Octubre de 2023 a noviembre de 2026 · formación dual y después contrato indefinido" },
 };
 
-// Contract sought, as written in the header of the classic CVs (the ATS CVs do
-// not state one). The CVs target a permanent contract only, while the site
-// (availModal.contractValues) may list more types: the CVs must not drift back
-// to that broader list.
-const CONTRACT_SOUGHT: Record<Locale, string> = {
-  fr: "<span>Recherche un CDI</span>",
-  en: "<span>Seeking a permanent role</span>",
-  es: "<span>Busco un contrato indefinido</span>",
+// Contract sought: no CV states one, so the same file suits permanent,
+// fixed-term and temporary roles (the site lists them in
+// availModal.contractValues).
+const CONTRACT_SOUGHT: Record<Locale, RegExp> = {
+  fr: /Recherche un CDI/,
+  en: /Seeking a permanent role/,
+  es: /Busco un contrato indefinido/,
 };
 
 /** CV files of a locale, split by layout (classic one-pager / ATS). */
@@ -62,11 +61,11 @@ describe("CV / site consistency", () => {
       expect(ats).toHaveLength(3);
     });
 
-    it(`${locale}: CVs state the permanent contract sought`, () => {
-      for (const f of classic) {
-        expect({ f, ok: read(f).includes(CONTRACT_SOUGHT[locale]) }).toEqual({ f, ok: true });
+    it(`${locale}: no CV states a contract sought`, () => {
+      for (const f of [...classic, ...ats]) {
+        expect({ f, stated: CONTRACT_SOUGHT[locale].test(read(f)) }).toEqual({ f, stated: false });
       }
-      // ...and no longer list the site's broader set of contract types
+      // ...nor lists the site's broader set of contract types
       // (dotted in the classic layout, comma-separated on the ATS one).
       const lists = [siteContracts, siteContracts.split(" · ").join(", ")];
       for (const f of [...classic, ...ats]) {
@@ -233,3 +232,19 @@ describe("CV Trailhead figures", () => {
   });
 });
 
+// Audit of December 2026: pfSense/Squid were practised in personal labs and
+// the knowledge base was written at LD Digitales, not at MIDRANGE Group.
+describe("CV attributions and links", () => {
+  const files = fs.readdirSync(CV_DIR).filter((f) => f.endsWith(".html"));
+
+  it.each(files)("%s: MIDRANGE entry claims neither pfSense/Squid nor the knowledge base", (f) => {
+    const from = read(f).split(/<div class="exp-item">/).slice(1).find((x) => /MIDRANGE Group/.test(x)) ?? "";
+    const entry = from.split('<div class="section">')[0];
+    expect(entry).toContain("264");
+    expect(entry).not.toMatch(/pfSense|Squid|base de connaissances|knowledge base|base de conocimiento/i);
+  });
+
+  it.each(files)("%s: does not cite the unavailable risque360 repository", (f) => {
+    expect(read(f)).not.toContain("risque360");
+  });
+});
