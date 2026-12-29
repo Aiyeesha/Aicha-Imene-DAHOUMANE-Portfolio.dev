@@ -17,18 +17,14 @@
 
 import { execFileSync } from "node:child_process";
 
-const ALLOWED = [
-  {
-    id: "GHSA-fc5q-39xc-vjpf",
-    package: "picomatch",
-    lastVulnerable: "4.0.7",
-    expires: "2026-12-31",
-    reason:
-      "ReDoS through single-branch repeated extglobs. No patched release yet. " +
-      "Pulled in by @parcel/watcher for the next-intl message extractor only: " +
-      "the glob patterns come from the code, never from visitor input.",
-  },
-];
+// Entry format:
+//   { id: "GHSA-…", package: "…", lastVulnerable: "1.2.3",
+//     expires: "YYYY-MM-DD", reason: "…" }
+//
+// Currently empty. GHSA-fc5q-39xc-vjpf (picomatch) was removed in December
+// 2026: the advisory was withdrawn ("not a security issue") and npm audit no
+// longer reports it.
+const ALLOWED = [];
 
 const BLOCKING = new Set(["high", "critical"]);
 
