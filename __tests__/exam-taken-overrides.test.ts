@@ -1,12 +1,12 @@
 // __tests__/exam-taken-overrides.test.ts
-// The day after the last booked exam, lib/i18n/examTakenOverrides.ts rewrites
+// Once the booked exam is confirmed as taken, lib/i18n/examTakenOverrides.ts rewrites
 // the "scheduled for January 2027" wordings of messages/*.json into
-// "taken, results pending" (same mechanism as the availability date). These
-// tests keep the rules in step with the messages and check the switch date.
+// "taken, results pending". These tests keep the rules in step with the
+// messages and check that the calendar alone never triggers the switch.
 
-import { SCHEDULED_EXAMS, areScheduledExamsPast } from "@/content/certifications";
+import { SCHEDULED_EXAMS, areScheduledExamsTaken } from "@/content/certifications";
 import { messagesForDate } from "@/lib/i18n/availableNowOverrides";
-import { EXAMS_TAKEN_OVERRIDES, examsTakenMessages, messagesForExamDates } from "@/lib/i18n/examTakenOverrides";
+import { EXAMS_TAKEN_OVERRIDES, examsTakenMessages, messagesForExams } from "@/lib/i18n/examTakenOverrides";
 import type { AvailabilityLocale } from "@/lib/availability";
 import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
@@ -37,23 +37,17 @@ function strings(node: unknown, path = ""): Array<[string, string]> {
   return [];
 }
 
-const BEFORE = new Date("2026-12-20T12:00:00Z");
-// Platform Administrator is the last exam (2027-01-13): switch at
-// 2027-01-14 00:00 Paris time.
-const ON_LAST_EXAM_DAY = new Date("2027-01-13T22:59:59Z");
-const AFTER = new Date("2027-01-13T23:00:00Z");
+// Long after the exam date (2027-01-13).
+const AFTER = new Date("2027-01-31T12:00:00Z");
 
-describe("exam switch date", () => {
-  it("waits until every booked exam is over", () => {
-    expect(areScheduledExamsPast(BEFORE)).toBe(false);
-    expect(areScheduledExamsPast(new Date("2026-12-31T12:00:00Z"))).toBe(false);
-    expect(areScheduledExamsPast(ON_LAST_EXAM_DAY)).toBe(false);
-    expect(areScheduledExamsPast(AFTER)).toBe(true);
-  });
+describe("exam switch", () => {
+  afterEach(() => jest.useRealTimers());
 
-  it("follows the dates of SCHEDULED_EXAMS", () => {
-    const last = Object.values(SCHEDULED_EXAMS).map((e) => e.iso).sort().at(-1);
-    expect(last).toBe("2027-01-13");
+  it("needs a manual confirmation: the date alone changes nothing", () => {
+    jest.useFakeTimers({ now: AFTER });
+    const taken = Object.values(SCHEDULED_EXAMS).every((e) => e.taken);
+    expect(areScheduledExamsTaken()).toBe(taken);
+    if (!taken) expect(messagesForExams("fr", fr)).toBe(fr);
   });
 });
 
@@ -63,14 +57,13 @@ describe("exam-taken message overrides", () => {
       expect(() => examsTakenMessages(locale, MESSAGES[locale])).not.toThrow();
     });
 
-    it(`leave messages/${locale}.json unchanged before the last exam`, () => {
-      expect(messagesForExamDates(locale, MESSAGES[locale], BEFORE)).toBe(MESSAGES[locale]);
-      expect(messagesForExamDates(locale, MESSAGES[locale], ON_LAST_EXAM_DAY)).toBe(MESSAGES[locale]);
+    it(`leave messages/${locale}.json unchanged until the exam is confirmed`, () => {
+      expect(messagesForExams(locale, MESSAGES[locale], false)).toBe(MESSAGES[locale]);
     });
 
     it(`leave no "planned" exam wording in messages/${locale}.json afterwards`, () => {
       // Same order as i18n/request.ts: availability rewrites, then exams.
-      const rewritten = messagesForExamDates(locale, messagesForDate(locale, MESSAGES[locale], AFTER), AFTER);
+      const rewritten = messagesForExams(locale, messagesForDate(locale, MESSAGES[locale], AFTER), true);
       const leftovers = strings(rewritten).filter(([, text]) => PLANNED[locale].test(text));
       expect(leftovers).toEqual([]);
     });

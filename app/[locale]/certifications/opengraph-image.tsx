@@ -5,7 +5,7 @@
 import { getTranslations } from "next-intl/server";
 import { ImageResponse } from "next/og";
 import { getSiteUrl } from "@/lib/siteUrl";
-import { SCHEDULED_EXAMS, isExamPast } from "@/content/certifications";
+import { areScheduledExamsTaken } from "@/content/certifications";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -23,8 +23,8 @@ export default async function Image({ params }: Props) {
   const title    = t("certTitle");
   // Platform Administrator is not obtained yet: the share image must say
   // "exam scheduled" unambiguously, then "exam taken" (result pending)
-  // once the last booked exam day is over.
-  const examsTaken = isExamPast(SCHEDULED_EXAMS.platformAdministrator);
+  // once the exam is confirmed in content/certifications.ts.
+  const examsTaken = areScheduledExamsTaken();
   const subtitle = examsTaken ? t("certSubtitleTaken") : t("certSubtitleScheduled");
 
   const badges = [

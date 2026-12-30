@@ -16,7 +16,7 @@
 
 import Link from "next/link";
 import { useTrack } from "@/app/[locale]/providers";
-import { SCHEDULED_EXAMS, areScheduledExamsPast, examTargetLabel, trailheadProfile } from "@/content/certifications";
+import { SCHEDULED_EXAMS, areScheduledExamsTaken, examTargetLabel, trailheadProfile } from "@/content/certifications";
 
 type Locale = "fr" | "en" | "es";
 
@@ -145,8 +145,8 @@ export default function CertificationsHighlight({ locale: rawLocale }: { locale:
         {/* 3. Booked exams */}
         <li className="card p-5">
           <span className={`${pill} bg-warning-100 text-warning-800 border-warning-200 dark:bg-warning-900/30 dark:text-warning-300 dark:border-warning-800`}>
-            {/* "Booked" until the last exam, then "results pending" (same switch as the labels below). */}
-            {areScheduledExamsPast() ? t.taken : t.booked}
+            {/* "Booked" until the exam is confirmed as taken, then "results pending" (same switch as the labels below). */}
+            {areScheduledExamsTaken() ? t.taken : t.booked}
           </span>
           <ul className="mt-3 grid gap-3">
             {exams.map((e) => (
