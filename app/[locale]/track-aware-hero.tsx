@@ -92,8 +92,9 @@ export default function TrackAwareHero() {
     <div className="grid items-center gap-8 lg:grid-cols-[260px_1fr]">
       {/* ── Column 1: avatar with gradient border ──────────────────────────── */}
       {/* Parallax on this container, entrance zoom on the child: two separate
-          transforms that do not override each other. */}
-      <div ref={parallaxRef} className="mx-auto lg:mx-0">
+          transforms that do not override each other. w-fit: the gradient
+          frame hugs the picture instead of filling the 260px column. */}
+      <div ref={parallaxRef} className="mx-auto w-fit lg:mx-0">
        <div className="hero-avatar-in">
         <div className={`rounded-2xl p-[3px] shadow-xl ${track === "salesforce" ? "bg-linear-to-br from-salesforce-400 via-salesforce-500 to-salesforce-deep-600 shadow-salesforce-500/20 dark:shadow-salesforce-400/15" : "bg-linear-to-br from-itops-400 via-itops-500 to-itops-deep-700 shadow-itops-500/20 dark:shadow-itops-400/15"}`}>
           <div className="relative h-[140px] w-[140px] sm:h-[240px] sm:w-[240px] overflow-hidden rounded-2xl bg-[#0d1b2e]">

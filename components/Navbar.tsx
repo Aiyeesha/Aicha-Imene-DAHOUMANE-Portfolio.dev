@@ -43,12 +43,16 @@ function CommandPaletteTrigger() {
       type="button"
       aria-label={t("open", { shortcut })}
       onClick={openCommandPalette}
-      // Shown where there is room: below xl (hamburger layout, touch screens)
-      // and from 1850px. Hidden in between, where the desktop nav has no spare
-      // width; those screens have a keyboard anyway.
-      className="inline-flex xl:hidden min-[1850px]:inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-3 py-1.5 text-xs text-muted-2 hover:bg-black/10 dark:hover:bg-white/10 soft-ring transition-colors"
+      // Always shown. From xl to 1850px the desktop nav leaves little width:
+      // only the magnifier is kept, the shortcut text is hidden.
+      className="inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-3 py-2 xl:max-[1850px]:px-2 text-xs text-muted-2 hover:bg-black/10 dark:hover:bg-white/10 soft-ring transition-colors"
     >
-      <span aria-hidden="true">{shortcut}</span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <span aria-hidden="true" className="xl:max-[1850px]:hidden">{shortcut}</span>
     </button>
   );
 }
@@ -180,6 +184,13 @@ export default function Navbar({
   };
 
   const onProjectsTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    // Tab pressed before focus has moved into the menu: same behaviour as
+    // from inside the menu (close it, stay on the button).
+    if (e.key === "Tab" && projectsDropdownOpen) {
+      e.preventDefault();
+      setProjectsDropdownOpen(false);
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       projectsFocusOnOpenRef.current = e.key === "ArrowUp" ? "last" : "first";
@@ -351,7 +362,7 @@ export default function Navbar({
       const trigger = projectsTriggerRef.current;
       if (!trigger) return;
       const rect = trigger.getBoundingClientRect();
-      const MENU_WIDTH = 288; // w-72
+      const MENU_WIDTH = 384; // w-96
       const MARGIN = 8;
       const left = Math.min(
         Math.max(rect.left + rect.width / 2 - MENU_WIDTH / 2, MARGIN),
@@ -412,14 +423,18 @@ export default function Navbar({
   const desktopLinkClass = (id: string) =>
     `relative z-10 rounded-full px-1 min-[1850px]:px-3 py-2 text-[13px] min-[1850px]:text-sm leading-none transition-colors soft-ring ${
       desktopActiveId === id
-        ? "text-salesforce-700 dark:text-salesforce-200"
+        ? track === "salesforce"
+          ? "text-salesforce-700 dark:text-salesforce-200"
+          : "text-itops-700 dark:text-itops-200"
         : "text-slate-600 hover:text-slate-900 dark:text-white/70 dark:hover:text-white"
     }`;
 
   const mobileLinkClass = (id: string) =>
     `block w-full rounded-xl px-4 py-3 text-left text-sm transition-colors soft-ring ${
       activeId === id
-        ? "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+        ? track === "salesforce"
+          ? "bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+          : "bg-itops-500/10 text-itops-700 dark:text-itops-200"
         : "text-slate-700 hover:bg-black/5 dark:text-white/80 dark:hover:bg-white/10"
     }`;
 
@@ -445,7 +460,7 @@ export default function Navbar({
 
   return (
     <>
-      <ScrollProgress />
+      <ScrollProgress track={track} />
 
       <header
         className="fixed inset-x-0 top-0 z-50 h-(--nav-h) border-b border-black/10 bg-white/70 backdrop-blur-sm dark:border-white/10 dark:bg-[#070B1A]/70"
@@ -481,7 +496,7 @@ export default function Navbar({
               )}
             </div>
             {/* Brand text: hidden from xl to 1850px to leave room for the nav. */}
-            <div className="hidden sm:block xl:hidden min-[1850px]:block leading-tight">
+            <div className="hidden sm:block xl:max-[1850px]:hidden leading-tight">
               <div className="text-sm font-semibold">Aïcha Imène DAHOUMANE</div>
               <div className="text-xs text-muted-2">{t("nav.tagline")}</div>
             </div>
@@ -518,7 +533,7 @@ export default function Navbar({
               className="relative flex h-11 max-w-full min-w-0 items-center gap-0 overflow-x-auto rounded-full px-1
                          [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
             >
-              <NavbarPill activeId={desktopActiveId} containerId="desktop-nav" />
+              <NavbarPill track={track} activeId={desktopActiveId} containerId="desktop-nav" />
               {desktopSections.map((s) => {
                 // Projects: dropdown with featured projects + "see all" link
                 if (s.id === "projects") {
@@ -550,7 +565,7 @@ export default function Navbar({
                           aria-label={s.label}
                           onKeyDown={onProjectsMenuKeyDown}
                           style={{ top: projectsMenuPos.top, left: projectsMenuPos.left }}
-                          className="fixed w-72 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0D1426] shadow-xl py-2 z-60"
+                          className="fixed w-96 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0D1426] shadow-xl py-2 z-60"
                         >
                           {trackFeaturedProjects.length > 0 && (
                             <>
@@ -563,7 +578,8 @@ export default function Navbar({
                                   className="flex items-center justify-between px-4 py-2.5 text-sm text-slate-700 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                                   onClick={() => setProjectsDropdownOpen(false)}
                                 >
-                                  <span className="truncate">{p.title}</span>
+                                  {/* Long titles wrap instead of being cut */}
+                                  <span className="leading-snug">{p.title}</span>
                                 </Link>
                               ))}
                               <div className="my-1 border-t border-black/10 dark:border-white/10" />
@@ -583,7 +599,9 @@ export default function Navbar({
                             href={`/${locale}/projects`}
                             role="menuitem"
                             tabIndex={-1}
-                            className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-salesforce-700 dark:text-salesforce-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors ${
+                              track === "salesforce" ? "text-salesforce-700 dark:text-salesforce-300" : "text-itops-700 dark:text-itops-300"
+                            }`}
                             onClick={() => setProjectsDropdownOpen(false)}
                           >
                             {t("nav.seeAllProjects")}

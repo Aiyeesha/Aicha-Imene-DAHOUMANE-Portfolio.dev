@@ -122,7 +122,7 @@ export const trailheadProfile = {
   rank: "Expeditioner",
   badges: 96,
   points: 60175,
-  trails: 15,
+  trails: 16,
   superbadges: 0,
   // Final URL: trailblazer.me/id/… is a retired domain that redirects (302) here.
   profileUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',

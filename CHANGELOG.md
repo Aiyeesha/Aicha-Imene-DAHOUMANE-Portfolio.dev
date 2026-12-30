@@ -11,6 +11,14 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Défauts d'affichage** :
+  - avatar de l'accueil : cadre de nouveau centré sur l'image (ordinateur) ;
+  - articles : un seul bouton « Retour en haut » ;
+  - palette de commandes : bouton visible à toutes les largeurs (loupe seule de 1280 à 1849 px) ; il restait masqué au-dessus de 1280 px, comme le nom à côté du logo au-dessus de 1850 px ;
+  - menu « Projets » : titres complets, sur plusieurs lignes si besoin ; un appui rapide sur Tab le ferme toujours ;
+  - parcours IT Ops : onglet actif, menus, barre de progression et chiffres clés en violet ;
+  - badge de disponibilité : icône d'information plus grande et plus contrastée.
+- **Trailhead** : 16 parcours (site et CV).
 - **Site et CV alignés** (FR/EN/ES) :
   - pile technique : les durées par outil laissent place au contexte d'utilisation (stages, lab personnel, notions) ;
   - expérience : équipe de deux personnes chez LD Digitales, intitulé de stage identique à celui des CV ;
