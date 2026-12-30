@@ -54,9 +54,9 @@ const TECH_STACK: TechItem[] = [
     usage: "work",
     proof: "/projects/idemconnect-apex-backend",
     context: {
-      en: "10+ classes, triggers and batch jobs in production.",
-      fr: "10+ classes, triggers et batchs en production.",
-      es: "Más de 10 clases, triggers y batch jobs en producción.",
+      en: "20+ classes, plus triggers and batch jobs in production.",
+      fr: "20+ classes, des triggers et batchs en production.",
+      es: "Más de 20 clases, además de triggers y batch jobs en producción.",
     },
     track: "salesforce",
   },

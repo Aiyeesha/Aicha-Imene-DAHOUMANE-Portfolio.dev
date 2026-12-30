@@ -15,6 +15,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - pile technique : les durées par outil laissent place au contexte d'utilisation (stages, lab personnel, notions) ;
   - expérience : équipe de deux personnes chez LD Digitales, intitulé de stage identique à celui des CV ;
   - chiffres : tâches manuelles « de plusieurs heures à environ 30 minutes » (au lieu d'un pourcentage), tickets Autotask attribués à l'équipe, débit Bulk API du projet LTP présenté comme un objectif de conception ;
+  - classes Apex : 20+ sur les trois ans ; Java, bases de données et Heroku présentés avec leur origine (entreprise, formation, labs) ;
   - page hybride : la preuve « contrôle d'accès » renvoie vers un projet dont le code est public.
   Les 18 PDF sont régénérés.
 - **Études de cas MIDRANGE Group** : une capture d'écran retirée, textes anonymisés.

@@ -40,7 +40,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         location: "Télétravail",
         note: `CDI proposé à l'issue de l'alternance, sans période d'essai. ${ended ? "Fin de contrat le 30 novembre 2026." : "Préavis en cours, fin de contrat le 30 novembre 2026."}`,
         highlights: [
-          "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, sécurité, intégrations et mise en production.",
+          "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, sécurité, intégrations et mise en production. 20+ classes Apex sur les trois ans.",
           "Optimisation et refactoring du code Apex existant pour améliorer la qualité, la performance et la maintenabilité.",
           "Revues de code et déploiements CI/CD avec Salesforce CLI et GitHub Actions.",
           "Transmission à mon mentor des pratiques Salesforce que j'avais apprises de mon côté, et entraide entre développeurs.",
@@ -56,14 +56,12 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         period: "Oct. 2023 — Sept. 2025",
         location: "Télétravail",
         highlights: [
-          "Développement et maintenance de 10+ classes Apex et batchs pour automatiser le traitement de données et le reporting.",
+          "Développement et maintenance de classes Apex et de batchs pour automatiser le traitement de données et le reporting.",
           "Création de 20+ Flows pour orchestrer les processus métier.",
           "Conception de composants réutilisables via Lightning App Builder et Lightning Web Components.",
           "Mise en place de pratiques CI/CD avec Salesforce CLI et Git, rationalisant les déploiements entre sandboxes.",
           "Support migrations de données (CSV / assistants d’import), avec contrôle qualité et intégrité des données.",
-          "Développement d’applications web (Java, JavaScript) en complément des projets Salesforce — intégrations, scripts d’automatisation et interfaces légères.",
-          "Administration et requêtage de bases de données relationnelles (PostgreSQL, MySQL) pour les besoins d’intégration et de reporting.",
-          "Déploiement et gestion d’applications sur Heroku (pipelines, variables d’environnement, logs de production).",
+          "Java, JavaScript, PostgreSQL, MySQL et Heroku : pratiqués en entreprise, dans mes projets OpenClassrooms et dans mes labs personnels.",
         ],
       },
       {
@@ -94,7 +92,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         location: "Remoto",
         note: `Conversión directa desde el contrato de formación en alternancia — sin periodo de prueba. ${ended ? "Fin del contrato el 30 de noviembre de 2026." : "Preaviso en curso, fin del contrato el 30 de noviembre de 2026."}`,
         highlights: [
-          "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, seguridad, integraciones y puesta en producción.",
+          "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, seguridad, integraciones y puesta en producción. Más de 20 clases Apex en los tres años.",
           "Refactorización del código Apex existente para mejorar la calidad, el rendimiento y la mantenibilidad.",
           "Revisiones de código y despliegues CI/CD con Salesforce CLI y GitHub Actions.",
           "Transmisión a mi mentor de las prácticas de Salesforce que había aprendido por mi cuenta, y ayuda mutua entre desarrolladores.",
@@ -110,14 +108,12 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         period: "oct. 2023 — sept. 2025",
         location: "Remoto",
         highlights: [
-          "Desarrollo y mantenimiento de más de 10 clases Apex y batch jobs para automatizar el procesamiento de datos y los informes.",
+          "Desarrollo y mantenimiento de clases Apex y batch jobs para automatizar el procesamiento de datos y los informes.",
           "Creación de más de 20 Flows para orquestar procesos de negocio.",
           "Diseño de componentes reutilizables con Lightning App Builder y Lightning Web Components.",
           "Implementación de prácticas CI/CD con Salesforce CLI y Git, agilizando los despliegues entre sandboxes.",
           "Soporte en migraciones de datos (CSV / asistentes de importación), con control de calidad e integridad de los datos.",
-          "Desarrollo de funcionalidades web (Java, JavaScript) junto a los proyectos Salesforce — integraciones, scripts de automatización e interfaces ligeras.",
-          "Administración y consultas de bases de datos relacionales (PostgreSQL, MySQL) para necesidades de integración e informes.",
-          "Despliegue y gestión de aplicaciones en Heroku (pipelines, variables de entorno, logs de producción).",
+          "Java, JavaScript, PostgreSQL, MySQL y Heroku: practicados en la empresa, en mis proyectos de OpenClassrooms y en mis laboratorios personales.",
         ],
       },
       {
@@ -148,7 +144,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
       location: "Remote",
       note: `Direct conversion from apprenticeship — no probation period. ${ended ? "Contract ended November 30, 2026." : "Notice period under way, contract ends November 30, 2026."}`,
       highlights: [
-        "In a two-person team: Apex, Flow and LWC development, administration, security, integrations and releases.",
+        "In a two-person team: Apex, Flow and LWC development, administration, security, integrations and releases. 20+ Apex classes over the three years.",
         "Refactored existing Apex codebases to improve quality, performance and maintainability.",
         "Code reviews and CI/CD deployments with Salesforce CLI and GitHub Actions.",
         "Passed on to my mentor the Salesforce practices I had learned on my own, and took part in peer support between developers.",
@@ -164,14 +160,12 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
       period: "Oct 2023 — Sep 2025",
       location: "Remote",
       highlights: [
-        "Built and maintained 10+ Apex classes and batch jobs to automate data processing and reporting.",
+        "Built and maintained Apex classes and batch jobs to automate data processing and reporting.",
         "Created 20+ Flows to orchestrate business processes.",
         "Delivered reusable UI components with Lightning App Builder and Lightning Web Components.",
         "Implemented CI/CD practices with Salesforce CLI and Git to streamline deployments across sandboxes.",
         "Supported data migrations (CSV/import tools) with strong focus on quality and integrity.",
-        "Built web application features in Java and JavaScript alongside Salesforce work — integrations, automation scripts, and lightweight interfaces.",
-        "Queried and administered relational databases (PostgreSQL, MySQL) for integration and reporting needs.",
-        "Deployed and managed applications on Heroku (pipelines, environment variables, production logs).",
+        "Java, JavaScript, PostgreSQL, MySQL and Heroku: used at work, in my OpenClassrooms projects and in my personal labs.",
       ],
     },
     {
