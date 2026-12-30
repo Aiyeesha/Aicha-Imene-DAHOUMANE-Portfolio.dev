@@ -19,6 +19,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - parcours IT Ops : onglet actif, menus, barre de progression et chiffres clés en violet ;
   - badge de disponibilité : icône d'information plus grande et plus contrastée.
 - **Trailhead** : 16 parcours (site et CV).
+- **Linux et Windows** : pratique personnelle en labs, serveur et desktop, mentionnée en plus des formations et des stages (À propos, services, stack technique, CV IT Ops et hybrides).
 - **Site et CV alignés** (FR/EN/ES) :
   - pile technique : les durées par outil laissent place au contexte d'utilisation (stages, lab personnel, notions) ;
   - expérience : équipe de deux personnes chez LD Digitales, intitulé de stage identique à celui des CV ;

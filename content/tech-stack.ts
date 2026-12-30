@@ -11,7 +11,7 @@
 //                "work"     — used in a job (LD Digitales, alternance then CDI)
 //                "project"  — used in projects (this site, training projects)
 //                "training" — used during internships (MIDRANGE Group) and
-//                             training labs (TSSR)
+//                             training (TSSR), and in personal labs
 //   proof    — optional site path showing it in use (a published project or
 //              the colophon); checked by __tests__/tech-stack.test.ts
 //   context  — short context sentence (EN, with FR/ES translations): where it
@@ -236,9 +236,9 @@ const TECH_STACK: TechItem[] = [
     category: "systems",
     usage: "training",
     context: {
-      en: "Basics: Ubuntu Server and Debian labs, scripting, SSH and UFW hardening.",
-      fr: "Bases : labs Ubuntu Server et Debian, scripts, durcissement SSH et UFW.",
-      es: "Bases: laboratorios Ubuntu Server y Debian, scripts, refuerzo de SSH y UFW.",
+      en: "Server and desktop, practised in my personal labs beyond training: Ubuntu Server, Debian, scripting, SSH and UFW hardening.",
+      fr: "Serveur et desktop, pratiqués dans mes labs personnels en dehors des formations : Ubuntu Server, Debian, scripts, durcissement SSH et UFW.",
+      es: "Servidor y escritorio, practicados en mis laboratorios personales más allá de la formación: Ubuntu Server, Debian, scripts, refuerzo de SSH y UFW.",
     },
     track: "itops",
   },
@@ -250,9 +250,9 @@ const TECH_STACK: TechItem[] = [
     usage: "training",
     proof: "/projects/it-ops-virtualization-lab",
     context: {
-      en: "Two 1-month internships (MIDRANGE Group) and TSSR training: AD DS, DNS, DHCP, GPO.",
-      fr: "Deux stages d'un mois (MIDRANGE Group) et formation TSSR : AD DS, DNS, DHCP, GPO.",
-      es: "Dos prácticas de un mes (MIDRANGE Group) y formación TSSR: AD DS, DNS, DHCP, GPO.",
+      en: "Personal labs, two 1-month internships (MIDRANGE Group) and TSSR training: AD DS, DNS, DHCP, GPO.",
+      fr: "Labs personnels, deux stages d'un mois (MIDRANGE Group) et formation TSSR : AD DS, DNS, DHCP, GPO.",
+      es: "Laboratorios personales, dos prácticas de un mes (MIDRANGE Group) y formación TSSR: AD DS, DNS, DHCP, GPO.",
     },
     track: "itops",
   },
@@ -387,7 +387,7 @@ export function getTechStack(track: "salesforce" | "itops"): TechItem[] {
 export const USAGE_LABELS: Record<TechUsage, Record<Locale, string>> = {
   work:     { en: "At work",               fr: "En poste",            es: "En el puesto"          },
   project:  { en: "In projects",           fr: "En projet",           es: "En proyectos"          },
-  training: { en: "Internships & training", fr: "Stages & formation", es: "Prácticas y formación" },
+  training: { en: "Internships, training & labs", fr: "Stages, formation & labs", es: "Prácticas, formación y labs" },
 };
 
 /** Label of the proof link in the tooltip. */
