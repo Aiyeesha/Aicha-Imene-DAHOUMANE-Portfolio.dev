@@ -80,7 +80,7 @@ const details: ProjectDetails = {
           "items": [
             "A Vercel cron job runs every day at 08:00 UTC, authenticated by a secret compared in constant time",
             "It runs four real checks (Redis cache, contact form delivery, content integrity, integrity of the Security project cluster), each with a 4-second timeout, and stores the result in a 30-day uptime history",
-            "A public status page and a JSON health endpoint show the current state and the 30-day availability",
+            "A public status page and a JSON health endpoint show the last recorded state and the checks passed over 30 days",
             "When a service is not operational, an alert is posted to a webhook; unexpected server errors raise a rate-limited alert too",
             "A daily workflow checks that production runs the latest commit of main, and that the monitoring data is less than 48 hours old"
           ]
@@ -102,7 +102,7 @@ const details: ProjectDetails = {
             "The per-request CSP nonce makes every page dynamic: no page is served from the CDN cache. I accept a slower first byte in exchange for a strict script policy; a hash-based policy on static pages is the next step I would evaluate",
             "Styles still allow 'unsafe-inline', a common trade-off with the styling stack",
             "Monitoring runs once a day: enough for a portfolio, not for a service with an availability commitment",
-            "The status page also lists the website, the blog and the service worker with a fixed status: they mean \"the server answers\", not a dedicated probe",
+            "The website, the blog and the service worker have no dedicated check: the status page lists them apart, without a status",
             "The incident dashboard is designed for one administrator, not for concurrent editors"
           ]
         },
@@ -154,7 +154,7 @@ const details: ProjectDetails = {
           "items": [
             "Une tâche cron Vercel s'exécute chaque jour à 08:00 UTC, authentifiée par un secret comparé en temps constant",
             "Elle exécute quatre contrôles réels (cache Redis, envoi du formulaire de contact, intégrité du contenu, intégrité du groupe de projets Sécurité), chacun avec un délai de 4 secondes, et enregistre le résultat dans un historique de disponibilité de 30 jours",
-            "Une page de statut publique et un endpoint JSON de santé affichent l'état courant et la disponibilité sur 30 jours",
+            "Une page de statut publique et un endpoint JSON de santé affichent le dernier état relevé et les contrôles réussis sur 30 jours",
             "Quand un service n'est pas opérationnel, une alerte part vers un webhook ; les erreurs serveur inattendues déclenchent aussi une alerte, limitée en débit",
             "Un workflow quotidien vérifie que la production exécute le dernier commit de main et que les données de supervision ont moins de 48 heures"
           ]
@@ -176,7 +176,7 @@ const details: ProjectDetails = {
             "Le nonce CSP par requête rend chaque page dynamique : aucune page n'est servie depuis le cache du CDN. J'accepte un premier octet plus lent en échange d'une politique de scripts stricte ; une politique par hash sur des pages statiques est la prochaine piste que j'évaluerais",
             "Les styles autorisent encore 'unsafe-inline', un compromis courant avec la chaîne de styles utilisée",
             "La supervision tourne une fois par jour : suffisant pour un portfolio, pas pour un service avec un engagement de disponibilité",
-            "La page de statut affiche aussi le site, le blog et le service worker avec un statut fixe : il signifie « le serveur répond », pas une sonde dédiée",
+            "Le site, le blog et le service worker n'ont pas de contrôle dédié : la page de statut les liste à part, sans statut",
             "Le tableau de bord d'incidents est conçu pour une seule administratrice, pas pour plusieurs éditeurs simultanés"
           ]
         },
@@ -250,7 +250,7 @@ const details: ProjectDetails = {
             "El nonce de CSP por petición hace que cada página sea dinámica: ninguna página se sirve desde la caché del CDN. Acepto un primer byte más lento a cambio de una política de scripts estricta; una política por hash en páginas estáticas es el siguiente paso que evaluaría",
             "Los estilos todavía permiten 'unsafe-inline', un compromiso habitual con la cadena de estilos utilizada",
             "La supervisión se ejecuta una vez al día: suficiente para un portfolio, no para un servicio con un compromiso de disponibilidad",
-            "La página de estado también muestra el sitio, el blog y el service worker con un estado fijo: significa «el servidor responde», no una sonda dedicada",
+            "El sitio, el blog y el service worker no tienen una comprobación propia: la página de estado los lista aparte, sin estado",
             "El panel de incidentes está pensado para una sola administradora, no para varios editores a la vez"
           ]
         },

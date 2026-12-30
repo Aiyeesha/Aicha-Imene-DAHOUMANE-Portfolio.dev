@@ -9,8 +9,8 @@ import { intlLocale } from "@/lib/i18n/ogLocale";
 import { ogLocale, ogAlternateLocales } from "@/lib/i18n/ogLocale";
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { ServiceStatus } from "@/lib/health";
-import { getUptimeStats, getLatencyHistory, getLatestPingReport, getRecentDisruptions } from "@/lib/uptime";
+import { UNTESTED_SERVICES, type ServiceStatus } from "@/lib/health";
+import { getCheckCounts, getLatencyHistory, getLatestPingReport, getRecentDisruptions } from "@/lib/uptime";
 import LatencySparkline from "@/components/LatencySparkline";
 import { getSiteUrl } from "@/lib/siteUrl";
 
@@ -140,11 +140,11 @@ export default async function StatusPage({
   const safeLocale: Locale = locale === "fr" ? "fr" : locale === "es" ? "es" : "en";
   const t = await getTranslations({ locale: safeLocale, namespace: "statusPage" });
 
-  // Latest report stored by the cron, uptime stats and latency history, all
+  // Latest report stored by the cron, checks passed and latency history, all
   // from the Redis uptime history; no live outgoing calls.
-  const [report, uptimeStats, latencyHistory, disruptions] = await Promise.all([
+  const [report, checkCounts, latencyHistory, disruptions] = await Promise.all([
     getLatestPingReport(),
-    getUptimeStats(),
+    getCheckCounts(),
     getLatencyHistory(),
     getRecentDisruptions(),
   ]);
@@ -188,7 +188,10 @@ export default async function StatusPage({
     degraded:      t("degraded"),
     outage:        t("outage"),
     maintenance:   t("maintenance"),
+    checkNote:     t("checkNote"),
     servicesTitle: t("servicesTitle"),
+    untestedTitle: t("untestedTitle"),
+    untestedNote:  t("untestedNote"),
     lastChecked:   t("lastChecked"),
     latency:       t("latency"),
     sparklineLabel: t("sparklineLabel"),
@@ -200,6 +203,9 @@ export default async function StatusPage({
     apiLink:       t("apiLink"),
     staleWarning:  t("staleWarning", { hours: Math.floor(ageHours ?? 0) }),
   };
+
+  // Only the services with a real check get a status and a score.
+  const testedServices = (report?.services ?? []).filter((s) => !UNTESTED_SERVICES.includes(s.name));
 
   const globalMessage =
     !report                  ? labels.unknown  :
@@ -245,6 +251,8 @@ export default async function StatusPage({
           <p className="mt-0.5 text-xs text-muted-2">
             {labels.lastChecked} : {checkedAt}
           </p>
+          {/* One check a day: say so next to the result. */}
+          <p className="mt-2 text-xs text-muted">{labels.checkNote}</p>
         </div>
       </div>
 
@@ -254,8 +262,10 @@ export default async function StatusPage({
           {labels.servicesTitle}
         </h2>
 
+        {/* Without any recorded check, no empty box. */}
+        {testedServices.length > 0 && (
         <div className="divide-y divide-black/5 dark:divide-white/5 rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden">
-          {(report?.services ?? []).map((service) => {
+          {testedServices.map((service) => {
             const s = STATUS_CONFIG[service.status];
             const desc = SERVICE_DESCRIPTIONS[service.name]?.[safeLocale] ?? "";
             return (
@@ -267,7 +277,7 @@ export default async function StatusPage({
               >
                 <div className="min-w-0">
                   <p className="text-sm font-medium sm:truncate">{SERVICE_NAMES[service.name]?.[safeLocale] ?? service.name}</p>
-                  <p className="text-xs text-muted-2 sm:truncate">{desc}</p>
+                  <p className="text-xs text-muted-2">{desc}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 sm:gap-3">
@@ -279,17 +289,14 @@ export default async function StatusPage({
                   )}
                   {/* Current latency (only when measured) */}
                   {service.latencyMs !== null && service.latencyMs > 0 && (
-                    <span className="text-xs text-muted-2 tabular-nums">
+                    <span className="whitespace-nowrap text-xs text-muted-2 tabular-nums">
                       {service.latencyMs} ms
                     </span>
                   )}
-                  {/* 30-day uptime %, once 3 pings exist */}
-                  {uptimeStats[service.name] != null && (
-                    <span
-                      className="text-xs text-muted-2 tabular-nums"
-                      title={t("uptimeTitle")}
-                    >
-                      {uptimeStats[service.name]}%
+                  {/* Daily checks passed over the last 30 days */}
+                  {checkCounts[service.name] && (
+                    <span className="text-xs text-muted-2 tabular-nums">
+                      {t("checksPassed", checkCounts[service.name])}
                     </span>
                   )}
                   <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${s.badge}`}>
@@ -299,6 +306,18 @@ export default async function StatusPage({
               </div>
             );
           })}
+        </div>
+        )}
+
+        {/* Services without a check of their own: no status, no score. */}
+        <div className="mt-4 rounded-2xl border border-dashed border-black/10 dark:border-white/10 px-4 py-4 sm:px-6">
+          <h3 className="text-sm font-medium">{labels.untestedTitle}</h3>
+          <p className="mt-1 text-xs text-muted">{labels.untestedNote}</p>
+          <ul className="mt-2 list-disc pl-5 text-xs text-muted">
+            {UNTESTED_SERVICES.map((name) => (
+              <li key={name}>{SERVICE_NAMES[name]?.[safeLocale] ?? name}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
