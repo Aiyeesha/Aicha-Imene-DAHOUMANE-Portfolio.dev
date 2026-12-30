@@ -39,7 +39,7 @@ La división en dos canales viene **dictada por los transportistas**, no por una
 ─ Canal batch (Rapid International Transport) ─────────────────────
   Depósito SFTP cada 2 h
      ▼  Job Talend: tSftpInput → tMap → tSalesforceOutputBulkExec
-  Bulk API v2 · upsert sobre Tracking_Number__c (External Id) · 500.000 filas/h
+  Bulk API v2 · upsert sobre Tracking_Number__c (External Id) · objetivo: 500.000 filas/h
      ▼
   Registro en CSV_Import_Log__c
 ```
@@ -59,7 +59,7 @@ Tres zonas geográficas (Francia / Europa / Internacional), pero **un único per
 ## Estrategia de importación
 
 - **Orden de carga** respetando las dependencias: `Product2` → `Pricebook2` → `PricebookEntry` → `Account` → `Contact` → `AccountContactRelation` → `Opportunity` → `OpportunityLineItem` → `Livraison__c` → `Transporter_Config__c`.
-- **Herramientas diferenciadas**: Data Loader CLI para la importación inicial (lotes de 50 k); Talend + Bulk API v2 para los flujos de transportista (500.000 filas/h, 10.000 registros/petición).
+- **Herramientas diferenciadas**: Data Loader CLI para la importación inicial (lotes de 50 k); Talend + Bulk API v2 para los flujos de transportista (objetivo: 500.000 filas/h, 10.000 registros/petición).
 - **Escenarios de prueba definidos**: importación CSV de 500 k líneas en la sandbox de Talend (< 15 min), timeout de API simulado vía `HttpCalloutMock`, Tracking Numbers duplicados fusionados automáticamente vía External Id.
 - **Cobertura objetivo**: ≥ 90 % en las clases Apex de integración, 100 % en los handlers de error.
 - **Gobernanza**: un dashboard «Import Monitor» (importaciones/día, tasa de rechazo) + alertas por email vía Flow/Apex ante fallos críticos.

@@ -66,7 +66,7 @@ const details: ProjectDetails = {
             "WAN (em0): Bridged to host 4G USB dongle — DHCP — 192.168.1.110/24",
             "LAN (em1): VMnet8 (NAT) — 192.168.100.220/24 (pfSense gateway)",
             "DCAD22: 192.168.100.250 — AD DS, DNS, DHCP, WDS",
-            "SRVSAMBA: 192.168.100.130 — Samba shares | Clients: 192.168.100.21/22"
+            "Server: 192.168.100.130 | Clients: 192.168.100.21/22"
           ],
           "title": "Lab Architecture"
         },
@@ -171,7 +171,7 @@ const details: ProjectDetails = {
             "WAN (em0) : Bridge sur clé 4G USB de l'hôte — DHCP — 192.168.1.110/24",
             "LAN (em1) : VMnet8 (NAT) — 192.168.100.220/24 (passerelle pfSense)",
             "DCAD22 : 192.168.100.250 — AD DS, DNS, DHCP, WDS",
-            "SRVSAMBA : 192.168.100.130 — Partages Samba | Clients : 192.168.100.21/22"
+            "Serveur : 192.168.100.130 | Clients : 192.168.100.21/22"
           ],
           "title": "Architecture du lab"
         },
@@ -276,7 +276,7 @@ const details: ProjectDetails = {
             "WAN (em0): en modo puente sobre el módem 4G del host — DHCP — 192.168.1.110/24",
             "LAN (em1): VMnet8 (NAT) — 192.168.100.220/24 (pasarela pfSense)",
             "DCAD22: 192.168.100.250 — AD DS, DNS, DHCP, WDS",
-            "SRVSAMBA: 192.168.100.130 — recursos compartidos Samba | Clientes: 192.168.100.21/22"
+            "Servidor: 192.168.100.130 | Clientes: 192.168.100.21/22"
           ],
           "title": "Arquitectura del laboratorio"
         },

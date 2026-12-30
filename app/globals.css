@@ -533,14 +533,18 @@ html.dark[data-track="itops"] .page-gradient {
    inline left/width: an unlayered `inset: 0` here overrode `top-1/2` (Tailwind
    4 utilities live in a cascade layer) and lifted the pill 18 px too high. */
 .nav-pill {
+  --nav-pill-accent: var(--color-salesforce-400);
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-salesforce-400) 10%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-salesforce-400) 22%, transparent);
-  filter: drop-shadow(0 0 16px color-mix(in oklab, var(--color-salesforce-400) 12%, transparent));
+  background: color-mix(in oklab, var(--nav-pill-accent) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--nav-pill-accent) 22%, transparent);
+  filter: drop-shadow(0 0 16px color-mix(in oklab, var(--nav-pill-accent) 12%, transparent));
+}
+.nav-pill-itops {
+  --nav-pill-accent: var(--color-itops-400);
 }
 html.dark .nav-pill {
-  background: color-mix(in oklab, var(--color-salesforce-400) 12%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-salesforce-400) 25%, transparent);
+  background: color-mix(in oklab, var(--nav-pill-accent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--nav-pill-accent) 25%, transparent);
 }
 
 /* Minimal MDX typography */

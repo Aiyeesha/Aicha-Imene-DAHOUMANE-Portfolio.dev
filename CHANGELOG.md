@@ -9,8 +9,36 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Profil hybride** : les trois cas décrivent ce qui demande de la coordination, sans comparaison avec les profils spécialistes (FR/EN/ES).
+- **Certifications** : Salesforce Platform Foundations puis les titres RNCP 6, 5 et 4 en tête de page.
+- **Accueil** : 8 projets mis en avant, 4 par parcours ; la page Projets affiche tous les projets. Le menu Projets suit la même sélection.
+- **Labs** : mention d'un partage Samba retirée.
+- **Blog** : retour d'expérience MIDRANGE Group dépublié (13 articles) ; son adresse et celles des quatre runbooks qu'il remplaçait renvoient vers le blog.
+- **Page de statut** : précise qu'il n'y a qu'un contrôle par jour, affiche le nombre de contrôles réussis au lieu d'un pourcentage et sépare les trois éléments sans contrôle dédié.
+- **Examen Platform Administrator** : le site ne l'annonce plus comme passé d'après la date ; il faut le confirmer dans `content/certifications.ts` (`taken`).
+- **README** : en français et en anglais, informations à jour.
+
 ### Fixed
 
+- **Défauts d'affichage** :
+  - avatar de l'accueil : cadre de nouveau centré sur l'image (ordinateur) ;
+  - articles : un seul bouton « Retour en haut » ;
+  - palette de commandes : bouton visible à toutes les largeurs (loupe seule de 1280 à 1849 px) ; il restait masqué au-dessus de 1280 px, comme le nom à côté du logo au-dessus de 1850 px ;
+  - menu « Projets » : titres complets, sur plusieurs lignes si besoin ; un appui rapide sur Tab le ferme toujours ;
+  - parcours IT Ops : onglet actif, menus, barre de progression et chiffres clés en violet ;
+  - badge de disponibilité : icône d'information plus grande et plus contrastée.
+- **Trailhead** : 16 parcours (site et CV).
+- **Linux et Windows** : pratique personnelle en labs, serveur et desktop, mentionnée en plus des formations et des stages (À propos, services, stack technique, CV IT Ops et hybrides).
+- **Site et CV alignés** (FR/EN/ES) :
+  - pile technique : les durées par outil laissent place au contexte d'utilisation (stages, lab personnel, notions) ;
+  - expérience : équipe de deux personnes chez LD Digitales, intitulé de stage identique à celui des CV ;
+  - chiffres : tâches manuelles « de plusieurs heures à environ 30 minutes » (au lieu d'un pourcentage), tickets Autotask attribués à l'équipe, débit Bulk API du projet LTP présenté comme un objectif de conception ;
+  - classes Apex : 20+ sur les trois ans ; Java, bases de données et Heroku présentés avec leur origine (entreprise, formation, labs) ;
+  - page hybride : la preuve « contrôle d'accès » renvoie vers un projet dont le code est public.
+  Les 18 PDF sont régénérés.
+- **Études de cas MIDRANGE Group** : une capture d'écran retirée, textes anonymisés.
 - **Certification Salesforce Platform Foundations obtenue** (29 décembre 2026) : ajoutée aux certifications acquises (accueil, page Certifications, FAQ, À propos, recherche, image de partage) et aux 12 CV Salesforce et hybrides. Certificat consultable depuis la page Certifications (identifiant masqué). Badge officiel et lien de vérification vers le profil Trailblazer public.
 - **Chiffres Trailhead** actualisés : 96 badges, 60 175 points, 15 parcours (site et CV).
 - **Date de l'examen Platform Administrator** : janvier 2027 (et non fin décembre 2026) sur le site et dans les 12 CV Salesforce et hybrides. Sans ce correctif, le site aurait annoncé l'examen comme passé dès le 31 décembre.

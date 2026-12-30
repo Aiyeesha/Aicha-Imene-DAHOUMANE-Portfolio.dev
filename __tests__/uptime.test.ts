@@ -30,8 +30,8 @@ jest.mock("@/lib/redis", () => ({
 import {
   computeDisruptions,
   computeLatencyHistory,
-  computeUptimeStats,
-  getUptimeStats,
+  computeCheckCounts,
+  getCheckCounts,
   latestReport,
   parseBatch,
   recordPingBatch,
@@ -56,16 +56,15 @@ describe("calculs de lib/uptime", () => {
     expect(latestReport([])).toBeNull();
   });
 
-  it("calcule le pourcentage de disponibilité, null sous 3 relevés", () => {
-    expect(computeUptimeStats([batch("2026-10-01T08:00:00Z"), batch("2026-10-02T08:00:00Z")]).Website).toBeNull();
-    const stats = computeUptimeStats([
+  it("compte les contrôles réussis par service", () => {
+    const counts = computeCheckCounts([
       batch("2026-10-01T08:00:00Z"),
       batch("2026-10-02T08:00:00Z", "outage"),
       batch("2026-10-03T08:00:00Z"),
       batch("2026-10-04T08:00:00Z"),
     ]);
-    expect(stats.Website).toBe(75);
-    expect(stats.Cache).toBe(100);
+    expect(counts.Website).toEqual({ passed: 3, total: 4 });
+    expect(counts.Cache).toEqual({ passed: 4, total: 4 });
   });
 
   it("moyenne les latences par heure, dans l'ordre chronologique, sans les valeurs nulles", () => {
@@ -109,12 +108,12 @@ describe("recordPingBatch", () => {
   const now = Date.parse("2026-10-31T08:00:00Z");
 
   it("enregistre le relevé, supprime ceux de plus de 30 jours et vide le cache", async () => {
-    kv.set("portfolio:uptime:stats:30d", { Website: 50 });
+    kv.set("portfolio:uptime:checks:30d", { Website: 50 });
     await recordPingBatch(batch("2026-09-20T08:00:00.000Z"), Date.parse("2026-09-20T08:00:00Z"));
     expect(await recordPingBatch(batch("2026-10-31T08:00:00.000Z"), now)).toBe(true);
     const kept = [...zset.keys()].map((m) => JSON.parse(m).checkedAt);
     expect(kept).toEqual(["2026-10-31T08:00:00.000Z"]);
-    expect(kv.has("portfolio:uptime:stats:30d")).toBe(false);
+    expect(kv.has("portfolio:uptime:checks:30d")).toBe(false);
   });
 
   it("refuse un horodatage invalide", async () => {
@@ -122,11 +121,11 @@ describe("recordPingBatch", () => {
   });
 
   it("alimente les statistiques lues par /status", async () => {
-    // Relative to today: getUptimeStats() reads the last 30 days.
+    // Relative to today: getCheckCounts() reads the last 30 days.
     for (const daysAgo of [3, 2, 1]) {
       const iso = new Date(Date.now() - daysAgo * 86_400_000).toISOString();
       await recordPingBatch(batch(iso));
     }
-    expect((await getUptimeStats()).Website).toBe(100);
+    expect((await getCheckCounts()).Website).toEqual({ passed: 3, total: 3 });
   });
 });

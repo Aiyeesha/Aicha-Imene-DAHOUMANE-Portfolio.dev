@@ -4,7 +4,7 @@
 // -----------------
 // Animated counter strip, with 4 metrics per track. Counters animate from 0
 // on scroll (AnimatedCounter), or show the final value with reduced motion.
-// Every figure comes from a published project page (highlights of
+// IT Ops figures come from published project pages (highlights of
 // it-ops-rmm-supervision, it-ops-incident-management, it-ops-acronis-backup,
 // workstation-mass-deployment): edit the arrays below to change them.
 
@@ -18,9 +18,9 @@ import { useTrack } from "@/app/[locale]/providers";
 // suffix   : shown after the number ("+", "%", …)
 // labelKey : translation key in messages/{locale}.json#metrics
 const SALESFORCE_METRICS = [
-  { value: 10, suffix: "+", labelKey: "metrics.apex"      },
+  { value: 20, suffix: "+", labelKey: "metrics.apex"      },
   { value: 20, suffix: "+", labelKey: "metrics.flows"     },
-  { value: 30, suffix: "%", labelKey: "metrics.workload"  },
+  { value: 30, suffix: " min", labelKey: "metrics.workload"  },
   { value: 10, suffix: "+", labelKey: "metrics.projects"  },
 ] as const;
 
@@ -54,7 +54,9 @@ export default function GlobalMetrics() {
                 {t(labelKey)}
               </dt>
               {/* Animated number */}
-              <dd className="text-3xl font-display font-bold text-salesforce-600 dark:text-salesforce-400 tabular-nums">
+              <dd className={`text-3xl font-display font-bold tabular-nums ${
+                track === "salesforce" ? "text-salesforce-600 dark:text-salesforce-400" : "text-itops-600 dark:text-itops-400"
+              }`}>
                 <AnimatedCounter value={value} suffix={suffix} />
               </dd>
             </Reveal>

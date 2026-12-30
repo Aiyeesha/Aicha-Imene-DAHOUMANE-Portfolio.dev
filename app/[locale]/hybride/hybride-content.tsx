@@ -165,7 +165,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
                 aria-hidden="true"
                 className="mt-0.5 shrink-0 font-bold bg-linear-to-br from-salesforce-500 to-itops-600 bg-clip-text text-transparent"
               >
-                ✕
+                ✓
               </span>
               {item}
             </li>

@@ -11,11 +11,6 @@ import type { AppLocale as Locale } from "@/i18n/routing";
 type ShortTitles = Partial<Record<Locale, string>>;
 
 export const BLOG_SEO_TITLES: Record<string, ShortTitles> = {
-  "msp-internship-lessons": {
-    en: "Two one-month MSP internships: monitoring, backups, support",
-    fr: "Deux stages en ESN/MSP : supervision, sauvegardes, support",
-    es: "Dos prácticas en un MSP: supervisión, copias y soporte",
-  },
   "salesforce-sandbox-management": {
     en: "Salesforce Sandboxes: Types, Refresh Strategy, Deployment",
     fr: "Sandboxes Salesforce : types, rafraîchissement, déploiement",

@@ -13,6 +13,9 @@
 > Règles pour tout nouvel article : écrit à partir d'un vécu ou d'un projet
 > réel, relié à une étude de cas, aucun identifiant ni mot de passe en clair.
 
+> **Mise à jour du 2026-12-30** — `msp-internship-lessons` rejoint les
+> articles hors ligne : **13 articles** publiés, 42 conservés hors ligne.
+
 ---
 
 ## Cadence et workflow

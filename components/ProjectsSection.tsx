@@ -260,7 +260,9 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                   "rounded-lg px-4 py-2 text-sm font-medium transition-colors soft-ring",
                   "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
                   isActive
-                    ? "bg-salesforce-500/20 text-salesforce-800 dark:text-salesforce-200"
+                    ? track === "salesforce"
+                      ? "bg-salesforce-500/20 text-salesforce-800 dark:text-salesforce-200"
+                      : "bg-itops-500/20 text-itops-800 dark:text-itops-200"
                     : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
                 ].join(" ")}
               >
@@ -269,7 +271,9 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
                 <span className={[
                   "rounded-full px-1.5 py-0.5 text-xs leading-none",
                   isActive
-                    ? "bg-salesforce-500/30 text-salesforce-800 dark:text-salesforce-100"
+                    ? track === "salesforce"
+                      ? "bg-salesforce-500/30 text-salesforce-800 dark:text-salesforce-100"
+                      : "bg-itops-500/30 text-itops-800 dark:text-itops-100"
                     : "bg-black/10 dark:bg-white/10 text-slate-600 dark:text-white/70"
                 ].join(" ")}>
                   {count}
@@ -313,7 +317,9 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
               onClick={() => setActive(c)}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm soft-ring ${
                 active === c
-                  ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+                  ? track === "salesforce"
+                    ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+                    : "border-itops-400/40 bg-itops-500/10 text-itops-700 dark:text-itops-200"
                   : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10"
               }`}
             >

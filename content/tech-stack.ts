@@ -11,11 +11,11 @@
 //                "work"     — used in a job (LD Digitales, alternance then CDI)
 //                "project"  — used in projects (this site, training projects)
 //                "training" — used during internships (MIDRANGE Group) and
-//                             training labs (TSSR)
+//                             training (TSSR), and in personal labs
 //   proof    — optional site path showing it in use (a published project or
 //              the colophon); checked by __tests__/tech-stack.test.ts
-//   years    — years of experience (decimal)
-//   context  — short context sentence (EN, with FR/ES translations)
+//   context  — short context sentence (EN, with FR/ES translations): where it
+//              was used, never a number of years
 //   track    — "salesforce" | "itops" | "both"
 
 export type Locale = "en" | "fr" | "es";
@@ -38,7 +38,6 @@ export type TechItem = {
   usage: TechUsage;
   /** Site path (without locale) of a page showing it in use. */
   proof?: string;
-  years: number;
   context: Record<Locale, string>;
   track: "salesforce" | "itops" | "both";
 };
@@ -54,11 +53,10 @@ const TECH_STACK: TechItem[] = [
     category: "salesforce",
     usage: "work",
     proof: "/projects/idemconnect-apex-backend",
-    years: 3,
     context: {
-      en: "10+ classes, triggers and batch jobs in production.",
-      fr: "10+ classes, triggers et batchs en production.",
-      es: "Más de 10 clases, triggers y batch jobs en producción.",
+      en: "20+ classes, plus triggers and batch jobs in production.",
+      fr: "20+ classes, des triggers et batchs en production.",
+      es: "Más de 20 clases, además de triggers y batch jobs en producción.",
     },
     track: "salesforce",
   },
@@ -69,11 +67,10 @@ const TECH_STACK: TechItem[] = [
     category: "salesforce",
     usage: "work",
     proof: "/projects/tours-for-life-salesforce-solution",
-    years: 3,
     context: {
-      en: "20+ Flows built, reducing manual workload by ~30%.",
-      fr: "20+ Flows créés, réduisant la charge manuelle d'environ 30 %.",
-      es: "Más de 20 Flows creados, reduciendo la carga manual en cerca de un 30 %.",
+      en: "20+ Flows built to automate business processes.",
+      fr: "20+ Flows créés pour automatiser les processus métier.",
+      es: "Más de 20 Flows creados para automatizar procesos de negocio.",
     },
     track: "salesforce",
   },
@@ -84,7 +81,6 @@ const TECH_STACK: TechItem[] = [
     category: "salesforce",
     usage: "work",
     proof: "/projects/nova-manufacturing-classic-to-lightning",
-    years: 1.5,
     context: {
       en: "Reusable Lightning Web Components for custom UI.",
       fr: "Composants LWC réutilisables pour interfaces personnalisées.",
@@ -99,7 +95,6 @@ const TECH_STACK: TechItem[] = [
     category: "salesforce",
     usage: "work",
     proof: "/projects/fasha-apex-backend-optimization",
-    years: 3,
     context: {
       en: "Complex queries, governor limits awareness, optimized reports.",
       fr: "Requêtes complexes, respect des governor limits, rapports optimisés.",
@@ -114,7 +109,6 @@ const TECH_STACK: TechItem[] = [
     category: "salesforce",
     usage: "work",
     proof: "/projects/cicd-pipeline-setup",
-    years: 3,
     context: {
       en: "Deployments, scratch orgs, metadata management.",
       fr: "Déploiements, scratch orgs, gestion des métadonnées.",
@@ -130,7 +124,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "JS",
     category: "code",
     usage: "work",
-    years: 3,
     context: {
       en: "Used for LWC, Next.js and scripting.",
       fr: "Utilisé pour LWC, Next.js et l'automatisation.",
@@ -145,7 +138,6 @@ const TECH_STACK: TechItem[] = [
     category: "code",
     usage: "project",
     proof: "/colophon",
-    years: 1.5,
     context: {
       en: "Type-safe Next.js application and API routes.",
       fr: "Application Next.js typée et routes API.",
@@ -159,7 +151,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "Jv",
     category: "code",
     usage: "project",
-    years: 1,
     context: {
       en: "OOP fundamentals, training context.",
       fr: "Fondamentaux POO, contexte formation.",
@@ -173,7 +164,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "sh",
     category: "code",
     usage: "project",
-    years: 3,
     context: {
       en: "Automation scripts for system administration tasks.",
       fr: "Scripts d'automatisation pour l'administration systèmes.",
@@ -190,7 +180,6 @@ const TECH_STACK: TechItem[] = [
     category: "devops",
     usage: "work",
     proof: "/projects/cicd-pipeline-setup",
-    years: 2,
     context: {
       en: "CI pipelines: lint, typecheck, test, build.",
       fr: "Pipelines CI : lint, typecheck, tests, build.",
@@ -204,7 +193,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "Gt",
     category: "devops",
     usage: "work",
-    years: 3,
     context: {
       en: "Daily use: branching, PRs, conflict resolution.",
       fr: "Usage quotidien : branches, PRs, résolution de conflits.",
@@ -218,11 +206,10 @@ const TECH_STACK: TechItem[] = [
     abbr: "Dk",
     category: "devops",
     usage: "project",
-    years: 1.5,
     context: {
-      en: "Containerized dev environments and CI images.",
-      fr: "Environnements de dev conteneurisés et images CI.",
-      es: "Entornos de desarrollo en contenedores e imágenes CI.",
+      en: "Basics: images for CI. Personal project on hold.",
+      fr: "Notions : images pour la CI. Projet personnel en pause.",
+      es: "Nociones: imágenes para CI. Proyecto personal en pausa.",
     },
     track: "itops",
   },
@@ -233,7 +220,6 @@ const TECH_STACK: TechItem[] = [
     category: "devops",
     usage: "project",
     proof: "/colophon",
-    years: 1,
     context: {
       en: "This portfolio. App Router, SSR, i18n, Upstash Redis.",
       fr: "Ce portfolio. App Router, SSR, i18n, Upstash Redis.",
@@ -249,11 +235,10 @@ const TECH_STACK: TechItem[] = [
     abbr: "Lx",
     category: "systems",
     usage: "training",
-    years: 3,
     context: {
-      en: "Server admin, scripting, package management.",
-      fr: "Admin serveurs, scripting, gestion de paquets.",
-      es: "Administración de servidores, scripting, gestión de paquetes.",
+      en: "Server and desktop, practised in my personal labs beyond training: Ubuntu Server, Debian, scripting, SSH and UFW hardening.",
+      fr: "Serveur et desktop, pratiqués dans mes labs personnels en dehors des formations : Ubuntu Server, Debian, scripts, durcissement SSH et UFW.",
+      es: "Servidor y escritorio, practicados en mis laboratorios personales más allá de la formación: Ubuntu Server, Debian, scripts, refuerzo de SSH y UFW.",
     },
     track: "itops",
   },
@@ -264,11 +249,10 @@ const TECH_STACK: TechItem[] = [
     category: "systems",
     usage: "training",
     proof: "/projects/it-ops-virtualization-lab",
-    years: 3,
     context: {
-      en: "AD DS, DNS, DHCP, GPO — internships at MIDRANGE Group.",
-      fr: "AD DS, DNS, DHCP, GPO — stages chez MIDRANGE Group.",
-      es: "AD DS, DNS, DHCP, GPO — prácticas en MIDRANGE Group.",
+      en: "Personal labs, two 1-month internships (MIDRANGE Group) and TSSR training: AD DS, DNS, DHCP, GPO.",
+      fr: "Labs personnels, deux stages d'un mois (MIDRANGE Group) et formation TSSR : AD DS, DNS, DHCP, GPO.",
+      es: "Laboratorios personales, dos prácticas de un mes (MIDRANGE Group) y formación TSSR: AD DS, DNS, DHCP, GPO.",
     },
     track: "itops",
   },
@@ -279,7 +263,6 @@ const TECH_STACK: TechItem[] = [
     category: "systems",
     usage: "training",
     proof: "/projects/it-ops-virtualization-lab",
-    years: 2,
     context: {
       en: "User management, group policies, LDAP.",
       fr: "Gestion utilisateurs, stratégies de groupe, LDAP.",
@@ -294,11 +277,10 @@ const TECH_STACK: TechItem[] = [
     category: "systems",
     usage: "training",
     proof: "/projects/it-ops-network-security",
-    years: 1,
     context: {
-      en: "Firewall, VPN, traffic filtering with Squid.",
-      fr: "Pare-feu, VPN, filtrage trafic avec Squid.",
-      es: "Firewall, VPN, filtrado de tráfico con Squid.",
+      en: "Personal lab: firewall and web filtering with Squid.",
+      fr: "Lab personnel : pare-feu et filtrage web avec Squid.",
+      es: "Laboratorio personal: firewall y filtrado web con Squid.",
     },
     track: "itops",
   },
@@ -310,7 +292,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "Sb",
     category: "data",
     usage: "project",
-    years: 1,
     context: {
       en: "PostgreSQL backend: RLS, migrations, API routes (earlier versions of this portfolio).",
       fr: "Backend PostgreSQL : RLS, migrations, routes API (premières versions de ce portfolio).",
@@ -325,7 +306,6 @@ const TECH_STACK: TechItem[] = [
     category: "data",
     usage: "work",
     proof: "/projects/legarant-axg-salesforce-deployment",
-    years: 2,
     context: {
       en: "Salesforce integrations with external systems.",
       fr: "Intégrations Salesforce avec des systèmes externes.",
@@ -340,7 +320,6 @@ const TECH_STACK: TechItem[] = [
     category: "data",
     usage: "project",
     proof: "/colophon",
-    years: 1,
     context: {
       en: "Cache layer and rate-limiting on this portfolio.",
       fr: "Cache et rate-limiting sur ce portfolio.",
@@ -356,7 +335,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "VS",
     category: "tools",
     usage: "work",
-    years: 3,
     context: {
       en: "Primary IDE: extensions, debugging, CLI integration.",
       fr: "IDE principal : extensions, débogage, intégration CLI.",
@@ -371,11 +349,10 @@ const TECH_STACK: TechItem[] = [
     category: "tools",
     usage: "training",
     proof: "/projects/it-ops-rmm-supervision",
-    years: 1,
     context: {
-      en: "Remote monitoring & management — MIDRANGE Group.",
-      fr: "Supervision et gestion à distance — MIDRANGE Group.",
-      es: "Supervisión y gestión remota — MIDRANGE Group.",
+      en: "Two 1-month internships (MIDRANGE Group): remote monitoring and management.",
+      fr: "Deux stages d'un mois (MIDRANGE Group) : supervision et gestion à distance.",
+      es: "Dos prácticas de un mes (MIDRANGE Group): supervisión y gestión remota.",
     },
     track: "itops",
   },
@@ -386,11 +363,10 @@ const TECH_STACK: TechItem[] = [
     category: "tools",
     usage: "training",
     proof: "/projects/it-ops-acronis-backup",
-    years: 1,
     context: {
-      en: "Backup & disaster recovery configuration.",
-      fr: "Configuration sauvegardes et reprise après sinistre.",
-      es: "Configuración de copias de seguridad y recuperación ante desastres.",
+      en: "Two 1-month internships (MIDRANGE Group), then a personal lab: backup and restore.",
+      fr: "Deux stages d'un mois (MIDRANGE Group), puis lab personnel : sauvegarde et restauration.",
+      es: "Dos prácticas de un mes (MIDRANGE Group) y laboratorio personal: copia y restauración.",
     },
     track: "itops",
   },
@@ -411,7 +387,7 @@ export function getTechStack(track: "salesforce" | "itops"): TechItem[] {
 export const USAGE_LABELS: Record<TechUsage, Record<Locale, string>> = {
   work:     { en: "At work",               fr: "En poste",            es: "En el puesto"          },
   project:  { en: "In projects",           fr: "En projet",           es: "En proyectos"          },
-  training: { en: "Internships & training", fr: "Stages & formation", es: "Prácticas y formación" },
+  training: { en: "Internships, training & labs", fr: "Stages, formation & labs", es: "Prácticas, formación y labs" },
 };
 
 /** Label of the proof link in the tooltip. */

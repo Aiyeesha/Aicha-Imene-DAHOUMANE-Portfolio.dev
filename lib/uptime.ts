@@ -9,7 +9,7 @@
 //
 // From these batches /status shows:
 //   - the latest report (no live outgoing call at render time);
-//   - the 30-day uptime % per service (null with fewer than 3 pings);
+//   - the checks passed over 30 days per service ("29/30");
 //   - the 7-day latency history per service (sparklines), one point per hour.
 //
 // The computations are pure functions (exported for the tests); reading goes
@@ -34,9 +34,6 @@ const RETENTION_MS  = 30 * DAY_MS;
 // Safety net: the whole set expires if the cron stops writing for 35 days.
 const KEY_TTL_S     = 35 * 24 * 60 * 60;
 
-// Minimum pings before showing a %, to avoid "100%" right after the first run
-const MIN_PINGS = 3;
-
 /**
  * Records one cron run and drops batches older than 30 days.
  * Returns false when Redis is not configured or the write fails.
@@ -54,7 +51,8 @@ export async function recordPingBatch(batch: PingBatch, nowMs = Date.now()): Pro
     // The cached views are now outdated.
     await redis.del(
       "portfolio:uptime:latest",
-      "portfolio:uptime:stats:30d",
+      "portfolio:uptime:checks:30d",
+      "portfolio:uptime:disruptions:30d",
       "portfolio:uptime:latency:7d",
     );
     return true;
@@ -112,25 +110,23 @@ export function latestReport(batches: PingBatch[]): HealthReport | null {
   return { checkedAt: last.checkedAt, overall, services };
 }
 
-export type UptimeStats = Record<string, number | null>;
+export type CheckCounts = Record<string, { passed: number; total: number }>;
 
-/** % of "operational" pings per service, one decimal; null under MIN_PINGS. */
-export function computeUptimeStats(batches: PingBatch[]): UptimeStats {
-  const grouped: Record<string, { total: number; operational: number }> = {};
+/**
+ * Checks passed ("operational") out of the checks recorded, per service. Shown
+ * as "29/30 checks passed" rather than an uptime %: with one check a day, a
+ * percentage would suggest continuous monitoring.
+ */
+export function computeCheckCounts(batches: PingBatch[]): CheckCounts {
+  const counts: CheckCounts = {};
   for (const batch of batches) {
     for (const s of batch.services) {
-      grouped[s.name] ??= { total: 0, operational: 0 };
-      grouped[s.name].total++;
-      if (s.status === "operational") grouped[s.name].operational++;
+      counts[s.name] ??= { passed: 0, total: 0 };
+      counts[s.name].total++;
+      if (s.status === "operational") counts[s.name].passed++;
     }
   }
-  const stats: UptimeStats = {};
-  for (const [service, counts] of Object.entries(grouped)) {
-    stats[service] = counts.total < MIN_PINGS
-      ? null
-      : Math.round((counts.operational / counts.total) * 1000) / 10;
-  }
-  return stats;
+  return counts;
 }
 
 /** A recorded check where at least one service was not operational. */
@@ -193,11 +189,11 @@ export async function getLatestPingReport(): Promise<HealthReport | null> {
   );
 }
 
-export async function getUptimeStats(): Promise<UptimeStats> {
-  return cacheGetOrSet<UptimeStats>(
-    "portfolio:uptime:stats:30d",
+export async function getCheckCounts(): Promise<CheckCounts> {
+  return cacheGetOrSet<CheckCounts>(
+    "portfolio:uptime:checks:30d",
     300,
-    async () => computeUptimeStats(await readBatches(Date.now() - RETENTION_MS)),
+    async () => computeCheckCounts(await readBatches(Date.now() - RETENTION_MS)),
   );
 }
 

@@ -4,8 +4,8 @@
 // -----------------
 // Interactive tech stack grid: one badge per technology, coloured by category,
 // with a CSS-only tooltip (shown on hover/focus) giving how the technology
-// was used (at work, in projects, in internships and training), years of
-// experience and context. A badge with a proof is a link to the page showing
+// was used (at work, in projects, in internships and training) and its
+// context. A badge with a proof is a link to the page showing
 // it in use. Content depends on the track and locale.
 
 import { useTrack } from "@/app/[locale]/providers";
@@ -65,8 +65,6 @@ function tooltipAlignClasses(index: number): string {
 
 // ── Badge + tooltip ───────────────────────────────────────────────────────
 function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; index: number }) {
-  // Years: ICU plural in messages (about.techYears), localised number format.
-  const t = useTranslations("about");
   const safeLocale = toLocale(locale);
   const colors  = CATEGORY_COLORS[tech.category];
   const usage   = USAGE_LABELS[tech.usage][safeLocale];
@@ -149,11 +147,6 @@ function TechCard({ tech, locale, index }: { tech: TechItem; locale: string; ind
         {/* Usage: a fact (at work, in projects, internships & training) */}
         <p className={["mt-1.5 text-xs font-medium", colors.text].join(" ")}>
           {usage}
-        </p>
-
-        {/* Years of experience */}
-        <p className="mt-1 text-xs text-muted-2">
-          {t("techYears", { years: tech.years })}
         </p>
 
         {/* Context / usage */}

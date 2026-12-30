@@ -251,7 +251,6 @@
     "authorBioSalesforce": "Salesforce developer with a background in IT infrastructure — building reliable, maintainable solutions with Apex, Flows, LWC, and CI/CD.",
     "authorBioItops": "Systems & network administrator with a DevOps focus — monitoring, automation, hardening, and resilient infrastructure.",
     "authorProfileLink": "Full profile →",
-    "backToTop": "Back to top",
     "related": "Related posts",
     "share": "Share",
     "shareLinkedIn": "Share on LinkedIn",
@@ -317,10 +316,10 @@
   "metrics": {
     "apex": "Apex classes built",
     "flows": "Automation Flows",
-    "workload": "Manual workload reduced",
+    "workload": "Instead of several hours of manual work",
     "projects": "Projects delivered in role (confidential)",
     "rmm": "Endpoints monitored remotely (Datto RMM)",
-    "tickets": "Tickets triaged & followed up (Autotask)",
+    "tickets": "Tickets handled by the team (Autotask)",
     "alerts": "Backup alerts triaged",
     "deployments": "Workstations deployed",
     "periodSalesforce": "LD Digitales — Oct 2023 to Nov 2026",
@@ -374,17 +373,17 @@
     "kicker": "Profile",
     "title": "From systems & networks to Salesforce development",
     "p1": "Salesforce developer with 3 years of professional experience and a strong IT infrastructure background — foundations that make a real difference on complex projects.",
-    "p2": "I started my career on the infrastructure side — two one-month internships at MIDRANGE Group (between February and May 2023) as a junior systems & network administrator: support for 50+ workstations, deployment of 264 Dell machines (200 of them via Windows Autopilot), Windows Server 2022 administration (AD DS, DNS, DHCP, GPO), Acronis, Datto RMM. This hands-on experience taught me how systems behave in real life and why solid foundations matter.",
-    "p3": "From Oct. 2023 to Sept. 2025, I worked as a Salesforce Developer at LD Digitales (remote) while earning the Développeur Concepteur Logiciel title (RNCP Level 6) from OpenClassrooms. I built and maintained 10+ Apex classes, created 20+ automation Flows (reducing manual workload by ~30%), designed reusable LWC components, and implemented CI/CD pipelines with Salesforce CLI.",
+    "p2": "I started my career on the infrastructure side — two one-month internships at MIDRANGE Group (between February and May 2023) as a systems & network administrator intern: support for 50+ workstations, deployment of 264 Dell machines (200 of them via Windows Autopilot), Windows Server 2022 administration (AD DS, DNS, DHCP, GPO), Acronis, Datto RMM. This hands-on experience taught me how systems behave in real life and why solid foundations matter.",
+    "p3": "From Oct. 2023 to Sept. 2025, I worked as a Salesforce Developer at LD Digitales (remote) while earning the Développeur Concepteur Logiciel title (RNCP Level 6) from OpenClassrooms. I built and maintained Apex classes, created 20+ automation Flows, designed reusable LWC components, and implemented CI/CD pipelines with Salesforce CLI.",
     "p4": "I do my best work in environments that value autonomy, transparency, and continuous learning. My goal is to contribute to ambitious Salesforce and IT Ops projects — in France or internationally, within distributed teams.",
     "p1_salesforce": "Salesforce developer & administrator: I design reliable, secure, maintainable solutions with a strong focus on user experience and delivery quality.",
     "p2_salesforce": "I work with Apex, Flows, data models, security (permission sets, sharing), and CI/CD pipelines (Salesforce CLI, GitHub Actions) to ship cleanly to production.",
     "p3_salesforce": "My systems & DevOps background helps me approach Salesforce with an operations mindset: observability, risk management, documentation, and automation—so solutions stay robust over time.",
     "p4_salesforce": "Full-time Salesforce Developer at LD Digitales from October 2025 to November 2026, after two years as a work-study developer at the same company: 3 years of production Salesforce experience. The Legarant-AXG project (Heroku Connect, environment management, traceable production releases) remains the clearest proof of that Salesforce/infra crossover: not an application layer sitting on infrastructure someone else manages, but the same person on both sides. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title, Salesforce specialization (OpenClassrooms, 2025), and an active Trailhead profile (Expeditioner rank, 96 badges) — I earned the Salesforce Platform Foundations certification in December 2026, and the Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
-    "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, triaged and followed up 316 support tickets in Autotask (resolving part of them myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
-    "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, pfSense/Squid filtering, virtualization — documenting every procedure as a runbook.",
+    "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
+    "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, pfSense/Squid filtering, virtualization — documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs.",
     "p3_itops": "I pay close attention to service continuity: 85 Acronis backup alerts triaged during the internships.",
-    "p4_itops": "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026 — my IT Ops & DevOps skills, built during my internships at MIDRANGE Group and in training, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
+    "p4_itops": "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",
     "basedInLabel": "Based in",
     "basedInValue": "Val-d'Oise (95), Île-de-France — open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
@@ -423,8 +422,7 @@
     "passionsTitle": "Outside of work",
     "backHome": "Back to home",
     "careerTimelineLabel": "Career timeline",
-    "techStackAria": "Interactive tech stack",
-    "techYears": "{years, plural, one {# yr} other {# yrs}} of experience"
+    "techStackAria": "Interactive tech stack"
   },
   "privacy": {
     "title": "Privacy policy",
@@ -539,14 +537,14 @@
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Hybrid profile",
     "h1": "Where Salesforce and infrastructure are one head, not two",
-    "lead": "I'm not a Salesforce developer who knows servers, nor a sysadmin who knows Salesforce. I work on both layers at once: on the same project, I make the Salesforce and the infrastructure decisions together, which cuts down the back-and-forth between teams. The evidence cited below comes from training and personal projects; each page states its type and period.",
+    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type and period.",
     "scenariosTitle": "Three cases where the combination changes the outcome",
     "scenarios": [
       {
         "title": "Heroku ↔ Salesforce data migration, with a field mobile app",
         "problem": "Training project (RNCP 6) — a fictional insurer acquires a competitor: the acquired CRM's data has to flow into Salesforce (one-way), and field agents need a mobile app that reads and writes against the same org.",
-        "soloTitle": "A single specialist",
-        "solo": "Split between two teams, this project means coordinating the Apex REST layer and the Heroku infrastructure, with the risk of integration decisions being made without knowing the constraints on the other side.",
+        "soloTitle": "What takes coordination",
+        "solo": "The Apex REST layer and the Heroku infrastructure depend on each other: data formats, API limits, environments, release order. Every choice on one side has to be checked against the other.",
         "mineTitle": "What I deliver",
         "mine": "Both: the Apex REST endpoints, the Node.js/PostgreSQL app that consumes them, Heroku Connect configured object by object, two isolated environments linked by a pipeline, right down to the deployment runbook. The staging environment existed before the first line of Apex was written — not after.",
         "proofs": [
@@ -561,8 +559,8 @@
       {
         "title": "DevOps discipline applied to Salesforce releases",
         "problem": "Shipping Salesforce changes repeatedly without breaking production, with auditable traceability on every go-live.",
-        "soloTitle": "A single specialist",
-        "solo": "A Salesforce profile can code the feature, but deploys via manual Change Set, with no documented rollback procedure. A DevOps profile can build a pipeline, but doesn't know the pitfalls of deploying Salesforce metadata — no native undo, dependency order between components.",
+        "soloTitle": "What takes coordination",
+        "solo": "Deploying Salesforce metadata has its own rules: no native undo, dependency order between components, mandatory Apex tests in production. A DevOps pipeline has to account for them from the design stage, and the rollback procedure has to be written in advance.",
         "mineTitle": "What I deliver",
         "mine": "DevOps practices applied to Salesforce delivery — automated validation of every Pull Request against the org, server-to-server JWT Bearer authentication, a private key wiped from the runner after every run, a documented SFDX rollback procedure — applied to how Salesforce releases are delivered, not just how they're coded.",
         "proofs": [
@@ -577,29 +575,29 @@
       {
         "title": "An integration's access control, designed on the Salesforce side",
         "problem": "A Salesforce integration exposes REST endpoints: which user calls them, with which permissions, and which data can it reach?",
-        "soloTitle": "A single specialist",
-        "solo": "A Salesforce developer ships the endpoint relying on an existing, overly permissive profile. An infrastructure team configures server-side authentication — but doesn't know which Permission Set, which CRUD/FLS check or which Sharing Rule actually limits access on the Salesforce side.",
+        "soloTitle": "What takes coordination",
+        "solo": "Protection rests on two levels: server-side authentication, then the actual permissions on the Salesforce side (Permission Set, CRUD/FLS, sharing rules). Both have to be defined together so that access stays limited to what is strictly needed.",
         "mineTitle": "What I deliver",
-        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
+        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live.",
         "proofs": [
           {
             "label": "RNCP 6 training project — iDEM Connect Apex backend",
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "label": "Personal project — risque360",
-            "href": "/projects/risque360"
+            "label": "Personal project — ISO 27005 / EBIOS RM risk matrix",
+            "href": "/projects/risk-assessment-matrix"
           }
         ],
         "sectorLabel": "Where it matters",
         "sector": "Healthcare and luxury: integrations that move patient data or product provenance — where poorly scoped access isn't a technical detail but a breach of trust."
       }
     ],
-    "eliminatesTitle": "What the combination removes",
+    "eliminatesTitle": "What the combination brings",
     "eliminates": [
-      "The back-and-forth between the Salesforce team and the infra/DevOps team on every integration decision.",
-      "Decisions made on one side without knowing the constraints of the other — a trigger designed without knowing how the infra calls it, a pipeline designed without knowing Salesforce's deployment limits.",
-      "The gap between \"the API is audited\" and \"the control is in place\": both happen in the same sprint."
+      "Less back-and-forth on integration decisions, with one person linking the Salesforce team and the infra/DevOps team.",
+      "Choices that take both sides into account: a trigger designed around how the infrastructure calls it, a pipeline designed around Salesforce's deployment limits.",
+      "A shorter gap between \"the API is audited\" and \"the control is in place\": both can happen in the same sprint."
     ],
     "ctaTitle": "Hiring for a cross-cutting role?",
     "ctaText": "If the role touches both Salesforce and infrastructure — integration, migration, traceable go-live, deployment automation — that's exactly where this profile saves a team time.",
@@ -901,7 +899,7 @@
     "statusActive": "↻ Active",
     "statusUpcoming": "◎ In preparation",
     "sectionCompleted": "Completed",
-    "sectionCompletedSub": "Degrees & certificates — RNCP progression 4 → 5 → 6",
+    "sectionCompletedSub": "Salesforce certification, RNCP Level 6, 5 and 4 titles, then languages and industry knowledge",
     "sectionActive": "Active",
     "sectionActiveSub": "Continuous learning",
     "sectionUpcoming": "In preparation",
@@ -935,20 +933,23 @@
     "breadcrumb": "Status",
     "home": "Home",
     "ariaLabel": "Breadcrumb",
-    "allOk": "All systems are operational.",
-    "degraded": "Some services are experiencing issues.",
-    "outage": "An outage is currently in progress.",
+    "allOk": "All checked services were working at the last check.",
+    "degraded": "At least one service was degraded at the last check.",
+    "outage": "At least one service was down at the last check.",
     "maintenance": "Maintenance in progress.",
-    "servicesTitle": "Services",
+    "servicesTitle": "Services checked daily",
+    "checkNote": "One automatic check a day, in the morning. An outage between two checks does not show here.",
+    "untestedTitle": "No dedicated check",
+    "untestedNote": "These are served by the same deployment as this page, but no test checks them separately.",
+    "checksPassed": "{passed}/{total} checks passed (30 d)",
     "lastChecked": "Last checked",
     "latency": "Latency",
     "sparklineLabel": "7-day latency",
     "backHome": "← Back to home",
     "unknown": "Status unknown: no check is available yet.",
-    "noIncidents": "No disruption recorded over the last 30 days.",
+    "noIncidents": "No disruption recorded by the checks of the last 30 days.",
     "noHistory": "No checks recorded yet.",
     "incidentTitle": "Recorded disruptions (30 days)",
-    "apiLink": "Raw JSON endpoint ↗",
-    "uptimeTitle": "30-day uptime"
+    "apiLink": "Raw JSON endpoint ↗"
   }
 }

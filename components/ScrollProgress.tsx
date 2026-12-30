@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 /**
  * ScrollProgress
  * --------------
- * Thin progress bar at the top indicating scroll position.
+ * Thin progress bar at the top indicating scroll position, in the colour
+ * of the active track.
  */
-export default function ScrollProgress() {
+export default function ScrollProgress({ track }: { track: "salesforce" | "itops" }) {
   const [p, setP] = useState(0);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function ScrollProgress() {
   return (
     <div className="fixed inset-x-0 top-0 z-60 h-[2px] bg-transparent">
       <div
-        className="h-full bg-salesforce-400/70"
+        className={`h-full ${track === "itops" ? "bg-itops-400/70" : "bg-salesforce-400/70"}`}
         style={{ width: `${Math.round(p * 1000) / 10}%` }}
       />
     </div>

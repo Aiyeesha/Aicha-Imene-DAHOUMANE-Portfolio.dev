@@ -9,10 +9,8 @@ import { getTranslations } from "next-intl/server";
 import { readAllPosts, readPostMeta } from "@/content/blog/fs";
 import { extractToc } from "@/content/blog/toc";
 import TableOfContents from "@/components/blog/TableOfContents";
-import BackToTop from "@/components/blog/BackToTop";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import SeriesBanner from "@/components/blog/SeriesBanner";
-import ScrollProgress from "@/components/ScrollProgress";
 import ShareButtons from "@/components/blog/ShareButtons";
 import { getPrevNext } from "@/content/blog/navigation";
 import { formatDate, detectTrack, translateTag } from "@/lib/blog-utils";
@@ -210,7 +208,6 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdStringify([jsonLdBlogPosting, jsonLdBreadcrumb]) }}
       />
-      <ScrollProgress />
       <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0">
           {/* flex-wrap + basis-64: title and back button share the line when
@@ -347,9 +344,6 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
         <TableOfContents items={toc} />
       </div>
-
-      {/* Back to top (client) */}
-      <BackToTop label={t("backToTop")} />
 
     </section>
   );

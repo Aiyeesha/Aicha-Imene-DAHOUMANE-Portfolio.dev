@@ -13,6 +13,16 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    id: 'sf-platform-foundations',
+    name: 'Salesforce Certified Platform Foundations',
+    issuer: 'Salesforce',
+    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
+    credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
+    earnedDate: 'Dec 2026',
+    description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
+    skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
+  },
+  {
     id: 'dev-concepteur-logiciel-openclassrooms',
     name: 'Développeur Concepteur Logiciel',
     issuer: 'OpenClassrooms',
@@ -40,16 +50,6 @@ export const certifications: Certification[] = [
     skills: ['Windows 10', 'VirtualBox (formation 2022)', 'Active Directory', 'Roaming Profiles', 'WiFi Configuration', 'AOMEI Partition Assistant', 'Hardware Diagnosis', 'User Support', 'Messaging Configuration']
   },
   {
-    id: 'sf-platform-foundations',
-    name: 'Salesforce Certified Platform Foundations',
-    issuer: 'Salesforce',
-    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
-    credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
-    earnedDate: 'Dec 2026',
-    description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
-    skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
-  },
-  {
     id: 'linguaskill-cambridge',
     name: 'Linguaskill Business — C1',
     issuer: 'Cambridge Assessment English',
@@ -72,43 +72,35 @@ export const certifications: Certification[] = [
 
 // Booked exam sessions (Salesforce test center, Europe/Paris). Update after
 // each result: move the certification to `certifications` once earned.
-// `iso` drives the label: once the day is over, /certifications shows
-// "exam taken, result pending" instead of a date in the past, and
-// __tests__/scheduled-exams.test.ts fails a week later as a reminder to
-// record the result (FAQ, About page, this file).
+// `taken` is set by hand, never by the calendar: a session can be postponed.
+// Set it to true once the exam has really been taken: the site then says "exam
+// taken, result pending". `iso` only feeds __tests__/scheduled-exams.test.ts,
+// which fails a week after the date as a reminder to record the result (FAQ,
+// About page, this file) or the new date.
 export const SCHEDULED_EXAMS = {
-  // `iso` stays exact (it drives the switch below) but is never displayed:
+  // `iso` stays exact (it drives the reminder) but is never displayed:
   // the site and the CVs only say "January 2027".
-  platformAdministrator: { iso: "2027-01-13", fr: "en janvier 2027", en: "January 2027", es: "enero de 2027" },
+  platformAdministrator: { iso: "2027-01-13", taken: false as boolean, fr: "en janvier 2027", en: "January 2027", es: "enero de 2027" },
 } as const;
 
 export type ScheduledExam = (typeof SCHEDULED_EXAMS)[keyof typeof SCHEDULED_EXAMS];
 
-/** True once the exam day is over in Paris time (the exam centre's zone). */
-export function isExamPast(exam: ScheduledExam, now: Date = new Date()): boolean {
-  // Day after the exam, 00:00 Europe/Paris. CET (UTC+1) applies in winter;
-  // a fixed offset is enough for winter dates and avoids a timezone library.
-  const dayAfter = new Date(`${exam.iso}T00:00:00+01:00`);
-  dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
-  return now.getTime() >= dayAfter.getTime();
-}
-
 /**
- * True once every booked exam is over (Paris time). From then on, the dated
- * "exam scheduled for January 2027" wordings of messages/*.json are
- * rewritten to "taken, results pending" (lib/i18n/examTakenOverrides.ts),
- * like the availability date (lib/availability.ts).
+ * True once every booked exam is confirmed as taken (`taken: true` above).
+ * From then on, the "exam scheduled for January 2027" wordings of
+ * messages/*.json are rewritten to "taken, result pending"
+ * (lib/i18n/examTakenOverrides.ts).
  */
-export function areScheduledExamsPast(now: Date = new Date()): boolean {
-  return Object.values(SCHEDULED_EXAMS).every((exam) => isExamPast(exam, now));
+export function areScheduledExamsTaken(): boolean {
+  return Object.values(SCHEDULED_EXAMS).every((exam) => exam.taken);
 }
 
-/** "Examen prévu en janvier 2027", or "Examen passé en janvier 2027 — résultat à venir" afterwards. */
-export function examTargetLabel(exam: ScheduledExam, locale: string, now: Date = new Date()): string {
-  const past = isExamPast(exam, now);
-  if (locale === "fr") return past ? `Examen passé ${exam.fr} — résultat à venir` : `Examen prévu ${exam.fr}`;
-  if (locale === "es") return past ? `Examen realizado en ${exam.es} — resultado pendiente` : `Examen previsto para ${exam.es}`;
-  return past ? `Exam taken in ${exam.en} — result pending` : `Exam planned for ${exam.en}`;
+/** "Examen prévu en janvier 2027", or "Examen passé en janvier 2027 — résultat à venir" once confirmed. */
+export function examTargetLabel(exam: ScheduledExam, locale: string): string {
+  const { taken } = exam;
+  if (locale === "fr") return taken ? `Examen passé ${exam.fr} — résultat à venir` : `Examen prévu ${exam.fr}`;
+  if (locale === "es") return taken ? `Examen realizado en ${exam.es} — resultado pendiente` : `Examen previsto para ${exam.es}`;
+  return taken ? `Exam taken in ${exam.en} — result pending` : `Exam planned for ${exam.en}`;
 }
 
 export const upcomingCertifications: string[] = [
@@ -122,7 +114,7 @@ export const trailheadProfile = {
   rank: "Expeditioner",
   badges: 96,
   points: 60175,
-  trails: 15,
+  trails: 16,
   superbadges: 0,
   // Final URL: trailblazer.me/id/… is a retired domain that redirects (302) here.
   profileUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',

@@ -160,6 +160,13 @@ function checkSecurityClusterIntegrity(): ServiceHealth {
 
 // ── Static services (operational whenever the server responds) ────────────────
 
+/**
+ * Services with no check of their own: reported "operational" as soon as the
+ * server responds. /status lists them apart, without a status or a score, so
+ * it never presents them as tested.
+ */
+export const UNTESTED_SERVICES: readonly string[] = ["Website", "Blog & MDX", "PWA / Service Worker"];
+
 function checkWebsite(): ServiceHealth {
   return { name: "Website", status: "operational", latencyMs: 0 };
 }

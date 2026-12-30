@@ -35,14 +35,12 @@ const LEGACY_HOSTS = ["portfolio-next-one-gold.vercel.app"].filter(
 
 /** @type {import('next').NextConfig} */
 // Unpublished blog posts.
-const MSP_REX_SLUG = "msp-internship-lessons";
-const UNPUBLISHED_RUNBOOKS = [
+const UNPUBLISHED_POSTS = [
   "acronis-backup-recovery-ops",
   "autotask-ticketing-workflow",
   "datto-rmm-supervision-runbooks",
   "malwarebytes-alert-triage-mitre",
-];
-const UNPUBLISHED_POSTS = [
+  "msp-internship-lessons",
   "apex-batch-jobs-scheduling",
   "docker-compose-production-setup",
   "framer-motion-animations",
@@ -81,18 +79,11 @@ const UNPUBLISHED_POSTS = [
   "visualforce-to-lwc-migration",
   "windows-server-active-directory-setup",
 ];
-const UNPUBLISHED_BLOG_REDIRECTS = [
-  ...UNPUBLISHED_RUNBOOKS.map((slug) => ({
-    source: `/:locale(en|fr|es)/blog/${slug}`,
-    destination: `/:locale/blog/${MSP_REX_SLUG}`,
-    permanent: false,
-  })),
-  ...UNPUBLISHED_POSTS.map((slug) => ({
-    source: `/:locale(en|fr|es)/blog/${slug}`,
-    destination: "/:locale/blog",
-    permanent: false,
-  })),
-];
+const UNPUBLISHED_BLOG_REDIRECTS = UNPUBLISHED_POSTS.map((slug) => ({
+  source: `/:locale(en|fr|es)/blog/${slug}`,
+  destination: "/:locale/blog",
+  permanent: false,
+}));
 
 // Projects removed from the gallery (status "draft" in content/projects.ts)
 // that a published project now contains: permanent (308) redirect to it.
@@ -175,9 +166,7 @@ const nextConfig = {
         destination: `${SITE_URL}/:path*`,
         permanent: true,
       })),
-      // Unpublished blog posts: the four MIDRANGE Group runbooks point to the
-      // write-up that replaces them, the others to the blog index. Temporary
-      // (307) so a post can be republished without a cached permanent redirect.
+      // Unpublished blog posts point to the blog index. Temporary (307) so a post can be republished without a cached permanent redirect.
       ...UNPUBLISHED_BLOG_REDIRECTS,
       ...UNPUBLISHED_PROJECT_REDIRECTS,
       // Single contact form: the old /contact page now lives in the home

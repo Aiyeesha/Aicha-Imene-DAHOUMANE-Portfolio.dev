@@ -1,13 +1,13 @@
 // lib/i18n/examTakenOverrides.ts
 // Rewrites of messages/*.json applied once every booked Salesforce exam is
-// over (SCHEDULED_EXAMS in content/certifications.ts), the same way the
-// availability date rewrites its messages (lib/i18n/availableNowOverrides.ts).
-// Pages are rendered per request, so the switch needs no redeploy.
+// confirmed as taken (`taken: true` in SCHEDULED_EXAMS,
+// content/certifications.ts). Unlike the availability date, this never
+// follows the calendar: an exam can be postponed.
 //
-// messages/*.json keep the "scheduled for January 2027" wording; from the
-// day after the last exam, these rules turn it into "taken in January 2027,
-// result pending". The exam cards themselves already switch through
-// examTargetLabel(), and the badges through areScheduledExamsPast().
+// messages/*.json keep the "scheduled for January 2027" wording; once the
+// exam is confirmed, these rules turn it into "taken in January 2027, result
+// pending". The exam cards themselves switch through examTargetLabel(), and
+// the badges through areScheduledExamsTaken().
 //
 // Once a result is known, record it (content/certifications.ts, FAQ, About
 // page) and remove the matching rules: __tests__/scheduled-exams.test.ts fails
@@ -15,7 +15,7 @@
 // __tests__/exam-taken-overrides.test.ts fails if a path or a fragment no
 // longer exists, or if a "planned" wording survives the rewrite.
 
-import { areScheduledExamsPast } from "@/content/certifications";
+import { areScheduledExamsTaken } from "@/content/certifications";
 import { applyOverrides, type OverrideRule } from "@/lib/i18n/availableNowOverrides";
 import type { AvailabilityLocale } from "@/lib/availability";
 
@@ -82,13 +82,13 @@ export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> =
   ],
 };
 
-/** Messages for a locale once the booked exams are over. */
+/** Messages for a locale once the booked exams are taken. */
 export function examsTakenMessages<T>(locale: string, messages: T): T {
   const rules = EXAMS_TAKEN_OVERRIDES[(locale in EXAMS_TAKEN_OVERRIDES ? locale : "en") as AvailabilityLocale];
   return applyOverrides(messages, rules);
 }
 
-/** Applies the exam rewrites when every booked exam is over at `now`. */
-export function messagesForExamDates<T>(locale: string, messages: T, now: Date = new Date()): T {
-  return areScheduledExamsPast(now) ? examsTakenMessages(locale, messages) : messages;
+/** Applies the exam rewrites once every booked exam is confirmed as taken. */
+export function messagesForExams<T>(locale: string, messages: T, taken: boolean = areScheduledExamsTaken()): T {
+  return taken ? examsTakenMessages(locale, messages) : messages;
 }

@@ -1,14 +1,14 @@
 // content/homeFeatured.ts
 // -----------------------
-// The three projects shown on the home page for each track, in order, each
-// with one quantified result line. Fewer cards, each with a number, convince
-// a recruiter faster than six; every other project stays on /projects.
+// The four projects shown on the home page for each track, in order, each
+// with one quantified result line. Few cards, each with a number, convince a
+// recruiter faster than a long list; every other project stays on /projects.
 //
 // Every figure below comes from the project's own published content
 // (content/projectHighlights.ts, content/projects/<slug>): never add a number
 // that the project page does not show. Checked by
 // __tests__/home-featured.test.ts (slugs exist, are published and featured,
-// three per track, a result line in every locale).
+// four per track, a result line in every locale).
 
 export type HomeTrack = "salesforce" | "itops";
 export type HomeFeaturedEntry = {
@@ -17,20 +17,17 @@ export type HomeFeaturedEntry = {
   result: { fr: string; en: string; es: string };
 };
 
-// Legarant-AXG is the Salesforce ⇄ infrastructure bridge project: it comes
-// first on both tracks.
-const LEGARANT: HomeFeaturedEntry = {
-  slug: "legarant-axg-salesforce-deployment",
-  result: {
-    fr: "Apex REST + application Heroku, 2 environnements isolés reliés par une pipeline",
-    en: "Apex REST + Heroku app, 2 isolated environments linked by a pipeline",
-    es: "Apex REST + aplicación Heroku, 2 entornos aislados unidos por un pipeline",
-  },
-};
-
 export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
   salesforce: [
-    LEGARANT,
+    // Salesforce ⇄ infrastructure bridge project: first.
+    {
+      slug: "legarant-axg-salesforce-deployment",
+      result: {
+        fr: "Apex REST + application Heroku, 2 environnements isolés reliés par une pipeline",
+        en: "Apex REST + Heroku app, 2 isolated environments linked by a pipeline",
+        es: "Apex REST + aplicación Heroku, 2 entornos aislados unidos por un pipeline",
+      },
+    },
     {
       slug: "idemconnect-apex-backend",
       result: {
@@ -42,14 +39,21 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
     {
       slug: "ltp-apex-backend-prototype",
       result: {
-        fr: "500 000 lignes/heure en Bulk API v2, import de 2,1 M de comptes",
-        en: "500,000 rows/hour with Bulk API v2, import of 2.1M accounts",
-        es: "500 000 filas/hora con Bulk API v2, importación de 2,1 M de cuentas",
+        fr: "Conçu pour 500 000 lignes/heure (Bulk API v2), stratégie d'import de 2,1 M de comptes",
+        en: "Designed for 500,000 rows/hour (Bulk API v2), import strategy for 2.1M accounts",
+        es: "Diseñado para 500 000 filas/hora (Bulk API v2), estrategia de importación de 2,1 M de cuentas",
+      },
+    },
+    {
+      slug: "fasha-apex-backend-optimization",
+      result: {
+        fr: "2 bugs corrigés (dont un blocage dès 100 commandes par compte), plus de 85 % de couverture",
+        en: "2 bugs fixed (one blocked accounts past 100 orders), over 85% test coverage",
+        es: "2 errores corregidos (uno bloqueaba las cuentas con más de 100 pedidos), más del 85 % de cobertura",
       },
     },
   ],
   itops: [
-    LEGARANT,
     {
       slug: "portfolio-devops-operations",
       result: {
@@ -64,6 +68,22 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
         fr: "264 postes Dell : 64 réimagés (Sysprep), 200 enrôlés via Windows Autopilot",
         en: "264 Dell devices: 64 re-imaged (Sysprep), 200 enrolled through Windows Autopilot",
         es: "264 equipos Dell: 64 reinstalados (Sysprep), 200 inscritos mediante Windows Autopilot",
+      },
+    },
+    {
+      slug: "homelab-cowrie-honeypot",
+      result: {
+        fr: "Attaque par force brute simulée : 17 commandes de l'attaquant capturées et analysées",
+        en: "Simulated brute-force attack: 17 attacker commands captured and analysed",
+        es: "Ataque de fuerza bruta simulado: 17 comandos del atacante capturados y analizados",
+      },
+    },
+    {
+      slug: "incident-response-playbook",
+      result: {
+        fr: "7 playbooks, 219 actions à cocher, techniques MITRE ATT&CK vérifiées",
+        en: "7 playbooks, 219 checklist actions, verified MITRE ATT&CK techniques",
+        es: "7 playbooks, 219 acciones verificables, técnicas MITRE ATT&CK comprobadas",
       },
     },
   ],

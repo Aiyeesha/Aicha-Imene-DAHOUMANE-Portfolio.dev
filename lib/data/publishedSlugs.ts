@@ -53,7 +53,6 @@ export const PUBLISHED_BLOG_SLUGS: readonly string[] = [
   "apex-triggers-best-practices",
   "flow-vs-apex-decision-guide",
   "is-security-data-integrity-bug",
-  "msp-internship-lessons",
   "pfsense-squid-proxy-setup",
   "salesforce-deployment-strategies",
   "salesforce-governor-limits",
