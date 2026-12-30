@@ -18,6 +18,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Blog** : retour d'expérience MIDRANGE Group dépublié (13 articles) ; son adresse et celles des quatre runbooks qu'il remplaçait renvoient vers le blog.
 - **Page de statut** : précise qu'il n'y a qu'un contrôle par jour, affiche le nombre de contrôles réussis au lieu d'un pourcentage et sépare les trois éléments sans contrôle dédié.
 - **Examen Platform Administrator** : le site ne l'annonce plus comme passé d'après la date ; il faut le confirmer dans `content/certifications.ts` (`taken`).
+- **Diplômes** : zones floutées remplacées par des rectangles unis (TSSR, TAI, Linguaskill, Inside LVMH et cinq vignettes).
 - **README** : en français et en anglais, informations à jour.
 
 ### Fixed

@@ -17,16 +17,16 @@ import fs from "node:fs";
 import path from "node:path";
 
 const REVIEWED: Record<string, string> = {
-  // GRETA titles: birth details and identifiers blurred at scan time.
-  "public/certifications/tai-greta-diploma.pdf": "bf328f7ea7c9fcacef99caa18c390a1aeb233812ccbeb81272d3e98286cad927",
-  "public/certifications/tssr-greta-diploma.pdf": "04848dcee157c67e59380695b6ffe3916088d4cd140ccdab9dee2d5e05e39b85",
+  // GRETA titles: birth details, identifiers and signatures masked.
+  "public/certifications/tai-greta-diploma.pdf": "c2808c31229355a6be5d8d20c86a08011220b4cd097e1534048d18ace399fd97",
+  "public/certifications/tssr-greta-diploma.pdf": "f284c08b230615f1f496a65db85e8bb7f271cf7691e3b78036dfa8b39717aa6e",
   // OpenClassrooms RNCP 6: birth line, both signatures, the "Signature du
   // titulaire" label and the certificate id masked.
   "public/certifications/openclassrooms-dcl-diploma.pdf": "8b847a1ccd06eff13d9c015df6e7c2cad5861f3a611485b4e4ed9af6a66e9931",
   // Linguaskill: birth date, username, reference and candidate number masked.
-  "public/certifications/Certification_LINGUASKILL.pdf": "107f821d51f9a8370dbd13e4e4caad5bfebfa4596223cde1b46d31e01e0ad37e",
+  "public/certifications/Certification_LINGUASKILL.pdf": "735579fc6e6234899a82e7eda86a6feea9c77a810102a6083fb085d95d7dd4f1",
   // Inside LVMH: certificate id masked; rebuilt as an image-only PDF.
-  "public/certifications/inside-lvmh-certificate.pdf": "00c127f3feb56c1c8c8d6e4f95af6c54a69d688a5657a3e1816eb06febdc8607",
+  "public/certifications/inside-lvmh-certificate.pdf": "b3d44a2ae9a7d15ee41c4db5ea6d8b9b83722ca29bba49277c670a51eae03d5c",
   // Salesforce Platform Foundations: credential id masked; image-only PDF.
   "public/certifications/sf-platform-foundations-certificate.pdf": "290c42b0407c447d6d011b9c7e4acfd9ee5827f473bed1aeda86f414f95c8168",
 };
