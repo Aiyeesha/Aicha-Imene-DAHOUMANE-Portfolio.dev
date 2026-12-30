@@ -1,5 +1,5 @@
 // __tests__/home-featured.test.ts
-// The home page shows three projects per track (content/homeFeatured.ts):
+// The home page shows four projects per track (content/homeFeatured.ts):
 // every slug must be published and featured (toFeaturedProjectCards keeps
 // only featured projects), and every card needs a result line in fr/en/es.
 
@@ -8,8 +8,8 @@ import { allPublished } from "@/lib/data/projectsSource";
 
 describe("Projets phares de l'accueil", () => {
   for (const [track, entries] of Object.entries(HOME_FEATURED)) {
-    it(`${track} : trois projets publiés, mis en avant, avec un résultat dans chaque langue`, () => {
-      expect(entries).toHaveLength(3);
+    it(`${track} : quatre projets publiés, mis en avant, avec un résultat dans chaque langue`, () => {
+      expect(entries).toHaveLength(4);
       for (const locale of ["fr", "en", "es"] as const) {
         const published = new Map(allPublished(locale).map((p) => [p.slug, p]));
         for (const e of entries) {

@@ -317,7 +317,7 @@ export const projects: Project[] = [
     "slug": "it-ops-virtualization-lab",
     "nature": "greta_tssr",
     "title": "Maintaining a Virtualized IT Environment",
-    "excerpt": "Full virtual infrastructure on VMware Workstation Pro 17: 4 VMs (DCAD22, SRVWIN22, SRVSAMBADEBI, CL10) running AD DS, DNS, DHCP, WDS and Samba file sharing on a private 192.168.100.0/24 LAN.",
+    "excerpt": "Full virtual infrastructure on VMware Workstation Pro 17: 4 VMs running AD DS, DNS, DHCP, WDS and a Windows file share on a private 192.168.100.0/24 LAN.",
     "track": "itops",
     "categories": [
       "IT Ops",

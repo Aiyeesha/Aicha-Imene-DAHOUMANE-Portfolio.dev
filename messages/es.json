@@ -80,8 +80,6 @@
     "tabAll": "Todos",
     "tabBridge": "Cruzados",
     "tabSecurity": "Seguridad",
-    "archives": "Archivo ({count} proyectos)",
-    "archivesNote": "Proyectos de formación, laboratorios y prácticas anteriores o complementarios. La búsqueda y los filtros también los encuentran.",
     "ratioNote": "¿Por qué {itops} proyectos IT Ops frente a {salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son proyectos de formación y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto y su periodo."
   },
   "sections": {

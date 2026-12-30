@@ -43,7 +43,7 @@ function CoverImage({ src, fallback, alt, loading }: { src: string | null; fallb
       src={imgSrc}
       alt={alt}
       fill
-      sizes="(max-width: 1024px) 100vw, 33vw"
+      sizes="(max-width: 640px) 100vw, 50vw"
       className="object-cover"
       loading={loading}
       onError={() => {
@@ -64,9 +64,8 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   const pathnameLocale = pathname.split("/")[1];
   const locale: "en" | "fr" | "es" = pathnameLocale === "fr" ? "fr" : pathnameLocale === "es" ? "es" : "en";
 
-  // Three projects per track, in the order of content/homeFeatured.ts, each
-  // with a quantified result line. The bridge project (Legarant-AXG) is in
-  // both lists. A slug missing from the data source is skipped.
+  // Four projects per track, in the order of content/homeFeatured.ts, each
+  // with a quantified result line. A slug missing from the data source is skipped.
   const featured = useMemo(() => {
     const bySlug = new Map(projects.map((p) => [p.slug, p]));
     return HOME_FEATURED[track].flatMap((entry) => {
@@ -103,7 +102,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   return (
     // grid-cols-1 is minmax(0, 1fr), so cards can shrink below their content
     // width (otherwise the page overflows at 320px). Same as ProjectsSection.
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {featured.map((p, i) => (
         <Reveal className="h-full" key={p.slug} delayMs={i * 80}>
           <GlowCard className="card flex h-full flex-col overflow-hidden">
