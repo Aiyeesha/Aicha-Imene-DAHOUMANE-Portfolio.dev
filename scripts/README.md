@@ -26,7 +26,7 @@ Les scripts lisent `.env.local` (ou `.env`).
 | Commande | Script | Rôle |
 |---|---|---|
 | `npm run assets:redact` | `redact-screenshots.mjs` | Repère (OCR) et floute les IP, e-mails, domaines, numéros de téléphone et identifiants Salesforce des captures. `-- --dry-run` donne un aperçu, `-- --folder <slug>` se limite à un projet. |
-| — | `redact-certifications.py` | Floute de façon irréversible les données personnelles des diplômes : `python3 scripts/privacy/redact-certifications.py <originaux> public/certifications`. |
+| — | `redact-certifications.py` | Couvre les données personnelles des diplômes de rectangles opaques : `python3 scripts/privacy/redact-certifications.py <originaux> public/certifications`. |
 
 ### Anciens outils Supabase : archivés
 
@@ -66,7 +66,7 @@ Scripts read `.env.local` (or `.env`).
 | Command | Script | Purpose |
 |---|---|---|
 | `npm run assets:redact` | `redact-screenshots.mjs` | OCR + blur of IPs, emails, domains, phone numbers and Salesforce ids in project screenshots. `-- --dry-run` previews, `-- --folder <slug>` limits to one project. |
-| — | `redact-certifications.py` | Irreversibly blurs personal data on diploma scans: `python3 scripts/privacy/redact-certifications.py <originals> public/certifications`. |
+| — | `redact-certifications.py` | Covers personal data on diploma scans with opaque rectangles: `python3 scripts/privacy/redact-certifications.py <originals> public/certifications`. |
 
 ### Former Supabase tooling — archived
 

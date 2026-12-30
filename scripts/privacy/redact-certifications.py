@@ -2,12 +2,12 @@
 # scripts/privacy/redact-certifications.py
 # --------------------------------
 # Produces the publishable versions of the diplomas (public/certifications/)
-# by irreversibly blurring personal data: date and place of birth, title
+# by covering personal data with opaque rectangles: date and place of birth, title
 # numbers and diploma ids, QR code, signatures, email address (Linguaskill).
 #
-# Each area is first shrunk to a few pixels (the information is destroyed),
-# then enlarged and smoothed: it looks blurred, but unlike a plain Gaussian
-# blur no character can be recovered.
+# Each area is filled with one plain colour. No blur: even a strong one keeps
+# shades of the original, and a value with few possibilities (a date of birth)
+# could be guessed by comparison.
 #
 # The ORIGINALS must never be committed: keep them outside the repository.
 #
@@ -25,20 +25,22 @@
 #
 # Areas are given in pixels on a reference render (ref), then converted to
 # fractions, so they hold at any render resolution.
-import sys, pypdfium2 as pdfium
-from PIL import Image, ImageFilter
+import math, sys, pypdfium2 as pdfium
+from PIL import Image, ImageDraw
 
 CERT = sys.argv[1]   # originals folder
 OUT  = sys.argv[2]   # output folder (public/certifications)
 
-def blur(im, box_frac):
+# Same light grey as the masks of the OpenClassrooms diploma
+MASK_COLOR = (229, 230, 234)
+
+def mask(im, box_frac):
+    # Rounded outwards, plus one pixel, so that no edge of the area is left
     W, H = im.size
-    x0, y0, x1, y1 = [int(round(v)) for v in (box_frac[0]*W, box_frac[1]*H, box_frac[2]*W, box_frac[3]*H)]
-    region = im.crop((x0, y0, x1, y1))
-    w, h = region.size
-    tiny = region.resize((max(1, w // 40), max(1, h // 40)), Image.BILINEAR)
-    region = tiny.resize((w, h), Image.BILINEAR).filter(ImageFilter.GaussianBlur(radius=max(4, h // 6)))
-    im.paste(region, (x0, y0))
+    ImageDraw.Draw(im).rectangle((
+        max(0, math.floor(box_frac[0]*W) - 1), max(0, math.floor(box_frac[1]*H) - 1),
+        min(W - 1, math.ceil(box_frac[2]*W) + 1), min(H - 1, math.ceil(box_frac[3]*H) + 1),
+    ), fill=MASK_COLOR)
     return im
 
 def frac(box, size):
@@ -58,6 +60,8 @@ DOCS = {
       (80, 459, 148, 481),    # title number
       (540, 476, 596, 517),   # signature
   ]),
+  # Areas of the ENGLISH diploma (thumbnail). The published PDF is the French
+  # one, masked separately: do not overwrite it with this output.
   "openclassrooms-dcl-diploma": dict(src="pdf", page=0, ref=(1011, 715), boxes=[
       (26, 645, 176, 670),    # diploma id
       (422, 535, 592, 594),   # signature
@@ -76,7 +80,7 @@ for name, d in DOCS.items():
     pdf = pdfium.PdfDocument(f"{CERT}/{name}.pdf")
     im = pdf[d["page"]].render(scale=3.5).to_pil().convert("RGB")
     for b in d["boxes"]:
-        im = blur(im, frac(b, d["ref"]))
+        im = mask(im, frac(b, d["ref"]))
     im.save(f"{OUT}/{name}.png", optimize=True)
     w = im.copy(); w.thumbnail((1920, 1920)); w.save(f"{OUT}/{name}.webp", quality=88)
     # Image-only PDF: no text layer, no original metadata
@@ -87,11 +91,11 @@ for name, d in DOCS.items():
 ling = Image.open(f"{CERT}/Certification_LINGUASKILL_Page_1.png").convert("RGB")
 for b in [(468, 47, 698, 86),    # login id and reference (email address)
           (74, 230, 222, 258)]:  # date of birth
-    ling = blur(ling, frac(b, (778, 1100)))
+    ling = mask(ling, frac(b, (778, 1100)))
 ling.save(f"{OUT}/Certification_LINGUASKILL_Page_1.png", optimize=True)
 w = ling.copy(); w.thumbnail((2716, 2716)); w.save(f"{OUT}/Certification_LINGUASKILL_Page_1.webp", quality=88)
 # Certifications page thumbnails (shown at 40px, object-contain): derived
-# from the blurred versions, never from the originals.
+# from the masked versions, never from the originals.
 BADGES = {
   "dev-concepteur-badge": "openclassrooms-dcl-diploma.png",
   "systems-networks-badge": "tssr-greta-diploma.png",
