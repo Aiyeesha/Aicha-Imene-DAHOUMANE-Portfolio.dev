@@ -34,7 +34,7 @@ The following security headers are set on all responses — static headers via `
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Limits referrer leakage to same-origin only |
 | `Permissions-Policy` | `accelerometer=(), camera=(), clipboard-read=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()` | Disables unused sensitive browser APIs (including modern APIs exploitable via third-party scripts) |
 | `Content-Security-Policy` | (see below) | Allowlists trusted sources for scripts, styles, frames, and API calls |
-| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` | Enforces HTTPS for 2 years (HSTS preload) |
+| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains` | Enforces HTTPS for 2 years |
 | `Cross-Origin-Opener-Policy` | `same-origin` | Prevents cross-origin window access (Spectre, `window.opener` hijack) |
 | `Cross-Origin-Resource-Policy` | `same-origin` | Prevents other origins from embedding site resources |
 | `X-Powered-By` | *(suppressed)* | Framework fingerprinting disabled via `poweredByHeader: false` |

@@ -15,6 +15,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Certifications** : Salesforce Platform Foundations puis les titres RNCP 6, 5 et 4 en tête de page.
 - **Accueil** : 8 projets mis en avant, 4 par parcours ; la page Projets affiche tous les projets. Le menu Projets suit la même sélection.
 - **Labs** : mention d'un partage Samba retirée.
+- **Blog** : retour d'expérience MIDRANGE Group dépublié (13 articles) ; son adresse et celles des quatre runbooks qu'il remplaçait renvoient vers le blog.
+- **Page de statut** : précise qu'il n'y a qu'un contrôle par jour, affiche le nombre de contrôles réussis au lieu d'un pourcentage et sépare les trois éléments sans contrôle dédié.
+- **Examen Platform Administrator** : le site ne l'annonce plus comme passé d'après la date ; il faut le confirmer dans `content/certifications.ts` (`taken`).
+- **README** : en français et en anglais, informations à jour.
 
 ### Fixed
 
