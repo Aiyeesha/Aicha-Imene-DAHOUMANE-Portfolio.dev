@@ -80,6 +80,8 @@
     "tabAll": "All",
     "tabBridge": "Cross-domain",
     "tabSecurity": "Security",
+    "archives": "Archive ({count} projects)",
+    "archivesNote": "Older or complementary training projects, labs and internship work. Search and filters find them too.",
     "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are training projects and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type and period."
   },
   "sections": {

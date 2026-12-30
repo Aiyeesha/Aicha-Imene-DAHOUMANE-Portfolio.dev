@@ -4,7 +4,9 @@
 // -------------------
 // "All projects" section: Salesforce / IT Ops / cross-domain / security tabs
 // with per-tab counts, category filters and full-text search. Category and
-// search reset when the track changes.
+// search reset when the track changes. On /projects, the highlighted projects
+// (`featured` in content/projects.ts) come first and the others are folded
+// under "Archives"; searching or filtering looks through all of them.
 
 import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -215,144 +217,23 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
     });
   }, [activeTab, track, active, q, projects, includeFeatured]);
 
-  return (
-    <div>
-      {/* ── Track tabs with counts (ARIA tabs) ───────────────────────
-          The bar scrolls horizontally inside the component on narrow screens;
-          buttons neither shrink nor wrap. Arrow-key focus() scrolls the
-          target tab into view. */}
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div
-          role="tablist"
-          aria-label={t("filterByTrack")}
-          className="flex max-w-full overflow-x-auto no-scrollbar rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-1"
-        >
-          {visibleTabs.map((tab, idx) => {
-            const isActive = activeTab === tab;
-            const count =
-              tab === "all" ? allCount
-              : tab === "bridge" ? bridgeCount
-              : tab === "security" ? securityCount
-              : trackCounts[tab];
-            const label =
-              tab === "all" ? t("tabAll")
-              : tab === "bridge" ? t("tabBridge")
-              : tab === "security" ? t("tabSecurity")
-              : tab === "salesforce" ? "Salesforce"
-              : "IT Ops";
-            const onSelect = () => {
-              if (tab === "salesforce" || tab === "itops") handleTrackChange(tab);
-              else if (tab === "bridge") handleBridgeTabSelect();
-              else if (tab === "security") handleSecurityTabSelect();
-              else { setActiveTab("all"); setActive("All"); setQ(""); }
-            };
-            return (
-              <button
-                key={tab}
-                ref={(el) => { tabRefs.current[idx] = el; }}
-                type="button"
-                role="tab"
-                aria-selected={isActive ? "true" : "false"}
-                tabIndex={isActive ? 0 : -1}
-                onClick={onSelect}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={[
-                  "rounded-lg px-4 py-2 text-sm font-medium transition-colors soft-ring",
-                  "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
-                  isActive
-                    ? "bg-salesforce-500/20 text-salesforce-800 dark:text-salesforce-200"
-                    : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
-                ].join(" ")}
-              >
-                {label}
-                {/* Count badge */}
-                <span className={[
-                  "rounded-full px-1.5 py-0.5 text-xs leading-none",
-                  isActive
-                    ? "bg-salesforce-500/30 text-salesforce-800 dark:text-salesforce-100"
-                    : "bg-black/10 dark:bg-white/10 text-slate-600 dark:text-white/70"
-                ].join(" ")}>
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+  // ── Highlighted projects first, the others in "Archives" ───────
+  // Only on /projects, on the All / Salesforce / IT Ops tabs and without any
+  // search or category: a filter, and the Cross-domain and Security tabs,
+  // list every matching project directly.
+  const splitArchives =
+    includeFeatured &&
+    (activeTab === "all" || activeTab === "salesforce" || activeTab === "itops") &&
+    active === "All" &&
+    q.trim() === "";
+  const highlighted = filtered.filter((p) => p.featured);
+  const archived = splitArchives ? filtered.filter((p) => !p.featured) : [];
 
-      {/* ── Context note: why IT Ops has far more projects than Salesforce ──
-          Without it, the raw ratio contradicts the positioning. */}
-      <div className="mb-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/3 dark:bg-white/3 px-4 py-3 text-sm text-muted">
-        {t("ratioNote", { itops: trackCounts.itops, salesforce: trackCounts.salesforce })}
-      </div>
-
-      {/* ── Full-text search ─────────────────────────────────────── */}
-      <div className="mb-5">
-        <label htmlFor="projects-search" className="sr-only">{t("search")}</label>
-        <input
-          id="projects-search"
-          name="projects-search"
-          type="search"
-          autoComplete="off"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t("search")}
-          className="w-full rounded-full border border-black/10 bg-black/5 px-5 py-3 text-sm text-slate-900
-            outline-hidden placeholder:text-slate-400 hover:bg-black/10 focus:border-salesforce-400/40 soft-ring
-            dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:placeholder:text-white/40 dark:hover:bg-white/10"
-        />
-      </div>
-
-      {/* ── Category filters ─────────────────────────────────────── */}
-      {categories.length > 1 && (
-        <div className="mb-8 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 no-scrollbar">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setActive(c)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm soft-ring ${
-                active === c
-                  ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
-                  : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10"
-              }`}
-            >
-              {tCategory(c, locale)}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* ── Empty state: data source unavailable or nothing published ──
-          Not the same as "no search results" (projects.length === 0 here). */}
-      {projects.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 dark:border-white/10 py-16 px-6 text-center">
-          <svg
-            className="mx-auto mb-4 h-12 w-12 text-slate-300 dark:text-white/20"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1.2}
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3 7a2 2 0 012-2h3.586a1 1 0 01.707.293L10.414 6.5H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
-            />
-          </svg>
-          <p className="font-medium text-strong">{t("emptyState")}</p>
-          <p className="mt-1 text-sm text-muted">{t("emptyStateSubtitle")}</p>
-        </div>
-      )}
-
-      {/* ── Project grid ───────────────────────────────────────── */}
-      {/* grid-cols-1 is minmax(0, 1fr): the implicit track would be
-          minmax(auto, 1fr), and cards could not shrink below their content
-          width, overflowing at 320px. */}
-      {projects.length > 0 && (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((p, idx) => (
+  // Card grid, shared by the highlighted projects and the archives. Four
+  // highlighted projects per track: two columns avoid a lone last card.
+  const renderGrid = (list: ProjectCard[], columns: "two" | "three" = "three") => (
+      <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${columns === "three" ? "xl:grid-cols-3" : ""}`}>
+        {list.map((p, idx) => (
           <Reveal className="h-full" key={p.slug} delayMs={Math.min(280, idx * 60)}>
             <GlowCard className="card flex h-full flex-col overflow-hidden">
               {/* Cover image */}
@@ -450,6 +331,164 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           </Reveal>
         ))}
       </div>
+  );
+
+  return (
+    <div>
+      {/* ── Track tabs with counts (ARIA tabs) ───────────────────────
+          The bar scrolls horizontally inside the component on narrow screens;
+          buttons neither shrink nor wrap. Arrow-key focus() scrolls the
+          target tab into view. */}
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <div
+          role="tablist"
+          aria-label={t("filterByTrack")}
+          className="flex max-w-full overflow-x-auto no-scrollbar rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-1"
+        >
+          {visibleTabs.map((tab, idx) => {
+            const isActive = activeTab === tab;
+            const count =
+              tab === "all" ? allCount
+              : tab === "bridge" ? bridgeCount
+              : tab === "security" ? securityCount
+              : trackCounts[tab];
+            const label =
+              tab === "all" ? t("tabAll")
+              : tab === "bridge" ? t("tabBridge")
+              : tab === "security" ? t("tabSecurity")
+              : tab === "salesforce" ? "Salesforce"
+              : "IT Ops";
+            const onSelect = () => {
+              if (tab === "salesforce" || tab === "itops") handleTrackChange(tab);
+              else if (tab === "bridge") handleBridgeTabSelect();
+              else if (tab === "security") handleSecurityTabSelect();
+              else { setActiveTab("all"); setActive("All"); setQ(""); }
+            };
+            return (
+              <button
+                key={tab}
+                ref={(el) => { tabRefs.current[idx] = el; }}
+                type="button"
+                role="tab"
+                aria-selected={isActive ? "true" : "false"}
+                tabIndex={isActive ? 0 : -1}
+                onClick={onSelect}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                className={[
+                  "rounded-lg px-4 py-2 text-sm font-medium transition-colors soft-ring",
+                  "inline-flex shrink-0 items-center gap-2 whitespace-nowrap",
+                  isActive
+                    ? track === "salesforce"
+                      ? "bg-salesforce-500/20 text-salesforce-800 dark:text-salesforce-200"
+                      : "bg-itops-500/20 text-itops-800 dark:text-itops-200"
+                    : "text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
+                ].join(" ")}
+              >
+                {label}
+                {/* Count badge */}
+                <span className={[
+                  "rounded-full px-1.5 py-0.5 text-xs leading-none",
+                  isActive
+                    ? track === "salesforce"
+                      ? "bg-salesforce-500/30 text-salesforce-800 dark:text-salesforce-100"
+                      : "bg-itops-500/30 text-itops-800 dark:text-itops-100"
+                    : "bg-black/10 dark:bg-white/10 text-slate-600 dark:text-white/70"
+                ].join(" ")}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── Context note: why IT Ops has far more projects than Salesforce ──
+          Without it, the raw ratio contradicts the positioning. */}
+      <div className="mb-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/3 dark:bg-white/3 px-4 py-3 text-sm text-muted">
+        {t("ratioNote", { itops: trackCounts.itops, salesforce: trackCounts.salesforce })}
+      </div>
+
+      {/* ── Full-text search ─────────────────────────────────────── */}
+      <div className="mb-5">
+        <label htmlFor="projects-search" className="sr-only">{t("search")}</label>
+        <input
+          id="projects-search"
+          name="projects-search"
+          type="search"
+          autoComplete="off"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t("search")}
+          className="w-full rounded-full border border-black/10 bg-black/5 px-5 py-3 text-sm text-slate-900
+            outline-hidden placeholder:text-slate-400 hover:bg-black/10 focus:border-salesforce-400/40 soft-ring
+            dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:placeholder:text-white/40 dark:hover:bg-white/10"
+        />
+      </div>
+
+      {/* ── Category filters ─────────────────────────────────────── */}
+      {categories.length > 1 && (
+        <div className="mb-8 flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 no-scrollbar">
+          {categories.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setActive(c)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm soft-ring ${
+                active === c
+                  ? track === "salesforce"
+                    ? "border-salesforce-400/40 bg-salesforce-500/10 text-salesforce-700 dark:text-salesforce-200"
+                    : "border-itops-400/40 bg-itops-500/10 text-itops-700 dark:text-itops-200"
+                  : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10"
+              }`}
+            >
+              {tCategory(c, locale)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* ── Empty state: data source unavailable or nothing published ──
+          Not the same as "no search results" (projects.length === 0 here). */}
+      {projects.length === 0 && (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 dark:border-white/10 py-16 px-6 text-center">
+          <svg
+            className="mx-auto mb-4 h-12 w-12 text-slate-300 dark:text-white/20"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.2}
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3 7a2 2 0 012-2h3.586a1 1 0 01.707.293L10.414 6.5H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+            />
+          </svg>
+          <p className="font-medium text-strong">{t("emptyState")}</p>
+          <p className="mt-1 text-sm text-muted">{t("emptyStateSubtitle")}</p>
+        </div>
+      )}
+
+      {/* ── Project grid ───────────────────────────────────────── */}
+      {/* grid-cols-1 is minmax(0, 1fr): the implicit track would be
+          minmax(auto, 1fr), and cards could not shrink below their content
+          width, overflowing at 320px. */}
+      {projects.length > 0 && (
+        <>
+          {splitArchives ? renderGrid(highlighted, "two") : renderGrid(filtered)}
+
+          {/* Archives: closed by default, cards kept in the DOM. */}
+          {archived.length > 0 && (
+            <details className="mt-8 rounded-2xl border border-black/10 dark:border-white/10 px-5 py-4">
+              <summary className="tap-target cursor-pointer text-sm font-medium soft-ring rounded-sm">
+                {t("archives", { count: archived.length })}
+              </summary>
+              <p className="mt-2 mb-5 text-sm text-muted">{t("archivesNote")}</p>
+              {renderGrid(archived)}
+            </details>
+          )}
+        </>
       )}
       {/* ── Empty state: no match for the search / filters ──────────── */}
       {projects.length > 0 && filtered.length === 0 && (

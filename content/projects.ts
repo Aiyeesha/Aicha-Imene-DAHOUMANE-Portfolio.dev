@@ -150,8 +150,8 @@ export const projects: Project[] = [
       "17 attacker commands captured and parsed with jq",
       "Attacker VM fully rebuilt after a lab lockout incident"
     ],
-    "featured": false,
-    "sortOrder": 0,
+    "featured": true,
+    "sortOrder": 22,
     "status": "published",
     "isSecurity": true
   },
@@ -727,7 +727,7 @@ export const projects: Project[] = [
       "I used Splashtop remote access to assist end users and troubleshoot issues on client machines",
       "I worked within the Exploitation team of a real MSP alongside a senior SysAdmin"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 10,
     "status": "published"
   },
@@ -809,7 +809,7 @@ export const projects: Project[] = [
       "I restored client access without reinstalling or reconfiguring Webroot",
       "I documented every resolution in an Autotask time entry for billing and audit trail"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 30,
     "status": "published"
   },
@@ -847,7 +847,7 @@ export const projects: Project[] = [
       "I managed two NAS destinations (10.5 Tio each) and a cloud location (250 Gio) via Acronis",
       "I used Datto RMM / Splashtop to remotely access client servers during investigations"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 40,
     "status": "published"
   },
@@ -888,7 +888,7 @@ export const projects: Project[] = [
       "Generated a self-signed internal CA (Pfsense-CA) for HTTPS inspection",
       "Validated traffic control: server-to-internet blocked, LAN clients routed through proxy"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 50,
     "status": "published",
     "isSecurity": true
@@ -931,7 +931,7 @@ export const projects: Project[] = [
       "No extra npm packages: proxy.ts + env vars is all it takes",
       "robots: index: false — never indexed by search engines"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 60,
     "status": "draft"
   },
@@ -1342,8 +1342,8 @@ export const projects: Project[] = [
       "GDPR, NIS 2 and insurance-complaint deadlines built into the procedures",
       "Web interface: severity triage, legal deadline countdowns, timestamped checklist, Markdown report"
     ],
-    "featured": false,
-    "sortOrder": 270,
+    "featured": true,
+    "sortOrder": 24,
     "status": "published",
     "isSecurity": true
   },
@@ -1691,7 +1691,7 @@ export const projects: Project[] = [
       "Full refactor into a handler pattern (AccountService, OrderTriggerHandler, TriggerHelper) + async processing (@future, Batch, Scheduler)",
       ">85% test coverage with TestDataFactory, up from unreliable tests at the start"
     ],
-    "featured": false,
+    "featured": true,
     "sortOrder": 4,
     "status": "published"
   },
@@ -1733,7 +1733,7 @@ export const projects: Project[] = [
       "API validation suite (Postman) for rollout"
     ],
     "featured": true,
-    "sortOrder": 5,
+    "sortOrder": 0,
     "status": "published",
     "isBridge": true,
     "isSecurity": true
@@ -1814,7 +1814,7 @@ export const projects: Project[] = [
       "Automated validations + SFDX deployments",
       "Secrets management + rollback guidelines"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 6,
     "status": "published"
   },
@@ -1887,7 +1887,7 @@ export const projects: Project[] = [
       "Consolidated 8 near-duplicate profiles into 5 Permission Set Groups",
       "Full Visualforce/JS Buttons/Process Builder migration to LWC/Flow, bulk-tested on 200+ records"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 100,
     "status": "published",
     "isSecurity": true
