@@ -537,14 +537,14 @@
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Hybrid profile",
     "h1": "Where Salesforce and infrastructure are one head, not two",
-    "lead": "I'm not a Salesforce developer who knows servers, nor a sysadmin who knows Salesforce. I work on both layers at once: on the same project, I make the Salesforce and the infrastructure decisions together, which cuts down the back-and-forth between teams. The evidence cited below comes from training and personal projects; each page states its type and period.",
+    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type and period.",
     "scenariosTitle": "Three cases where the combination changes the outcome",
     "scenarios": [
       {
         "title": "Heroku ↔ Salesforce data migration, with a field mobile app",
         "problem": "Training project (RNCP 6) — a fictional insurer acquires a competitor: the acquired CRM's data has to flow into Salesforce (one-way), and field agents need a mobile app that reads and writes against the same org.",
-        "soloTitle": "A single specialist",
-        "solo": "Split between two teams, this project means coordinating the Apex REST layer and the Heroku infrastructure, with the risk of integration decisions being made without knowing the constraints on the other side.",
+        "soloTitle": "What takes coordination",
+        "solo": "The Apex REST layer and the Heroku infrastructure depend on each other: data formats, API limits, environments, release order. Every choice on one side has to be checked against the other.",
         "mineTitle": "What I deliver",
         "mine": "Both: the Apex REST endpoints, the Node.js/PostgreSQL app that consumes them, Heroku Connect configured object by object, two isolated environments linked by a pipeline, right down to the deployment runbook. The staging environment existed before the first line of Apex was written — not after.",
         "proofs": [
@@ -559,8 +559,8 @@
       {
         "title": "DevOps discipline applied to Salesforce releases",
         "problem": "Shipping Salesforce changes repeatedly without breaking production, with auditable traceability on every go-live.",
-        "soloTitle": "A single specialist",
-        "solo": "A Salesforce profile can code the feature, but deploys via manual Change Set, with no documented rollback procedure. A DevOps profile can build a pipeline, but doesn't know the pitfalls of deploying Salesforce metadata — no native undo, dependency order between components.",
+        "soloTitle": "What takes coordination",
+        "solo": "Deploying Salesforce metadata has its own rules: no native undo, dependency order between components, mandatory Apex tests in production. A DevOps pipeline has to account for them from the design stage, and the rollback procedure has to be written in advance.",
         "mineTitle": "What I deliver",
         "mine": "DevOps practices applied to Salesforce delivery — automated validation of every Pull Request against the org, server-to-server JWT Bearer authentication, a private key wiped from the runner after every run, a documented SFDX rollback procedure — applied to how Salesforce releases are delivered, not just how they're coded.",
         "proofs": [
@@ -575,10 +575,10 @@
       {
         "title": "An integration's access control, designed on the Salesforce side",
         "problem": "A Salesforce integration exposes REST endpoints: which user calls them, with which permissions, and which data can it reach?",
-        "soloTitle": "A single specialist",
-        "solo": "A Salesforce developer ships the endpoint relying on an existing, overly permissive profile. An infrastructure team configures server-side authentication — but doesn't know which Permission Set, which CRUD/FLS check or which Sharing Rule actually limits access on the Salesforce side.",
+        "soloTitle": "What takes coordination",
+        "solo": "Protection rests on two levels: server-side authentication, then the actual permissions on the Salesforce side (Permission Set, CRUD/FLS, sharing rules). Both have to be defined together so that access stays limited to what is strictly needed.",
         "mineTitle": "What I deliver",
-        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live, not three tickets later.",
+        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live.",
         "proofs": [
           {
             "label": "RNCP 6 training project — iDEM Connect Apex backend",
@@ -593,11 +593,11 @@
         "sector": "Healthcare and luxury: integrations that move patient data or product provenance — where poorly scoped access isn't a technical detail but a breach of trust."
       }
     ],
-    "eliminatesTitle": "What the combination removes",
+    "eliminatesTitle": "What the combination brings",
     "eliminates": [
-      "The back-and-forth between the Salesforce team and the infra/DevOps team on every integration decision.",
-      "Decisions made on one side without knowing the constraints of the other — a trigger designed without knowing how the infra calls it, a pipeline designed without knowing Salesforce's deployment limits.",
-      "The gap between \"the API is audited\" and \"the control is in place\": both happen in the same sprint."
+      "Less back-and-forth on integration decisions, with one person linking the Salesforce team and the infra/DevOps team.",
+      "Choices that take both sides into account: a trigger designed around how the infrastructure calls it, a pipeline designed around Salesforce's deployment limits.",
+      "A shorter gap between \"the API is audited\" and \"the control is in place\": both can happen in the same sprint."
     ],
     "ctaTitle": "Hiring for a cross-cutting role?",
     "ctaText": "If the role touches both Salesforce and infrastructure — integration, migration, traceable go-live, deployment automation — that's exactly where this profile saves a team time.",
@@ -899,7 +899,7 @@
     "statusActive": "↻ Active",
     "statusUpcoming": "◎ In preparation",
     "sectionCompleted": "Completed",
-    "sectionCompletedSub": "Degrees & certificates — RNCP progression 4 → 5 → 6",
+    "sectionCompletedSub": "Salesforce certification, RNCP Level 6, 5 and 4 titles, then languages and industry knowledge",
     "sectionActive": "Active",
     "sectionActiveSub": "Continuous learning",
     "sectionUpcoming": "In preparation",

@@ -13,6 +13,16 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    id: 'sf-platform-foundations',
+    name: 'Salesforce Certified Platform Foundations',
+    issuer: 'Salesforce',
+    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
+    credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
+    earnedDate: 'Dec 2026',
+    description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
+    skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
+  },
+  {
     id: 'dev-concepteur-logiciel-openclassrooms',
     name: 'Développeur Concepteur Logiciel',
     issuer: 'OpenClassrooms',
@@ -38,16 +48,6 @@ export const certifications: Certification[] = [
     earnedDate: 'Jul 2022',
     description: 'RNCP Level 4 (Bac) in IT support and user assistance. Training at Lycée Louis Jouvet (Taverny). Covers Windows 10 installation, VirtualBox virtualization (training 2022), TP-Link network configuration, Active Directory roaming profiles, and hardware/software support.',
     skills: ['Windows 10', 'VirtualBox (formation 2022)', 'Active Directory', 'Roaming Profiles', 'WiFi Configuration', 'AOMEI Partition Assistant', 'Hardware Diagnosis', 'User Support', 'Messaging Configuration']
-  },
-  {
-    id: 'sf-platform-foundations',
-    name: 'Salesforce Certified Platform Foundations',
-    issuer: 'Salesforce',
-    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
-    credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
-    earnedDate: 'Dec 2026',
-    description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
-    skills: ['Salesforce Ecosystem', 'Navigation', 'Data Model', 'Reports & Dashboards']
   },
   {
     id: 'linguaskill-cambridge',

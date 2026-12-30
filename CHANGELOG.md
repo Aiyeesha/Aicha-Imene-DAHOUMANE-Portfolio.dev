@@ -9,6 +9,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Profil hybride** : les trois cas décrivent ce qui demande de la coordination, sans comparaison avec les profils spécialistes (FR/EN/ES).
+- **Certifications** : Salesforce Platform Foundations puis les titres RNCP 6, 5 et 4 en tête de page.
+
 ### Fixed
 
 - **Défauts d'affichage** :

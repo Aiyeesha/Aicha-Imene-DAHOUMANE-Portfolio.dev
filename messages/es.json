@@ -537,14 +537,14 @@
     "breadcrumbHome": "Inicio",
     "breadcrumbCurrent": "Perfil híbrido",
     "h1": "Donde Salesforce y la infraestructura son una sola cabeza, no dos",
-    "lead": "No soy una desarrolladora Salesforce que sabe de servidores, ni una administradora de sistemas que sabe Salesforce. Trabajo en las dos capas a la vez: en un mismo proyecto, tomo juntas las decisiones del lado Salesforce y del lado infraestructura, lo que reduce las idas y vueltas entre equipos. Las pruebas citadas a continuación proceden de proyectos de formación y proyectos personales; cada página indica su naturaleza y su periodo.",
+    "lead": "Trabajo tanto del lado Salesforce como del lado infraestructura. En un mismo proyecto puedo tomar juntas las decisiones de ambos lados, y hablo el lenguaje de los especialistas de cada ámbito: los intercambios entre equipos son más cortos y más claros. Las pruebas citadas a continuación proceden de proyectos de formación y proyectos personales; cada página indica su naturaleza y su periodo.",
     "scenariosTitle": "Tres casos donde la combinación cambia el resultado",
     "scenarios": [
       {
         "title": "Migración de datos Heroku ↔ Salesforce, con una app móvil de campo",
         "problem": "Proyecto de formación (RNCP 6) — una aseguradora ficticia adquiere a un competidor: los datos del CRM adquirido deben pasar a Salesforce (en un solo sentido), y los agentes de campo necesitan una app móvil que lee y escribe en la misma org.",
-        "soloTitle": "Un único especialista",
-        "solo": "Repartido entre dos equipos, este proyecto obliga a coordinar la capa Apex REST y la infraestructura de Heroku, con el riesgo de que las decisiones de integración se tomen sin conocer las restricciones del otro lado.",
+        "soloTitle": "Lo que exige coordinación",
+        "solo": "La capa Apex REST y la infraestructura de Heroku dependen una de la otra: formato de los intercambios, límites de API, entornos, orden de puesta en producción. Cada elección de un lado debe comprobarse en el otro.",
         "mineTitle": "Lo que entrego",
         "mine": "Ambas cosas: los endpoints Apex REST, la app Node.js/PostgreSQL que los consume, Heroku Connect configurado objeto por objeto, dos entornos aislados unidos por un pipeline, hasta el runbook de despliegue. El entorno de staging existía antes de escribir la primera línea de Apex — no después.",
         "proofs": [
@@ -559,8 +559,8 @@
       {
         "title": "Disciplina DevOps aplicada a las releases de Salesforce",
         "problem": "Entregar cambios de Salesforce de forma repetida sin romper producción, con una trazabilidad auditable en cada puesta en producción.",
-        "soloTitle": "Un único especialista",
-        "solo": "Un perfil Salesforce sabe programar la funcionalidad, pero despliega con Change Set manual, sin procedimiento de rollback documentado. Un perfil DevOps sabe construir un pipeline, pero no conoce las trampas del despliegue de metadatos de Salesforce — sin deshacer nativo, orden de dependencia entre componentes.",
+        "soloTitle": "Lo que exige coordinación",
+        "solo": "El despliegue de metadatos de Salesforce tiene sus propias reglas: sin deshacer nativo, orden de dependencia entre componentes, pruebas Apex obligatorias en producción. Un pipeline DevOps debe integrarlas desde su diseño, y el procedimiento de rollback debe escribirse con antelación.",
         "mineTitle": "Lo que entrego",
         "mine": "Prácticas DevOps aplicadas a la entrega de Salesforce — validación automatizada de cada Pull Request contra la org, autenticación servidor a servidor JWT Bearer, clave privada eliminada del runner tras cada ejecución, procedimiento de rollback SFDX documentado — aplicada a cómo se entregan las releases de Salesforce, no solo a cómo se programan.",
         "proofs": [
@@ -575,10 +575,10 @@
       {
         "title": "El control de acceso de una integración, diseñado del lado de Salesforce",
         "problem": "Una integración Salesforce expone endpoints REST: qué usuario los llama, con qué permisos y a qué datos puede acceder.",
-        "soloTitle": "Un único especialista",
-        "solo": "Un desarrollador Salesforce entrega el endpoint apoyándose en un perfil existente demasiado permisivo. Un equipo de infraestructura configura la autenticación del lado del servidor — pero no sabe qué Permission Set, qué verificación CRUD/FLS o qué Sharing Rule limita realmente el acceso del lado de Salesforce.",
+        "soloTitle": "Lo que exige coordinación",
+        "solo": "La protección se apoya en dos niveles: la autenticación del lado del servidor y los permisos reales del lado de Salesforce (Permission Set, CRUD/FLS, reglas de colaboración). Ambos deben definirse juntos para que el acceso se limite a lo estrictamente necesario.",
         "mineTitle": "Lo que entrego",
-        "mine": "Diseño los permisos de la integración del lado de Salesforce — usuario de integración dedicado, Permission Set explícito, verificaciones CRUD/FLS, consultas en WITH USER_MODE — junto con la autenticación del lado del servidor, en el mismo sprint. Los accesos quedan acotados antes de la puesta en producción, no tres tickets después.",
+        "mine": "Diseño los permisos de la integración del lado de Salesforce — usuario de integración dedicado, Permission Set explícito, verificaciones CRUD/FLS, consultas en WITH USER_MODE — junto con la autenticación del lado del servidor, en el mismo sprint. Los accesos quedan acotados antes de la puesta en producción.",
         "proofs": [
           {
             "label": "Proyecto de formación RNCP 6 — Backend Apex iDEM Connect",
@@ -593,11 +593,11 @@
         "sector": "Salud y lujo: integraciones que hacen transitar datos de pacientes o de procedencia de producto — donde un acceso mal acotado no es un detalle técnico sino una pérdida de confianza."
       }
     ],
-    "eliminatesTitle": "Lo que elimina la combinación",
+    "eliminatesTitle": "Lo que aporta la combinación",
     "eliminates": [
-      "El ida y vuelta entre el equipo de Salesforce y el equipo de infra/DevOps en cada decisión de integración.",
-      "Decisiones tomadas de un lado sin conocer las restricciones del otro — un trigger diseñado sin saber cómo lo solicita la infraestructura, un pipeline diseñado sin conocer los límites de despliegue de Salesforce.",
-      "El desfase entre «la API está auditada» y «el control está en marcha»: ambas cosas ocurren en el mismo sprint."
+      "Menos idas y vueltas en las decisiones de integración, gracias a una persona que hace de enlace entre el equipo de Salesforce y el equipo de infra/DevOps.",
+      "Decisiones que tienen en cuenta ambos lados: un trigger diseñado según cómo lo solicita la infraestructura, un pipeline diseñado según los límites de despliegue de Salesforce.",
+      "Un plazo más corto entre «la API está auditada» y «el control está en marcha»: ambas cosas pueden hacerse en el mismo sprint."
     ],
     "ctaTitle": "¿Tienes un puesto transversal por cubrir?",
     "ctaText": "Si el puesto toca a la vez Salesforce e infraestructura — integración, migración, puesta en producción trazable, automatización de despliegues — es exactamente el terreno donde este perfil ahorra tiempo a un equipo.",
@@ -899,7 +899,7 @@
     "statusActive": "↻ Activo",
     "statusUpcoming": "◎ En preparación",
     "sectionCompleted": "Obtenido",
-    "sectionCompletedSub": "Diplomas y certificados — progresión RNCP 4 → 5 → 6",
+    "sectionCompletedSub": "Certificación Salesforce, títulos RNCP de nivel 6, 5 y 4, después idiomas y conocimiento del sector",
     "sectionActive": "Activo",
     "sectionActiveSub": "Aprendizaje continuo",
     "sectionUpcoming": "En preparación",
