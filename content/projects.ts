@@ -777,7 +777,7 @@ export const projects: Project[] = [
     "slug": "it-ops-incident-management",
     "nature": "internship",
     "title": "IT Incident Management — Autotask, Webroot & Datto RMM",
-    "excerpt": "At MIDRANGE Group MSP, I triaged and followed up 316 client tickets in Autotask PSA, resolving part of them myself (Tier-1/2 support, remote resolution via Splashtop, time billing).",
+    "excerpt": "At MIDRANGE Group MSP, I took part in triaging and following up the team's client tickets in Autotask PSA (316 tickets), resolving part of them myself (Tier-1/2 support, remote resolution via Splashtop, time billing).",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -1646,7 +1646,7 @@ export const projects: Project[] = [
     "updatedAt": "2026-11-11",
     "highlights": [
       "Real-time architecture: Apex REST webhook (DeliveryWebhook) + Platform Event + limit-aware Queueable (RefreshStatusQueueable) + deliveryTracker LWC",
-      "Batch integration: Talend + Bulk API v2, 500,000 lines/hour, upsert on External Id (Tracking_Number__c)",
+      "Batch integration: Talend + Bulk API v2, target of 500,000 lines/hour, upsert on External Id (Tracking_Number__c)",
       "Zone-based security model: single profile + roles + sharing rules, targeted FLS (locked Zone__c, masked financial fields)",
       "Import strategy for 2.1M accounts / 3.2M contacts with a validated dependency order across 10 objects"
     ],

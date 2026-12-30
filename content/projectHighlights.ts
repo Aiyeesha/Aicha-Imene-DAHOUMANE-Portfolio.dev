@@ -341,13 +341,13 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   "ltp-apex-backend-prototype": {
     "fr": [
       "Architecture temps réel : webhook Apex REST (DeliveryWebhook), Platform Event, Queueable attentif aux limites (RefreshStatusQueueable) et LWC deliveryTracker",
-      "Intégration batch : Talend et Bulk API v2, 500 000 lignes par heure, upsert sur External Id (Tracking_Number__c)",
+      "Intégration batch : Talend et Bulk API v2, cible de 500 000 lignes par heure, upsert sur External Id (Tracking_Number__c)",
       "Modèle de sécurité par zone : profil unique, rôles et règles de partage, FLS ciblée (Zone__c verrouillé, champs financiers masqués)",
       "Stratégie d'import de 2,1 M de comptes et 3,2 M de contacts, avec un ordre de dépendances validé sur 10 objets"
     ],
     "es": [
       "Arquitectura en tiempo real: webhook Apex REST (DeliveryWebhook), Platform Event, Queueable consciente de los límites (RefreshStatusQueueable) y LWC deliveryTracker",
-      "Integración por lotes: Talend y Bulk API v2, 500 000 líneas por hora, upsert sobre External Id (Tracking_Number__c)",
+      "Integración por lotes: Talend y Bulk API v2, objetivo de 500 000 líneas por hora, upsert sobre External Id (Tracking_Number__c)",
       "Modelo de seguridad por zonas: perfil único, roles y reglas de compartición, FLS específica (Zone__c bloqueado, campos financieros ocultos)",
       "Estrategia de importación de 2,1 M de cuentas y 3,2 M de contactos, con un orden de dependencias validado en 10 objetos"
     ]

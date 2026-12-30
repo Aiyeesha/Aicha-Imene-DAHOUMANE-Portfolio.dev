@@ -42,9 +42,9 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
     {
       slug: "ltp-apex-backend-prototype",
       result: {
-        fr: "500 000 lignes/heure en Bulk API v2, import de 2,1 M de comptes",
-        en: "500,000 rows/hour with Bulk API v2, import of 2.1M accounts",
-        es: "500 000 filas/hora con Bulk API v2, importación de 2,1 M de cuentas",
+        fr: "Conçu pour 500 000 lignes/heure (Bulk API v2), stratégie d'import de 2,1 M de comptes",
+        en: "Designed for 500,000 rows/hour (Bulk API v2), import strategy for 2.1M accounts",
+        es: "Diseñado para 500 000 filas/hora (Bulk API v2), estrategia de importación de 2,1 M de cuentas",
       },
     },
   ],

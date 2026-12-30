@@ -22,6 +22,10 @@ describe("stack technique : usage et preuves", () => {
     for (const tech of TECH_STACK) expect("level" in tech).toBe(false);
   });
 
+  it("aucune durée d'expérience par outil : le contexte suffit", () => {
+    for (const tech of TECH_STACK) expect("years" in tech).toBe(false);
+  });
+
   it("chaque preuve mène à un projet publié ou au colophon", () => {
     const published = new Set<string>(PUBLISHED_PROJECT_SLUGS);
     for (const tech of TECH_STACK.filter((t) => t.proof)) {

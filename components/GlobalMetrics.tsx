@@ -4,7 +4,7 @@
 // -----------------
 // Animated counter strip, with 4 metrics per track. Counters animate from 0
 // on scroll (AnimatedCounter), or show the final value with reduced motion.
-// Every figure comes from a published project page (highlights of
+// IT Ops figures come from published project pages (highlights of
 // it-ops-rmm-supervision, it-ops-incident-management, it-ops-acronis-backup,
 // workstation-mass-deployment): edit the arrays below to change them.
 
@@ -20,7 +20,7 @@ import { useTrack } from "@/app/[locale]/providers";
 const SALESFORCE_METRICS = [
   { value: 10, suffix: "+", labelKey: "metrics.apex"      },
   { value: 20, suffix: "+", labelKey: "metrics.flows"     },
-  { value: 30, suffix: "%", labelKey: "metrics.workload"  },
+  { value: 30, suffix: " min", labelKey: "metrics.workload"  },
   { value: 10, suffix: "+", labelKey: "metrics.projects"  },
 ] as const;
 

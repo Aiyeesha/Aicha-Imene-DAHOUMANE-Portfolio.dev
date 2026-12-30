@@ -16,10 +16,6 @@ const details: ProjectDetails = {
       "src": "/projects/it-ops-rmm-supervision/2023-05-16%2016_52_39-.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/it-ops-rmm-supervision/screenshot-2.webp"
-    },
-    {
       "alt": "Screenshot 3",
       "src": "/projects/it-ops-rmm-supervision/screenshot-3.webp"
     },
@@ -105,7 +101,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Step 4 — End-user support via Splashtop",
-              "description": "For issues that needed hands-on troubleshooting, I connected to the affected machine via Splashtop with the user's consent, working side by side with [collègue] on the more complex incidents."
+              "description": "For issues that needed hands-on troubleshooting, I connected to the affected machine via Splashtop with the user's consent, working side by side with a colleague on the more complex incidents."
             }
           ],
           "title": "How I worked — day to day"
@@ -114,7 +110,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Remote Access: Splashtop",
           "paragraphs": [
-            "Splashtop is integrated natively into Datto RMM and provides secure remote desktop access to managed endpoints. I used it for: remote technical support for end users (viewing and controlling the client's screen to resolve issues without physical presence); server management tasks (accessing and checking server configurations remotely); and collaborative troubleshooting alongside [collègue] on complex incidents affecting client infrastructure."
+            "Splashtop is integrated natively into Datto RMM and provides secure remote desktop access to managed endpoints. I used it for: remote technical support for end users (viewing and controlling the client's screen to resolve issues without physical presence); server management tasks (accessing and checking server configurations remotely); and collaborative troubleshooting alongside a colleague on complex incidents affecting client infrastructure."
           ]
         },
         {
@@ -261,7 +257,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Étape 4 — Support utilisateur via Splashtop",
-              "description": "Pour les incidents nécessitant une intervention manuelle, je me connectais au poste concerné via Splashtop avec l'accord de l'utilisateur, en binôme avec [collègue] sur les cas les plus complexes."
+              "description": "Pour les incidents nécessitant une intervention manuelle, je me connectais au poste concerné via Splashtop avec l'accord de l'utilisateur, en binôme avec un collègue sur les cas les plus complexes."
             }
           ],
           "title": "Mon quotidien — étape par étape"
@@ -270,7 +266,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Accès distant : Splashtop",
           "paragraphs": [
-            "Splashtop est intégré nativement à Datto RMM et fournit un accès bureau à distance sécurisé aux équipements gérés. Je l'utilisais pour : le support technique à distance aux utilisateurs finaux (visualisation et contrôle du poste client pour résoudre les incidents sans déplacement) ; la gestion à distance des serveurs (accès et vérification des configurations) ; et le dépannage collaboratif avec [collègue] sur des incidents complexes affectant l'infrastructure clients."
+            "Splashtop est intégré nativement à Datto RMM et fournit un accès bureau à distance sécurisé aux équipements gérés. Je l'utilisais pour : le support technique à distance aux utilisateurs finaux (visualisation et contrôle du poste client pour résoudre les incidents sans déplacement) ; la gestion à distance des serveurs (accès et vérification des configurations) ; et le dépannage collaboratif avec un collègue sur des incidents complexes affectant l'infrastructure clients."
           ]
         },
         {
@@ -417,7 +413,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Paso 4 — Soporte al usuario vía Splashtop",
-              "description": "Para las incidencias que requerían intervención manual, me conectaba al equipo afectado vía Splashtop con el consentimiento del usuario, trabajando junto a [collègue] en los casos más complejos."
+              "description": "Para las incidencias que requerían intervención manual, me conectaba al equipo afectado vía Splashtop con el consentimiento del usuario, trabajando junto a un compañero en los casos más complejos."
             }
           ],
           "title": "Mi día a día — paso a paso"
@@ -426,7 +422,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Acceso remoto: Splashtop",
           "paragraphs": [
-            "Splashtop está integrado de forma nativa en Datto RMM y ofrece acceso de escritorio remoto seguro a los equipos gestionados. Lo utilizaba para: soporte técnico remoto a usuarios finales (ver y controlar la pantalla del cliente para resolver incidencias sin presencia física); tareas de gestión de servidores (acceso y verificación remota de configuraciones); y resolución de incidencias colaborativa junto a [collègue] en incidentes complejos que afectaban a la infraestructura de los clientes."
+            "Splashtop está integrado de forma nativa en Datto RMM y ofrece acceso de escritorio remoto seguro a los equipos gestionados. Lo utilizaba para: soporte técnico remoto a usuarios finales (ver y controlar la pantalla del cliente para resolver incidencias sin presencia física); tareas de gestión de servidores (acceso y verificación remota de configuraciones); y resolución de incidencias colaborativa junto a un compañero en incidentes complejos que afectaban a la infraestructura de los clientes."
           ]
         },
         {

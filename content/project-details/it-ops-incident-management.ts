@@ -16,10 +16,6 @@ const details: ProjectDetails = {
       "src": "/projects/it-ops-incident-management/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/it-ops-incident-management/screenshot-2.webp"
-    },
-    {
       "alt": "Screenshot 4",
       "src": "/projects/it-ops-incident-management/screenshot-4.webp"
     },
@@ -66,7 +62,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Step 1 — Ticket received in Autotask",
-              "description": "A client reported being unable to access a specific website. Webroot was displaying a 'site blocked' warning on their machine. The ticket was assigned to me, with [collègue] on hand for support."
+              "description": "A client reported being unable to access a specific website. Webroot was displaying a 'site blocked' warning on their machine. The ticket was assigned to me, with a colleague on hand for support."
             },
             {
               "title": "Step 2 — Remote access via Datto RMM",
@@ -196,7 +192,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Étape 1 — Ticket reçu dans Autotask",
-              "description": "Un client signalait ne pas pouvoir accéder à un site internet spécifique. Webroot affichait un message « site bloqué » sur son poste. Le ticket m'a été assigné, avec [collègue] en soutien pour la résolution."
+              "description": "Un client signalait ne pas pouvoir accéder à un site internet spécifique. Webroot affichait un message « site bloqué » sur son poste. Le ticket m'a été assigné, avec un collègue en soutien pour la résolution."
             },
             {
               "title": "Étape 2 — Prise en main à distance via Datto RMM",
@@ -326,7 +322,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Paso 1 — Ticket recibido en Autotask",
-              "description": "Un cliente informó que no podía acceder a un sitio web específico. Webroot mostraba una advertencia de sitio bloqueado en su equipo. El ticket me fue asignado, con [collègue] como apoyo."
+              "description": "Un cliente informó que no podía acceder a un sitio web específico. Webroot mostraba una advertencia de sitio bloqueado en su equipo. El ticket me fue asignado, con un compañero como apoyo."
             },
             {
               "title": "Paso 2 — Acceso remoto vía Datto RMM",

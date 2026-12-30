@@ -39,7 +39,7 @@ The two-channel split is **dictated by the carriers**, not a design preference: 
 ─ Batch channel (Rapid International Transport) ────────────────────
   SFTP drop every 2h
      ▼  Talend job: tSftpInput → tMap → tSalesforceOutputBulkExec
-  Bulk API v2 · upsert on Tracking_Number__c (External Id) · 500,000 rows/h
+  Bulk API v2 · upsert on Tracking_Number__c (External Id) · target: 500,000 rows/h
      ▼
   Logged to CSV_Import_Log__c
 ```
@@ -59,7 +59,7 @@ Three geographic zones (France / Europe / International), but **a single "Suppor
 ## Import strategy
 
 - **Load order** respecting dependencies: `Product2` → `Pricebook2` → `PricebookEntry` → `Account` → `Contact` → `AccountContactRelation` → `Opportunity` → `OpportunityLineItem` → `Livraison__c` → `Transporter_Config__c`.
-- **Differentiated tools**: Data Loader CLI for the initial import (50k-row batches); Talend + Bulk API v2 for carrier flows (500,000 rows/h, 10,000 records/request).
+- **Differentiated tools**: Data Loader CLI for the initial import (50k-row batches); Talend + Bulk API v2 for carrier flows (target: 500,000 rows/h, 10,000 records/request).
 - **Defined test scenarios**: 500k-line CSV import on the Talend sandbox (< 15 min), simulated API timeout via `HttpCalloutMock`, duplicate Tracking Numbers auto-merged via External Id.
 - **Target coverage**: ≥ 90% on integration Apex classes, 100% on error handlers.
 - **Governance**: an "Import Monitor" dashboard (imports/day, rejection rate) + Flow/Apex email alerts on critical failure.

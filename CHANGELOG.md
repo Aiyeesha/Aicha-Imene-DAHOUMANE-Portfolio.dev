@@ -11,6 +11,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Site et CV alignés** (FR/EN/ES) :
+  - pile technique : les durées par outil laissent place au contexte d'utilisation (stages, lab personnel, notions) ;
+  - expérience : équipe de deux personnes chez LD Digitales, intitulé de stage identique à celui des CV ;
+  - chiffres : tâches manuelles « de plusieurs heures à environ 30 minutes » (au lieu d'un pourcentage), tickets Autotask attribués à l'équipe, débit Bulk API du projet LTP présenté comme un objectif de conception ;
+  - page hybride : la preuve « contrôle d'accès » renvoie vers un projet dont le code est public.
+  Les 18 PDF sont régénérés.
+- **Études de cas MIDRANGE Group** : une capture d'écran retirée, textes anonymisés.
 - **Certification Salesforce Platform Foundations obtenue** (29 décembre 2026) : ajoutée aux certifications acquises (accueil, page Certifications, FAQ, À propos, recherche, image de partage) et aux 12 CV Salesforce et hybrides. Certificat consultable depuis la page Certifications (identifiant masqué). Badge officiel et lien de vérification vers le profil Trailblazer public.
 - **Chiffres Trailhead** actualisés : 96 badges, 60 175 points, 15 parcours (site et CV).
 - **Date de l'examen Platform Administrator** : janvier 2027 (et non fin décembre 2026) sur le site et dans les 12 CV Salesforce et hybrides. Sans ce correctif, le site aurait annoncé l'examen comme passé dès le 31 décembre.
