@@ -129,7 +129,7 @@ jobs:
             exit 0
           fi
 
-          HEALTH=$(curl -sf --max-time 10 "${SITE_URL}/api/health" || echo "{}")
+          HEALTH=$(curl -sf --max-time 10 "${SITE_URL%/}/api/health" || echo "{}")
 
           if [ "${DEBUG_OUTPUT}" = "true" ]; then
             echo "Health API response: $HEALTH"
