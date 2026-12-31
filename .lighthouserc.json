@@ -6,7 +6,8 @@
       "startServerReadyTimeout": 30000,
       "url": [
         "http://localhost:3000/fr",
-        "http://localhost:3000/en/blog"
+        "http://localhost:3000/en/blog",
+        "http://localhost:3000/fr/blog/flow-vs-apex-decision-guide"
       ],
       "numberOfRuns": 3,
       "settings": {
