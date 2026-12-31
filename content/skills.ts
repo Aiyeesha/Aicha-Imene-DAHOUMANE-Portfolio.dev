@@ -23,7 +23,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         {
           title: "Programmation & plateformes",
           items: [
-            "JavaScript / TypeScript (projets personnels, dont ce portfolio) · Java (contexte formation)",
+            "JavaScript / TypeScript (projets personnels, dont ce portfolio) · Java (entreprise, formation et labs)",
             "PostgreSQL · MySQL (intermédiaire) — requêtes, schémas, intégrations Salesforce via Heroku Connect (projet Legarant-AXG)",
             "Heroku (intermédiaire) — déploiement d’applications connectées à Salesforce via Heroku Connect, pipeline staging → production, variables d’environnement (projet Legarant-AXG)",
             "API REST / SOAP — conception et intégration",
@@ -115,7 +115,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         {
           title: "Programación y plataformas",
           items: [
-            "JavaScript / TypeScript (proyectos personales, incluido este portfolio) · Java (contexto de formación)",
+            "JavaScript / TypeScript (proyectos personales, incluido este portfolio) · Java (empresa, formación y laboratorios)",
             "PostgreSQL · MySQL (intermedio) — consultas, esquemas, integraciones Salesforce vía Heroku Connect (proyecto Legarant-AXG)",
             "Heroku (intermedio) — despliegue de aplicaciones conectadas a Salesforce vía Heroku Connect, pipeline staging → producción, variables de entorno (proyecto Legarant-AXG)",
             "API REST / SOAP — diseño e integración",
@@ -207,7 +207,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       {
         title: "Programming & platforms",
         items: [
-          "JavaScript / TypeScript (personal projects, including this portfolio) · Java (training context)",
+          "JavaScript / TypeScript (personal projects, including this portfolio) · Java (work, training and labs)",
           "PostgreSQL · MySQL (intermediate) — queries, schemas, Salesforce integrations via Heroku Connect (Legarant-AXG project)",
           "Heroku (intermediate) — Salesforce-connected app deployments via Heroku Connect, staging → production pipeline, environment variables (Legarant-AXG project)",
           "REST / SOAP API design and integration",

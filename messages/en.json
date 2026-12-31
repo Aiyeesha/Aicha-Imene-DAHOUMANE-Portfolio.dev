@@ -537,7 +537,7 @@
     "metaDescription": "Three cases where Salesforce and infrastructure must combine: Heroku↔Salesforce data migration, DevOps for Apex releases, access control for an integration.",
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Hybrid profile",
-    "h1": "Where Salesforce and infrastructure are one head, not two",
+    "h1": "Where Salesforce and infrastructure work as one",
     "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type and period.",
     "scenariosTitle": "Three cases where the combination changes the outcome",
     "scenarios": [

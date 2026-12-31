@@ -605,6 +605,8 @@ html.dark .mdx blockquote {
   color: rgba(255,255,255,0.75);
 }
 .mdx blockquote p { margin: 0; }
+/* One step darker than .mdx-link: 700 is only 4.42:1 on the grey background */
+html:not(.dark) .mdx blockquote .mdx-link { color: var(--color-salesforce-800); }
 
 .mdx hr {
   border: none;

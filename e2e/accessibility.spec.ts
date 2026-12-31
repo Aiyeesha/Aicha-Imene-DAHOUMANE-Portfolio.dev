@@ -93,18 +93,24 @@ test.describe("WCAG 2.2 AA — Audit automatisé", () => {
     expect(serious, `Violations sérieuses : ${JSON.stringify(formatViolations(serious))}`).toHaveLength(0);
   });
 
-  test("Article blog — aucune violation critique/sérieuse", async ({ page }) => {
-    await page.goto("/en/blog/apex-triggers-best-practices");
-    await waitForReady(page);
+  // The second article holds a link inside a grey callout (contrast).
+  for (const path of [
+    "/en/blog/apex-triggers-best-practices",
+    "/fr/blog/pfsense-squid-proxy-setup",
+  ]) {
+    test(`Article blog ${path} — aucune violation critique/sérieuse`, async ({ page }) => {
+      await page.goto(path);
+      await waitForReady(page);
 
-    const results = await runAxe(page);
+      const results = await runAxe(page);
 
-    const critical = results.violations.filter((v) => v.impact === "critical");
-    expect(critical, `Violations critiques : ${JSON.stringify(formatViolations(critical))}`).toHaveLength(0);
+      const critical = results.violations.filter((v) => v.impact === "critical");
+      expect(critical, `Violations critiques : ${JSON.stringify(formatViolations(critical))}`).toHaveLength(0);
 
-    const serious = results.violations.filter((v) => v.impact === "serious");
-    expect(serious, `Violations sérieuses : ${JSON.stringify(formatViolations(serious))}`).toHaveLength(0);
-  });
+      const serious = results.violations.filter((v) => v.impact === "serious");
+      expect(serious, `Violations sérieuses : ${JSON.stringify(formatViolations(serious))}`).toHaveLength(0);
+    });
+  }
 
   test("Page Certifications /en/certifications — aucune violation critique/sérieuse", async ({
     page,

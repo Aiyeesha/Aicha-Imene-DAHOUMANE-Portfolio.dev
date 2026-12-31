@@ -11,6 +11,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Accessibilité** : liens assombris dans les encadrés des articles (contraste insuffisant), et article pfSense ajouté aux pages contrôlées par axe-core.
+- **CV ATS français** : niveau d'anglais « C1 compréhension orale, B2 lecture », comme dans les autres versions ; un test vérifie que chaque CV tient sur une page.
+- **Compétences** : Java présenté comme pratiqué en entreprise, en formation et en labs, comme dans l'expérience.
+- **Profil hybride** : titre anglais reformulé.
+- **Captures de stage** : zones floues des tableaux de bord remplacées par des aplats, et captures de tickets conservées sur la seule page des incidents.
 - **Galeries** : 17 captures en double et une capture au jour incertain retirées de dix projets.
 - **Légendes** : dix projets affichent une sélection de 5 ou 6 captures, chacune légendée en français, anglais et espagnol.
 - **Badge des diplômes** : équivalences européennes EQF 5 et EQF 6 ajoutées en anglais et en espagnol.

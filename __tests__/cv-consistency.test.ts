@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { PDFDocument } from "pdf-lib";
 import fr from "@/messages/fr.json";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -115,6 +116,26 @@ describe("CV / site consistency", () => {
     // trailblazer.me/id/… answers with a 302 redirect: link the final URL.
     for (const f of fs.readdirSync(CV_DIR).filter((x) => x.endsWith(".html"))) {
       expect({ f, stale: read(f).includes("trailblazer.me") }).toEqual({ f, stale: false });
+    }
+  });
+
+  // Linguaskill assessed listening and reading, not speaking.
+  it("French CVs present the C1 as listening comprehension, not speaking", () => {
+    for (const file of fs.readdirSync(CV_DIR).filter((f) => /-fr-.*\.html$/.test(f))) {
+      const html = fs.readFileSync(path.join(CV_DIR, file), "utf8");
+      expect(html).not.toMatch(/C1 à l['’]oral/);
+      expect(html).toMatch(/compréhension\s+orale/);
+    }
+  });
+
+  // One extra line is enough to push a CV onto a second page.
+  it("every CV PDF fits on one page", async () => {
+    const pdfs = fs.readdirSync(CV_DIR).filter((f) => f.endsWith(".pdf"));
+    expect(pdfs).toHaveLength(18);
+    for (const file of pdfs) {
+      // base64: pdf-lib rejects a Node Buffer under jsdom (another realm's Uint8Array)
+      const doc = await PDFDocument.load(fs.readFileSync(path.join(CV_DIR, file), "base64"));
+      expect({ file, pages: doc.getPageCount() }).toEqual({ file, pages: 1 });
     }
   });
 
