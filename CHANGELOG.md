@@ -24,6 +24,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Adresse du site** : une barre oblique finale dans `NEXT_PUBLIC_SITE_URL` ne casse plus les liens d'invitation ni le contrôle quotidien.
 - **Défauts d'affichage** :
   - avatar de l'accueil : cadre de nouveau centré sur l'image (ordinateur) ;
   - articles : un seul bouton « Retour en haut » ;
