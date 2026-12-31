@@ -1,0 +1,64 @@
+<!--
+  Source of public/projects/legarant-axg-salesforce-deployment/cover.webp.
+  Architecture of the case study (content/projects/legarant-axg-salesforce-deployment).
+  Technical terms only: the same image serves the FR, EN and ES pages.
+  Cards crop the image to its middle band (object-cover): the four systems sit
+  there, clear of the logo tile laid over the bottom-left corner. No title in
+  the image: narrow cards would cut it, and the page heading already gives it.
+  To regenerate: open in a browser at 1600×900 with the site's fonts
+  (app/fonts), capture, then save as WebP.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Space Grotesk', Inter, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#120B2C"/>
+    </linearGradient>
+    <marker id="cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#38BDF8"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#A78BFA"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- Systems -->
+  <g text-anchor="middle" fill="#fff">
+    <rect x="50" y="300" width="220" height="210" rx="26" fill="#0F2036" stroke="#64748B" stroke-width="3"/>
+    <text x="160" y="398" font-size="52" font-weight="700">AXG</text>
+    <text x="160" y="448" font-size="32" fill="#B6C2D9">CRM · DE</text>
+
+    <rect x="500" y="270" width="310" height="270" rx="30" fill="#07304A" stroke="#38BDF8" stroke-width="5"/>
+    <text x="655" y="378" font-size="50" font-weight="700">Salesforce</text>
+    <text x="655" y="430" font-size="32" fill="#BAE6FD">Org · FR</text>
+    <text x="655" y="480" font-size="32" fill="#BAE6FD">External ID</text>
+
+    <rect x="1080" y="270" width="250" height="270" rx="30" fill="#271A52" stroke="#A78BFA" stroke-width="5"/>
+    <text x="1205" y="378" font-size="54" font-weight="700">Heroku</text>
+    <text x="1205" y="430" font-size="32" fill="#DDD6FE">Node.js API</text>
+    <text x="1205" y="480" font-size="32" fill="#DDD6FE">Postgres</text>
+
+    <!-- Dashed: client of the API, not part of the delivery -->
+    <rect x="1410" y="300" width="150" height="210" rx="26" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="10 9"/>
+    <text x="1485" y="417" font-size="36" font-weight="600">Mobile</text>
+  </g>
+
+  <!-- Flows -->
+  <g fill="none" stroke-width="6">
+    <path d="M282 405H486" stroke="#38BDF8" marker-end="url(#cyan)"/>
+    <path d="M826 405H1064" stroke="#A78BFA" marker-start="url(#violet)" marker-end="url(#violet)"/>
+    <path d="M1344 405H1398" stroke="#94A3B8" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle" font-size="34" font-weight="600">
+    <text x="384" y="374" fill="#7DD3FC">Apex REST</text>
+    <text x="384" y="456" font-size="30" font-weight="400" fill="#B6C2D9">OAuth 2.0</text>
+    <text x="945" y="332" fill="#C4B5FD">Heroku</text>
+    <text x="945" y="374" fill="#C4B5FD">Connect</text>
+  </g>
+
+  <!-- Environments: one Salesforce org and one Heroku app each -->
+  <g text-anchor="middle" font-size="34" font-weight="600" fill="#fff">
+    <rect x="500" y="708" width="310" height="66" rx="33" fill="#0F2036" stroke="#64748B" stroke-width="3"/>
+    <text x="655" y="752">Staging</text>
+    <rect x="1050" y="708" width="310" height="66" rx="33" fill="#0B3B33" stroke="#34D399" stroke-width="3"/>
+    <text x="1205" y="752">Production</text>
+    <path d="M826 728H1034" stroke="#A78BFA" stroke-width="6" marker-end="url(#violet)"/>
+    <text x="930" y="766" font-size="30" fill="#C4B5FD">Pipeline</text>
+  </g>
+</svg>
