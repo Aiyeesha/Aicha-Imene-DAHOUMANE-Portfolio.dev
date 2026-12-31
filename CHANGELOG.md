@@ -24,6 +24,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Adresse du site** : une barre oblique finale dans `NEXT_PUBLIC_SITE_URL` ne casse plus les liens d'invitation ni le contrôle quotidien.
 - **Défauts d'affichage** :
   - avatar de l'accueil : cadre de nouveau centré sur l'image (ordinateur) ;
   - articles : un seul bouton « Retour en haut » ;
@@ -77,6 +78,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- **Dépendances** : `js-yaml` 4.3.3 (GHSA-2xrw-5p2q-h55j, déni de service).
 - **Projets personnels retirés du dépôt public** : les instantanés SQL de l'ancienne base (`about_goals_certifications_snapshot.sql`, `projects_full_snapshot.sql`) et l'ancien script `check-publish-safety-supabase.ts` sont supprimés ; les noms sont effacés du changelog d'archive et des scripts. L'embargo compare désormais des empreintes SHA-256 (`SAAS_EMBARGO_SLUG_HASHES`) au lieu de slugs en clair.
 - **Scan du diplôme Linguaskill non indexable** : `X-Robots-Tag: noindex, nofollow` étendu aux `.webp` de `/certifications/`.
 - **CV et diplômes non indexables** : `X-Robots-Tag: noindex, nofollow` sur `/cv/*` (PDF et HTML) et sur les PDF de `/certifications/`. `/cv/` est retiré du `Disallow` de `robots.txt` : un robot qui n'a pas le droit de lire un fichier ne voit pas son en-tête `noindex`, et pouvait indexer l'adresse d'un CV lié depuis le site.
