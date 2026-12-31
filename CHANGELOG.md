@@ -13,6 +13,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **FASHA** : lien vers le bon dépôt (`Optimisez-un-backend-Apex`) ; fiche alignée sur le code corrigé.
 - **Fiches Salesforce** : portée réelle de `WITH SECURITY_ENFORCED` (iDEM Connect et page Sécurité Salesforce), sens de la relation bus / voyage (Tours For Life), Quick Actions possibles aussi en LWC (WireBrite), place de DevOps Center et absence de dépôt signalée (pipeline CI/CD) (FR/EN/ES).
+- **Avenir Télécom** : le livrable soutenu (documentation, construite dans Notion et non Jira) est distingué du code d'illustration du dépôt (FR/EN/ES).
 - **« Projet fil rouge »** : réservé à Legarant-AXG ; les autres projets RNCP sont des « projets de formation » (FR/EN/ES).
 - **Guides Salesforce** : limites de heap de Winter '27 (10 et 25 Mo), limite Queueable corrigée en espagnol, noms de sandbox de 10 caractères au maximum, garde de récursion en before insert, test avec `ORDER BY`, statut « Not verified » quand l'API SIRENE ne répond pas (FR/EN/ES).
 - **Guides Windows** : `auditpol` et compte Invité indépendants de la langue, clés de registre existantes préservées, protection réseau autorisée sur Windows Server, BitLocker sans PIN pour le chiffrement silencieux, MS16-072 (FR/EN/ES).

@@ -1441,7 +1441,7 @@ export const projects: Project[] = [
       "Lightning App Builder",
       "Agile",
       "Scrum",
-      "Jira"
+      "Notion"
     ],
     "updatedAt": "2026-11-11",
     "highlights": [
