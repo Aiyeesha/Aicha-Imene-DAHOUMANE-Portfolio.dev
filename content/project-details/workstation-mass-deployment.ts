@@ -126,7 +126,7 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "No documented fallback for a device failing mid-process — a Optiplex failing Blancco erasure (disk fault) or a Latitude failing Autopilot enrollment (hardware defect) was handled case-by-case, not as part of the repeatable process",
+            "No documented fallback for a device failing mid-process — an Optiplex failing Blancco erasure (disk fault) or a Latitude failing Autopilot enrollment (hardware defect) was handled case-by-case, not as part of the repeatable process",
             "The rollout covers day-1 provisioning only: no defined re-provisioning path for a device that comes back later (employee offboarding, hardware swap, repair return) — that's a separate lifecycle process this project didn't scope",
             "Autopilot assumes reliable internet at first boot to reach Intune — no offline or on-prem fallback was built for sites where that assumption might not hold",
             "20–30 devices/day was chosen to catch Intune policy failures early without slowing the rollout to a crawl — untested whether a larger batch size would have surfaced the same failures just as fast"
@@ -277,7 +277,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Contexto",
           "paragraphs": [
-            "En MIDRANGE Group (equipo Alternative Partner Solutions), lideré el despliegue de dos flotas de equipos para un cliente: 64 PC de sobremesa Dell Optiplex reacondicionados y 200 equipos Dell nuevos (Optiplex y Latitude).",
+            "En MIDRANGE Group (equipo Alternative Partner Solutions), me encargué del despliegue de dos flotas de equipos para un cliente: 64 PC de sobremesa Dell Optiplex reacondicionados y 200 equipos Dell nuevos (Optiplex y Latitude).",
             "Las dos flotas requerían flujos de trabajo distintos: los Optiplex reacondicionados debían borrarse de forma certificada y reinstalarse con una imagen antes de reutilizarse, mientras que los equipos nuevos se inscribían mediante Windows Autopilot."
           ]
         },
@@ -297,7 +297,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Fase 1 — Borrado de datos con Blancco (64 Dell Optiplex)",
-              "description": "Cada Optiplex reacondicionado se arrancó desde una llave USB de Blancco. Se creó una tarea de borrado (estándar NIST 800-88), se seleccionaron todos los discos y se lanzó el borrado. Blancco sobrescribe cada sector y verifica. Se genera automáticamente un certificado PDF de conformidad a prueba de manipulaciones por cada máquina. Las 64 máquinas se ejecutaron en paralelo durante la noche — de 2 a 3 horas cada una según el tamaño del disco."
+              "description": "Cada Optiplex reacondicionado se arrancó desde una memoria USB de Blancco. Se creó una tarea de borrado (estándar NIST 800-88), se seleccionaron todos los discos y se lanzó el borrado. Blancco sobrescribe cada sector y verifica. Se genera automáticamente un certificado PDF de conformidad a prueba de manipulaciones por cada máquina. Las 64 máquinas se ejecutaron en paralelo durante la noche — de 2 a 3 horas cada una según el tamaño del disco."
             },
             {
               "title": "Fase 2 — Imagen dorada con Sysprep (64 Dell Optiplex)",

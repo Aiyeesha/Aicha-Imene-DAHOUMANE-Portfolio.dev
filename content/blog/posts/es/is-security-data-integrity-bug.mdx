@@ -50,7 +50,7 @@ Nada de esto es interesante por sí solo. Lo que merece la pena anotar es el cua
 
 ## Hacer visible la regresión en lugar de memorizable
 
-Una corrección de código solo evita que *este* reseed tenga el bug. No hace nada para impedir que la próxima persona (yo mismo, más adelante) añada una nueva columna a la tabla `projects` y olvide conectarla en estos mismos dos scripts — exactamente el error que causó esto en primer lugar.
+Una corrección de código solo evita que *este* reseed tenga el bug. No hace nada para impedir que la próxima persona (yo misma, más adelante) añada una nueva columna a la tabla `projects` y olvide conectarla en estos mismos dos scripts — exactamente el error que causó esto en primer lugar.
 
 Este sitio ya ejecuta una página `/status` respaldada por `lib/health.ts` — chequeos de salud reales (accesibilidad de Supabase, cache Redis, un chequeo "Content integrity" que señala cualquier proyecto destacado con el cuerpo vacío) renderizados con latencias reales, no una página estática de "todo va bien". Así que en lugar de corregir solo el dato, añadí un chequeo a ese pipeline:
 

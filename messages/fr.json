@@ -432,7 +432,7 @@
     "cookiesTitle": "Cookies",
     "cookiesBody": "Aucun cookie marketing ni de suivi n'est déposé. La préférence de langue est reflétée dans l'URL (ex. /en/, /fr/) et non dans un cookie. Un cookie fonctionnel « track » (durée : 1 an) et une entrée équivalente dans le stockage local du navigateur mémorisent uniquement le profil affiché (Salesforce ou IT Ops) ; ils ne contiennent aucune donnée personnelle. Vercel peut déposer des cookies techniques à des fins d'infrastructure (CDN, protection DDoS). La prise de rendez-vous se fait sur la page de réservation Proton Calendar, ouverte dans un nouvel onglet : aucun script tiers n'est chargé sur ce site, et la politique de confidentialité de Proton s'applique sur sa page. Le thème clair ou sombre est mémorisé dans le stockage local du navigateur, et un service worker garde en cache des pages et fichiers du site pour permettre une consultation hors ligne ; ces données restent sur votre appareil et vous pouvez les effacer depuis les réglages du navigateur.",
     "formTitle": "Données du formulaire de contact",
-    "formBody": "Lorsque vous envoyez le formulaire de contact, les données que vous saisissez — nom, email, sujet, message — sont transmises par email via Formhook (service d'acheminement d'emails hébergé dans l'Union européenne) afin de traiter votre demande. Le site n'en conserve aucune copie sur ses serveurs. Votre adresse IP est utilisée uniquement de façon transitoire pour limiter les envois abusifs (anti-spam) et n'est pas conservée avec votre message. Le formulaire de témoignage, accessible uniquement sur invitation, fonctionne de la même façon : nom, rôle, entreprise, contexte de collaboration, message et lien de photo facultatif sont transmis par email via Formhook, sans copie conservée sur le site.",
+    "formBody": "Lorsque vous envoyez le formulaire de contact, les données que vous saisissez — nom, email, sujet, message et, si vous les renseignez, intitulé du poste, type de contrat, lieu et mode de travail, date de prise de poste — sont transmises par email via Formhook (service d'acheminement d'emails hébergé dans l'Union européenne) afin de traiter votre demande. Le site n'en conserve aucune copie sur ses serveurs. Votre adresse IP est utilisée uniquement de façon transitoire pour limiter les envois abusifs (anti-spam) et n'est pas conservée avec votre message. Le formulaire de témoignage, accessible uniquement sur invitation, fonctionne de la même façon : nom, rôle, entreprise, contexte de collaboration, message et lien de photo facultatif sont transmis par email via Formhook, sans copie conservée sur le site.",
     "retention": "Conservation : le site ne stocke ni les messages de contact ni les témoignages. Une fois transmis par email, votre message est conservé dans la boîte de réception selon les pratiques habituelles de messagerie ; vous pouvez en demander la suppression à tout moment en me contactant.",
     "rightsTitle": "Vos droits",
     "rightsBody": "Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données personnelles, ainsi que d'un droit d'opposition.",
@@ -446,7 +446,7 @@
     "legalBasisTestimonial": "Formulaire de témoignage : votre consentement (article 6.1.a), que vous pouvez retirer à tout moment ; le témoignage, s'il a été publié, est alors retiré du site.",
     "legalBasisContact": "Formulaire de contact : intérêt légitime à répondre aux demandes qui me sont adressées (article 6.1.f du RGPD) ; lorsque l'échange porte sur un recrutement, mesures précontractuelles prises à votre demande (article 6.1.b).",
     "legalBasisTitle": "Bases légales des traitements",
-    "lastUpdated": "31 octobre 2026",
+    "lastUpdated": "31 décembre 2026",
     "controllerTitle": "Responsable du traitement",
     "contactFallback": "le formulaire de contact du site",
     "controllerBody": "Le responsable du traitement des données collectées via ce site est Aïcha Imène DAHOUMANE, à titre personnel (portfolio professionnel, sans activité commerciale). Contact : {email}",
@@ -671,7 +671,7 @@
     "eyebrow": "Salesforce × sécurité",
     "h1": "Sécurité Salesforce : du modèle de partage au code Apex",
     "lead": "La sécurité d'une org Salesforce se joue à quatre niveaux, et une faille à l'un d'eux annule les trois autres. Pour chacun, voici le principe que j'applique et le projet où je l'ai mis en œuvre.",
-    "honesty": "Ces preuves sont des projets de formation (titre RNCP 6), des projets personnels ou une étude de cas reconstituée : leur nature est indiquée à chaque fois. Mon travail en poste reste confidentiel.",
+    "honesty": "Ces preuves sont des projets de formation (titre RNCP 6), des projets personnels ou une étude de cas reconstituée : leur nature est indiquée à chaque fois. Mon travail chez LD Digitales reste confidentiel.",
     "principleLabel": "Le principe",
     "appliedLabel": "Ce que j'ai fait",
     "layers": [
@@ -719,7 +719,7 @@
         "principle": "Par défaut, Apex s'exécute en mode système : sans précaution, une classe contourne le partage et la FLS. Je déclare le partage sur chaque classe et je contrôle les droits sur chaque requête et chaque écriture. Pour du code neuf, Salesforce recommande désormais WITH USER_MODE.",
         "items": [
           {
-            "text": "WITH SECURITY_ENFORCED sur les requêtes, Security.stripInaccessible, et des contrôles CRUD/FLS explicites là où une requête d'agrégat ne peut pas être couverte.",
+            "text": "WITH SECURITY_ENFORCED sur les requêtes, Security.stripInaccessible, et des contrôles CRUD/FLS explicites sur les filtres WHERE, que WITH SECURITY_ENFORCED ne vérifie pas.",
             "proof": "iDEM Connect",
             "nature": "Projet de formation RNCP 6",
             "href": "/projects/idemconnect-apex-backend"

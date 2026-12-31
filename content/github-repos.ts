@@ -8,7 +8,7 @@ export const GITHUB_REPOS: Record<string, string> = {
     "https://github.com/Aiyeesha/iDEM-Connect",
 
   "fasha-apex-backend-optimization":
-    "https://github.com/Aiyeesha/FASHA",
+    "https://github.com/Aiyeesha/Optimisez-un-backend-Apex",
 
   "wirebright-visualforce-to-lightning":
     "https://github.com/Aiyeesha/WireBrite-Consulting-Migration-Backup-Visualforce-jsbProject-",

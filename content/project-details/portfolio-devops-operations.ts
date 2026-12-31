@@ -90,7 +90,7 @@ const details: ProjectDetails = {
           "title": "Incident management",
           "items": [
             "A private incident dashboard, protected by Basic authentication with a brute-force lockout that refuses access when its counter is unavailable",
-            "Each incident gets a severity, a status and a checklist prefilled from one of six written playbooks (my public incident-response-playbook repository)",
+            "Each incident gets a severity, a status and a checklist prefilled from one of the six playbooks taken from my public incident-response-playbook repository, which holds seven",
             "An operations runbook in the repository (docs/RUNBOOK.md): site down, failed health check, stale monitoring, production drift, CSP reports and a leaked secret, each with its steps and the rollback first",
             "A daily content check blocks the publication of anything that must stay private"
           ]
@@ -164,7 +164,7 @@ const details: ProjectDetails = {
           "title": "Gestion des incidents",
           "items": [
             "Un tableau de bord d'incidents privé, protégé par authentification Basic avec un verrou anti-force brute qui refuse l'accès si son compteur est indisponible",
-            "Chaque incident a une gravité, un statut et une checklist préremplie à partir de l'un des six playbooks écrits (mon dépôt public incident-response-playbook)",
+            "Chaque incident a une gravité, un statut et une checklist préremplie à partir de l'un des six playbooks repris de mon dépôt public incident-response-playbook, qui en compte sept",
             "Un runbook d'exploitation dans le dépôt (docs/RUNBOOK.md) : site indisponible, contrôle de santé en échec, supervision périmée, dérive de la production, rapports CSP et secret divulgué, chacun avec ses étapes et le retour arrière en premier",
             "Un contrôle quotidien du contenu bloque la publication de ce qui doit rester privé"
           ]
@@ -238,7 +238,7 @@ const details: ProjectDetails = {
           "title": "Gestión de incidentes",
           "items": [
             "Un panel de incidentes privado, protegido con autenticación Basic y un bloqueo contra fuerza bruta que deniega el acceso si su contador no está disponible",
-            "Cada incidente tiene una gravedad, un estado y una checklist rellenada a partir de uno de los seis playbooks escritos (mi repositorio público incident-response-playbook)",
+            "Cada incidente tiene una gravedad, un estado y una checklist rellenada a partir de uno de los seis playbooks tomados de mi repositorio público incident-response-playbook, que contiene siete",
             "Un runbook de operaciones en el repositorio (docs/RUNBOOK.md): sitio caído, control de salud fallido, supervisión desactualizada, desvío de producción, informes CSP y secreto filtrado, cada uno con sus pasos y la reversión primero",
             "Un control diario del contenido bloquea la publicación de lo que debe seguir siendo privado"
           ]

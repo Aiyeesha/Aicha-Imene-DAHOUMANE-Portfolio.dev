@@ -15,7 +15,7 @@ La gestion des sandboxes Salesforce est souvent une réflexion après coup — j
 |------|-------------|---------|------------------|-------------|
 | **Developer** | Copie complète | Aucune | 1 jour | Développement individuel |
 | **Developer Pro** | Copie complète | Aucune | 1 jour | Développement en équipe, stockage plus grand |
-| **Partial** | Copie complète | Sous-ensemble (jusqu'à 10k enregistrements) | 5 jours | Tests QA avec données représentatives |
+| **Partial** | Copie complète | Sous-ensemble (jusqu'à 10 000 enregistrements par objet, 5 Go au total) | 5 jours | Tests QA avec données représentatives |
 | **Full** | Copie complète | Copie complète | 29 jours | UAT, staging, tests de performance |
 
 **Note sur les coûts :** Les sandboxes Developer sont généralement inclus dans les licences Enterprise/Unlimited (vous en avez plusieurs). Les sandboxes Partial et Full sont limités — souvent 1 de chaque. Planifiez soigneusement.
@@ -40,7 +40,7 @@ Pour une équipe de 3+ développeurs, ce modèle de branchement fonctionne bien 
 ### Via l'interface Setup
 
 1. **Configuration → Environnements → Bacs à sable → Nouveau bac à sable**
-2. Choisir le type, le nom (ex. `DEV-alice`, `INTEGRATION`, `UAT`)
+2. Choisir le type, le nom (ex. `DEVALICE`, `INTEG`, `UAT`) : 10 caractères alphanumériques au maximum
 3. Pour Partial/Full : sélectionner la source de données et la classe Apex d'alimentation des données
 
 ### Via la CLI Salesforce
@@ -48,13 +48,13 @@ Pour une équipe de 3+ développeurs, ce modèle de branchement fonctionne bien 
 ```bash
 # Créer un sandbox via CLI (nécessite un alias d'org avec accès administrateur)
 sf org create sandbox \
-    --name DEV-feature-lwc \
+    --name DEVLWC \
     --license-type Developer \
     --target-org production \
     --alias dev-lwc
 
 # Attendre la création du sandbox (entre 5 et 30 minutes)
-sf org create sandbox --wait 60 --name DEV-feature-lwc ...
+sf org create sandbox --wait 60 --name DEVLWC ...
 ```
 
 ### Se connecter à un sandbox
@@ -86,7 +86,7 @@ Un rafraîchissement efface le sandbox et le recrée depuis la production. Cela 
 Créez un runbook documenté pour la configuration post-rafraîchissement :
 
 ```markdown
-## Checklist post-rafraîchissement : Sandbox INTEGRATION
+## Checklist post-rafraîchissement : Sandbox INTEG
 
 1. [ ] Mettre à jour les Named Credentials pour pointer vers les API sandbox (pas production)
 2. [ ] Ré-authentifier toutes les Connected Apps
@@ -94,7 +94,7 @@ Créez un runbook documenté pour la configuration post-rafraîchissement :
 4. [ ] Désactiver ou mettre à jour les règles d'email sortant
        (éviter que les emails de test partent à de vrais utilisateurs)
 5. [ ] Exécuter le script de smoke test : sf apex run --file scripts/smoke-test.apex
-6. [ ] Mettre à jour la config du pipeline avec le nouvel ID de session
+6. [ ] Mettre à jour la config du pipeline avec la nouvelle SFDX Auth URL de la sandbox
 7. [ ] Notifier l'équipe via Slack : #déploiements
 ```
 
@@ -258,7 +258,7 @@ update aDesactiver;
 **Configuration :**
 - [ ] Chaque développeur actif a son propre sandbox Developer
 - [ ] Sandboxes Intégration, UAT et production documentés
-- [ ] Noms de sandboxes suivant une convention : `[TYPE]-[OBJECTIF]`
+- [ ] Noms de sandboxes suivant une convention : `[TYPE][OBJECTIF]`, 10 caractères alphanumériques maximum (ex. `DEVLWC`)
 
 **Conformité :**
 - [ ] DCP anonymisées dans tous les sandboxes avec données réelles (Full, Partial)

@@ -66,7 +66,7 @@ The impact analysis is **qualitative and quantitative**: time saved is quantifie
 | **Roll-up summary** for available seats | A counter maintained by automation | A platform-computed value doesn't drift out of sync |
 | **Data Loader migration in dependency order** | Object-by-object import with no sequencing | Master-detail relationships require the parent to exist before the child |
 
-Assumed limitations:
+Accepted limitations:
 
 - **Master-detail cascades deletes**: deleting a Student deletes their Purchased Trainings. Acceptable here (an enrollment with no student is meaningless), but it's a constraint to know up front, not a side effect discovered later.
 - **Gains measured on Dev Org datasets**, not on Digit Learning's full production volume — the order of magnitude is solid, the exact figure would need confirming at scale.
@@ -85,4 +85,4 @@ Assumed limitations:
 
 The most-used skill on a real Salesforce team: **modernizing an existing org without breaking it**. An audit built on cross-checked interviews, a fix that chooses the **right data model** over a shortcut, a sequenced migration of existing data, and a **per-process quantified impact analysis** that proves the gain rather than asserting it.
 
-> Fil-rouge project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, org and constraints, deliverable defended before a jury. It is expanded here with the audit / model-choice / migration / impact-measurement reading expected in a professional context — beyond the strict scope of the exercise.
+> Training project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, org and constraints, deliverable defended before a jury. It is expanded here with the audit / model-choice / migration / impact-measurement reading expected in a professional context — beyond the strict scope of the exercise.

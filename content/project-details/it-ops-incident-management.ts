@@ -35,8 +35,8 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Context",
           "paragraphs": [
-            "At MIDRANGE Group, within the Support Technique team alongside the team's systems & network administrator, I handled support requests for managed clients, received across three intake channels: direct phone calls to the support line, email to the support address, and automatic alerts raised by the Datto RMM agent installed on client endpoints.",
-            "Once a ticket is opened in Autotask, it is routed either to the Support Technique team (user-facing incidents) or to the Exploitation team (infrastructure and monitoring). Here's how I handled a live client ticket from intake to resolution."
+            "At MIDRANGE Group, within the Technical Support team alongside the team's systems & network administrator, I handled support requests for managed clients, received across three intake channels: direct phone calls to the support line, email to the support address, and automatic alerts raised by the Datto RMM agent installed on client endpoints.",
+            "Once a ticket is opened in Autotask, it is routed either to the Technical Support team (user-facing incidents) or to the IT Operations team (infrastructure and monitoring). Here's how I handled a live client ticket from intake to resolution."
           ]
         },
         {

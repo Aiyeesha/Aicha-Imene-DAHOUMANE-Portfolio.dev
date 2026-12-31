@@ -1,7 +1,8 @@
 ---
-title: "Windows Autopilot: Mass Deployment of 200+ Workstations, Step by Step"
+title: "Windows Autopilot: Mass Deployment of 200 Workstations, Step by Step"
 excerpt: "A field-tested guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login."
 date: "2025-06-02"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -111,7 +112,7 @@ Before users power on, push these baseline policies via Intune:
 
 **1. BitLocker encryption:**
 - Devices → Configuration Profiles → Create → Windows 10+ → Endpoint Protection
-- Enable BitLocker with TPM + PIN
+- Enable BitLocker with TPM only: silent encryption, with no user action, does not accept a startup PIN. If security policy requires a PIN, plan a step where the user sets it
 - Recovery key: back up to AAD automatically
 
 **2. Windows Update rings:**

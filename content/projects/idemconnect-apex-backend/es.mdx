@@ -32,7 +32,7 @@ AccountReminderScheduler  (CRON mensual)  →  AccountReminderBatch  (RG-03)
   execute() : agregado GROUP BY WhatId de desduplicación, creación de tareas «Call»
   finish()  : registro de ejecución
 
-AppConfig         — todas las constantes de negocio (estados, etiquetas, plazo J+5)
+AppConfig         — todas las constantes de negocio (estados, etiquetas, plazo D+5)
 TestDataFactory   — fábrica de datos de test (generateX() sin DML / createX() con DML)
 ```
 
@@ -51,13 +51,13 @@ TestDataFactory   — fábrica de datos de test (generateX() sin DML / createX()
 La seguridad no es una pasada final — se aplica consulta por consulta, con la herramienta adecuada para cada caso:
 
 - **`WITH SECURITY_ENFORCED`** en el anti-join del batch: una consulta simple y elegible — la verificación de FLS se delega en la plataforma.
-- **Verificaciones CRUD/FLS explícitas** en el agregado de desduplicación: un `GROUP BY` **no** es elegible para `WITH SECURITY_ENFORCED`, así que `Schema.sObjectType.Task.isAccessible()` y el acceso a los campos `WhatId` / `Subject` / `Auto_Created__c` se comprueban a mano antes de ejecutarlo. Conocer esa limitación de la plataforma es la diferencia entre «puse `WITH SECURITY_ENFORCED` en todas partes» y una seguridad que realmente se sostiene.
+- **Verificaciones CRUD/FLS explícitas** en la consulta de desduplicación: `WITH SECURITY_ENFORCED` solo comprueba los campos del `SELECT` y el objeto del `FROM`, **no los filtros del `WHERE`**. Aquí `Subject` y `Auto_Created__c` solo se usan como filtros, así que `Schema.sObjectType.Task.isAccessible()` y el acceso a los campos `WhatId` / `Subject` / `Auto_Created__c` se comprueban a mano antes de ejecutarla. En código nuevo, `WITH USER_MODE` también cubre esos filtros.
 - **`Security.stripInaccessible(CREATABLE)`** antes de cada inserción de tarea, **`(UPDATABLE)`** antes de cada actualización de cuenta: los campos a los que el usuario en ejecución no tiene acceso se eliminan silenciosamente en lugar de lanzar una excepción.
 - **Bulkificación estricta**: ningún SOQL ni DML dentro de un bucle, todo mediante `Set` / `Map` y agregados. Validado con un test que procesa **250 cuentas en una sola transacción** — aquí la bulkificación es una propiedad de robustez tanto como de rendimiento.
 
 ## Tests, trazabilidad y despliegue
 
-- **23 tests unitarios** que cubren el caso nominal, los casos límite, los casos de error y el bulk de 250 cuentas, todos construidos con `TestDataFactory` (datos desacoplados reutilizados por las 6 clases de test).
+- **23 tests unitarios** que cubren el caso nominal, los casos límite, los casos de error y el bulk de 250 cuentas, todos construidos con `TestDataFactory` (datos desacoplados reutilizados por las 5 clases de test).
 - **90% de cobertura a nivel de org**, `OrderTrigger` / `AppConfig` / `AccountReminderScheduler` al 100%; la clase más densa (`AccountReminderBatch` — desduplicación + reserva de propietario + inserción resiliente) al 86%, una cifra documentada por clase y no suavizada.
 - **Matriz de trazabilidad requisitos → tests**: cada regla de negocio apunta a los métodos de test que la cubren — un revisor encuentra en una línea qué test valida RG-02.
 - **Despliegue** mediante Salesforce DX (`sfdx force:source:deploy`), metadatos versionados.
@@ -80,6 +80,6 @@ La seguridad no es una pasada final — se aplica consulta por consulta, con la 
 
 ## Lo que demuestra este proyecto
 
-No «el código compila»: un backend Salesforce donde **el modelo de seguridad se aplica de extremo a extremo**, donde un fallo parcial no tumba un proceso masivo, y donde cada regla de negocio está aislada, probada y trazada. Es el tipo de backend que un arquitecto revisa sin tener que reescribirlo — la diferencia exacta entre un entregable de principiante y uno de producción.
+No «el código compila»: un backend Salesforce donde **el modelo de seguridad se aplica de extremo a extremo**, donde un fallo parcial no tumba un proceso masivo, y donde cada regla de negocio está aislada, probada y trazada. Es el tipo de backend que un arquitecto revisa sin tener que reescribirlo.
 
-> Proyecto integrador del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, conjunto de datos y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la capa de seguridad, robustez y trazabilidad esperada en un contexto profesional — más allá del alcance estricto del ejercicio.
+> Proyecto de formación del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, conjunto de datos y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la capa de seguridad, robustez y trazabilidad esperada en un contexto profesional — más allá del alcance estricto del ejercicio.

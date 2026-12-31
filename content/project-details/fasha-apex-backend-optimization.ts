@@ -47,7 +47,7 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Apex backend optimization (FASHA)",
-      "heroSubtitle": "Taking over FASHA's Apex backend (training scenario): two bugs diagnosed down to root cause (a trigger that breaks at 100 orders, a calculation that silently fails on bulk import), a full refactor into a bulk-safe handler pattern, the weekly batch moved to async, >85% coverage."
+      "heroSubtitle": "Taking over FASHA's Apex backend (training scenario): two bugs diagnosed down to root cause (a trigger that breaks at 100 orders, a calculation that is silently wrong on bulk import), a full refactor into a bulk-safe handler pattern, the weekly batch moved to async, >85% coverage."
     },
     "fr": {
       "title": "Optimisation du backend Apex (FASHA)",
@@ -55,7 +55,7 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Optimización de un backend Apex (FASHA)",
-      "heroSubtitle": "Hacerse cargo del backend Apex de FASHA (escenario de formación): dos errores diagnosticados hasta su causa raíz (un trigger que se rompe con 100 pedidos, un cálculo que falla en silencio en la importación masiva), refactorización completa a un patrón handler bulk-safe, el batch semanal pasado a asíncrono, cobertura >85%."
+      "heroSubtitle": "Hacerse cargo del backend Apex de FASHA (escenario de formación): dos errores diagnosticados hasta su causa raíz (un trigger que se rompe con 100 pedidos, un cálculo silenciosamente incorrecto en la importación masiva), refactorización completa a un patrón handler bulk-safe, el batch semanal pasado a asíncrono, cobertura >85%."
     }
   }
 };

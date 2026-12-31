@@ -110,7 +110,7 @@ List<Account> accounts = [SELECT Id, Name FROM Account WHERE OwnerId = :userId];
 Set<Id> accountIds = new Map<Id, Account>(accounts).keySet();
 List<Contact> contacts = [SELECT Id, AccountId FROM Contact WHERE AccountId IN :accountIds];
 
-// ✅ One query with sub-select (child-to-parent)
+// ✅ One query with sub-select (parent-to-child)
 List<Account> accounts = [
     SELECT Id, Name,
            (SELECT Id, FirstName, LastName, Email FROM Contacts WHERE IsActive__c = true)

@@ -34,7 +34,7 @@ domain.local
 ├── _Ordinateurs
 │   ├── Postes
 │   │   ├── Standard
-│   │   └── Privilegiés
+│   │   └── Privilégiés
 │   ├── Serveurs
 │   │   ├── Production
 │   │   └── Dev-Test
@@ -93,7 +93,7 @@ Par défaut, les GPO des OU parents s'appliquent aux OU enfants. Vous pouvez con
 
 - **Bloquer l'héritage** sur une OU : l'OU enfant ignore les GPO parents. À utiliser avec parcimonie — source de confusion.
 - **Appliquée** sur un lien GPO : force la GPO à s'appliquer même si l'enfant bloque l'héritage. Pour les stratégies critiques de sécurité.
-- **Filtrage de sécurité** : par défaut, les GPO s'appliquent aux « Utilisateurs authentifiés ». Remplacer par un groupe spécifique pour une application ciblée.
+- **Filtrage de sécurité** : par défaut, les GPO s'appliquent aux « Utilisateurs authentifiés ». Remplacer par un groupe spécifique pour une application ciblée, en gardant le droit **Lecture** (sans « Appliquer ») pour « Utilisateurs authentifiés » ou « Ordinateurs du domaine » : depuis la mise à jour MS16-072, une GPO utilisateur est lue avec le compte de l'ordinateur et ne s'applique plus sans ce droit.
 
 ```powershell
 # Vérifier quelles GPO s'appliquent à un ordinateur spécifique

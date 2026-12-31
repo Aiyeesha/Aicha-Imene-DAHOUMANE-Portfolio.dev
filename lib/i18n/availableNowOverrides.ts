@@ -59,7 +59,7 @@ export const CONTRACT_ENDED_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "faq.items.0.a", value: "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin le 30 novembre 2026." },
   ],
   en: [
-    { key: "profile.p4_itops", from: "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026", to: "Three years of Salesforce development at LD Digitales (work-study, then full-time, until November 2026)" },
+    { key: "profile.p4_itops", from: "Salesforce Developer on a permanent contract at LD Digitales, working my notice until November 30, 2026", to: "Three years of Salesforce development at LD Digitales (work-study, then permanent contract, until November 2026)" },
     { key: "faq.items.0.a", value: "I'm available for interviews right away, with a start date from 7 December 2026. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended on November 30, 2026." },
   ],
   es: [

@@ -47,7 +47,7 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Salesforce solution design (Tours For Life)",
-      "heroSubtitle": "End-to-end Sales Cloud solution design for a travel agency: Prospect → Traveler conversion via Person Accounts, catalog / booking separation (Trip vs Purchased Trip), fleet management, 2 no-code Flows, North/South zone security — with an owned architecture retrospective."
+      "heroSubtitle": "End-to-end Sales Cloud solution design for a travel agency: Prospect → Traveler conversion via Person Accounts, catalog / booking separation (Trip vs Purchased Trip), fleet management, 2 no-code Flows, North/South zone security — with a candid architecture retrospective."
     },
     "fr": {
       "title": "Conception de solution Salesforce (Tours For Life)",

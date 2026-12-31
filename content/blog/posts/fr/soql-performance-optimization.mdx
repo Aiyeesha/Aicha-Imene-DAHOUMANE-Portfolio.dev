@@ -7,7 +7,7 @@ tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"]
 projects: ["fasha-apex-backend-optimization", "idemconnect-apex-backend"]
 ---
 
-Les requêtes SOQL lentes sont l'un des goulots d'étranglement de performance les plus courants dans Salesforce. Que vous heurtiez les governor limits, subissiez des timeouts ou soyez simplement frustré par des pages qui ramaient, ce guide vous donne les outils pour diagnostiquer et corriger les problèmes de performance.
+Les requêtes SOQL lentes sont l'un des goulots d'étranglement de performance les plus courants dans Salesforce. Que vous heurtiez les governor limits, subissiez des timeouts ou soyez simplement frustré par des pages qui rament, ce guide vous donne les outils pour diagnostiquer et corriger les problèmes de performance.
 
 ## Comment Salesforce exécute les requêtes
 
@@ -107,7 +107,7 @@ List<Account> accounts = [SELECT Id, Name FROM Account WHERE OwnerId = :userId];
 Set<Id> ids = new Map<Id, Account>(accounts).keySet();
 List<Contact> contacts = [SELECT Id, AccountId FROM Contact WHERE AccountId IN :ids];
 
-// ✅ Une seule requête avec sous-sélection (enfant-parent)
+// ✅ Une seule requête avec sous-sélection (parent-enfant)
 List<Account> accounts = [
     SELECT Id, Name,
            (SELECT Id, FirstName, LastName, Email FROM Contacts WHERE IsActive__c = true)

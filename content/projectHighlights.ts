@@ -146,7 +146,7 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "J'ai configuré les profils de déploiement Intune, BitLocker, Defender et les anneaux de mise à jour"
     ],
     "es": [
-      "Borré 64 Dell Optiplex con Blancco (norma NIST 800-88) y los reinstalé a partir de una imagen Sysprep de referencia (WDS/PXE o llave WinPE)",
+      "Borré 64 Dell Optiplex con Blancco (norma NIST 800-88) y los reinstalé a partir de una imagen Sysprep de referencia (WDS/PXE o memoria USB WinPE)",
       "Inscribí 200 equipos Dell nuevos (Optiplex y Latitude) mediante Windows Autopilot e Intune, con captura de los hashes de hardware con Dell ImageAssist",
       "Generé un certificado de borrado Blancco para cada equipo borrado",
       "Configuré los perfiles de despliegue de Intune, BitLocker, Defender y los anillos de actualización"
@@ -317,13 +317,13 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "3 règles métier (RG-01/02/03) implémentées selon un pattern trigger-handler strict, sans aucune logique dans le trigger",
       "Batch et Scheduler pour la relance mensuelle automatique des comptes inactifs, avec déduplication paramétrable",
       "23 tests unitaires, 100 % de réussite, 90 % de couverture globale, détail par classe documenté",
-      "Sécurité appliquée partout : WITH SECURITY_ENFORCED, stripInaccessible et contrôles CRUD/FLS explicites là où la requête d'agrégat ne peut pas les couvrir"
+      "Sécurité appliquée partout : WITH SECURITY_ENFORCED, stripInaccessible et contrôles CRUD/FLS explicites sur les filtres WHERE, que cette clause ne couvre pas"
     ],
     "es": [
       "3 reglas de negocio (RG-01/02/03) implementadas con un patrón trigger-handler estricto, sin ninguna lógica en el trigger",
       "Batch y Scheduler para la reactivación mensual automática de cuentas inactivas, con deduplicación configurable",
       "23 pruebas unitarias, 100 % superadas, 90 % de cobertura global, desglose por clase documentado",
-      "Seguridad aplicada en todo el código: WITH SECURITY_ENFORCED, stripInaccessible y comprobaciones CRUD/FLS explícitas allí donde la consulta de agregación no puede cubrirlas"
+      "Seguridad aplicada en todo el código: WITH SECURITY_ENFORCED, stripInaccessible y comprobaciones CRUD/FLS explícitas en los filtros WHERE, que esa cláusula no cubre"
     ]
   },
   "wirebright-visualforce-to-lightning": {
@@ -355,14 +355,14 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   "fasha-apex-backend-optimization": {
     "fr": [
       "Bug diagnostiqué et corrigé : le trigger d'origine échouait dès qu'un compte dépassait 100 commandes (non bulk-safe)",
-      "Second bug : le calcul du NetAmount fonctionnait depuis l'interface mais échouait silencieusement lors des imports en masse Data Loader",
-      "Refactoring complet en pattern handler (AccountService, OrderTriggerHandler, TriggerHelper) et traitements asynchrones (@future, Batch, Scheduler)",
+      "Second bug : le calcul du NetAmount était juste depuis l'interface mais silencieusement faux lors des imports en masse Data Loader",
+      "Refactoring complet en pattern handler (AccountService, OrderTriggerHandler) et traitements asynchrones (@future, Batch, Scheduler)",
       "Couverture de tests supérieure à 85 % avec TestDataFactory, contre des tests peu fiables au départ"
     ],
     "es": [
       "Error diagnosticado y corregido: el trigger original fallaba en cuanto una cuenta superaba los 100 pedidos (no bulk-safe)",
-      "Segundo error: el cálculo de NetAmount funcionaba desde la interfaz pero fallaba en silencio en las importaciones masivas con Data Loader",
-      "Refactorización completa con patrón handler (AccountService, OrderTriggerHandler, TriggerHelper) y procesos asíncronos (@future, Batch, Scheduler)",
+      "Segundo error: el cálculo de NetAmount era correcto desde la interfaz pero silenciosamente incorrecto en las importaciones masivas con Data Loader",
+      "Refactorización completa con patrón handler (AccountService, OrderTriggerHandler) y procesos asíncronos (@future, Batch, Scheduler)",
       "Cobertura de pruebas superior al 85 % con TestDataFactory, frente a pruebas poco fiables al inicio"
     ]
   },

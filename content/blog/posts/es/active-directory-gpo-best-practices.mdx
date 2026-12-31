@@ -93,7 +93,7 @@ Por defecto, las GPOs de las OU padre se aplican a las OU hijas. Puedes controla
 
 - **Bloquear herencia** en una OU: la OU hija ignora las GPOs del padre. Úsalo con moderación: genera confusión.
 - **Exigido (Enforced)** en un vínculo de GPO: fuerza la aplicación de la GPO aunque el hijo tenga bloqueo de herencia. Úsalo para políticas críticas de seguridad.
-- **Filtrado de seguridad**: por defecto, las GPOs se aplican a "Usuarios autenticados". Sustitúyelo por un grupo específico para una aplicación dirigida.
+- **Filtrado de seguridad**: por defecto, las GPOs se aplican a "Usuarios autenticados". Sustitúyelo por un grupo específico para una aplicación dirigida, manteniendo el permiso de **Lectura** (sin «Aplicar») para "Usuarios autenticados" o "Equipos del dominio": desde la actualización MS16-072, una GPO de usuario se lee con la cuenta del equipo y deja de aplicarse sin ese permiso.
 
 ```powershell
 # Verificar qué GPOs se aplican a un equipo concreto

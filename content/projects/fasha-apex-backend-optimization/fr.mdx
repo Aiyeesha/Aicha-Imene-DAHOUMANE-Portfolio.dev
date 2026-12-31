@@ -35,7 +35,7 @@ Cause racine : la logique traitait implicitement **un seul enregistrement** (pat
 
 | Avant | Après |
 |---|---|
-| Logique dans `OrderTrigger` | `OrderTriggerHandler` + `TriggerHelper` — un trigger par objet, zéro logique dedans |
+| Logique dans `OrderTrigger` | `OrderTriggerHandler` — un trigger par objet, zéro logique dedans |
 | `NetAmount` sur un seul enregistrement | Recalcul par **collections** — identique via l'UI ou un import de 200 |
 | MAJ du CA synchrone, bloque la sauvegarde du commercial | `AccountService` en **`@future`** — la transaction utilisateur n'attend plus |
 | Recalcul du CA en traitement synchrone, plusieurs heures | `UpdateAllAccountsBatch` + `UpdateAllAccountsScheduler` (dimanche 22 h) |
@@ -82,4 +82,4 @@ Le point important : le refactoring ne corrige pas deux bugs, il rend **cette cl
 
 La compétence quotidienne d'un développeur Salesforce confirmé : **reprendre un backend Apex legacy et le rendre production-grade**. Un diagnostic qui remonte à la cause racine (savoir *pourquoi* 100, pas juste « ça plante »), la compréhension du contexte trigger vs import en masse, un traitement de plusieurs heures passé en asynchrone, et un refactoring qui **empêche la classe de bugs de revenir**.
 
-> Projet fil rouge du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : code existant, bugs et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture diagnostic de cause racine / limites de gouvernance / modèle d'exécution / non-régression attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.
+> Projet de formation du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : code existant, bugs et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture diagnostic de cause racine / limites de gouvernance / modèle d'exécution / non-régression attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.

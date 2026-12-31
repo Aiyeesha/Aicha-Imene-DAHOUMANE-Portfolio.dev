@@ -2,7 +2,7 @@
 title: "Governor Limits Salesforce : comprendre, surveiller et les éviter"
 excerpt: "Guide pratique sur les governor limits Salesforce — les plus critiques, comment surveiller votre consommation et les patterns pour rester bien en dessous des seuils."
 date: "2025-11-03"
-updatedDate: "2026-11-04"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"]
 projects: ["fasha-apex-backend-optimization"]
 ---
@@ -23,7 +23,7 @@ Salesforce est une plateforme multi-tenant. Votre org partage les ressources de 
 | Instructions DML | 150 | DML dans une boucle |
 | Lignes DML | 10 000 | Opérations en masse |
 | Lignes SOQL | 50 000 | Récupération de tables entières |
-| Taille du heap | 6 Mo | Stockage de grands jeux de données |
+| Taille du heap | 10 Mo (6 Mo avant Winter '27) | Stockage de grands jeux de données |
 | Temps CPU | 10 000 ms | Boucles complexes, algorithmes |
 | Callouts | 100 | Appels API externes |
 
@@ -34,7 +34,7 @@ Salesforce est une plateforme multi-tenant. Votre org partage les ressources de 
 | Requêtes SOQL | 200 |
 | Instructions DML | 150 |
 | Lignes DML | 10 000 |
-| Taille du heap | 12 Mo (tout l'Apex asynchrone) |
+| Taille du heap | 25 Mo (tout l'Apex asynchrone ; 12 Mo avant Winter '27) |
 | Temps CPU | 60 000 ms |
 
 ### Limites quotidiennes à l'échelle de l'org
@@ -169,12 +169,13 @@ Integer count = [SELECT COUNT() FROM Opportunity WHERE AccountId = :accId];
 
 ```apex
 public void execute(Database.BatchableContext bc, List<Account> scope) {
-    // Traiter la première moitié
-    processPhaseOne(scope);
+    // Première phase : elle a besoin d'une grosse collection intermédiaire
+    List<Contact> related = [SELECT Id, Email, AccountId FROM Contact WHERE AccountId IN :scope];
+    processPhaseOne(scope, related);
 
-    // Mettre explicitement à null les grosses données intermédiaires pour libérer du heap avant la phase 2
-    // (le GC Salesforce les récupérera lors de la prochaine allocation)
-    List<Account> processed = null;
+    // Plus utile ensuite : sans référence, la collection peut être récupérée
+    // par la plateforme avant la phase 2
+    related = null;
 
     // Traiter la seconde phase avec davantage de heap disponible
     processPhaseTwo(scope);
@@ -233,6 +234,9 @@ public class TriggerControl {
     private static Set<String> processed = new Set<String>();
 
     public static Boolean markProcessed(String triggerName, Id recordId) {
+        // En before insert, l'Id n'existe pas encore : rien à mémoriser,
+        // sinon tous les enregistrements partageraient la même clé.
+        if (recordId == null) return true;
         return processed.add(triggerName + ':' + Trigger.operationType + ':' + recordId);
     }
 }
@@ -263,7 +267,7 @@ Vous verrez un graphique de la consommation des governor limits tout au long de 
 | SOQL large sans LIMIT | Limite de 50 000 lignes | Ajouter WHERE, LIMIT ou agrégat |
 | Récursion de trigger | Boucle infinie | Garde de récursion fondée sur les Id déjà traités |
 | Callout depuis un trigger | Callout synchrone interdit dans un trigger, et refusé après un DML non validé (« uncommitted work pending ») | @future(callout=true) ou Queueable + AllowsCallouts |
-| Stockage de listes SObject complètes | Heap de 6 Mo | Utiliser des ensembles/maps d'ID |
+| Stockage de listes SObject complètes | Heap de 10 Mo | Utiliser des ensembles/maps d'ID |
 
 ## Conclusion
 

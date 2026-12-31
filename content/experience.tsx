@@ -139,7 +139,7 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
       id: "exp-ld-ft",
       role: "Salesforce Developer",
       company: "LD Digitales",
-      contract: "Full-time",
+      contract: "Permanent",
       period: "Oct 2025 — Nov 2026",
       location: "Remote",
       note: `Direct conversion from apprenticeship — no probation period. ${ended ? "Contract ended November 30, 2026." : "Notice period under way, contract ends November 30, 2026."}`,

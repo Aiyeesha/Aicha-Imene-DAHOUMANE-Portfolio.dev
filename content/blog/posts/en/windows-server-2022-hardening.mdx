@@ -2,11 +2,12 @@
 title: "Windows Server 2022 Security Hardening: A Practical Checklist"
 excerpt: "Step-by-step hardening guide for Windows Server 2022 — from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management."
 date: "2025-09-08"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-A freshly installed Windows Server 2022 is not a secure server. Default settings prioritize compatibility over security. This guide walks through the essential hardening steps — applicable to any role, from domain controllers to file servers.
+A freshly installed Windows Server 2022 is not a secure server. Default settings prioritize compatibility over security. This guide walks through the essential hardening steps — applicable to most roles. One exception: local account management (section 4) does not apply to a domain controller, which has none.
 
 ## Before You Start
 
@@ -30,11 +31,15 @@ $servicesToDisable = @(
     "Fax",              # Fax service — rarely needed
     "XblGameSave",      # Xbox Live game save
     "WSearch",          # Windows Search (disable on servers without user sessions)
-    "Print Spooler"     # If not a print server — PrintNightmare risk
+    "Spooler"           # If not a print server — PrintNightmare risk
 )
 
 foreach ($svc in $servicesToDisable) {
-    Set-Service -Name $svc -StartupType Disabled
+    if (-not (Get-Service -Name $svc -ErrorAction SilentlyContinue)) {
+        Write-Host "Service not found: $svc"
+        continue
+    }
+    Set-Service -Name $svc -StartupType Disabled -ErrorAction Stop
     Stop-Service -Name $svc -Force -ErrorAction SilentlyContinue
     Write-Host "Disabled: $svc"
 }
@@ -64,7 +69,8 @@ Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```powershell
 # Disable LLMNR via registry
 $reg = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
-New-Item -Path $reg -Force | Out-Null
+# Create the key only if it is missing: New-Item -Force would empty an existing key
+if (-not (Test-Path $reg)) { New-Item -Path $reg -Force | Out-Null }
 Set-ItemProperty -Path $reg -Name "EnableMulticast" -Value 0 -Type DWord
 
 # Disable NetBIOS over TCP/IP on all adapters
@@ -79,17 +85,17 @@ foreach ($adapter in $adapters) {
 ```powershell
 # Disable TLS 1.0
 $path = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols"
-New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.0\Server")) { New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "DisabledByDefault" -Value 1
 
 # Disable TLS 1.1
-New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.1\Server")) { New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "DisabledByDefault" -Value 1
 
 # Verify TLS 1.2 is explicitly enabled
-New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.2\Server")) { New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "Enabled" -Value 1
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "DisabledByDefault" -Value 0
 ```
@@ -189,7 +195,8 @@ Disable-LocalUser -SID $builtin.SID
 ### Disable Local Guest Account
 
 ```powershell
-Disable-LocalUser -Name "Guest"
+# The name depends on the language; the SID always ends with -501
+Get-LocalUser | Where-Object { $_.SID.Value -like "S-1-5-21-*-501" } | Disable-LocalUser
 ```
 
 ### Configure Local Security Policy
@@ -209,15 +216,16 @@ A server without audit logs is a forensic dead end. Configure comprehensive audi
 
 ```powershell
 # Apply advanced audit policy via auditpol
-auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable
-auditpol /set /subcategory:"Logon" /success:enable /failure:enable
-auditpol /set /subcategory:"Account Lockout" /failure:enable
-auditpol /set /subcategory:"User Account Management" /success:enable /failure:enable
-auditpol /set /subcategory:"Security Group Management" /success:enable
-auditpol /set /subcategory:"Process Creation" /success:enable
-auditpol /set /subcategory:"Detailed File Share" /failure:enable
-auditpol /set /subcategory:"Sensitive Privilege Use" /success:enable /failure:enable
-auditpol /set /subcategory:"System Integrity" /success:enable /failure:enable
+# (subcategory identifiers: they do not depend on the Windows language)
+auditpol /set /subcategory:"{0CCE923F-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Credential Validation
+auditpol /set /subcategory:"{0CCE9215-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Logon
+auditpol /set /subcategory:"{0CCE9217-69AE-11D9-BED3-505054503030}" /failure:enable  # Account Lockout
+auditpol /set /subcategory:"{0CCE9235-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # User Account Management
+auditpol /set /subcategory:"{0CCE9237-69AE-11D9-BED3-505054503030}" /success:enable  # Security Group Management
+auditpol /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable  # Process Creation
+auditpol /set /subcategory:"{0CCE9244-69AE-11D9-BED3-505054503030}" /failure:enable  # Detailed File Share
+auditpol /set /subcategory:"{0CCE9228-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Sensitive Privilege Use
+auditpol /set /subcategory:"{0CCE9212-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # System Integrity
 
 # Verify
 auditpol /get /category:*
@@ -247,6 +255,8 @@ Set-MpPreference -MAPSReporting Advanced
 Set-MpPreference -SubmitSamplesConsent SendAllSamples
 
 # Enable network protection (blocks malicious URLs at kernel level)
+# On Windows Server, explicit permission is required, otherwise the setting is ignored
+Set-MpPreference -AllowNetworkProtectionOnWinServer $true
 Set-MpPreference -EnableNetworkProtection Enabled
 
 # PUA (Potentially Unwanted Applications) protection

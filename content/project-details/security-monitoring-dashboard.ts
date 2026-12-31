@@ -29,7 +29,7 @@ const details: ProjectDetails = {
           "items": [
             "I built a FastAPI backend with a WebSocket hub broadcasting new events to every connected client",
             "I added SQLite persistence via SQLAlchemy, replacing an initial in-memory prototype",
-            "I protected the ingestion endpoint with an API key — reading stays open, writing requires trust",
+            "I protected the ingestion endpoint with an API key — reading stays open, writing requires a key",
             "I built a React/TypeScript frontend with a custom useLiveEvents hook managing fetch + WebSocket state",
             "I wrote a Pytest suite covering the events and metrics endpoints"
           ],
@@ -105,7 +105,7 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Dashboard de supervisión de seguridad (FastAPI + React)",
-      "heroSubtitle": "Panel de monitorización de seguridad en tiempo real — KPIs, indicadores de amenazas y tendencias de vulnerabilidades.",
+      "heroSubtitle": "Panel en tiempo real de eventos de seguridad con streaming WebSocket, triaje de alertas y clasificación por gravedad.",
       "sections": [
         {
           "type": "text",
@@ -119,7 +119,7 @@ const details: ProjectDetails = {
           "items": [
             "Construí un backend FastAPI con un hub WebSocket que transmite los nuevos eventos a todos los clientes conectados",
             "Añadí persistencia SQLite vía SQLAlchemy, sustituyendo un prototipo inicial en memoria",
-            "Protegí el endpoint de ingesta con una clave API — la lectura permanece abierta, la escritura requiere confianza",
+            "Protegí el endpoint de ingesta con una clave API — la lectura permanece abierta, la escritura requiere una clave",
             "Construí un frontend React/TypeScript con un hook useLiveEvents personalizado que gestiona el fetch y el estado WebSocket",
             "Escribí una suite Pytest que cubre los endpoints de eventos y métricas"
           ],

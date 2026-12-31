@@ -216,6 +216,7 @@ private class AccountTriggerHandler_Test {
             SELECT Id, Industry, AnnualRevenue 
             FROM Account 
             WHERE Id IN :accounts
+            ORDER BY Name
         ];
         
         System.assertEquals('Technology', insertedAccounts[0].Industry, 
