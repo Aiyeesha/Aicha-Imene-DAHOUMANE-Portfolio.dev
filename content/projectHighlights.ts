@@ -53,13 +53,13 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   "homelab-cowrie-honeypot": {
     "fr": [
       "Honeypot Cowrie déployé et isolé sur un réseau VMnet2 dédié",
-      "Attaque par force brute Hydra exécutée et analysée (3 mots de passe retrouvés)",
+      "Attaque par force brute Hydra exécutée et analysée (3 mots de passe retrouvés, puis 15 acceptés avec la liste rockyou)",
       "17 commandes de l'attaquant capturées et analysées avec jq",
       "VM d'attaque entièrement reconstruite après un incident de verrouillage dans le lab"
     ],
     "es": [
       "Honeypot Cowrie desplegado y aislado en una red VMnet2 dedicada",
-      "Ataque de fuerza bruta con Hydra ejecutado y analizado (3 contraseñas recuperadas)",
+      "Ataque de fuerza bruta con Hydra ejecutado y analizado (3 contraseñas recuperadas, después 15 aceptadas con la lista rockyou)",
       "17 comandos del atacante capturados y analizados con jq",
       "VM atacante reconstruida por completo tras un incidente de bloqueo en el laboratorio"
     ]
@@ -304,12 +304,12 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
     "fr": [
       "Modèle de données à 5 objets : Prospect (Lead), Voyageur (Person Account), objets Voyage et Voyage acheté distincts, Parc de bus lié à plusieurs voyages",
       "2 Flows déclenchés par enregistrement : décrément automatique des places disponibles et e-mail de confirmation au changement de statut du prospect",
-      "Sécurité par rôles Nord/Sud avec règles de partage et OWD par objet (privé, public en lecture seule, contrôlé par le parent)"
+      "Sécurité par rôles Nord/Sud avec règles de partage et OWD par objet (privé, public en lecture/écriture, contrôlé par le parent)"
     ],
     "es": [
       "Modelo de datos de 5 objetos: Prospecto (Lead), Viajero (Person Account), objetos Viaje y Viaje Comprado distintos, Flota de autobuses vinculada a varios viajes",
       "2 Flows desencadenados por registro: descuento automático de plazas disponibles y correo de confirmación al cambiar el estado del prospecto",
-      "Seguridad por roles Norte/Sur con reglas de compartición y OWD por objeto (privado, público de solo lectura, controlado por el padre)"
+      "Seguridad por roles Norte/Sur con reglas de compartición y OWD por objeto (privado, público de lectura/escritura, controlado por el padre)"
     ]
   },
   "idemconnect-apex-backend": {

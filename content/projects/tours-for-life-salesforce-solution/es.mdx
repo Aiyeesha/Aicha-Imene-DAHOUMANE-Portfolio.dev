@@ -34,7 +34,7 @@ La elección del sin código es deliberada: dos reglas simples disparadas por re
 
 - **2 perfiles**: Director Comercial (acceso completo), Comercial (crear/modificar prospectos, convertirlos, consultar viajeros y viajes comprados).
 - **3 roles jerárquicos**: Dirección Comercial → Comercial Norte / Comercial Sur — la dirección ve ambas carteras.
-- **OWD diferenciado por objeto**: `Private` en Prospecto / Viaje, `Public Read-Only` en Flota de autobuses, `Controlled by Parent` en Viaje Comprado.
+- **OWD diferenciado por objeto**: `Private` en Prospecto / Viaje, `Public Read/Write` en Flota de autobuses, `Controlled by Parent` en Viaje Comprado.
 - **Sharing Rules por rol (Norte / Sur)** en Prospecto y Viaje: las carteras quedan separadas, con visibilidad de solo lectura sobre los viajeros de la otra zona.
 
 ## La retrospectiva de arquitectura

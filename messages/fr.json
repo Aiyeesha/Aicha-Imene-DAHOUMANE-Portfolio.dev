@@ -677,7 +677,7 @@
         "principle": "Je pars du plus restrictif (OWD privé) et j'ouvre l'accès par les rôles et les règles de partage, jamais l'inverse : un accès trop large au départ ne se voit plus ensuite.",
         "items": [
           {
-            "text": "Rôles Nord/Sud, règles de partage et OWD choisis objet par objet : privé, public en lecture seule, contrôlé par le parent.",
+            "text": "Rôles Nord/Sud, règles de partage et OWD choisis objet par objet : privé, public en lecture/écriture, contrôlé par le parent.",
             "proof": "Tours For Life",
             "nature": "Projet de formation RNCP 6",
             "href": "/projects/tours-for-life-salesforce-solution"

@@ -143,7 +143,12 @@ public class TriggerControl {
     private static Set<String> processed = new Set<String>();
 
     public static Boolean markProcessed(String triggerName, Id recordId) {
-        // The context (BEFORE_INSERT, AFTER_UPDATE…) is part of the key,
+        // In BEFORE_INSERT the Id does not exist yet: nothing to remember,
+        // otherwise every record would share the same key.
+        if (recordId == null) {
+            return true;
+        }
+        // The context (BEFORE_UPDATE, AFTER_UPDATE…) is part of the key,
         // so the same record can still run in before and then in after.
         return processed.add(triggerName + ':' + Trigger.operationType + ':' + recordId); // false if already present
     }

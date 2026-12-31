@@ -6,7 +6,9 @@ tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
 
-pfSense es una de las distribuciones de firewall open source más potentes disponibles. Combinado con Squid y SquidGuard, se convierte en una solución completa de acceso a internet seguro — inspección SSL, filtrado de contenido, gestión de ancho de banda y logging detallado. Así se configura correctamente.
+> **Laboratorio histórico, no desplegar en producción (31 de diciembre de 2026):** Netgate ha [declarado obsoletos los paquetes Squid, SquidGuard y LightSquid](https://www.netgate.com/blog/deprecation-of-squid-add-on-package-for-pfsense-software) por vulnerabilidades sin corregir y recomienda desinstalarlos. Este artículo sigue en línea como informe de laboratorio. Para una necesidad actual, pfBlockerNG bloquea dominios a nivel DNS en pfSense; la inspección HTTPS y el filtrado por categorías requieren un producto mantenido (una pasarela web segura o un firewall con filtrado integrado).
+
+pfSense es una de las distribuciones de firewall open source más potentes disponibles. Combinado con Squid y SquidGuard, permitía montar en laboratorio un acceso a internet filtrado — inspección SSL, filtrado de contenido, gestión de ancho de banda y logging detallado. Así se configura correctamente.
 
 ## Visión general de la arquitectura
 
@@ -299,7 +301,7 @@ Services → Squid → General → Maximum Download Size: 100 MB
 
 ## Conclusión
 
-Un stack pfSense + Squid + SquidGuard ofrece a organizaciones pequeñas y medianas seguridad de red de nivel empresarial sin costes de nivel empresarial. La clave está en la distribución de la CA (para que la inspección HTTPS no rompa los navegadores) y en una lista de exclusión bien ajustada para las aplicaciones con certificate pinning. Una vez en marcha, la combinación de proxy transparente, filtrado de contenido y logs de acceso detallados te da visibilidad total sobre lo que ocurre en tu red.
+En laboratorio, el conjunto pfSense + Squid + SquidGuard permite entender el filtrado web y la inspección HTTPS; en producción, elige componentes que sigan mantenidos. La clave está en la distribución de la CA (para que la inspección HTTPS no rompa los navegadores) y en una lista de exclusión bien ajustada para las aplicaciones con certificate pinning. Una vez en marcha, la combinación de proxy transparente, filtrado de contenido y logs de acceso detallados te da visibilidad total sobre lo que ocurre en tu red.
 
 ---
 

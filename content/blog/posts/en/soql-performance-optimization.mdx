@@ -142,9 +142,14 @@ List<Account> recent = [
 ];
 ```
 
-Use `LIMIT 1` with `.maybeSingle()` equivalents when expecting a single result:
+Use `LIMIT 1` when you expect a single result, and go through a list: assigning the query directly to an `Account` throws a `QueryException` when no record matches.
+
 ```apex
-Account acc = [SELECT Id FROM Account WHERE Name = 'Acme Corp' LIMIT 1];
+List<Account> accounts = [SELECT Id FROM Account WHERE Name = 'Acme Corp' LIMIT 1];
+if (accounts.isEmpty()) {
+    return; // no account found: handle it here
+}
+Account acc = accounts[0];
 ```
 
 ## 6. Use `FOR UPDATE` Carefully

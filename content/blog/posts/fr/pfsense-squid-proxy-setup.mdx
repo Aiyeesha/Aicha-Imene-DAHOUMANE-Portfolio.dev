@@ -6,7 +6,9 @@ tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
 
-pfSense est l'une des distributions pare-feu open source les plus puissantes disponibles. Combiné à Squid et SquidGuard, il devient une solution complète d'accès internet sécurisé — inspection SSL, filtrage de contenu, gestion de bande passante et journalisation détaillée. Voici comment le mettre en place correctement.
+> **Lab historique, à ne pas déployer en production (31 décembre 2026) :** Netgate a [déprécié les paquets Squid, SquidGuard et LightSquid](https://www.netgate.com/blog/deprecation-of-squid-add-on-package-for-pfsense-software) en raison de failles non corrigées et recommande de les désinstaller. Cet article reste en ligne comme compte rendu de lab. Pour un besoin actuel, pfBlockerNG bloque des domaines au niveau DNS sur pfSense ; l'inspection HTTPS et le filtrage par catégorie demandent un produit maintenu (passerelle web sécurisée ou pare-feu avec filtrage intégré).
+
+pfSense est l'une des distributions pare-feu open source les plus puissantes disponibles. Combiné à Squid et SquidGuard, il permettait de monter en lab un accès internet filtré — inspection SSL, filtrage de contenu, gestion de bande passante et journalisation détaillée. Voici comment le mettre en place correctement.
 
 ## Vue d'ensemble de l'architecture
 
@@ -299,7 +301,7 @@ Services → Squid → Général → Taille maximale de téléchargement : 100 M
 
 ## Conclusion
 
-Une stack pfSense + Squid + SquidGuard offre aux PME une sécurité réseau de niveau entreprise sans les coûts enterprise. La clé réside dans la distribution du certificat AC (pour que l'inspection HTTPS ne casse pas les navigateurs) et une liste de contournement bien calibrée pour les applications avec certificate pinning. Une fois en place, la combinaison proxy transparent, filtrage de contenu et journaux d'accès détaillés vous donne une visibilité complète sur ce qui se passe sur votre réseau.
+En lab, l'ensemble pfSense + Squid + SquidGuard permet de comprendre le filtrage web et l'inspection HTTPS ; en production, choisissez des composants encore maintenus. La clé réside dans la distribution du certificat AC (pour que l'inspection HTTPS ne casse pas les navigateurs) et une liste de contournement bien calibrée pour les applications avec certificate pinning. Une fois en place, la combinaison proxy transparent, filtrage de contenu et journaux d'accès détaillés vous donne une visibilité complète sur ce qui se passe sur votre réseau.
 
 ---
 

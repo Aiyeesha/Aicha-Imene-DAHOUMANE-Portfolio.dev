@@ -115,6 +115,15 @@ Set-NetFirewallProfile -Profile Domain,Public,Private `
     -DefaultInboundAction Block `
     -DefaultOutboundAction Allow
 
+# Restringir primero las reglas existentes (RDP, WinRM): añadir una regla
+# de autorización no limita las que ya están activas.
+# El filtro por puerto funciona sea cual sea el idioma de Windows.
+Get-NetFirewallPortFilter |
+    Where-Object { $_.LocalPort -in "3389", "5985", "5986" } |
+    Get-NetFirewallRule |
+    Where-Object { $_.Direction -eq "Inbound" -and $_.Action -eq "Allow" } |
+    Set-NetFirewallRule -RemoteAddress "192.168.10.0/24"
+
 # Permitir RDP solo desde la subred de gestión
 New-NetFirewallRule `
     -DisplayName "Allow RDP - Management Only" `
@@ -147,20 +156,34 @@ New-NetFirewallRule `
 ### Renombrar y deshabilitar el Administrator integrado
 
 ```powershell
-# Renombrar la cuenta Administrator integrada
-Rename-LocalUser -Name "Administrator" -NewName "srv-admin"
+# Detener el script al primer error: la cuenta antigua nunca debe
+# deshabilitarse si la creación de la nueva ha fallado
+$ErrorActionPreference = "Stop"
 
-# Crear una cuenta de administrador separada para uso diario
+# 1. Crear una cuenta de administrador separada para uso diario
 # Contraseña introducida por teclado: nunca escrita en claro en un script
 New-LocalUser -Name "sysadmin-ops" `
     -Password (Read-Host -AsSecureString "Contraseña de la cuenta") `
-    -FullName "Operations Admin" `
-    -PasswordNeverExpires $false
+    -FullName "Operations Admin"
 
-Add-LocalGroupMember -Group "Administrators" -Member "sysadmin-ops"
+# 2. Añadirla a los administradores (el SID es el mismo en todos los idiomas)
+Add-LocalGroupMember -SID "S-1-5-32-544" -Member "sysadmin-ops"
 
-# Deshabilitar la cuenta integrada (ya renombrada)
-Disable-LocalUser -Name "srv-admin"
+# 3. Comprobar que la cuenta está en el grupo
+Get-LocalGroupMember -SID "S-1-5-32-544" | Where-Object Name -like "*\sysadmin-ops"
+```
+
+**Antes de continuar**, inicia sesión con `sysadmin-ops` y comprueba que puedes ejecutar PowerShell como administrador. Sin esta comprobación, podrías perder el acceso de administrador al servidor. Después, desde esa nueva sesión, ejecuta:
+
+```powershell
+$ErrorActionPreference = "Stop"
+
+# Localizar la cuenta integrada por su SID (siempre termina en -500)
+$builtin = Get-LocalUser | Where-Object { $_.SID.Value -like "S-1-5-21-*-500" }
+
+# Renombrarla y después deshabilitarla
+Rename-LocalUser -SID $builtin.SID -NewName "srv-admin"
+Disable-LocalUser -SID $builtin.SID
 ```
 
 ### Deshabilitar la cuenta Guest local
@@ -230,8 +253,9 @@ Set-MpPreference -EnableNetworkProtection Enabled
 Set-MpPreference -PUAProtection Enabled
 
 # Reglas de Attack Surface Reduction
+# Bloquear que Office cree procesos hijo
 Add-MpPreference -AttackSurfaceReductionRules_Ids `
-    "d4f940ab-401b-4efc-aadc-ad5f3c50688a" `  # Bloquear que Office cree procesos hijo
+    "d4f940ab-401b-4efc-aadc-ad5f3c50688a" `
     -AttackSurfaceReductionRules_Actions Enabled
 ```
 

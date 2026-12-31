@@ -143,7 +143,12 @@ public class TriggerControl {
     private static Set<String> processed = new Set<String>();
 
     public static Boolean markProcessed(String triggerName, Id recordId) {
-        // El contexto (BEFORE_INSERT, AFTER_UPDATE…) forma parte de la clave:
+        // En BEFORE_INSERT el Id aún no existe: no hay nada que memorizar,
+        // si no, todos los registros compartirían la misma clave.
+        if (recordId == null) {
+            return true;
+        }
+        // El contexto (BEFORE_UPDATE, AFTER_UPDATE…) forma parte de la clave:
         // así un mismo registro puede pasar por before y después por after.
         return processed.add(triggerName + ':' + Trigger.operationType + ':' + recordId); // false si ya estaba
     }

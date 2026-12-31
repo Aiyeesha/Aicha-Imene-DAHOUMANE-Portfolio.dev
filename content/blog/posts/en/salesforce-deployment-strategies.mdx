@@ -83,9 +83,11 @@ force-app/
 **Destructive changes** (deleting metadata):
 
 ```bash
-# Create destructiveChanges.xml then deploy
+# destructiveChanges.xml lists the components to delete;
+# package.xml is still required, even if it only contains the API version
 sf project deploy start \
-  --manifest destructiveChanges.xml \
+  --manifest package.xml \
+  --post-destructive-changes destructiveChanges.xml \
   --target-org production \
   --test-level RunLocalTests
 ```

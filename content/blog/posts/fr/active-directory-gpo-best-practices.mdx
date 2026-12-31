@@ -198,7 +198,9 @@ Toutes les classes de stockage amovible : Refuser tout accès : Activé
 #    → Utilisateurs et groupes locaux
 # Créer/Mettre à jour le groupe local : Administrateurs
 # Membres : DOMAINE\Admins du domaine, DOMAINE\IT-AdminsLocaux-Groupe
-# Action : Mettre à jour (remplace les membres existants)
+# Action : Mettre à jour
+# Cocher « Supprimer tous les utilisateurs membres » et « Supprimer tous les groupes membres » :
+# sans ces deux cases, l'action ajoute les groupes mais ne retire pas les membres existants
 ```
 
 Cela garantit que seuls les groupes AD autorisés sont administrateurs locaux — les comptes locaux ne peuvent pas s'accumuler.
