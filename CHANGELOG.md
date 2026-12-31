@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Page Accessibilité** : date de la dernière vérification mise à jour (31 décembre 2026), après un nouveau contrôle manuel au clavier (FR/EN/ES).
 - **Accueil IT Ops** : le badge du premier écran affiche les titres TSSR (RNCP 5) et RNCP 6 ; le parcours Salesforce garde le sien (FR/EN/ES).
 - **Compétences** : Docker présenté comme « notions », comme dans les CV.
 - **Page Projets** : la note sur les projets Salesforce mentionne aussi le projet personnel.

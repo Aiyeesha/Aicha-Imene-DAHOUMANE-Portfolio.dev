@@ -510,7 +510,7 @@
     "helpTitle": "¿Un problema de accesibilidad?",
     "helpBody": "Si encuentras una barrera al navegar por este sitio web — un elemento no accesible mediante teclado, una imagen sin alternativa, contraste insuficiente o cualquier otra dificultad —, indícamelo especificando la URL de la página y la naturaleza del problema, a través del <form>formulario de contacto</form>. Estado: conformidad parcial, autoevaluada (sin auditoría RGAA completa). Si no obtienes una respuesta satisfactoria, puedes acudir al Défenseur des droits francés (defenseurdesdroits.fr).",
     "helpEmail": "También puedes escribirme a <mail>{email}</mail>.",
-    "lastAudit": "Última verificación: 31 de octubre de 2026 — Herramientas: axe-core (CI automatizado y paleta de comandos), pruebas manuales de navegación por teclado.",
+    "lastAudit": "Última verificación: 31 de diciembre de 2026 — Herramientas: axe-core (CI automatizado y paleta de comandos), pruebas manuales de navegación por teclado.",
     "metaTitle": "Accesibilidad — Aïcha Imène DAHOUMANE",
     "metaDescription": "Compromiso WCAG 2.2 (nivel AA), limitaciones conocidas y contacto para reportar un problema de accesibilidad."
   },
