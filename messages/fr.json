@@ -510,7 +510,7 @@
     "helpTitle": "Un problème d'accessibilité ?",
     "helpBody": "Si vous rencontrez un obstacle lors de la navigation sur ce site — élément non accessible au clavier, image sans alternative, contraste insuffisant, ou toute autre difficulté — merci de me le signaler en précisant l'URL de la page concernée et la nature du problème, via le <form>formulaire de contact</form>. Statut : conformité partielle, auto-évaluée (pas d'audit RGAA complet). Si vous n'obtenez pas de réponse satisfaisante, vous pouvez saisir le Défenseur des droits (defenseurdesdroits.fr).",
     "helpEmail": "Vous pouvez aussi m'écrire à <mail>{email}</mail>.",
-    "lastAudit": "Dernière vérification : 31 octobre 2026 — Outils : axe-core (CI automatisé et palette de commandes), vérification manuelle de la navigation au clavier.",
+    "lastAudit": "Dernière vérification : 31 décembre 2026 — Outils : axe-core (CI automatisé et palette de commandes), vérification manuelle de la navigation au clavier.",
     "metaTitle": "Accessibilité — Aïcha Imène DAHOUMANE",
     "metaDescription": "Engagement WCAG 2.2 (niveau AA), limites connues et contact pour signaler un problème d'accessibilité."
   },

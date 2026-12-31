@@ -510,7 +510,7 @@
     "helpTitle": "Accessibility issue?",
     "helpBody": "If you encounter a barrier while navigating this website — element not reachable by keyboard, missing image alternative, insufficient contrast, or any other difficulty — please let me know, specifying the URL of the page and the nature of the problem, via the <form>contact form</form>. Status: partial conformance, self-assessed (no full RGAA audit). If you do not get a satisfactory answer, you can refer the matter to the French Défenseur des droits (defenseurdesdroits.fr).",
     "helpEmail": "You can also email me at <mail>{email}</mail>.",
-    "lastAudit": "Last verified: October 31, 2026 — Tools: axe-core (automated CI and command palette), manual keyboard navigation testing.",
+    "lastAudit": "Last verified: December 31, 2026 — Tools: axe-core (automated CI and command palette), manual keyboard navigation testing.",
     "metaTitle": "Accessibility — Aïcha Imène DAHOUMANE",
     "metaDescription": "WCAG 2.2 (Level AA) commitment, known limitations, and contact to report an accessibility issue."
   },
