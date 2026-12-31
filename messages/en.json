@@ -103,7 +103,7 @@
     "profile_subtitle": "From systems & networks to Salesforce development",
     "bridge_title": "Where my two worlds meet",
     "bridge_points": [
-      "Legarant-AXG (my RNCP Level 6 capstone): I wrote the Apex REST endpoints on the Salesforce side and built the Heroku application that consumes them — a Node.js/PostgreSQL API, two isolated environments connected by a Heroku pipeline, Heroku Connect, down to the deployment runbook.",
+      "Legarant-AXG (my RNCP Level 6 capstone): I wrote the Apex REST endpoints on the Salesforce side and built the Heroku application synced through Heroku Connect — a Node.js/PostgreSQL API, two isolated environments connected by a Heroku pipeline, down to the deployment runbook.",
       "Owning both sides removes the back-and-forth between Salesforce and DevOps teams: the External ID prevents duplicates during the data load, the Matching Rule flags the remaining cases, and the staging environment existed before the first line of Apex."
     ],
     "bridge_cta": "See the Legarant-AXG case study",
@@ -323,14 +323,14 @@
     "tickets": "Tickets handled by the team (Autotask)",
     "alerts": "Backup alerts triaged",
     "deployments": "Workstations deployed",
-    "periodSalesforce": "LD Digitales — Oct 2023 to Nov 2026",
+    "periodSalesforce": "LD Digitales — Oct 2023 to Dec 2026",
     "periodItops": "Two one-month internships at MIDRANGE Group — between February and May 2023"
   },
   "services": {
     "discuss": "Discuss this for a role",
     "maturityTitle": "Operational maturity",
     "maturityBody": "This portfolio is itself run like a production product, not just presented as one: /status exposes the real state of its services (site, cache, contact form, content integrity), checked daily, with latency and 30-day uptime — not a static page. The colophon explains how it is built and secured: nonce-based CSP, security headers, rate limits, Lighthouse and axe audits in CI, monitored dependencies.",
-    "maturityBodySalesforce": "The same discipline carries over to my Salesforce delivery work: a CI/CD pipeline with automated Apex validations and traceable sandbox-to-production deployments (see the Legarant-AXG project, which connects Salesforce and infrastructure). This portfolio is that discipline applied at scale: /status exposes the real health of its services, checked daily, and the colophon explains its security choices and continuous integration.",
+    "maturityBodySalesforce": "The same discipline carries over to my Salesforce delivery work: a CI/CD pipeline with automated Apex validations and traceable staging-to-production deployments (see the Legarant-AXG project, which connects Salesforce and infrastructure). This portfolio is that discipline applied at scale: /status exposes the real health of its services, checked daily, and the colophon explains its security choices and continuous integration.",
     "maturityStatusCta": "See site status",
     "maturityChangelogCta": "See how this site is built",
     "sectorsTitle": "Sectors covered by my case studies",
@@ -380,11 +380,11 @@
     "p1_salesforce": "Salesforce developer & administrator: I design reliable, secure, maintainable solutions with a strong focus on user experience and delivery quality.",
     "p2_salesforce": "I work with Apex, Flows, data models, security (permission sets, sharing), and CI/CD pipelines (Salesforce CLI, GitHub Actions) to ship cleanly to production.",
     "p3_salesforce": "My systems & DevOps background helps me approach Salesforce with an operations mindset: observability, risk management, documentation, and automation—so solutions stay robust over time.",
-    "p4_salesforce": "Salesforce Developer on a permanent contract at LD Digitales from October 2025 to November 2026, after two years as a work-study developer at the same company: 3 years of production Salesforce experience. The Legarant-AXG project (Heroku Connect, environment management, traceable production releases) remains the clearest proof of that Salesforce/infra crossover: not an application layer sitting on infrastructure someone else manages, but the same person on both sides. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title, Salesforce specialization (OpenClassrooms, 2025), and an active Trailhead profile (Expeditioner rank, 96 badges) — I earned the Salesforce Platform Foundations certification in December 2026, and the Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
+    "p4_salesforce": "Salesforce Developer on a permanent contract at LD Digitales from October 2025 to December 2026, after two years as a work-study developer at the same company: 3 years of production Salesforce experience. The Legarant-AXG project (Heroku Connect, environment management, traceable production releases) remains the clearest proof of that Salesforce/infra crossover: not an application layer sitting on infrastructure someone else manages, but the same person on both sides. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title, Salesforce specialization (OpenClassrooms, 2025), and an active Trailhead profile (Expeditioner rank, 96 badges) — I earned the Salesforce Platform Foundations certification in December 2026, and the Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
     "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
     "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, virtualization — documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs: pfSense/Squid filtering, virtualization with Proxmox, automation with Ansible and Jenkins.",
     "p3_itops": "I pay close attention to service continuity: 85 Acronis backup alerts triaged during the internships.",
-    "p4_itops": "Salesforce Developer on a permanent contract at LD Digitales, working my notice until November 30, 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
+    "p4_itops": "Salesforce Developer on a permanent contract at LD Digitales, working my notice until December 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",
     "basedInLabel": "Based in",
     "basedInValue": "Val-d'Oise (95), Île-de-France — open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
@@ -477,7 +477,7 @@
     "items": [
       {
         "q": "What's your availability?",
-        "a": "I'm available for interviews right away, with a start date from 7 December 2026. I leave my Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) on November 30, 2026: my notice period is under way."
+        "a": "I'm available for interviews right away, with a start date from 7 December 2026. I leave my Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) in December 2026: my notice period is under way."
       },
       {
         "q": "What contract types are you looking for?",
@@ -547,7 +547,7 @@
         "soloTitle": "What takes coordination",
         "solo": "The Apex REST layer and the Heroku infrastructure depend on each other: data formats, API limits, environments, release order. Every choice on one side has to be checked against the other.",
         "mineTitle": "What I deliver",
-        "mine": "Both: the Apex REST endpoints, the Node.js/PostgreSQL app that consumes them, Heroku Connect configured object by object, two isolated environments linked by a pipeline, right down to the deployment runbook. The staging environment existed before the first line of Apex was written — not after.",
+        "mine": "Both: the Apex REST endpoints, the Node.js/PostgreSQL app synced through Heroku Connect, configured object by object, two isolated environments linked by a pipeline, right down to the deployment runbook. The staging environment existed before the first line of Apex was written — not after.",
         "proofs": [
           {
             "label": "RNCP 6 capstone project — Legarant-AXG deployment",

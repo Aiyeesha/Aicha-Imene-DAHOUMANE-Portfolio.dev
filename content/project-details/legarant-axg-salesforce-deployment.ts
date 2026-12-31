@@ -14,9 +14,9 @@ const details: ProjectDetails = {
       "src": "/projects/legarant-axg-salesforce-deployment/cover.webp"
     },
     {
-      "alt": "Postman collection: 17 tests run on the sandbox",
-      "altFr": "Collection Postman : 17 tests exécutés sur la sandbox",
-      "altEs": "Colección de Postman: 17 pruebas ejecutadas en la sandbox",
+      "alt": "Postman collection: 17 tests run on the standard REST API",
+      "altFr": "Collection Postman : 17 tests exécutés sur l'API REST standard",
+      "altEs": "Colección de Postman: 17 pruebas ejecutadas sobre la API REST estándar",
       "src": "/projects/legarant-axg-salesforce-deployment/screenshot-4.webp"
     },
     {
