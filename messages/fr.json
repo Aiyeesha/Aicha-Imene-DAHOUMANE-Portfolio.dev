@@ -563,7 +563,7 @@
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "Le déploiement de métadonnées Salesforce a ses propres règles : pas d'annulation native, ordre de dépendance entre composants, tests Apex obligatoires en production. Un pipeline DevOps doit les intégrer dès sa conception, et la procédure de retour arrière doit être écrite à l'avance.",
         "mineTitle": "Ce que je livre",
-        "mine": "Des pratiques DevOps appliquées à la livraison Salesforce — validation automatisée de chaque Pull Request contre l'org, authentification serveur à serveur JWT Bearer, clé privée supprimée du runner après chaque exécution, procédure de rollback SFDX documentée — appliquée à la façon dont les releases Salesforce sont livrées, pas seulement à la façon dont elles sont codées.",
+        "mine": "Des pratiques DevOps appliquées à la livraison Salesforce — validation automatisée de chaque Pull Request contre l'org, identifiants de l'org stockés dans GitHub Secrets (SFDX Auth URL), mise en production par Quick Deploy déclenchée manuellement après la recette, procédure de rollback documentée — appliquée à la façon dont les releases Salesforce sont livrées, pas seulement à la façon dont elles sont codées.",
         "proofs": [
           {
             "label": "Projet personnel — procédure de release Salesforce",
@@ -579,10 +579,14 @@
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "La protection repose sur deux niveaux : l'authentification côté serveur, puis les droits réels côté Salesforce (Permission Set, CRUD/FLS, règles de partage). Les deux doivent être définis ensemble pour que l'accès soit limité au strict nécessaire.",
         "mineTitle": "Ce que je livre",
-        "mine": "Je conçois les droits de l'intégration côté Salesforce — utilisateur d'intégration dédié, Permission Set explicite, vérifications CRUD/FLS, requêtes en WITH USER_MODE — en même temps que l'authentification côté serveur, dans le même sprint. Les accès sont cadrés avant la mise en production.",
+        "mine": "Je conçois les droits de l'intégration côté Salesforce — utilisateur d'intégration dédié, Permission Set explicite, classes with sharing et Security.stripInaccessible avant chaque création ou mise à jour — en même temps que l'authentification côté serveur (OAuth Client Credentials en production). Les accès sont définis avant la mise en production.",
         "proofs": [
           {
-            "label": "Projet de formation RNCP 6 — Backend Apex iDEM Connect",
+            "label": "Projet de formation RNCP 6 — Intégration Legarant-AXG",
+            "href": "/projects/legarant-axg-salesforce-deployment"
+          },
+          {
+            "label": "Projet de formation RNCP 6 — Contrôles CRUD/FLS d'iDEM Connect",
             "href": "/projects/idemconnect-apex-backend"
           },
           {
