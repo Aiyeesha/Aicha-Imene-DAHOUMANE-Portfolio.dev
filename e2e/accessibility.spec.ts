@@ -3,7 +3,8 @@
 // Automated WCAG 2.2 AA checks with @axe-core/playwright on: /en, /en/about,
 // /en/blog, a blog post, /en/certifications, /en/contact (redirected to
 // /en#contact, recruiter fields expanded), /en/work-with-me, /fr and /es.
-// Tags: wcag2a, wcag2aa, wcag21aa, wcag22aa. Known, accepted violations (if
+// Tags: wcag2a, wcag2aa, wcag21aa, wcag22aa. Colour contrast is also measured
+// without gradients on four /fr pages, in light and dark themes. Known, accepted violations (if
 // any) are documented inline.
 
 import { test, expect, type Page } from "@playwright/test";
@@ -187,6 +188,28 @@ test.describe("WCAG 2.2 AA — Audit automatisé", () => {
     const serious = results.violations.filter((v) => v.impact === "serious");
     expect(serious, `Violations sérieuses : ${JSON.stringify(formatViolations(serious))}`).toHaveLength(0);
   });
+
+  // ── Contrast, without decoration ────────────────────────────────────────
+  // axe files text drawn over gradients or pseudo-elements under "incomplete"
+  // (needs review), so a violations-only check never sees it. Removing the
+  // decoration lets axe compute those ratios against the solid colours, in
+  // both themes.
+  for (const theme of ["light", "dark"] as const) {
+    for (const path of ["/fr", "/fr/about", "/fr/projects", "/fr/work-with-me"]) {
+      test(`Contrastes sans décor ${path} (${theme})`, async ({ page }) => {
+        await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+        await page.goto(path);
+        await waitForReady(page);
+        await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
+        await page.addStyleTag({
+          content:
+            "*, *::before, *::after { background-image: none !important; } *::before, *::after { display: none !important; }",
+        });
+        const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).exclude("iframe").analyze();
+        expect(results.violations.flatMap((v) => v.nodes.map((n) => `${n.target}: ${n.failureSummary}`))).toEqual([]);
+      });
+    }
+  }
 
   // ── Structure tests (no axe) ────────────────────────────────────────────
 

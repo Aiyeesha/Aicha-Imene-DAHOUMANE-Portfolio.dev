@@ -155,7 +155,7 @@ Les commandes de contenu et d'images (`content:*`, `assets:*`) sont décrites da
 | Formulaires | Champ piège et validation côté serveur ; le contact vérifie l'origine, le témoignage exige une invitation signée à usage unique |
 | Variables d'environnement | Validées au démarrage avec Zod (`instrumentation.ts` → `lib/env.ts`) |
 | Comparaison des secrets | En temps constant, HMAC-SHA256 (`lib/security/timingSafeEqual.ts`) |
-| Robots | `robots.txt` exclut `/cv/` et `/admin/` |
+| Robots | `robots.txt` exclut `/api/` ; `/cv/` porte l'en-tête `X-Robots-Tag: noindex` et `/admin` exige une authentification |
 | Secrets dans Git | gitleaks en CI et avant chaque commit (`.husky/pre-commit`) |
 
 Politique complète et signalement d'une faille : [`SECURITY.md`](SECURITY.md) et [`/.well-known/security.txt`](public/.well-known/security.txt).
@@ -320,7 +320,7 @@ Content and asset commands (`content:*`, `assets:*`) are listed in [`scripts/REA
 | Privacy | No analytics or tracking; no third-party script; CSP reports logged without query strings |
 | Env validation | `instrumentation.ts` → `lib/env.ts` validates all env vars via Zod at server startup — catches missing secrets, invalid URLs, tokens with whitespace |
 | Credential comparison | `lib/security/timingSafeEqual.ts` — HMAC-SHA256 timing-safe comparison (Web Crypto API, Edge Runtime compatible) |
-| Crawlers | `robots.txt` disallows `/cv/` and `/admin/` |
+| Crawlers | `robots.txt` disallows `/api/`; `/cv/` is served with `X-Robots-Tag: noindex` and `/admin` requires authentication |
 | Secrets in Git | gitleaks in CI and in a mandatory pre-commit hook (`.husky/pre-commit`) |
 
 See [`SECURITY.md`](SECURITY.md) for the full security policy and vulnerability disclosure process.

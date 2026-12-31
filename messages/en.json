@@ -25,7 +25,7 @@
     "title_salesforce": "Salesforce & Infrastructure Developer",
     "subtitle_salesforce": "From the CRM to the servers, networks and pipelines around it.",
     "title_itops": "Systems & Network Administrator · DevOps-oriented",
-    "subtitle_itops": "From workstations and servers to networks and pipelines — all the way to the Salesforce CRM they run.",
+    "subtitle_itops": "From workstations and servers to networks and pipelines — all the way to Salesforce integrations.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — built to last.",
     "value_itops": "Infrastructure · Automation · CI/CD — built to scale.",
     "proof1_salesforce": "Production-ready",
@@ -38,7 +38,7 @@
     "proof2": "Scalable by design",
     "proof3": "Documented & maintainable",
     "availability": "Permanent",
-    "credentialsSummary": "RNCP6 · Trailhead Expeditioner",
+    "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 · Trailhead Expeditioner",
     "startHere": "Start here:",
     "switchToSalesforce": "View Salesforce profile →",
     "switchToItops": "View IT Ops profile →"
@@ -103,7 +103,7 @@
     "bridge_title": "Where my two worlds meet",
     "bridge_points": [
       "Legarant-AXG (my RNCP Level 6 capstone): I wrote the Apex REST endpoints on the Salesforce side and built the Heroku application that consumes them — a Node.js/PostgreSQL API, two isolated environments connected by a Heroku pipeline, Heroku Connect, down to the deployment runbook.",
-      "Owning both sides removes the back-and-forth between Salesforce and DevOps teams: the Apex External ID trigger and the Matching Rule stop duplicates at the source, and the staging environment existed before the first line of Apex."
+      "Owning both sides removes the back-and-forth between Salesforce and DevOps teams: the External ID prevents duplicates during the data load, the Matching Rule flags the remaining cases, and the staging environment existed before the first line of Apex."
     ],
     "bridge_cta": "See the Legarant-AXG case study",
     "skills_itopsAlso": "Also: 3 years of Salesforce development in production (Apex, Flows, LWC, CI/CD) at LD Digitales.",
@@ -381,7 +381,7 @@
     "p3_salesforce": "My systems & DevOps background helps me approach Salesforce with an operations mindset: observability, risk management, documentation, and automation—so solutions stay robust over time.",
     "p4_salesforce": "Full-time Salesforce Developer at LD Digitales from October 2025 to November 2026, after two years as a work-study developer at the same company: 3 years of production Salesforce experience. The Legarant-AXG project (Heroku Connect, environment management, traceable production releases) remains the clearest proof of that Salesforce/infra crossover: not an application layer sitting on infrastructure someone else manages, but the same person on both sides. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title, Salesforce specialization (OpenClassrooms, 2025), and an active Trailhead profile (Expeditioner rank, 96 badges) — I earned the Salesforce Platform Foundations certification in December 2026, and the Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
     "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
-    "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, pfSense/Squid filtering, virtualization — documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs.",
+    "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, virtualization — documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs: pfSense/Squid filtering, virtualization with Proxmox, automation with Ansible and Jenkins.",
     "p3_itops": "I pay close attention to service continuity: 85 Acronis backup alerts triaged during the internships.",
     "p4_itops": "Full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",

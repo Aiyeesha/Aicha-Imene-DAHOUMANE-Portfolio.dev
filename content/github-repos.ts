@@ -16,9 +16,6 @@ export const GITHUB_REPOS: Record<string, string> = {
   "avenir-telecom-lightning-app":
     "https://github.com/Aiyeesha/Avenir-TELECOM",
 
-  "legarant-axg-salesforce-deployment":
-    "https://github.com/Aiyeesha/legarant-axg-crm-sync",
-
   "parkit-java-testing":
     "https://github.com/Aiyeesha/Projet-12",
 };

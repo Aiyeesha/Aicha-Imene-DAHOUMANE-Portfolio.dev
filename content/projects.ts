@@ -1715,7 +1715,6 @@ export const projects: Project[] = [
       "tone": "capstone",
       "label": "CAPSTONE RNCP 6"
     },
-    "repoUrl": "https://github.com/Aiyeesha/legarant-axg-crm-sync",
     "techStack": [
       "Salesforce",
       "Heroku",

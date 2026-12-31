@@ -35,9 +35,9 @@ describe("stack technique : usage et preuves", () => {
     }
   });
 
-  it("les compétences issues des stages sont présentées comme telles", () => {
-    // Two one-month internships (MIDRANGE Group) and training labs: never "at work".
-    for (const id of ["windows-server", "active-directory", "datto-rmm", "acronis", "pfsense"]) {
+  it("les compétences issues des stages et des labs sont présentées comme telles", () => {
+    // Two one-month internships (MIDRANGE Group), training and personal labs: never "at work".
+    for (const id of ["windows-server", "active-directory", "datto-rmm", "acronis", "pfsense", "proxmox", "ansible", "jenkins"]) {
       expect(TECH_STACK.find((t) => t.id === id)?.usage).toBe("training");
     }
   });

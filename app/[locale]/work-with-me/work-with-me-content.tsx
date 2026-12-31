@@ -104,17 +104,17 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
       fr: [
           { n: "01", title: "Premier contact",      desc: "Par email, LinkedIn ou le formulaire recruteur. Je réponds sous 48 h, avec mon CV adapté au poste.",                        badge: "48 h" },
           { n: "02", title: "Entretiens",           desc: "Échange RH, entretien technique (Apex, SOQL, Flow, ou mise en situation systèmes et réseaux), rencontre de l'équipe.",       badge: "Dès maintenant" },
-          { n: "03", title: "Prise de poste",       desc: `Arrivée ${START.from}, diplômes fournis sur demande.`,                                            badge: START.badge },
+          { n: "03", title: "Prise de poste",       desc: `Arrivée ${START.from}, diplômes consultables sur la page Certifications.`,                                            badge: START.badge },
         ],
       es: [
           { n: "01", title: "Primer contacto",      desc: "Por email, LinkedIn o el formulario para reclutadores. Respondo en 48 h, con mi CV adaptado al puesto.",                     badge: "48 h" },
           { n: "02", title: "Entrevistas",          desc: "Entrevista de RR. HH., entrevista técnica (Apex, SOQL, Flow o caso práctico de sistemas y redes), encuentro con el equipo.", badge: "Desde ya" },
-          { n: "03", title: "Incorporación",        desc: `Incorporación ${START.from}; diplomas disponibles bajo petición.`,                             badge: START.badge },
+          { n: "03", title: "Incorporación",        desc: `Incorporación ${START.from}; diplomas consultables en la página Certificaciones.`,                             badge: START.badge },
         ],
       en: [
           { n: "01", title: "First contact",        desc: "By email, LinkedIn or the recruiter form. I reply within 48 hours, with a résumé tailored to the role.",                    badge: "48 h" },
           { n: "02", title: "Interviews",           desc: "HR screening, technical interview (Apex, SOQL, Flow, or a systems and network scenario), meeting the team.",                 badge: "Now" },
-          { n: "03", title: "Start",                desc: `Start ${START.from}; diplomas available on request.`,                                                  badge: START.badge },
+          { n: "03", title: "Start",                desc: `Start ${START.from}; diplomas viewable on the Certifications page.`,                                                  badge: START.badge },
         ],
     }, locale),
 

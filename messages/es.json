@@ -25,7 +25,7 @@
     "title_salesforce": "Desarrolladora Salesforce e Infraestructura",
     "subtitle_salesforce": "Del CRM a los servidores, redes y pipelines que lo rodean.",
     "title_itops": "Administradora de Sistemas y Redes · orientada a DevOps",
-    "subtitle_itops": "De los puestos y servidores a las redes y los pipelines — hasta el CRM Salesforce que sostienen.",
+    "subtitle_itops": "De los puestos y servidores a las redes y los pipelines — hasta las integraciones con Salesforce.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — construido para durar.",
     "value_itops": "Infraestructura · Automatización · CI/CD — construido para escalar.",
     "proof1_salesforce": "Fiable en producción",
@@ -38,7 +38,7 @@
     "proof2": "Escalable por diseño",
     "proof3": "Documentado y mantenible",
     "availability": "Indefinido",
-    "credentialsSummary": "RNCP6 · Trailhead Expeditioner",
+    "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 · Trailhead Expeditioner",
     "startHere": "Empieza aquí:",
     "switchToSalesforce": "Ver perfil Salesforce →",
     "switchToItops": "Ver perfil IT Ops →"
@@ -103,7 +103,7 @@
     "bridge_title": "Donde mis dos mundos se encuentran",
     "bridge_points": [
       "Legarant-AXG (mi proyecto integrador del título RNCP 6): escribí los endpoints Apex REST del lado Salesforce y construí la aplicación Heroku que los consume — una API Node.js/PostgreSQL, dos entornos aislados conectados por un pipeline de Heroku, Heroku Connect, hasta el runbook de despliegue.",
-      "Asumir ambos lados elimina el vaivén entre equipos Salesforce y DevOps: el trigger Apex de External ID y la Matching Rule evitan duplicados en el origen, y el entorno de staging ya existía antes de la primera línea de Apex."
+      "Asumir ambos lados elimina el vaivén entre equipos Salesforce y DevOps: el External ID evita los duplicados durante la carga de datos, la Matching Rule señala los casos restantes, y el entorno de staging ya existía antes de la primera línea de Apex."
     ],
     "bridge_cta": "Ver el caso de estudio Legarant-AXG",
     "skills_itopsAlso": "También: 3 años de desarrollo Salesforce en producción (Apex, Flows, LWC, CI/CD) en LD Digitales.",
@@ -381,7 +381,7 @@
     "p3_salesforce": "Mi base en sistemas y DevOps me permite abordar Salesforce con mentalidad de operaciones: observabilidad, gestión de riesgos, documentación y automatización, para que las soluciones se mantengan sólidas con el tiempo.",
     "p4_salesforce": "Desarrolladora Salesforce a tiempo completo en LD Digitales de octubre de 2025 a noviembre de 2026, tras dos años de formación dual en la misma empresa: 3 años de experiencia Salesforce en producción. El proyecto Legarant-AXG (Heroku Connect, gestión de entornos, despliegues en producción trazables) sigue siendo la prueba más directa de ese cruce Salesforce/infraestructura: no una capa de aplicación sobre una infraestructura que gestiona otra persona, sino la misma persona a ambos lados. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel», especialización Salesforce (OpenClassrooms, 2025), y un perfil Trailhead activo (rango Expeditioner, 96 badges) — obtuve la certificación Salesforce Platform Foundations en diciembre de 2026 y el examen Platform Administrator está programado para enero de 2027, seguido de Platform App Builder y Platform Developer en 2027.",
     "p1_itops": "IT Ops y DevOps: durante mis dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023), supervisé en remoto más de 550 equipos con Datto RMM, participé en la clasificación y el seguimiento de los tickets Autotask del equipo (316 tickets, una parte resuelta por mí en remoto) y desplegué 264 puestos Dell (64 reinstalados desde una imagen Sysprep tras un borrado certificado NIST 800-88, 200 mediante Windows Autopilot).",
-    "p2_itops": "Durante mi formación TAI y TSSR (Greta du Val-d'Oise), instalé y administré entornos Windows Server — AD DS, DNS, DHCP, GPO, filtrado pfSense/Squid, virtualización — documentando cada procedimiento en forma de runbook. Más allá de la formación y las prácticas, también practico Linux y Windows, servidor y escritorio, en mis laboratorios personales.",
+    "p2_itops": "Durante mi formación TAI y TSSR (Greta du Val-d'Oise), instalé y administré entornos Windows Server — AD DS, DNS, DHCP, GPO, virtualización — documentando cada procedimiento en forma de runbook. Más allá de la formación y las prácticas, también practico Linux y Windows, servidor y escritorio, en mis laboratorios personales: filtrado pfSense/Squid, virtualización con Proxmox, automatización con Ansible y Jenkins.",
     "p3_itops": "Presto especial atención a la continuidad del servicio: 85 alertas de copia de seguridad Acronis clasificadas durante las prácticas.",
     "p4_itops": "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026 — mis habilidades de IT Ops y DevOps, adquiridas en formación, durante mis prácticas en MIDRANGE Group y en mis laboratorios personales, siguen plenamente aplicables en un puesto híbrido. El proyecto Legarant-AXG (la capa Apex REST Y la aplicación Heroku que la acompaña, con su runbook de despliegue) muestra que este cruce no es solo una línea de currículum: la misma persona diseña la integración Salesforce y opera la infraestructura de la que depende. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel» (OpenClassrooms, 2025).",
     "atAGlanceTitle": "En resumen",
