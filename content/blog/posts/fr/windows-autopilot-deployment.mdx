@@ -1,7 +1,8 @@
 ---
-title: "Windows Autopilot : déploiement en masse de 200+ postes, pas à pas"
+title: "Windows Autopilot : déploiement en masse de 200 postes, pas à pas"
 excerpt: "Guide éprouvé sur le terrain pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune — de la collecte des hashs matériels au premier login utilisateur."
 date: "2025-06-02"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -111,7 +112,7 @@ Avant que les utilisateurs démarrent, appliquez ces stratégies de base via Int
 
 **1. Chiffrement BitLocker :**
 - Appareils → Profils de configuration → Créer → Windows 10+ → Endpoint Protection
-- Activer BitLocker avec TPM + PIN
+- Activer BitLocker avec TPM seul : le chiffrement silencieux, sans action de l'utilisateur, n'accepte pas de PIN au démarrage. Si la politique de sécurité impose un PIN, prévoir une étape où l'utilisateur le définit
 - Clé de récupération : sauvegarde automatique dans AAD
 
 **2. Anneaux Windows Update :**
@@ -162,7 +163,7 @@ Quand un utilisateur reçoit son appareil et le démarre :
 dsregcmd /status
 
 # Champs clés à vérifier :
-# AzureAdJoined : OUI
+# AzureAdJoined : YES
 # DomainJoined : NON (pour du pur AAD)
 # MDMUrl : https://enrollment.manage.microsoft.com/...
 ```

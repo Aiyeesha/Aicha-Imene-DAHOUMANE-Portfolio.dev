@@ -2,6 +2,7 @@
 title: "Despliegues en Salesforce: Change Sets vs. CLI vs. DevOps Center"
 excerpt: "Compara los tres métodos principales de despliegue en Salesforce — cuándo usar Change Sets, Salesforce CLI (SFDX) o DevOps Center según tu proyecto."
 date: "2025-12-16"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
 featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
@@ -35,9 +36,12 @@ Los change sets son point-and-click: añades componentes en el org de origen, lo
 - Sin vista de diff — no sabes qué cambió respecto al destino
 - No puede desplegar cambios destructivos (eliminación de campos/objetos)
 - Sin automatización — cada despliegue es manual
+- Sin control de versiones (sin Git)
+- Dependencias no resueltas automáticamente → errores de despliegue frecuentes
 
 ```bash
-# No existe equivalente en CLI — los Change Sets son solo interfaz en Setup > Deployment
+# Sin equivalente en CLI — los Change Sets se gestionan solo en la interfaz:
+# Setup → Deploy → Outbound Change Sets → New
 ```
 
 > **Consejo:** Si haces más de un despliegue por sprint, los Change Sets te frenarán. Es hora de pasar a SFDX.
@@ -64,7 +68,23 @@ sf project retrieve start --target-org my-sandbox
 sf project deploy start --target-org my-sandbox
 
 # Valida sin desplegar (dry run)
-sf project deploy validate --target-org my-sandbox --test-level RunLocalTests
+sf project deploy validate --source-dir force-app --target-org my-sandbox --test-level RunLocalTests
+```
+
+**Recuperar y desplegar de forma selectiva:**
+
+```bash
+# Recuperar solo algunos tipos de metadatos
+sf project retrieve start \
+  --metadata ApexClass,CustomObject,Layout \
+  --target-org my-sandbox
+
+# Simular el despliegue con ejecución de tests, sin guardar nada
+sf project deploy start \
+  --source-dir force-app \
+  --target-org production \
+  --test-level RunLocalTests \
+  --dry-run
 ```
 
 **Estructura del proyecto:**
@@ -114,7 +134,13 @@ DevOps Center es la herramienta de pipeline nativa de Salesforce (disponible des
 - Quieres integración con GitHub sin escribir YAML
 - Múltiples sandboxes con un proceso de promoción formal
 
-**Limitación:** No sustituye un pipeline de CI/CD completo — no tiene un gate de pruebas automatizadas integrado. Sigues necesitando GitHub Actions o similar para exigir tests.
+**Flujo típico:**
+1. Crear un Work Item en DevOps Center
+2. Asociar los cambios a ese Work Item
+3. Promover al siguiente entorno (Dev → UAT → Prod)
+4. DevOps Center gestiona automáticamente los commits de Git
+
+**Limitación:** No siempre sustituye un pipeline de CI/CD completo. DevOps Center ya permite añadir pruebas y controles de calidad antes de una promoción, pero GitHub Actions o similar sigue siendo más flexible para encadenar controles a medida.
 
 ---
 
@@ -160,6 +186,9 @@ jobs:
 - **Conflictos de perfiles**: los perfiles son notoriamente difíciles de fusionar; usa Permission Sets en su lugar y excluye los perfiles de los despliegues cuando sea posible
 - **Desplegar de más**: limita tus despliegues a los componentes cambiados usando `--manifest package.xml`, no `force-app/` completo
 - **Sin plan de rollback**: documenta un script de rollback antes de cada despliegue a producción. Salesforce no tiene un rollback de un clic
+- **Olvidar los tests**: nunca despliegues a producción con `--test-level NoTestRun`
+- **Change Sets para proyectos complejos**: las dependencias no resueltas provocan errores en cascada
+- **Ignorar el `.forceignore`**: como `.gitignore`, excluye del despliegue los archivos no pertinentes
 
 ---
 
@@ -170,6 +199,18 @@ jobs:
 - [ ] Equipo con niveles técnicos mixtos, etapas formales → **DevOps Center**
 - [ ] Cualquier despliegue a producción → ejecuta `--test-level RunLocalTests` como mínimo
 - [ ] Equipos grandes → exige `RunAllTestsInOrg` en CI
+
+---
+
+## Resumen
+
+| Criterio | Change Sets | CLI | DevOps Center |
+|---------|------------|-----|---------------|
+| Git nativo | ❌ | ✅ | ✅ |
+| Automatizable | ❌ | ✅ | Parcial |
+| Adecuado para administradores | ✅ | ❌ | ✅ |
+| Rollback | Manual | Manual | Vía Git |
+| Coste | Incluido | Incluido | Incluido |
 
 ---
 

@@ -2,6 +2,7 @@
 title: "Salesforce Deployment: Change Sets vs CLI vs DevOps Center"
 excerpt: "Compare the three main Salesforce deployment methods — when to use Change Sets, Salesforce CLI (SFDX), or DevOps Center for your project."
 date: "2025-12-16"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
 featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
@@ -35,9 +36,12 @@ Change sets are point-and-click: you add components in the source org, upload, t
 - No diff view — you don't know what changed vs. the target
 - Can't deploy destructive changes (field/object deletions)
 - No automation — every deploy is manual
+- No version control (no Git)
+- Dependencies not resolved automatically → frequent deployment errors
 
 ```bash
-# There's no CLI equivalent — Change Sets are UI-only in Setup > Deployment
+# No CLI equivalent — Change Sets are managed only in the UI:
+# Setup → Deploy → Outbound Change Sets → New
 ```
 
 > **Tip:** If you're doing more than one deployment per sprint, Change Sets will slow you down. It's time to move to SFDX.
@@ -64,7 +68,23 @@ sf project retrieve start --target-org my-sandbox
 sf project deploy start --target-org my-sandbox
 
 # Validate without deploying (dry run)
-sf project deploy validate --target-org my-sandbox --test-level RunLocalTests
+sf project deploy validate --source-dir force-app --target-org my-sandbox --test-level RunLocalTests
+```
+
+**Retrieve and deploy selectively:**
+
+```bash
+# Retrieve only some metadata types
+sf project retrieve start \
+  --metadata ApexClass,CustomObject,Layout \
+  --target-org my-sandbox
+
+# Simulate the deployment with test execution, without saving anything
+sf project deploy start \
+  --source-dir force-app \
+  --target-org production \
+  --test-level RunLocalTests \
+  --dry-run
 ```
 
 **Project structure:**
@@ -114,7 +134,13 @@ DevOps Center is Salesforce's built-in pipeline tool (available since Winter '23
 - You want GitHub integration without writing YAML
 - Multiple sandboxes with a formal promotion process
 
-**Limitation:** It doesn't replace a full CI/CD pipeline — there's no automated testing gate built-in. You still need GitHub Actions or similar for test enforcement.
+**Typical flow:**
+1. Create a Work Item in DevOps Center
+2. Link the changes to that Work Item
+3. Promote to the next environment (Dev → UAT → Prod)
+4. DevOps Center handles the Git commits automatically
+
+**Limitation:** It doesn't always replace a full CI/CD pipeline. DevOps Center now lets you add tests and quality gates before a promotion, but GitHub Actions or similar remains more flexible for chaining custom checks.
 
 ---
 
@@ -160,6 +186,9 @@ jobs:
 - **Profile conflicts**: Profiles are notoriously hard to merge; use Permission Sets instead and exclude profiles from deploys when possible
 - **Deploying too much**: Scope your deploys to changed components only using `--manifest package.xml`, not `force-app/` entirely
 - **No rollback plan**: Document a rollback script before every production deploy. Salesforce doesn't have a one-click rollback
+- **Skipping tests**: never deploy to production with `--test-level NoTestRun`
+- **Change Sets for complex projects**: unresolved dependencies cause cascading errors
+- **Ignoring `.forceignore`**: like `.gitignore`, it excludes irrelevant files from the deployment
 
 ---
 
@@ -170,6 +199,18 @@ jobs:
 - [ ] Team with mixed technical levels, formal stages → **DevOps Center**
 - [ ] Any production deploy → run `--test-level RunLocalTests` at minimum
 - [ ] Large teams → enforce `RunAllTestsInOrg` in CI
+
+---
+
+## Summary
+
+| Criterion | Change Sets | CLI | DevOps Center |
+|---------|------------|-----|---------------|
+| Native Git | ❌ | ✅ | ✅ |
+| Can be automated | ❌ | ✅ | Partly |
+| Suited to admins | ✅ | ❌ | ✅ |
+| Rollback | Manual | Manual | Via Git |
+| Cost | Included | Included | Included |
 
 ---
 

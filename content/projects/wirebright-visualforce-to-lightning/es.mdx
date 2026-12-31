@@ -31,7 +31,7 @@ Una estimación de migración creíble no es un importe cerrado — está **desc
 Aquí es donde reside el criterio de arquitectura:
 
 - **Página Visualforce → Lightning Web Component.** Un LWC data-bound (`@wire`) es el reemplazo adecuado de una página de búsqueda: reactivo, cacheado, alineado con el Lightning Design System.
-- **Botón JavaScript → componente Aura como Quick Action.** El botón JS no funciona en Lightning. El reemplazo pasa por una **Quick Action**, y en la época del proyecto esa acción la lleva un **componente Aura** (`force:lightningQuickAction`), no un LWC. Elegir Aura aquí no es una opción por defecto — es la restricción de la plataforma para este caso de uso concreto.
+- **Botón JavaScript → componente Aura como Quick Action.** El botón JS no funciona en Lightning. El reemplazo pasa por una **Quick Action**, implementada aquí con un **componente Aura** (`force:lightningQuickAction`). Las Quick Actions también existen en LWC desde Summer '21: para un desarrollo nuevo, elegiría un LWC.
 - **Controladores Apex** actualizados para servir a ambos componentes nuevos sin romper el contrato de datos.
 
 ## Prototipos entregados
@@ -69,7 +69,7 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
-| **Aura para la Quick Action** | LWC | Restricción de plataforma en la época: la Quick Action «botón» la lleva Aura |
+| **Aura para la Quick Action** | LWC | Opción elegida para el prototipo; un LWC también lo permite desde Summer '21 y sería preferible hoy |
 | **`cacheable=true`** en la consulta de oportunidades | Consulta no cacheable | Búsqueda de solo lectura y repetida — el cache del cliente reduce las idas y vueltas |
 | **Estimación descompuesta** | Presupuesto cerrado | Un presupuesto de migración se discute línea por línea; un importe cerrado no se puede defender |
 | **Prototipo de los 2 componentes críticos** | Migración completa en una sola pasada | Demostrar la viabilidad y afinar la estimación antes de comprometer los 17 días |
@@ -91,6 +91,6 @@ Limitaciones asumidas:
 
 ## Lo que demuestra este proyecto
 
-La **disciplina de migración de legacy**: una estimación descompuesta que resiste la discusión, una matriz de riesgos con mitigaciones, la **elección de tecnología objetivo adecuada por componente** (y saber por qué Aura en lugar de LWC aquí), un diagnóstico apoyado en herramientas y un plan de despliegue con KPI. Es exactamente lo que un cliente paga a una consultora — encuadrar una migración de forma creíble antes de comprometer un presupuesto.
+La **disciplina de migración de legacy**: una estimación descompuesta que resiste la discusión, una matriz de riesgos con mitigaciones, una **elección de tecnología objetivo por componente**, revisada con perspectiva, un diagnóstico apoyado en herramientas y un plan de despliegue con KPI. Es exactamente lo que un cliente paga a una consultora — encuadrar una migración de forma creíble antes de comprometer un presupuesto.
 
-> Proyecto integrador del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, componentes y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de estimación / riesgos / elección de tecnología / despliegue esperada en un contexto profesional — más allá del alcance estricto del ejercicio.
+> Proyecto de formación del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, componentes y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de estimación / riesgos / elección de tecnología / despliegue esperada en un contexto profesional — más allá del alcance estricto del ejercicio.

@@ -1,7 +1,8 @@
 ---
-title: "Windows Autopilot: despliegue masivo de más de 200 estaciones de trabajo, paso a paso"
+title: "Windows Autopilot: despliegue masivo de 200 estaciones de trabajo, paso a paso"
 excerpt: "Una guía probada en campo para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune — desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
 date: "2025-06-02"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -111,7 +112,7 @@ Antes de que los usuarios enciendan sus equipos, despliega estas políticas base
 
 **1. Cifrado BitLocker:**
 - Devices → Configuration Profiles → Create → Windows 10+ → Endpoint Protection
-- Habilita BitLocker con TPM + PIN
+- Habilita BitLocker solo con TPM: el cifrado silencioso, sin acción del usuario, no admite un PIN de arranque. Si la política de seguridad exige un PIN, prevé un paso en el que el usuario lo defina
 - Clave de recuperación: respaldar automáticamente en AAD
 
 **2. Anillos de Windows Update:**

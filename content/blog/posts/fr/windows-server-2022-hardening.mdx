@@ -2,11 +2,12 @@
 title: "Durcissement de Windows Server 2022 : checklist pratique"
 excerpt: "Guide de durcissement pas à pas pour Windows Server 2022 — désactivation des protocoles obsolètes, configuration des stratégies d'audit, pare-feu local et gestion des accès privilégiés."
 date: "2025-09-08"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-Un Windows Server 2022 fraîchement installé n'est pas un serveur sécurisé. Les paramètres par défaut privilégient la compatibilité à la sécurité. Ce guide passe en revue les étapes de durcissement essentielles — applicables à tout rôle, du contrôleur de domaine au serveur de fichiers.
+Un Windows Server 2022 fraîchement installé n'est pas un serveur sécurisé. Les paramètres par défaut privilégient la compatibilité à la sécurité. Ce guide passe en revue les étapes de durcissement essentielles — applicables à la plupart des rôles. Seule exception : la gestion des comptes locaux (section 4) ne concerne pas un contrôleur de domaine, qui n'en a pas.
 
 ## Avant de commencer
 
@@ -34,7 +35,11 @@ $servicesToDisable = @(
 )
 
 foreach ($svc in $servicesToDisable) {
-    Set-Service -Name $svc -StartupType Disabled
+    if (-not (Get-Service -Name $svc -ErrorAction SilentlyContinue)) {
+        Write-Host "Service absent : $svc"
+        continue
+    }
+    Set-Service -Name $svc -StartupType Disabled -ErrorAction Stop
     Stop-Service -Name $svc -Force -ErrorAction SilentlyContinue
     Write-Host "Désactivé : $svc"
 }
@@ -64,7 +69,8 @@ Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```powershell
 # Désactiver LLMNR via le registre
 $reg = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
-New-Item -Path $reg -Force | Out-Null
+# Créer la clé seulement si elle manque : New-Item -Force viderait une clé existante
+if (-not (Test-Path $reg)) { New-Item -Path $reg -Force | Out-Null }
 Set-ItemProperty -Path $reg -Name "EnableMulticast" -Value 0 -Type DWord
 
 # Désactiver NetBIOS sur TCP/IP sur tous les adaptateurs
@@ -80,17 +86,17 @@ foreach ($adapter in $adapters) {
 $path = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols"
 
 # Désactiver TLS 1.0
-New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.0\Server")) { New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "DisabledByDefault" -Value 1
 
 # Désactiver TLS 1.1
-New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.1\Server")) { New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "DisabledByDefault" -Value 1
 
 # Vérifier que TLS 1.2 est explicitement activé
-New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.2\Server")) { New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "Enabled" -Value 1
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "DisabledByDefault" -Value 0
 ```
@@ -191,7 +197,8 @@ Disable-LocalUser -SID $builtin.SID
 ### Désactiver le compte Invité local
 
 ```powershell
-Disable-LocalUser -Name "Guest"
+# Le nom change selon la langue (« Invité ») ; le SID se termine toujours par -501
+Get-LocalUser | Where-Object { $_.SID.Value -like "S-1-5-21-*-501" } | Disable-LocalUser
 ```
 
 ### Configurer la stratégie de sécurité locale
@@ -211,15 +218,16 @@ Un serveur sans journaux d'audit est une impasse forensique. Configurez un audit
 
 ```powershell
 # Appliquer la stratégie d'audit avancée via auditpol
-auditpol /set /subcategory:"Validation des informations d'identification" /success:enable /failure:enable
-auditpol /set /subcategory:"Ouverture de session" /success:enable /failure:enable
-auditpol /set /subcategory:"Verrouillage du compte" /failure:enable
-auditpol /set /subcategory:"Gestion des comptes d'utilisateurs" /success:enable /failure:enable
-auditpol /set /subcategory:"Gestion des groupes de sécurité" /success:enable
-auditpol /set /subcategory:"Création de processus" /success:enable
-auditpol /set /subcategory:"Partage de fichiers détaillé" /failure:enable
-auditpol /set /subcategory:"Utilisation de privilèges sensibles" /success:enable /failure:enable
-auditpol /set /subcategory:"Intégrité du système" /success:enable /failure:enable
+# (identifiants des sous-catégories : ils ne dépendent pas de la langue de Windows)
+auditpol /set /subcategory:"{0CCE923F-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Validation des informations d'identification
+auditpol /set /subcategory:"{0CCE9215-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Ouvrir la session
+auditpol /set /subcategory:"{0CCE9217-69AE-11D9-BED3-505054503030}" /failure:enable  # Verrouillage du compte
+auditpol /set /subcategory:"{0CCE9235-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Gestion des comptes d'utilisateur
+auditpol /set /subcategory:"{0CCE9237-69AE-11D9-BED3-505054503030}" /success:enable  # Gestion des groupes de sécurité
+auditpol /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable  # Création du processus
+auditpol /set /subcategory:"{0CCE9244-69AE-11D9-BED3-505054503030}" /failure:enable  # Partage de fichiers détaillé
+auditpol /set /subcategory:"{0CCE9228-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Utilisation de privilèges sensibles
+auditpol /set /subcategory:"{0CCE9212-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Intégrité du système
 
 # Vérifier
 auditpol /get /category:*
@@ -249,6 +257,8 @@ Set-MpPreference -MAPSReporting Advanced
 Set-MpPreference -SubmitSamplesConsent SendAllSamples
 
 # Activer la protection réseau (bloque les URL malveillantes au niveau noyau)
+# Sur Windows Server, l'autorisation explicite est nécessaire, sinon le réglage est ignoré
+Set-MpPreference -AllowNetworkProtectionOnWinServer $true
 Set-MpPreference -EnableNetworkProtection Enabled
 
 # Protection PUA (Applications potentiellement indésirables)

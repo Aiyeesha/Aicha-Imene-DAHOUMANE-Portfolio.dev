@@ -2,7 +2,7 @@
 title: "Salesforce Governor Limits: Understanding, Monitoring, and Avoiding Them"
 excerpt: "A practical guide to Salesforce governor limits — the most critical ones, how to monitor your consumption, and patterns to stay well within bounds."
 date: "2025-11-03"
-updatedDate: "2026-11-04"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"]
 projects: ["fasha-apex-backend-optimization"]
 ---
@@ -23,7 +23,7 @@ Salesforce is a multi-tenant platform. Your org shares compute, database, and AP
 | DML statements | 150 | DML in a loop |
 | DML rows | 10,000 | Bulk operations |
 | SOQL rows | 50,000 | Retrieving full tables |
-| Heap size | 6 MB | Storing large datasets |
+| Heap size | 10 MB (6 MB before Winter '27) | Storing large datasets |
 | CPU time | 10,000 ms | Complex loops, algorithms |
 | Callouts | 100 | External API calls |
 
@@ -34,7 +34,7 @@ Salesforce is a multi-tenant platform. Your org shares compute, database, and AP
 | SOQL queries | 200 |
 | DML statements | 150 |
 | DML rows | 10,000 |
-| Heap size | 12 MB (all asynchronous Apex) |
+| Heap size | 25 MB (all asynchronous Apex; 12 MB before Winter '27) |
 | CPU time | 60,000 ms |
 
 ### Org-Wide Daily Limits
@@ -169,12 +169,13 @@ Integer count = [SELECT COUNT() FROM Opportunity WHERE AccountId = :accId];
 
 ```apex
 public void execute(Database.BatchableContext bc, List<Account> scope) {
-    // Process first half
-    processPhaseOne(scope);
+    // First phase: it needs a large intermediate collection
+    List<Contact> related = [SELECT Id, Email, AccountId FROM Contact WHERE AccountId IN :scope];
+    processPhaseOne(scope, related);
 
-    // Explicitly null large intermediate data to free heap before phase 2
-    // (Salesforce GC will reclaim it during next allocation)
-    List<Account> processed = null;
+    // No longer needed: without a reference, the platform can reclaim
+    // the collection before phase 2
+    related = null;
 
     // Process second phase with more heap available
     processPhaseTwo(scope);
@@ -233,6 +234,9 @@ public class TriggerControl {
     private static Set<String> processed = new Set<String>();
 
     public static Boolean markProcessed(String triggerName, Id recordId) {
+        // In before insert, the Id does not exist yet: nothing to remember,
+        // otherwise every record would share the same key.
+        if (recordId == null) return true;
         return processed.add(triggerName + ':' + Trigger.operationType + ':' + recordId);
     }
 }
@@ -263,7 +267,7 @@ You'll see a chart of governor limit consumption throughout the transaction — 
 | Large SOQL without LIMIT | 50,000 row limit | Add WHERE, LIMIT, or use aggregate |
 | Trigger recursion | Infinite loop | Recursion guard based on processed Ids |
 | Callout from a trigger | Synchronous callouts are not allowed in triggers, and fail after uncommitted DML ("uncommitted work pending") | @future(callout=true) or Queueable + AllowsCallouts |
-| Storing full SObject lists | 6MB heap | Use ID sets/maps instead |
+| Storing full SObject lists | 10 MB heap | Use ID sets/maps instead |
 
 ## Conclusion
 

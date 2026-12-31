@@ -26,7 +26,7 @@ export const BLOG_SEO_TITLES: Record<string, ShortTitles> = {
     es: "Un bug silencioso de integridad en mi pipeline de seguridad",
   },
   "windows-autopilot-deployment": {
-    en: "Windows Autopilot: Deploying 200+ Workstations, Step by Step",
+    en: "Windows Autopilot: Deploying 200 Workstations, Step by Step",
     fr: "Windows Autopilot : déployer plus de 200 postes, pas à pas",
     es: "Windows Autopilot: desplegar más de 200 equipos, paso a paso",
   },

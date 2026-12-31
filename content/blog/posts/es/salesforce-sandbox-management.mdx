@@ -15,7 +15,7 @@ La gestión de sandboxes en Salesforce suele quedar en segundo plano — hasta q
 |------|----------|------|---------|----------|
 | **Developer** | Copia completa | Ninguno | 1 día | Desarrollo individual de funcionalidades |
 | **Developer Pro** | Copia completa | Ninguno | 1 día | Desarrollo en equipo, más almacenamiento |
-| **Partial** | Copia completa | Subconjunto (hasta 10k registros) | 5 días | Testing de QA con datos representativos |
+| **Partial** | Copia completa | Subconjunto (hasta 10.000 registros por objeto, 5 GB en total) | 5 días | Testing de QA con datos representativos |
 | **Full** | Copia completa | Copia completa | 29 días | UAT, staging, tests de rendimiento |
 
 **Nota sobre costes:** los sandboxes Developer suelen estar incluidos en las licencias Enterprise/Unlimited (recibes varios). Los sandboxes Partial y Full son limitados — normalmente 1 de cada uno. Planifica con cuidado.
@@ -40,7 +40,7 @@ Para un equipo de 3 o más desarrolladores, este modelo de ramificación funcion
 ### Vía la interfaz de Setup
 
 1. **Setup → Environments → Sandboxes → New Sandbox**
-2. Elige el tipo, el nombre (por ejemplo, `DEV-alice`, `INTEGRATION`, `UAT`)
+2. Elige el tipo, el nombre (por ejemplo, `DEVALICE`, `INTEG`, `UAT`): 10 caracteres alfanuméricos como máximo
 3. Para Partial/Full: selecciona la fuente de datos, la clase Apex para el seeding de datos
 
 ### Vía Salesforce CLI
@@ -48,13 +48,13 @@ Para un equipo de 3 o más desarrolladores, este modelo de ramificación funcion
 ```bash
 # Crear un sandbox vía CLI (requiere un alias de org con acceso de administrador)
 sf org create sandbox \
-    --name DEV-feature-lwc \
+    --name DEVLWC \
     --license-type Developer \
     --target-org production \
     --alias dev-lwc
 
 # Esperar a que se cree el sandbox (tarda entre 5 y 30 minutos)
-sf org create sandbox --wait 60 --name DEV-feature-lwc ...
+sf org create sandbox --wait 60 --name DEVLWC ...
 ```
 
 ### Conectarse a un sandbox
@@ -86,14 +86,14 @@ El refresh borra el sandbox y lo recrea a partir de producción. Esto significa:
 Crea un runbook documentado para la configuración posterior al refresh:
 
 ```markdown
-## Checklist posterior al refresh: sandbox INTEGRATION
+## Checklist posterior al refresh: sandbox INTEG
 
 1. [ ] Actualizar las Named Credentials para que apunten a las APIs del sandbox (no a producción)
 2. [ ] Reautenticar todas las Connected Apps
 3. [ ] Verificar que todos los usuarios pueden iniciar sesión (los nombres de usuario del sandbox llevan sufijo)
 4. [ ] Desactivar o actualizar las reglas de email saliente (evitar que emails de prueba lleguen a usuarios reales)
 5. [ ] Ejecutar el script de smoke test: sf apex run --file scripts/smoke-test.apex
-6. [ ] Actualizar la configuración del pipeline de despliegue con el nuevo session ID del sandbox
+6. [ ] Actualizar la configuración del pipeline de despliegue con la nueva SFDX Auth URL del sandbox
 7. [ ] Notificar al equipo por Slack: #deployments
 ```
 
@@ -256,7 +256,7 @@ update toDeactivate;
 **Configuración:**
 - [ ] Cada desarrollador activo tiene su propio sandbox Developer
 - [ ] Los sandboxes de Integration, UAT y producción están documentados
-- [ ] Los nombres de los sandboxes siguen una convención de nomenclatura: `[TYPE]-[PURPOSE]`
+- [ ] Los nombres de los sandboxes siguen una convención de nomenclatura: `[TIPO][OBJETIVO]`, 10 caracteres alfanuméricos como máximo (p. ej., `DEVLWC`)
 
 **Cumplimiento normativo:**
 - [ ] La PII está enmascarada en todos los sandboxes con datos reales (Full, Partial)

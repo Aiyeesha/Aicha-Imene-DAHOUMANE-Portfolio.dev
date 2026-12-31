@@ -1,6 +1,6 @@
 ---
 title: "Optimización de un backend Apex (FASHA)"
-heroSubtitle: "Hacerse cargo del backend Apex de FASHA (escenario de formación): dos errores diagnosticados hasta su causa raíz (un trigger que se rompe con 100 pedidos, un cálculo que falla en silencio en la importación masiva), refactorización completa a un patrón handler bulk-safe, el batch semanal pasado a asíncrono, cobertura >85%."
+heroSubtitle: "Hacerse cargo del backend Apex de FASHA (escenario de formación): dos errores diagnosticados hasta su causa raíz (un trigger que se rompe con 100 pedidos, un cálculo silenciosamente incorrecto en la importación masiva), refactorización completa a un patrón handler bulk-safe, el batch semanal pasado a asíncrono, cobertura >85%."
 ---
 
 ## Contexto
@@ -35,7 +35,7 @@ Causa raíz: la lógica procesaba implícitamente **un solo registro** (un patr�
 
 | Antes | Después |
 |---|---|
-| Lógica en `OrderTrigger` | `OrderTriggerHandler` + `TriggerHelper` — un trigger por objeto, cero lógica dentro |
+| Lógica en `OrderTrigger` | `OrderTriggerHandler` — un trigger por objeto, cero lógica dentro |
 | `NetAmount` sobre un solo registro | Recálculo por **colecciones** — idéntico vía la UI o una importación de 200 |
 | Actualización de facturación síncrona, bloquea el guardado del comercial | `AccountService` vía **`@future`** — la transacción del usuario ya no espera |
 | Recálculo de facturación síncrono, varias horas | `UpdateAllAccountsBatch` + `UpdateAllAccountsScheduler` (domingo 22h) |
@@ -80,6 +80,6 @@ El punto importante: la refactorización no corrige dos errores, hace que **esta
 
 ## Lo que demuestra este proyecto
 
-La competencia diaria de un desarrollador Salesforce intermedio/senior: **hacerse cargo de un backend Apex heredado y llevarlo a nivel de producción**. Un diagnóstico que llega a la causa raíz (saber *por qué* 100, no solo «se cae»), la comprensión del contexto trigger vs importación masiva, un proceso de varias horas pasado a asíncrono, y una refactorización que **impide que la clase de errores vuelva**.
+La competencia diaria de un desarrollador Salesforce con experiencia: **hacerse cargo de un backend Apex heredado y llevarlo a nivel de producción**. Un diagnóstico que llega a la causa raíz (saber *por qué* 100, no solo «se cae»), la comprensión del contexto trigger vs importación masiva, un proceso de varias horas pasado a asíncrono, y una refactorización que **impide que la clase de errores vuelva**.
 
-> Proyecto integrador del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): código existente, errores y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de diagnóstico de causa raíz / límites de gobernanza / modelo de ejecución / no regresión esperada en un contexto profesional — más allá del alcance estricto del ejercicio.
+> Proyecto de formación del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): código existente, errores y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de diagnóstico de causa raíz / límites de gobernanza / modelo de ejecución / no regresión esperada en un contexto profesional — más allá del alcance estricto del ejercicio.

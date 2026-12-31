@@ -59,7 +59,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
     {
       title: "Backend",
       items: [
-        { name: "Upstash Redis", role: pick({ fr: "Cache stale-while-revalidate + rate-limiting sur les endpoints d'écriture et sensibles (contact, témoignages, invalidation cache, admin, rapports CSP, health) + historique de disponibilité sur 30 jours", es: "Caché stale-while-revalidate + rate-limiting en los endpoints de escritura y sensibles (contacto, testimonios, invalidación de caché, admin, informes CSP, health) + historial de disponibilidad de 30 días", en: "Stale-while-revalidate cache + rate-limiting on write and sensitive endpoints (contact, testimonials, cache invalidation, admin, CSP reports, health) + 30-day uptime history" }, locale), link: "https://upstash.com" },
+        { name: "Upstash Redis", role: pick({ fr: "Cache à durée limitée + rate-limiting sur les endpoints d'écriture et sensibles (contact, témoignages, admin, rapports CSP, health) + historique de disponibilité sur 30 jours", es: "Caché de duración limitada + rate-limiting en los endpoints de escritura y sensibles (contacto, testimonios, invalidación de caché, admin, informes CSP, health) + historial de disponibilidad de 30 días", en: "Time-limited cache + rate-limiting on write and sensitive endpoints (contact, testimonials, cache invalidation, admin, CSP reports, health) + 30-day uptime history" }, locale), link: "https://upstash.com" },
         { name: "Formhook",      role: pick({ fr: "Acheminement par email des messages du formulaire de contact — hébergé dans l'UE, aucune persistance côté serveur", es: "Entrega por email de los mensajes del formulario de contacto — alojado en la UE, sin persistencia en el servidor", en: "Email delivery for contact-form messages — EU-hosted, no server-side persistence" }, locale), link: "https://formhook.app" },
       ],
     },
@@ -112,22 +112,19 @@ export default async function ColophonContent({ locale }: { locale: string }) {
   const cachePoints = pick({
     fr: [
         "**Upstash Redis** conserve l'historique de disponibilité (un relevé par jour, 30 jours) , le tableau des incidents de l'administration, et met en cache les vues de `/status` avec un TTL de 1 à 5 minutes.",
-        "**stale-while-revalidate** : si la donnée est en cache, elle est retournée immédiatement pendant qu'une revalidation asynchrone se déclenche en arrière-plan.",
-        "**Invalidation manuelle** : l'endpoint `POST /api/cache/invalidate` (protégé par secret) permet de purger le cache après une mise à jour des données.",
+        "**Cache à durée limitée** : une vue en cache est servie telle quelle ; une fois expirée, elle est recalculée puis stockée de nouveau. Si Redis ne répond pas, la donnée est lue directement.",
         "**RSS feed** : `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` — 1h en cache CDN, revalidé toutes les 24h.",
         "**ISR (pages HTML)** : non activé sur Vercel CDN par choix de sécurité — le nonce CSP généré par requête (suppression de `'unsafe-inline'`) est incompatible avec un HTML mis en cache.",
       ],
     es: [
         "**Upstash Redis** guarda el historial de disponibilidad (un registro al día, 30 días) , el panel de incidencias de la administración, y almacena en caché las vistas de `/status` con un TTL de 1 a 5 minutos.",
-        "**stale-while-revalidate**: si el dato está en caché, se devuelve de inmediato mientras se dispara una revalidación asíncrona en segundo plano.",
-        "**Invalidación manual**: el endpoint `POST /api/cache/invalidate` (protegido por secreto) permite purgar la caché tras una actualización de datos.",
+        "**Caché de duración limitada**: una vista en caché se sirve tal cual; cuando caduca, se recalcula y se vuelve a guardar. Si Redis no responde, el dato se lee directamente.",
         "**RSS feed**: `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` — 1h en caché CDN, revalidado cada 24h.",
         "**ISR (páginas HTML)**: no activado en el CDN de Vercel por decisión de seguridad — el nonce CSP generado por solicitud (eliminación de `'unsafe-inline'`) es incompatible con un HTML cacheado.",
       ],
     en: [
         "**Upstash Redis** keeps the uptime history (one check a day, 30 days) , the admin incident dashboard, and caches the `/status` views with a 1- to 5-minute TTL.",
-        "**stale-while-revalidate**: if data is cached, it's returned immediately while an async revalidation runs in the background.",
-        "**Manual invalidation**: the `POST /api/cache/invalidate` endpoint (protected by secret) allows purging cache after data updates.",
+        "**Time-limited cache**: a cached view is served as is; once expired, it is recomputed and stored again. If Redis does not answer, the data is read directly.",
         "**RSS feed**: `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` — 1h CDN cache, revalidated every 24h.",
         "**ISR (HTML pages)**: disabled on Vercel CDN by security design — the per-request CSP nonce (eliminating `'unsafe-inline'`) is incompatible with cached HTML.",
       ],
@@ -138,7 +135,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
         "**CSP nonce-based** : `'unsafe-inline'` retiré de `script-src`. Un nonce cryptographique unique est généré par requête dans le proxy (`proxy.ts`) et appliqué aux scripts d'hydratation de Next.js ; les scripts qu'ils chargent héritent de la confiance via `'strict-dynamic'`. Tout script inline sans nonce est bloqué par le navigateur. Aucun script, style ni cadre tiers n'est autorisé : le site ne charge ni outil de mesure d'audience ni widget externe.",
         "**En-têtes HTTP** dans `next.config.mjs` : HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy étendu, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Fingerprinting du framework désactivé (`poweredByHeader: false`).",
         "**Contenu des projets versionné** : les fiches projets et leurs visuels sont commités dans le dépôt (les images servies comme fichiers statiques) — aucune base de données n'est exposée pour cette partie.",
-        "**Rate-limiting** via Upstash Redis (fenêtre glissante) sur les endpoints sensibles : contact (5 req/10 min), témoignages (3 req/24h), invalidation cache (10 req/min), health check (30 req/min), rapports CSP (20 req/min), panneau admin (5 req/15 min — protection anti brute-force). En production, si Redis **n'est pas configuré** ou **renvoie une erreur**, les routes d'écriture (contact, témoignages, invalidation, `/admin`) refusent la requête (*fail-closed*) ; la recherche, la santé du site et les rapports d'erreurs restent ouverts. Seul un Redis **lent** (plus de 500 ms) laisse passer la requête.",
+        "**Rate-limiting** via Upstash Redis (fenêtre glissante) sur les endpoints sensibles : contact (5 req/10 min), témoignages (3 req/24h), health check (30 req/min), rapports CSP (20 req/min), panneau admin (5 req/15 min — protection anti brute-force). En production, si Redis **n'est pas configuré** ou **renvoie une erreur**, les routes d'écriture (contact, témoignages, revalidation, `/admin`) refusent la requête (*fail-closed*) ; la recherche, la santé du site et les rapports d'erreurs restent ouverts. Seul un Redis **lent** (plus de 500 ms) laisse passer la requête.",
         "**Honeypot** : champs cachés dans les formulaires de contact et de témoignages — les bots remplissant ces champs reçoivent un 200 silencieux.",
         "**Validation d'origine** : les requêtes API provenant d'origines inconnues sont rejetées en production.",
         "**CORS restreint** : `/api/health` scoped à l'origine du site uniquement — les outils de monitoring opèrent en serveur-à-serveur.",
@@ -150,7 +147,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
         "**CSP basada en nonce**: `'unsafe-inline'` eliminado de `script-src`. Se genera un nonce criptográfico único por solicitud en el proxy (`proxy.ts`) y se aplica a los scripts de hidratación de Next.js; los scripts que estos cargan heredan la confianza mediante `'strict-dynamic'`. Cualquier script inline sin nonce es bloqueado por el navegador. No se autoriza ningún script, estilo ni marco de terceros: el sitio no carga ninguna herramienta de medición de audiencia ni widget externo.",
         "**Cabeceras HTTP** en `next.config.mjs`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy extendida, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Fingerprinting del framework desactivado (`poweredByHeader: false`).",
         "**Contenido de proyectos versionado**: las fichas de proyecto y sus recursos se versionan en el repositorio (las imágenes se sirven como archivos estáticos) — no se expone ninguna base de datos para esta parte.",
-        "**Rate-limiting** vía Upstash Redis (ventana deslizante) en los endpoints sensibles: contacto (5 req/10 min), testimonios (3 req/24h), invalidación de caché (10 req/min), health check (30 req/min), informes CSP (20 req/min), panel admin (5 req/15 min — protección anti fuerza bruta). En producción, si Redis **no está configurado** o **devuelve un error**, las rutas de escritura (contacto, testimonios, invalidación, `/admin`) rechazan la solicitud (*fail-closed*); la búsqueda, el estado del sitio y los informes de errores siguen abiertos. Solo un Redis **lento** (más de 500 ms) deja pasar la solicitud.",
+        "**Rate-limiting** vía Upstash Redis (ventana deslizante) en los endpoints sensibles: contacto (5 req/10 min), testimonios (3 req/24h), health check (30 req/min), informes CSP (20 req/min), panel admin (5 req/15 min — protección anti fuerza bruta). En producción, si Redis **no está configurado** o **devuelve un error**, las rutas de escritura (contacto, testimonios, revalidación, `/admin`) rechazan la solicitud (*fail-closed*); la búsqueda, el estado del sitio y los informes de errores siguen abiertos. Solo un Redis **lento** (más de 500 ms) deja pasar la solicitud.",
         "**Honeypot**: campos ocultos en los formularios de contacto y testimonios — los bots que rellenan estos campos reciben un 200 silencioso.",
         "**Validación de origen**: las solicitudes API procedentes de orígenes desconocidos se rechazan en producción.",
         "**CORS restringido**: `/api/health` limitado únicamente al origen del sitio — las herramientas de monitorización operan servidor a servidor.",
@@ -162,7 +159,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
         "**Nonce-based CSP**: `'unsafe-inline'` removed from `script-src`. A unique cryptographic nonce is generated per request in the proxy (`proxy.ts`) and applied to Next.js hydration scripts; scripts they load inherit trust through `'strict-dynamic'`. Any inline script without a nonce is blocked by the browser. No third-party script, style or frame is allowed: the site loads no audience-measurement tool and no external widget.",
         "**HTTP headers** in `next.config.mjs`: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, extended Permissions-Policy, Cross-Origin-Opener-Policy (`same-origin`), Cross-Origin-Resource-Policy (`same-origin`), Report-To, Reporting-Endpoints. Framework fingerprinting disabled (`poweredByHeader: false`).",
         "**Version-controlled project content**: project entries and their assets are committed to the repo (images served as static files) — no database is exposed for this part.",
-        "**Rate-limiting** via Upstash Redis (sliding window) on sensitive endpoints: contact (5 req/10 min), testimonials (3 req/24h), cache invalidation (10 req/min), health check (30 req/min), CSP reports (20 req/min), admin panel (5 req/15 min — brute-force protection). In production, if Redis is **not configured** or **returns an error**, write routes (contact, testimonials, invalidation, `/admin`) refuse the request (fail-closed); search, site health and error reports stay open. Only a **slow** Redis (over 500 ms) lets the request through.",
+        "**Rate-limiting** via Upstash Redis (sliding window) on sensitive endpoints: contact (5 req/10 min), testimonials (3 req/24h), health check (30 req/min), CSP reports (20 req/min), admin panel (5 req/15 min — brute-force protection). In production, if Redis is **not configured** or **returns an error**, write routes (contact, testimonials, revalidation, `/admin`) refuse the request (fail-closed); search, site health and error reports stay open. Only a **slow** Redis (over 500 ms) lets the request through.",
         "**Honeypot fields** on contact and testimonial forms — bots filling hidden fields receive a silent 200 response.",
         "**Origin validation**: API requests from unknown origins are rejected in production.",
         "**CORS restricted**: `/api/health` scoped to the site origin only — monitoring tools call server-to-server, no browser CORS needed.",
@@ -212,8 +209,8 @@ export default async function ColophonContent({ locale }: { locale: string }) {
               <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-2 mb-3">{section.title}</h3>
               <div className="rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden">
                 {section.items.map((item, idx) => (
-                  <div key={item.name} className={`flex items-start gap-4 px-5 py-4 ${idx < section.items.length - 1 ? "border-b border-black/5 dark:border-white/5" : ""}`}>
-                    <div className="w-40 shrink-0">
+                  <div key={item.name} className={`flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-start sm:gap-4 ${idx < section.items.length - 1 ? "border-b border-black/5 dark:border-white/5" : ""}`}>
+                    <div className="sm:w-40 sm:shrink-0">
                       {item.link ? (
                         <a href={item.link} target="_blank" rel="noreferrer noopener" className="tap-target font-medium text-sm hover:underline underline-offset-4 soft-ring rounded-sm">
                           {item.name}<span aria-hidden="true"> ↗</span>
@@ -222,7 +219,7 @@ export default async function ColophonContent({ locale }: { locale: string }) {
                         <span className="font-medium text-sm">{item.name}</span>
                       )}
                     </div>
-                    <div className="text-sm text-muted flex-1">{item.role}</div>
+                    <div className="min-w-0 text-sm text-muted break-words sm:flex-1">{item.role}</div>
                   </div>
                 ))}
               </div>

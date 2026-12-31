@@ -96,7 +96,6 @@ All write and sensitive endpoints are rate-limited via **Upstash Redis** (slidin
 |----------|-------|--------|---------|
 | `POST /api/contact` | 5 requests | 10 minutes / IP | Anti-spam, anti-flood |
 | `POST /api/testimonial-submit` | 3 requests | 24 hours / IP | Anti-spam |
-| `POST /api/cache/invalidate` | 10 requests | 60 seconds / IP | DoS protection on cache invalidation |
 | `POST /api/revalidate` | 10 requests | 60 seconds / IP | Protects ISR invalidation against REVALIDATE_SECRET brute-force |
 | `GET /api/health` | 30 requests | 60 seconds / IP | Prevents infrastructure probing in a loop |
 | `POST /api/csp-report` | 20 requests | 60 seconds / IP | Prevents flood of CSP violation reports (replaces in-memory counter, cold-start safe) |
@@ -116,7 +115,7 @@ Request bodies of the public JSON routes are size-capped before any parsing or v
 
 | Situation | Effect |
 |-----------|--------|
-| Upstash variables missing in production | Fail-closed on write routes (contact, testimonials, revalidation, cache invalidation, `/admin`); read-only and telemetry routes (search, latest posts, health, CSP reports, error reports) stay open |
+| Upstash variables missing in production | Fail-closed on write routes (contact, testimonials, revalidation, `/admin`); read-only and telemetry routes (search, latest posts, health, CSP reports, error reports) stay open |
 | Upstash variables missing in development / CI | Permissive — `success: true` |
 | Redis throws (quota, network, token) in production | Same rule through `safeLimit()`: write routes refuse the request (fail-closed), read-only and telemetry routes opt in with `failOpen: true`; `/admin` is always fail-closed (`lib/security/adminLockout.ts`), including when Upstash answers after its 500 ms timeout (`reason: "timeout"`, which the library reports as a success) |
 | Redis slower than 500 ms (Upstash `timeout`) | The request is allowed: a slow Redis is not treated as an error |
@@ -187,7 +186,6 @@ The site no longer contains any Supabase client: the `service_role` key (which b
 | Route | Protection mechanism |
 |-------|---------------------|
 | `GET /admin/*` | HTTP Basic Auth + rate-limit (middleware), re-checked in the admin layout and in every admin page (`lib/security/adminAuth.ts` — 404 when unauthenticated, independent of the middleware matcher) |
-| `POST /api/cache/invalidate` | `x-cache-secret` header compared to `CACHE_INVALIDATE_SECRET`; body validated with zod (`locale` ∈ supported locales, `slug` kebab-case, no unknown keys, ≤ 1 KiB) |
 | `POST /api/revalidate` | `x-revalidate-secret` header compared to `REVALIDATE_SECRET` |
 | `GET /api/cron/ping` | `Authorization: Bearer {CRON_SECRET}` (Vercel injects automatically) |
 | `POST /api/testimonial-submit` | Signed invitation link (HMAC of `TESTIMONIAL_SUBMIT_TOKEN`, 14 days max), **single use** (claimed atomically in Redis with `SET NX` before the e-mail is sent, so two concurrent submissions cannot both pass; reuse → 410; released if Formhook fails), plus a session key bound to that invitation, valid 2 to 4 hours (2-hour slots, current and previous accepted; `lib/security/testimonialInvite.ts`). Errors are shown to the author in the page language |
@@ -234,7 +232,6 @@ All secrets below should be rotated **immediately** if compromised, and periodic
 | `ADMIN_USERNAME` | Arbitrary string (avoid obvious names) | Vercel env vars → redeploy |
 | `CRON_SECRET` | `openssl rand -base64 32` | Vercel env vars + Vercel Cron config → redeploy |
 | `REVALIDATE_SECRET` | `openssl rand -base64 32` | Vercel env vars → redeploy |
-| `CACHE_INVALIDATE_SECRET` | `openssl rand -base64 32` | Vercel env vars → redeploy |
 | `TESTIMONIAL_SUBMIT_TOKEN` | `openssl rand -base64 32` | Vercel env vars → redeploy |
 | `TESTIMONIAL_INVITE_ADMIN_TOKEN` | `openssl rand -base64 32` | Vercel env vars → redeploy |
 | `IP_HASH_SALT` | `openssl rand -hex 32` | Vercel env vars → redeploy (invalidates existing hashes) |

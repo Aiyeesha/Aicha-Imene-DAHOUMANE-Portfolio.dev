@@ -151,7 +151,7 @@ const MILESTONES: Milestone[] = [
       fr: "Titre RNCP niveau 6 (Bac+3/4). Spécialisation Salesforce : Apex, LWC, CI/CD, tests automatisés, modélisation des données.",
       es: "Título RNCP nivel 6 (equivalente a Bac+3/4). Especialización Salesforce: Apex, LWC, CI/CD, pruebas automatizadas, modelado de datos.",
     },
-    tags: ["RNCP 6", "Apex", "LWC", "CI/CD", "Tests unitaires"],
+    tags: ["RNCP 6", "Apex", "LWC", "CI/CD", "Unit testing"],
     logos: [
       { src: "/companies/openclassrooms.svg", alt: "OpenClassrooms" },
     ],
@@ -160,7 +160,7 @@ const MILESTONES: Milestone[] = [
     period: "2025 – 2026",
     type: "emploi",
     title: {
-      en: "Salesforce Developer (Full-time)",
+      en: "Salesforce Developer (permanent contract)",
       fr: "Développeuse Salesforce (CDI)",
       es: "Desarrolladora Salesforce (contrato indefinido)",
     },

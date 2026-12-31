@@ -2,11 +2,12 @@
 title: "Hardening de seguridad de Windows Server 2022: una checklist práctica"
 excerpt: "Guía de hardening paso a paso para Windows Server 2022 — desde deshabilitar protocolos obsoletos hasta configurar políticas de auditoría, firewall local y gestión de accesos privilegiados."
 date: "2025-09-08"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-Un Windows Server 2022 recién instalado no es un servidor seguro. La configuración por defecto prioriza la compatibilidad por encima de la seguridad. Esta guía recorre los pasos de hardening esenciales — aplicables a cualquier rol, desde controladores de dominio hasta servidores de archivos.
+Un Windows Server 2022 recién instalado no es un servidor seguro. La configuración por defecto prioriza la compatibilidad por encima de la seguridad. Esta guía recorre los pasos de hardening esenciales — aplicables a la mayoría de los roles. Una excepción: la gestión de cuentas locales (sección 4) no se aplica a un controlador de dominio, que no las tiene.
 
 ## Antes de empezar
 
@@ -30,13 +31,17 @@ $servicesToDisable = @(
     "Fax",              # Servicio de fax — raramente necesario
     "XblGameSave",      # Guardado de partidas de Xbox Live
     "WSearch",          # Windows Search (deshabilitar en servidores sin sesiones de usuario)
-    "Print Spooler"     # Si no es un servidor de impresión — riesgo de PrintNightmare
+    "Spooler"           # Si no es un servidor de impresión — riesgo de PrintNightmare
 )
 
 foreach ($svc in $servicesToDisable) {
-    Set-Service -Name $svc -StartupType Disabled
+    if (-not (Get-Service -Name $svc -ErrorAction SilentlyContinue)) {
+        Write-Host "Servicio no encontrado: $svc"
+        continue
+    }
+    Set-Service -Name $svc -StartupType Disabled -ErrorAction Stop
     Stop-Service -Name $svc -Force -ErrorAction SilentlyContinue
-    Write-Host "Disabled: $svc"
+    Write-Host "Deshabilitado: $svc"
 }
 ```
 
@@ -64,7 +69,8 @@ Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```powershell
 # Deshabilitar LLMNR vía registro
 $reg = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
-New-Item -Path $reg -Force | Out-Null
+# Crear la clave solo si falta: New-Item -Force vaciaría una clave existente
+if (-not (Test-Path $reg)) { New-Item -Path $reg -Force | Out-Null }
 Set-ItemProperty -Path $reg -Name "EnableMulticast" -Value 0 -Type DWord
 
 # Deshabilitar NetBIOS sobre TCP/IP en todos los adaptadores
@@ -79,17 +85,17 @@ foreach ($adapter in $adapters) {
 ```powershell
 # Deshabilitar TLS 1.0
 $path = "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols"
-New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.0\Server")) { New-Item -Path "$path\TLS 1.0\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.0\Server" -Name "DisabledByDefault" -Value 1
 
 # Deshabilitar TLS 1.1
-New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.1\Server")) { New-Item -Path "$path\TLS 1.1\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "Enabled" -Value 0
 Set-ItemProperty -Path "$path\TLS 1.1\Server" -Name "DisabledByDefault" -Value 1
 
 # Verificar que TLS 1.2 está explícitamente habilitado
-New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null
+if (-not (Test-Path "$path\TLS 1.2\Server")) { New-Item -Path "$path\TLS 1.2\Server" -Force | Out-Null }
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "Enabled" -Value 1
 Set-ItemProperty -Path "$path\TLS 1.2\Server" -Name "DisabledByDefault" -Value 0
 ```
@@ -189,7 +195,8 @@ Disable-LocalUser -SID $builtin.SID
 ### Deshabilitar la cuenta Guest local
 
 ```powershell
-Disable-LocalUser -Name "Guest"
+# El nombre depende del idioma («Invitado»); el SID siempre termina en -501
+Get-LocalUser | Where-Object { $_.SID.Value -like "S-1-5-21-*-501" } | Disable-LocalUser
 ```
 
 ### Configurar la política de seguridad local
@@ -209,15 +216,16 @@ Un servidor sin logs de auditoría es un callejón sin salida forense. Configura
 
 ```powershell
 # Aplicar la política de auditoría avanzada vía auditpol
-auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable
-auditpol /set /subcategory:"Logon" /success:enable /failure:enable
-auditpol /set /subcategory:"Account Lockout" /failure:enable
-auditpol /set /subcategory:"User Account Management" /success:enable /failure:enable
-auditpol /set /subcategory:"Security Group Management" /success:enable
-auditpol /set /subcategory:"Process Creation" /success:enable
-auditpol /set /subcategory:"Detailed File Share" /failure:enable
-auditpol /set /subcategory:"Sensitive Privilege Use" /success:enable /failure:enable
-auditpol /set /subcategory:"System Integrity" /success:enable /failure:enable
+# (identificadores de las subcategorías: no dependen del idioma de Windows)
+auditpol /set /subcategory:"{0CCE923F-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Credential Validation
+auditpol /set /subcategory:"{0CCE9215-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Logon
+auditpol /set /subcategory:"{0CCE9217-69AE-11D9-BED3-505054503030}" /failure:enable  # Account Lockout
+auditpol /set /subcategory:"{0CCE9235-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # User Account Management
+auditpol /set /subcategory:"{0CCE9237-69AE-11D9-BED3-505054503030}" /success:enable  # Security Group Management
+auditpol /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable  # Process Creation
+auditpol /set /subcategory:"{0CCE9244-69AE-11D9-BED3-505054503030}" /failure:enable  # Detailed File Share
+auditpol /set /subcategory:"{0CCE9228-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # Sensitive Privilege Use
+auditpol /set /subcategory:"{0CCE9212-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable  # System Integrity
 
 # Verificar
 auditpol /get /category:*
@@ -247,6 +255,8 @@ Set-MpPreference -MAPSReporting Advanced
 Set-MpPreference -SubmitSamplesConsent SendAllSamples
 
 # Habilitar protección de red (bloquea URLs maliciosas a nivel de kernel)
+# En Windows Server hace falta el permiso explícito; si no, el ajuste se ignora
+Set-MpPreference -AllowNetworkProtectionOnWinServer $true
 Set-MpPreference -EnableNetworkProtection Enabled
 
 # Protección PUA (Potentially Unwanted Applications)

@@ -2,7 +2,7 @@
 title: "Déploiement Salesforce : Change Sets vs CLI vs DevOps Center"
 excerpt: "Comparez les trois méthodes de déploiement Salesforce — quand utiliser les Change Sets, Salesforce CLI (SFDX) ou DevOps Center selon votre projet."
 date: "2025-12-16"
-updatedDate: "2026-09-26"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
 featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
@@ -68,7 +68,7 @@ sf project retrieve start --target-org my-sandbox
 sf project deploy start --target-org my-sandbox
 
 # Valider sans déployer (simulation)
-sf project deploy validate --target-org my-sandbox --test-level RunLocalTests
+sf project deploy validate --source-dir force-app --target-org my-sandbox --test-level RunLocalTests
 ```
 
 **Récupérer et déployer de façon ciblée :**
@@ -140,7 +140,7 @@ DevOps Center est l'outil de pipeline intégré à Salesforce (disponible depuis
 3. Promouvoir vers l'environnement suivant (Dev → UAT → Prod)
 4. DevOps Center gère automatiquement les commits Git
 
-**Limite :** il ne remplace pas un pipeline CI/CD complet — aucune barrière de tests automatisés n'est intégrée. Il vous faut toujours GitHub Actions ou un équivalent pour imposer les tests.
+**Limite :** il ne remplace pas toujours un pipeline CI/CD complet. DevOps Center permet désormais d'ajouter des tests et des contrôles qualité avant une promotion, mais GitHub Actions ou un équivalent reste plus souple pour enchaîner des contrôles sur mesure.
 
 ---
 

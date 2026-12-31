@@ -103,7 +103,6 @@ Copiez `.env.example` vers `.env.local` et renseignez les valeurs. Toutes les va
 | `NEXT_PUBLIC_CV_PDF_URL` | Facultative | Adresse du CV en PDF (par défaut : `/cv/Aicha-Imene-DAHOUMANE-CV-{locale}-{track}.pdf`) |
 | `NEXT_PUBLIC_AVATAR_URL` | Facultative | Adresse de l'avatar (par défaut : `/avatar.webp`) |
 | `NEXT_PUBLIC_SAME_AS` | Facultative | Adresses des profils sociaux, séparées par des virgules (JSON-LD sameAs) |
-| `CACHE_INVALIDATE_SECRET` | Obligatoire en production | Secret de `/api/cache/invalidate` |
 | `CONTACT_RATE_LIMIT_WINDOW_SECONDS` | Facultative | Fenêtre de limitation, en secondes (par défaut : 600) |
 | `CONTACT_RATE_LIMIT_MAX_REQUESTS` | Facultative | Nombre maximal de requêtes par fenêtre (par défaut : 5) |
 | `TESTIMONIAL_SUBMIT_TOKEN` | Obligatoire en production | Clé HMAC des invitations à témoigner (à générer avec `openssl rand -base64 32`) |
@@ -150,7 +149,7 @@ Les commandes de contenu et d'images (`content:*`, `assets:*`) sont décrites da
 |---------|--------|
 | En-têtes HTTP | CSP avec nonce par requête et `'strict-dynamic'`, aucune origine tierce, `frame-src 'none'` ; Trusted Types en mode rapport ; HSTS (2 ans), X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP ; `X-Powered-By` retiré |
 | Données stockées | Redis ne contient que l'historique des contrôles, les incidents, les marqueurs d'invitation et des compteurs pseudonymisés ; messages et témoignages sont envoyés par e-mail, jamais stockés |
-| Limitation de fréquence | Sur `/api/contact`, `/api/blog/latest`, `/api/search`, `/api/testimonial-submit`, `/api/cache/invalidate`, `/api/revalidate`, `/api/health`, `/api/errors`, `/api/csp-report` et `/admin` ; aucune IP en clair dans Redis. Le comportement en cas de panne de Redis est décrit dans SECURITY.md |
+| Limitation de fréquence | Sur `/api/contact`, `/api/blog/latest`, `/api/search`, `/api/testimonial-submit`, `/api/revalidate`, `/api/health`, `/api/errors`, `/api/csp-report` et `/admin` ; aucune IP en clair dans Redis. Le comportement en cas de panne de Redis est décrit dans SECURITY.md |
 | Administration | HTTP Basic Auth et blocage après 5 échecs en 15 minutes par IP, partagé par le proxy, les actions serveur et la route d'invitation |
 | Formulaires | Champ piège et validation côté serveur ; le contact vérifie l'origine, le témoignage exige une invitation signée à usage unique |
 | Variables d'environnement | Validées au démarrage avec Zod (`instrumentation.ts` → `lib/env.ts`) |
@@ -202,7 +201,7 @@ Generated with `node docs/take-screenshots.js` (Playwright, 1280 × 800, dark th
 | Content | Files in the repository (`content/`, MDX) — projects, blog, about, certifications; among public pages, only `/status` reads Redis (server-side) |
 | Backend | No database: Upstash Redis holds the uptime history, the incident dashboard and the single-use invitations. Supabase was retired in October 2026; its scripts and SQL history are archived in `scripts/archive/db/` and `docs/archive/supabase/` (no npm command runs them) |
 | Search | Command palette (cmdk) over a static per-locale index; blog full-text search (MiniSearch) |
-| Cache / Rate-limit | Upstash Redis (stale-while-revalidate + rate-limiting) |
+| Cache / Rate-limit | Upstash Redis (time-limited cache + rate-limiting) |
 | Blog | MDX (`@next/mdx`) + gray-matter + rehype/remark + article series |
 | Forms | API Routes → Formhook (e-mail delivery, no storage at rest) for contact and testimonials + honeypot + rate-limit |
 | Booking | Plain link to a Proton Calendar booking page (no third-party script) |
@@ -267,7 +266,6 @@ Copy `.env.example` to `.env.local` and fill in the values. All `NEXT_PUBLIC_*` 
 | `NEXT_PUBLIC_CV_PDF_URL` | Optional | CV PDF URL (fallback: `/cv/Aicha-Imene-DAHOUMANE-CV-{locale}-{track}.pdf`) |
 | `NEXT_PUBLIC_AVATAR_URL` | Optional | Avatar image URL (fallback: `/avatar.webp`) |
 | `NEXT_PUBLIC_SAME_AS` | Optional | Comma-separated social profile URLs (JSON-LD sameAs) |
-| `CACHE_INVALIDATE_SECRET` | Required in production | Secret for `/api/cache/invalidate` endpoint |
 | `CONTACT_RATE_LIMIT_WINDOW_SECONDS` | Optional | Rate-limit window in seconds (default: 600) |
 | `CONTACT_RATE_LIMIT_MAX_REQUESTS` | Optional | Max requests per window (default: 5) |
 | `TESTIMONIAL_SUBMIT_TOKEN` | Required in production | HMAC key for the testimonial invitation links (generate with `openssl rand -base64 32`) |
@@ -314,7 +312,7 @@ Content and asset commands (`content:*`, `assets:*`) are listed in [`scripts/REA
 |-------|---------|
 | HTTP headers | Per-request nonce CSP with `'strict-dynamic'`, no third-party script/style/frame origins, `frame-src 'none'`; Trusted Types in report-only; HSTS (2 yr), X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP — `X-Powered-By` suppressed |
 | Data at rest | No database: Redis holds only the uptime history, the incident dashboard, single-use invitation markers and pseudonymised rate-limit counters; contact messages and testimonials are e-mailed, never stored |
-| Rate-limiting | Upstash Redis sliding window on `/api/contact`, `/api/blog/latest`, `/api/search`, `/api/testimonial-submit`, `/api/cache/invalidate`, `/api/revalidate`, `/api/health`, `/api/errors`, `/api/csp-report` and `/admin`; identifiers HMAC-pseudonymised (no IP in clear in Redis). Behaviour during a Redis outage is documented in SECURITY.md |
+| Rate-limiting | Upstash Redis sliding window on `/api/contact`, `/api/blog/latest`, `/api/search`, `/api/testimonial-submit`, `/api/revalidate`, `/api/health`, `/api/errors`, `/api/csp-report` and `/admin`; identifiers HMAC-pseudonymised (no IP in clear in Redis). Behaviour during a Redis outage is documented in SECURITY.md |
 | Admin panel | HTTP Basic Auth + brute-force counter (5 failures / 15 min / IP, fail closed) shared by the proxy, every admin server action and the invitation route (`lib/security/adminLockout.ts`); never cached by the service worker |
 | Contact & testimonial forms | Honeypot, server-side input validation, e-mail delivery via Formhook with no storage at rest; contact checks the Origin, testimonials need a signed single-use invitation |
 | Privacy | No analytics or tracking; no third-party script; CSP reports logged without query strings |
@@ -343,7 +341,7 @@ The two diagrams below are shared by both languages.
 ```
 Browser
   │
-  ├─ Next.js 16 (App Router — SSR + ISR)
+  ├─ Next.js 16 (App Router — SSR on every request, no ISR: CSP nonce)
   │     ├─ Server Components → content/ (projects, blog MDX, about, certifications)
   │     │                    → Upstash Redis (cache, rate-limit)
   │     ├─ Client Components → CSS reveals, next-intl, track toggle, ⌘K palette
@@ -358,16 +356,16 @@ Browser
   │
   ├─ Upstash Redis
   │     Rate-limit: portfolio:rl:{contact,blog,search,testimonial,admin,errors,
-  │                 revalidate,cache-invalidate,csp-report,csp-alert,
+  │                 revalidate,csp-report,csp-alert,
   │                 server-error-alert}
   │                 (identifiers HMAC-pseudonymised with IP_HASH_SALT)
-  │     Cache:      portfolio:uptime:* · project:* · projects_with_assets:*
+  │     Cache:      portfolio:uptime:* (/status views, 1 to 5 min)
   │     Uptime:     portfolio:uptime:history (sorted set, one batch per day, 30 days)
   │     Incidents:  portfolio:incidents (index) + portfolio:incident:<uuid> (JSON)
   │     Invites:    single-use testimonial invitations (SET NX)
   │
   └─ Vercel
-        CDN (static assets, ISR pages)
+        CDN (static assets, RSS feeds)
         Cron jobs (vercel.json)
 ```
 
@@ -400,7 +398,6 @@ Browser
 │   ├── admin/                  # Admin dashboard + incidents/ (HTTP Basic Auth)
 │   ├── api/                    # API routes
 │   │   ├── contact/            # Contact form → Formhook (nothing stored)
-│   │   ├── cache/invalidate/   # Manual Redis cache invalidation
 │   │   ├── cron/ping/          # Vercel Cron (daily 08:00 UTC) → Redis uptime history
 │   │   ├── errors/             # Client JS error reports (GlobalErrorHandler → sendBeacon)
 │   │   ├── health/             # Redis + Formhook + content checks
@@ -408,7 +405,7 @@ Browser
 │   │   ├── blog/latest/        # Latest posts API (locale whitelist)
 │   │   ├── search/             # Blog full-text search (MiniSearch, query capped at 64 chars)
 │   │   ├── palette-index/      # ⌘K palette index per locale (static, generateStaticParams)
-│   │   ├── revalidate/         # ISR revalidation (manual call or webhook)
+│   │   ├── revalidate/         # revalidatePath (manual call or webhook)
 │   │   ├── admin/              # Admin-only APIs (testimonial invitations)
 │   │   └── testimonial-submit/ # Invitation-gated testimonial submission → Formhook
 │   ├── error.tsx               # Root error boundary (500)

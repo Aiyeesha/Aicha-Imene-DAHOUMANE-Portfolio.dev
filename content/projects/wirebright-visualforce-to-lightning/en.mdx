@@ -31,7 +31,7 @@ A credible migration estimate isn't a lump sum — it's **decomposed**:
 This is where the architecture judgment sits:
 
 - **Visualforce page → Lightning Web Component.** A data-bound LWC (`@wire`) is the right replacement for a search page: reactive, cached, aligned with the Lightning Design System.
-- **JavaScript button → Aura component as a Quick Action.** The JS button doesn't work in Lightning. Replacement goes through a **Quick Action**, and at the time of the project that action is carried by an **Aura component** (`force:lightningQuickAction`), not an LWC. Choosing Aura here isn't a default — it's the platform constraint for this specific use case.
+- **JavaScript button → Aura component as a Quick Action.** The JS button doesn't work in Lightning. Replacement goes through a **Quick Action**, carried here by an **Aura component** (`force:lightningQuickAction`). Quick Actions have also been available in LWC since Summer '21: for new development, I would choose an LWC.
 - **Apex controllers** upgraded to serve both new components without breaking the data contract.
 
 ## Delivered prototypes
@@ -69,12 +69,12 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 
 | Decision | Alternative rejected | Why |
 |---|---|---|
-| **Aura for the Quick Action** | LWC | Platform constraint at the time: the "button" Quick Action is carried by Aura |
+| **Aura for the Quick Action** | LWC | Choice made for the prototype; an LWC has also been possible since Summer '21 and would be preferred today |
 | **`cacheable=true`** on the opportunity query | Non-cacheable query | Read-only, repeated search — client caching cuts round-trips |
 | **Decomposed estimate** | Lump-sum quote | A migration quote is discussed line by line; a lump sum can't be defended |
 | **Prototype of the 2 critical components** | Full migration in one pass | Prove feasibility and firm up the estimate before committing the 17 days |
 
-Assumed limitations:
+Accepted limitations:
 
 - **2 components prototyped, not the whole app** — the value is in the quality of the scoping and the reliability of the estimate, validated by a working prototype, not in an end-to-end migration.
 - **Estimates not checked against actuals**: 17 days is a substantiated estimate, not a measured time.
@@ -91,6 +91,6 @@ Assumed limitations:
 
 ## What this project demonstrates
 
-**Legacy migration discipline**: a decomposed estimate that stands up to discussion, a risk matrix with mitigations, the **right target-tech choice per component** (and knowing why Aura over LWC here), a tooled diagnostic, and a rollout plan with KPIs. It's exactly what a client pays a consultancy for — scoping a migration credibly before committing a budget to it.
+**Legacy migration discipline**: a decomposed estimate that stands up to discussion, a risk matrix with mitigations, a **target-tech choice per component**, revisited with hindsight, a tooled diagnostic, and a rollout plan with KPIs. It's exactly what a client pays a consultancy for — scoping a migration credibly before committing a budget to it.
 
-> Fil-rouge project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, components and constraints, deliverable defended before a jury. It is expanded here with the estimation / risk / tech-choice / rollout reading expected in a professional context — beyond the strict scope of the exercise.
+> Training project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, components and constraints, deliverable defended before a jury. It is expanded here with the estimation / risk / tech-choice / rollout reading expected in a professional context — beyond the strict scope of the exercise.

@@ -394,14 +394,14 @@ public class SIRETValidator {
         // Un callout por solicitud: 100 como máximo por transacción, a tener en cuenta con grandes volúmenes
         for (Request req : requests) {
             Result result = new Result();
-            result.isValid = callSIRETAPI(req.siretNumber);
+            result.status = checkSIRET(req.siretNumber);
             results.add(result);
         }
         
         return results;
     }
     
-    private static Boolean callSIRETAPI(String siret) {
+    private static String checkSIRET(String siret) {
         // Callout HTTP a la API SIRENE
         HttpRequest req = new HttpRequest();
         req.setEndpoint('callout:SIRENE_API/siret/' + siret);
@@ -410,7 +410,10 @@ public class SIRETValidator {
         Http http = new Http();
         HttpResponse res = http.send(req);
         
-        return res.getStatusCode() == 200;
+        // Una caída o una cuota superada no significa que el SIRET sea incorrecto
+        if (res.getStatusCode() == 200) return 'Valid';
+        if (res.getStatusCode() == 404) return 'Invalid';
+        return 'Not verified';
     }
     
     public class Request {
@@ -420,7 +423,7 @@ public class SIRETValidator {
     
     public class Result {
         @InvocableVariable
-        public Boolean isValid;
+        public String status;
     }
 }
 ```
@@ -440,9 +443,9 @@ Logic:
 
 2. Action: Apex - SIRETValidator.validateSIRET
    Input: SIRET__c
-   Output: isValid
+   Output: status
 
-3. Update Records: SIRET_Status__c = isValid ? 'Valid' : 'Invalid'
+3. Update Records: SIRET_Status__c = status
 ```
 
 **¿Por qué no un flow before-save?** Un flow before-save solo admite los elementos Assignment, Decision, Get Records y Loop: no puede llamar ni a una acción Apex ni a un callout. Por eso la verificación se hace después de guardar, en una ruta asíncrona donde los callouts están permitidos, y su resultado se registra en un campo de estado en lugar de bloquear la entrada.

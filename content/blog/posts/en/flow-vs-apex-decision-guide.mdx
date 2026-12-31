@@ -394,14 +394,14 @@ public class SIRETValidator {
         // One callout per request: at most 100 per transaction, keep this in mind for large volumes
         for (Request req : requests) {
             Result result = new Result();
-            result.isValid = callSIRETAPI(req.siretNumber);
+            result.status = checkSIRET(req.siretNumber);
             results.add(result);
         }
         
         return results;
     }
     
-    private static Boolean callSIRETAPI(String siret) {
+    private static String checkSIRET(String siret) {
         // HTTP Callout to SIRENE API
         HttpRequest req = new HttpRequest();
         req.setEndpoint('callout:SIRENE_API/siret/' + siret);
@@ -410,7 +410,10 @@ public class SIRETValidator {
         Http http = new Http();
         HttpResponse res = http.send(req);
         
-        return res.getStatusCode() == 200;
+        // An outage or an exceeded quota does not mean the SIRET is wrong
+        if (res.getStatusCode() == 200) return 'Valid';
+        if (res.getStatusCode() == 404) return 'Invalid';
+        return 'Not verified';
     }
     
     public class Request {
@@ -420,7 +423,7 @@ public class SIRETValidator {
     
     public class Result {
         @InvocableVariable
-        public Boolean isValid;
+        public String status;
     }
 }
 ```
@@ -440,9 +443,9 @@ Logic:
 
 2. Action: Apex - SIRETValidator.validateSIRET
    Input: SIRET__c
-   Output: isValid
+   Output: status
 
-3. Update Records: SIRET_Status__c = isValid ? 'Valid' : 'Invalid'
+3. Update Records: SIRET_Status__c = status
 ```
 
 **Why not a before-save flow?** A before-save flow only accepts the Assignment, Decision, Get Records and Loop elements: it can call neither an Apex action nor a callout. So the check runs after the save, in an asynchronous path where callouts are allowed, and its result is recorded in a status field instead of blocking the entry.

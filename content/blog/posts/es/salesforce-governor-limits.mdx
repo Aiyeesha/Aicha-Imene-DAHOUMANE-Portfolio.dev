@@ -2,7 +2,7 @@
 title: "Governor Limits en Salesforce: entenderlos, monitorearlos y evitarlos"
 excerpt: "Una guía práctica sobre los governor limits de Salesforce — los más críticos, cómo monitorear tu consumo y patrones para mantenerte holgadamente dentro de los límites."
 date: "2025-11-03"
-updatedDate: "2026-11-04"
+updatedDate: "2026-12-31"
 tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"]
 projects: ["fasha-apex-backend-optimization"]
 ---
@@ -23,7 +23,7 @@ Salesforce es una plataforma multi-tenant. Tu org comparte cómputo, base de dat
 | Sentencias DML | 150 | DML dentro de un loop |
 | Filas DML | 10.000 | Operaciones masivas |
 | Filas SOQL | 50.000 | Recuperar tablas completas |
-| Tamaño del heap | 6 MB | Almacenar datasets grandes |
+| Tamaño del heap | 10 MB (6 MB antes de Winter '27) | Almacenar datasets grandes |
 | Tiempo de CPU | 10.000 ms | Loops complejos, algoritmos |
 | Callouts | 100 | Llamadas a APIs externas |
 
@@ -34,7 +34,7 @@ Salesforce es una plataforma multi-tenant. Tu org comparte cómputo, base de dat
 | Consultas SOQL | 200 |
 | Sentencias DML | 150 |
 | Filas DML | 10.000 |
-| Tamaño del heap | 12 MB (todo el Apex asíncrono) |
+| Tamaño del heap | 25 MB (todo el Apex asíncrono; 12 MB antes de Winter '27) |
 | Tiempo de CPU | 60.000 ms |
 
 ### Límites diarios a nivel de org
@@ -169,12 +169,13 @@ Integer count = [SELECT COUNT() FROM Opportunity WHERE AccountId = :accId];
 
 ```apex
 public void execute(Database.BatchableContext bc, List<Account> scope) {
-    // Procesa la primera mitad
-    processPhaseOne(scope);
+    // Primera fase: necesita una colección intermedia grande
+    List<Contact> related = [SELECT Id, Email, AccountId FROM Contact WHERE AccountId IN :scope];
+    processPhaseOne(scope, related);
 
-    // Pone explícitamente a null los datos intermedios grandes para liberar heap antes de la fase 2
-    // (el recolector de basura de Salesforce lo reclamará en la próxima asignación)
-    List<Account> processed = null;
+    // Ya no hace falta: sin referencia, la plataforma puede recuperar
+    // la colección antes de la fase 2
+    related = null;
 
     // Procesa la segunda fase con más heap disponible
     processPhaseTwo(scope);
@@ -209,7 +210,7 @@ public class SyncQueueable implements Queueable, Database.AllowsCallouts {
 System.enqueueJob(new SyncQueueable(accountIds));
 ```
 
-> **Límite:** Máximo 50 jobs Queueable encadenados por transacción. Máximo 2 jobs Queueable encolados desde una sola transacción síncrona.
+> **Límite:** se pueden encolar hasta 50 jobs Queueable con `System.enqueueJob` desde una transacción síncrona, pero solo uno desde una asíncrona (es el principio del encadenamiento). La profundidad de la cadena no está limitada, salvo en las orgs Developer Edition y de prueba (5 jobs, incluido el primero).
 
 ## Qué hacer cuando alcanzas un límite
 
@@ -233,6 +234,9 @@ public class TriggerControl {
     private static Set<String> processed = new Set<String>();
 
     public static Boolean markProcessed(String triggerName, Id recordId) {
+        // En before insert, el Id aún no existe: no hay nada que memorizar,
+        // si no, todos los registros compartirían la misma clave.
+        if (recordId == null) return true;
         return processed.add(triggerName + ':' + Trigger.operationType + ':' + recordId);
     }
 }

@@ -42,7 +42,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
   {
     slug: "windows-autopilot-deployment",
     locale: "en",
-    title: "Windows Autopilot: Mass Deployment of 200+ Workstations, Step by Step",
+    title: "Windows Autopilot: Mass Deployment of 200 Workstations, Step by Step",
     excerpt:
       "A field-tested guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login.",
     date: "2025-06-02",
@@ -51,7 +51,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
   {
     slug: "windows-autopilot-deployment",
     locale: "fr",
-    title: "Windows Autopilot : déploiement en masse de 200+ postes, pas à pas",
+    title: "Windows Autopilot : déploiement en masse de 200 postes, pas à pas",
     excerpt:
       "Guide éprouvé sur le terrain pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune — de la collecte des hashs matériels au premier login utilisateur.",
     date: "2025-06-02",

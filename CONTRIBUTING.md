@@ -65,7 +65,6 @@ Copy `.env.example` to `.env.local` and fill in the required values.
 | `CRON_SECRET` | No | Bearer token for `/api/cron/ping` |
 | `TESTIMONIAL_SUBMIT_TOKEN` | No | Token for the testimonial submission form |
 | `TESTIMONIAL_INVITE_ADMIN_TOKEN` | No | Bearer token for `POST /api/admin/testimonial-invite` (32+ chars) — server-only |
-| `CACHE_INVALIDATE_SECRET` | No | Secret header for `/api/cache/invalidate` |
 | `IP_HASH_SALT` | No | HMAC key that pseudonymises rate-limit identifiers (required in production) |
 
 The full list, with production requirements, is in the [README](README.md#environment-variables) and `.env.example`.

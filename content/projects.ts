@@ -725,7 +725,7 @@ export const projects: Project[] = [
       "I checked patch status, antivirus coverage, and software inventory for managed endpoints",
       "I deployed software components (MalwareBytes) remotely via Quick Jobs without on-site intervention",
       "I used Splashtop remote access to assist end users and troubleshoot issues on client machines",
-      "I worked within the Exploitation team of a real MSP alongside a senior SysAdmin"
+      "I worked within the IT Operations team of a real MSP alongside a senior SysAdmin"
     ],
     "featured": false,
     "sortOrder": 10,
@@ -1339,7 +1339,7 @@ export const projects: Project[] = [
     "highlights": [
       "7 playbooks in 8 numbered phases, 219 checklist actions per language (FR/EN)",
       "Every MITRE ATT&CK technique checked against the official 20.1 data — revoked ones rejected",
-      "GDPR, NIS 2 and insurance-complaint deadlines built into the procedures",
+      "GDPR, NIS 2 and police-report (cyber insurance) deadlines built into the procedures",
       "Web interface: severity triage, legal deadline countdowns, timestamped checklist, Markdown report"
     ],
     "featured": true,
@@ -1441,7 +1441,7 @@ export const projects: Project[] = [
       "Lightning App Builder",
       "Agile",
       "Scrum",
-      "Jira"
+      "Notion"
     ],
     "updatedAt": "2026-11-11",
     "highlights": [
@@ -1486,7 +1486,7 @@ export const projects: Project[] = [
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
       "Audit finding fixed: a student could only be linked to a single training — resolved with a Purchased Training junction object (master-detail)",
-      "Measured processing time: mentor assignment + enrollment down from 30+ min to 5 min/student, catalog management from 30+ min to 15 min",
+      "Processing time measured in a Dev Org: mentor assignment + enrollment down from 30+ min to 5 min/student, catalog management from 30+ min to 15 min",
       "3 reports delivered: available seats per training, students by status/mentor, prospect → active client conversion rate"
     ],
     "featured": false,
@@ -1525,7 +1525,7 @@ export const projects: Project[] = [
     ],
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
-      "4-object data model: Prospect (Lead), Traveler (Person Account), distinct Trip and Purchased Trip objects, Bus Fleet linked to multiple trips",
+      "5-object data model: Prospect (Lead), Traveler (Person Account), distinct Trip and Purchased Trip objects, Bus Fleet linked to multiple trips",
       "2 record-triggered Flows: automatic available-seats decrement + confirmation email on prospect status change",
       "North/South role-based security with Sharing Rules, per-object OWD (Private / Public Read/Write / Controlled by Parent)"
     ],
@@ -1567,7 +1567,7 @@ export const projects: Project[] = [
       "3 business rules (RG-01/02/03) implemented via a strict trigger-handler pattern, zero logic in the trigger",
       "Batch + Scheduler for the monthly automatic re-engagement of dormant accounts, with configurable deduplication",
       "23 unit tests, 100% pass rate, 90% org-wide coverage — per-class breakdown documented",
-      "Security enforced throughout: WITH SECURITY_ENFORCED, stripInaccessible, explicit CRUD/FLS checks wherever the aggregate query can't cover them"
+      "Security enforced throughout: WITH SECURITY_ENFORCED, stripInaccessible, explicit CRUD/FLS checks on WHERE filters, which that clause does not cover"
     ],
     "featured": true,
     "sortOrder": 1,
@@ -1660,7 +1660,7 @@ export const projects: Project[] = [
     "slug": "fasha-apex-backend-optimization",
     "nature": "rncp",
     "title": "Apex backend optimization (FASHA)",
-    "excerpt": "Audited and fixed a buggy Apex backend for FASHA: a trigger that broke past 100 orders per account, an amount calculation that silently failed on bulk import, code with no reliable tests — full refactor into a bulk-safe handler pattern, >85% coverage.",
+    "excerpt": "Audited and fixed a buggy Apex backend for FASHA: a trigger that broke past 100 orders per account, an amount calculation that was silently wrong on bulk import, code with no reliable tests — full refactor into a bulk-safe handler pattern, >85% coverage.",
     "track": "salesforce",
     "categories": [
       "Salesforce",
@@ -1676,7 +1676,7 @@ export const projects: Project[] = [
       "tone": "training",
       "label": "RNCP 6 TRAINING PROJECT"
     },
-    "repoUrl": "https://github.com/Aiyeesha/FASHA",
+    "repoUrl": "https://github.com/Aiyeesha/Optimisez-un-backend-Apex",
     "techStack": [
       "Salesforce",
       "Apex",
@@ -1688,8 +1688,8 @@ export const projects: Project[] = [
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
       "Bug diagnosed and fixed: the original trigger specifically failed once an account had more than 100 orders (not bulk-safe)",
-      "Second bug: the NetAmount calculation worked from the UI but silently broke on bulk Data Loader imports",
-      "Full refactor into a handler pattern (AccountService, OrderTriggerHandler, TriggerHelper) + async processing (@future, Batch, Scheduler)",
+      "Second bug: the NetAmount calculation worked from the UI but was silently wrong on bulk Data Loader imports",
+      "Full refactor into a handler pattern (AccountService, OrderTriggerHandler) + async processing (@future, Batch, Scheduler)",
       ">85% test coverage with TestDataFactory, up from unreliable tests at the start"
     ],
     "featured": true,

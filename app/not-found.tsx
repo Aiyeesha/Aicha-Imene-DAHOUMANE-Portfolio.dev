@@ -13,7 +13,16 @@
 // on the server instead. app/[locale]/not-found.tsx still serves notFound()
 // calls from locale pages (unknown blog post or project).
 
+import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
+
+// This page is outside app/[locale]/, so ThemeProvider (next-themes) does not
+// run: without this script the 404 was always light. Same storage key and same
+// "system" default as next-themes, applied before the first paint.
+const THEME_SCRIPT =
+  'try{var t=localStorage.getItem("theme")}catch(e){}' +
+  'if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))' +
+  '{document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}';
 
 type Locale = "fr" | "en" | "es";
 
@@ -94,12 +103,14 @@ export default async function NotFound() {
   }
 
   const c = content[locale];
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   // <main>: the 404 has no site header or footer, so its whole content is
   // the main landmark (axe: landmark-one-main, region). id="main" keeps the
   // usual skip-link target.
   return (
     <main id="main" className="min-h-screen grid place-items-center px-6 bg-white dark:bg-[#070B1A] text-slate-900 dark:text-white">
+      <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <div className="w-full max-w-md text-center animate-[fadeIn_0.4s_ease_forwards]">
 
         {/* React 19 hoists <title> into <head> (axe requires a title:

@@ -93,7 +93,7 @@ By default, GPOs from parent OUs apply to child OUs. You can control this with:
 
 - **Block Inheritance** on an OU: child OU ignores parent GPOs. Use sparingly — creates confusion.
 - **Enforced** on a GPO link: forces the GPO to apply even if child has Block Inheritance. Use for security-critical policies.
-- **Security Filtering**: by default, GPOs apply to "Authenticated Users". Replace with a specific group for targeted application.
+- **Security Filtering**: by default, GPOs apply to "Authenticated Users". Replace with a specific group for targeted application, while keeping **Read** permission (without "Apply") for "Authenticated Users" or "Domain Computers": since update MS16-072, a user GPO is read with the computer account and no longer applies without it.
 
 ```powershell
 # Check which GPOs apply to a specific computer

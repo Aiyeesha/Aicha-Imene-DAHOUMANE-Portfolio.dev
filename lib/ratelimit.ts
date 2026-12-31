@@ -92,12 +92,6 @@ export const testimonialRatelimit = redis
   ? createRatelimit(redis, 3, 86_400, "portfolio:rl:testimonial")
   : createNoOpRatelimit(3, 86_400_000);
 
-// ── /api/cache/invalidate ─────────────────────────────────────────────
-// 10 requests / 60s: admin-only route, protected against flush loops
-export const cacheInvalidateRatelimit = redis
-  ? createRatelimit(redis, 10, 60, "portfolio:rl:cache-invalidate")
-  : createNoOpRatelimit(10, 60_000);
-
 // ── /admin (HTTP Basic auth brute force) ──────────────────────────────
 // 5 failed attempts / 15 minutes / IP, about 20 per hour: distributed
 // brute force becomes costly.

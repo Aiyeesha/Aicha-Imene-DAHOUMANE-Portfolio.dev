@@ -32,7 +32,7 @@ AccountReminderScheduler  (monthly CRON)  →  AccountReminderBatch  (RG-03)
   execute() : GROUP BY WhatId dedup aggregate, "Call" task creation
   finish()  : run log
 
-AppConfig         — every business constant (statuses, labels, J+5 delay)
+AppConfig         — every business constant (statuses, labels, D+5 delay)
 TestDataFactory   — test data factory (generateX() no DML / createX() with DML)
 ```
 
@@ -51,18 +51,18 @@ TestDataFactory   — test data factory (generateX() no DML / createX() with DML
 Security isn't a final pass — it's applied query by query, with the right tool for each case:
 
 - **`WITH SECURITY_ENFORCED`** on the batch's anti-join: a simple, eligible query — FLS checking is delegated to the platform.
-- **Explicit CRUD/FLS checks** on the dedup aggregate: a `GROUP BY` is **not** eligible for `WITH SECURITY_ENFORCED`, so `Schema.sObjectType.Task.isAccessible()` and access to the `WhatId` / `Subject` / `Auto_Created__c` fields are checked by hand before running it. Knowing that platform limitation is the difference between "I put `WITH SECURITY_ENFORCED` everywhere" and security that actually holds.
+- **Explicit CRUD/FLS checks** on the dedup query: `WITH SECURITY_ENFORCED` only checks the fields in `SELECT` and the object in `FROM`, **not the `WHERE` filters**. Here `Subject` and `Auto_Created__c` are only used as filters, so `Schema.sObjectType.Task.isAccessible()` and access to the `WhatId` / `Subject` / `Auto_Created__c` fields are checked by hand before running it. For new code, `WITH USER_MODE` covers those filters too.
 - **`Security.stripInaccessible(CREATABLE)`** before every task insert, **`(UPDATABLE)`** before every account update: fields the running user can't access are silently stripped instead of throwing.
 - **Strict bulkification**: no SOQL or DML inside a loop, everything via `Set` / `Map` and aggregates. Validated by a test processing **250 accounts in a single transaction** — here bulkification is a robustness property as much as a performance one.
 
 ## Tests, traceability & deployment
 
-- **23 unit tests** covering the nominal case, edge cases, error cases and the 250-account bulk, all built via `TestDataFactory` (decoupled data reused across the 6 test classes).
+- **23 unit tests** covering the nominal case, edge cases, error cases and the 250-account bulk, all built via `TestDataFactory` (decoupled data reused across the 5 test classes).
 - **90% org-wide coverage**, `OrderTrigger` / `AppConfig` / `AccountReminderScheduler` at 100%; the densest class (`AccountReminderBatch` — dedup + owner fallback + resilient insert) at 86%, a figure documented per class rather than smoothed over.
 - **Requirements-to-tests traceability matrix**: every business rule points to the test methods that cover it — a reviewer finds in one line which test validates RG-02.
 - **Deployment** via Salesforce DX (`sfdx force:source:deploy`), versioned metadata.
 
-## Assumed limitations
+## Accepted limitations
 
 - **RG-01 only covers the `Draft → Activated` transition.** An order moving straight from `Cancelled` to `Activated` would bypass the check. Documented rather than fixed out of scope, with the fix path identified (broadening the transition condition in `OrderValidationHandler`).
 - **Configuration in an Apex class**, not Custom Metadata: see the ADR — acceptable for a single org, to evolve before a multi-environment deployment.
@@ -80,6 +80,6 @@ Security isn't a final pass — it's applied query by query, with the right tool
 
 ## What this project demonstrates
 
-Not "the code compiles": a Salesforce backend where **the security model is enforced end to end**, where a partial failure doesn't bring down a bulk job, and where every business rule is isolated, tested and traced. It's the kind of backend an architect reviews without having to rewrite it — the exact difference between a beginner's deliverable and a production one.
+Not "the code compiles": a Salesforce backend where **the security model is enforced end to end**, where a partial failure doesn't bring down a bulk job, and where every business rule is isolated, tested and traced. It's the kind of backend an architect reviews without having to rewrite it.
 
-> Fil-rouge project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, dataset and constraints, deliverable defended before a jury. It is expanded here with the security, robustness and traceability layer expected in a professional context — beyond the strict scope of the exercise.
+> Training project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, dataset and constraints, deliverable defended before a jury. It is expanded here with the security, robustness and traceability layer expected in a professional context — beyond the strict scope of the exercise.

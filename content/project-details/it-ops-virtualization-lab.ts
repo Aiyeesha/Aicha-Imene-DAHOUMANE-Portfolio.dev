@@ -156,7 +156,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Lab Windows Server 2022 sous VMware Workstation : domaine Active Directory, DNS, DHCP et déploiement d'OS automatisé par WDS/PXE sur un réseau NAT privé.",
       "sections": [
         {
-          "body": "Lab personnel réalisé dans le cadre d'une formation Systèmes & Réseaux. J ai déployé un environnement Windows Server 2022 complet sous VMware Workstation Pro 17 pour reproduire une infrastructure IT d'entreprise : domaine Active Directory, DNS, DHCP et déploiement automatisé d'OS via WDS/PXE — sur un réseau NAT VMware privé entièrement géré.",
+          "body": "Lab personnel réalisé dans le cadre d'une formation Systèmes & Réseaux. J'ai déployé un environnement Windows Server 2022 complet sous VMware Workstation Pro 17 pour reproduire une infrastructure IT d'entreprise : domaine Active Directory, DNS, DHCP et déploiement automatisé d'OS via WDS/PXE — sur un réseau NAT VMware privé entièrement géré.",
           "type": "text",
           "title": "Contexte"
         },
@@ -286,7 +286,7 @@ const details: ProjectDetails = {
             "AD DS: bosque DP-AICHA.LAN, UO, cuentas LYES (estándar) y Technicien (admin IT)",
             "DNS: zona DP-AICHA.LAN con reenviador 8.8.8.8 para resolución de Internet",
             "DHCP: ámbito POOL1 con opción 060 PXEClient para el despliegue por red",
-            "WDS / PXE: despliegue del SO Windows 10 por red — sin llave USB ni instalación manual",
+            "WDS / PXE: despliegue del SO Windows 10 por red — sin memoria USB ni instalación manual",
             "GPO: perfiles itinerantes y unidad de red (\\\\DCAD22\\Partage) montada al iniciar sesión",
             "Permisos: carpeta compartida Modificar+Leer para LYES, Leer para Technicien"
           ],
@@ -336,7 +336,7 @@ const details: ProjectDetails = {
               "value": "Dominio AD operativo"
             },
             {
-              "note": "Sin llave USB ni instalación manual",
+              "note": "Sin memoria USB ni instalación manual",
               "label": "Despliegue del SO",
               "value": "PXE/WDS funcional"
             },

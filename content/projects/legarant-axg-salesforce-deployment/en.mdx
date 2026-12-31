@@ -91,7 +91,7 @@ The deliverable is not just code: it's a **deployment document** listing the del
 - **Rollback**: on the Heroku side, revert to the previous release via the pipeline; on the Salesforce side, SFDX redeploy of the prior version's metadata package. Salesforce metadata has no native undo — the procedure is written, not improvised.
 - **Observability**: Papertrail centralizes application logs from **both** environments in real time. A sync incident is read in a single stream, not by digging through two separate dynos.
 
-## Assumed limitations
+## Accepted limitations
 
 An honest project names what it doesn't do:
 
@@ -117,4 +117,4 @@ A Salesforce-only profile would have stopped at the Apex layer and handed the He
 
 **Next step already scoped**: migrate the sandbox/PoC flow to OAuth 2.0 JWT Bearer Flow (certificate instead of password) to align every environment on a server-to-server flow. That's the exact starting point of a deeper crossover project — real-time Heroku ↔ Salesforce sync via Platform Events.
 
-> Fil-rouge project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, dataset and constraints, deliverable defended before a jury. It is expanded here with the architecture, security and operations layer expected in a professional context — beyond the strict scope of the exercise.
+> Capstone project from the RNCP Level 6 "Développeur Concepteur Logiciel" diploma (OpenClassrooms): imposed context, dataset and constraints, deliverable defended before a jury. It is expanded here with the architecture, security and operations layer expected in a professional context — beyond the strict scope of the exercise.

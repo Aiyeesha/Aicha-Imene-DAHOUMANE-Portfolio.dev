@@ -53,7 +53,7 @@ function getSeverity(violatedDirective: string | undefined): "critical" | "high"
   return "low";
 }
 
-// Reports are capped at 16 KB before parsing (same bound as /api/cache/invalidate).
+// Reports are capped at 16 KB before parsing.
 const MAX_BODY_BYTES = 16 * 1024;
 
 // ── Alert payload normalisation ───────────────────────────────────────────

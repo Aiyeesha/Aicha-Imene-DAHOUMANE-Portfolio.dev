@@ -31,7 +31,7 @@ Un chiffrage de migration crédible n'est pas un forfait, il est **décomposé**
 C'est là que se joue la partie architecture :
 
 - **Page Visualforce → Lightning Web Component.** Un LWC data-bound (`@wire`) est le bon remplacement d'une page de recherche : réactif, mis en cache, aligné sur le Lightning Design System.
-- **Bouton JavaScript → composant Aura en Quick Action.** Le bouton JS ne fonctionne pas en Lightning. Le remplacement passe par une **Quick Action**, et à l'époque du projet c'est un **composant Aura** (`force:lightningQuickAction`) qui la porte, pas un LWC. Choisir Aura ici n'est pas un choix par défaut : c'est la contrainte de la plateforme pour ce cas d'usage précis.
+- **Bouton JavaScript → composant Aura en Quick Action.** Le bouton JS ne fonctionne pas en Lightning. Le remplacement passe par une **Quick Action**, portée ici par un **composant Aura** (`force:lightningQuickAction`). Les Quick Actions existent aussi en LWC depuis Summer '21 : pour un nouveau développement, je choisirais un LWC.
 - **Contrôleurs Apex** : mis à niveau pour servir les deux nouveaux composants sans rupture de contrat côté données.
 
 ## Les prototypes livrés
@@ -69,7 +69,7 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 
 | Décision | Alternative écartée | Pourquoi |
 |---|---|---|
-| **Aura pour la Quick Action** | LWC | Contrainte plateforme de l'époque : la Quick Action « bouton » est portée par Aura |
+| **Aura pour la Quick Action** | LWC | Choix retenu pour le prototype ; un LWC le permet aussi depuis Summer '21 et serait préféré aujourd'hui |
 | **`cacheable=true`** sur la requête d'opportunités | Requête non cacheable | Recherche en lecture seule, répétée — le cache client réduit les allers-retours |
 | **Chiffrage décomposé** | Forfait global | Un devis de migration se discute poste par poste ; un forfait ne se défend pas |
 | **Prototype des 2 composants critiques** | Migration complète en une passe | Prouver la faisabilité et fiabiliser le chiffrage avant d'engager les 17 jours |
@@ -91,6 +91,6 @@ Limites assumées :
 
 ## Ce que ce projet démontre
 
-La **discipline de migration legacy** : un chiffrage décomposé qui se discute, une matrice de risques avec mitigations, le **bon choix de techno cible par composant** (et savoir pourquoi Aura plutôt que LWC ici), un diagnostic outillé, et un plan de déploiement avec KPI. C'est exactement ce qu'un client paie à un cabinet — cadrer une migration de façon crédible avant d'y engager un budget.
+La **discipline de migration legacy** : un chiffrage décomposé qui se discute, une matrice de risques avec mitigations, un **choix de techno cible par composant**, réexaminé avec le recul, un diagnostic outillé, et un plan de déploiement avec KPI. C'est exactement ce qu'un client paie à un cabinet — cadrer une migration de façon crédible avant d'y engager un budget.
 
-> Projet fil rouge du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : contexte, composants et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture chiffrage / risques / choix de techno / déploiement attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.
+> Projet de formation du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : contexte, composants et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture chiffrage / risques / choix de techno / déploiement attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.

@@ -17,7 +17,7 @@ Durante el encuadre surgió una necesidad: gestionar la flota de autobuses direc
 | **Viajero** | `Account` con Person Accounts activado | Record Type dedicado «Account to Viajero»: permite **convertir un prospecto en un particular sin cuenta de empresa** — el caso normal en B2C |
 | **Viaje** | Objeto nuevo — el catálogo | Destino, salida/llegada, precio, estado, plazas disponibles |
 | **Viaje Comprado** | Objeto nuevo **distinto de Viaje** — la reserva | Vincula Viajero + Viaje, maletas, plazas compradas, número de autobús |
-| **Flota de autobuses** | Objeto nuevo | `lookup` hacia Viaje — un autobús, varios viajes |
+| **Flota de autobuses** | Objeto nuevo | Viaje lleva un `lookup` hacia Flota de autobuses — un autobús, varios viajes |
 
 La decisión central de modelado: **separar el catálogo (`Viaje`) de la transacción (`Viaje Comprado`)**. Fusionar ambos habría duplicado los datos del viaje en cada reserva y habría hecho imposible un simple «¿cuántas plazas quedan?». Dos objetos, una relación, y la capacidad vuelve a ser un valor derivado.
 
@@ -41,7 +41,7 @@ La elección del sin código es deliberada: dos reglas simples disparadas por re
 
 Con perspectiva, la opción de **un perfil por nivel** (Director / Comercial) no es la más escalable. Un único perfil «Comercial» + un **Permission Set** que otorgue los permisos de dirección sería más mantenible: los Permission Sets se acumulan y se auditan, mientras que un perfil adicional es un punto más de divergencia que mantener sincronizado en cada evolución.
 
-Nombrarlo no es restar valor al entregable — es mostrar que una decisión se **revisa**. Un júnior entrega y pasa a lo siguiente; la diferencia está en volver sobre la decisión.
+Nombrarlo no es restar valor al entregable — es mostrar que una decisión se **revisa**.
 
 ## Informes
 
@@ -59,13 +59,13 @@ Informes fijados en la página de inicio de Salesforce para el uso diario.
 |---|---|---|
 | **Person Accounts** para los Viajeros | Un Contact bajo un Account genérico | Los viajeros son particulares; Person Accounts es el modelo B2C de Salesforce |
 | **Viaje / Viaje Comprado separados** | Un único objeto Viaje que lleve la reserva | Catálogo ≠ transacción: separa el dato estable del dato por reserva |
-| **Flota de autobuses como `lookup`** hacia Viaje | Master-detail | Un autobús sobrevive a la eliminación de un viaje; no se quiere eliminación en cascada |
+| **`lookup` de Viaje** hacia Flota de autobuses | Master-detail | Retirar un autobús de la flota no debe eliminar sus viajes; no se quiere eliminación en cascada |
 | **Automatización 100 % Flow** | Trigger Apex | Dos reglas simples record-triggered — el sin código encaja, Apex sería injustificado |
 
 Limitaciones asumidas:
 
 - **Person Accounts es un ajuste de org irreversible.** Activado aquí con conocimiento de causa, pero es una decisión que compromete a toda la org — a validar con el cliente antes, no después.
-- **`lookup` en la Flota de autobuses**: sin roll-up summary automático de capacidad del lado del Viaje (a diferencia del campo «plazas disponibles» del catálogo, gestionado por Flow). Un control de sobrerreserva a nivel de autobús aún habría que añadirlo.
+- **`lookup` hacia la Flota de autobuses**: sin roll-up summary del lado del autobús para totalizar las plazas vendidas (el campo «plazas disponibles» del Viaje lo gestiona Flow). Un control de sobrerreserva a nivel de autobús aún habría que añadirlo.
 - **Solución demostrada en sandbox**, no probada con el volumen real de una agencia en crecimiento.
 
 ## Resultados
@@ -81,4 +81,4 @@ Limitaciones asumidas:
 
 Los **fundamentos de Sales Cloud hechos con propiedad**: Person Accounts para B2C, un modelo de datos que separa catálogo y transacción, una automatización sin código asumida donde basta, un modelo de seguridad por rol y zona. Y una **retrospectiva de arquitectura explícita** — la prueba de que una decisión se cuestiona, no se olvida una vez entregado el trabajo.
 
-> Proyecto integrador del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, necesidades y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de modelado / elección de herramienta / seguridad / retrospectiva esperada en un contexto profesional — más allá del alcance estricto del ejercicio.
+> Proyecto de formación del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, necesidades y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de modelado / elección de herramienta / seguridad / retrospectiva esperada en un contexto profesional — más allá del alcance estricto del ejercicio.

@@ -41,12 +41,11 @@ const serverSchema = z.object({
   FORMHOOK_ENDPOINT: z.string().url().optional(),
   FORMHOOK_AUTH_TOKEN: z.string().min(1).optional(),
   // App secrets, required (confirmed present in production): IP
-  // pseudonymisation salt (lib/ratelimit.ts), revalidation and cache
-  // invalidation secrets, testimonial invitation token. Only presence is
+  // pseudonymisation salt (lib/ratelimit.ts), revalidation
+  // secret, testimonial invitation token. Only presence is
   // required here; minimum length is checked below as a warning.
   IP_HASH_SALT:             z.string().min(1),
   REVALIDATE_SECRET:        z.string().min(1),
-  CACHE_INVALIDATE_SECRET:  z.string().min(1),
   TESTIMONIAL_SUBMIT_TOKEN: z.string().min(1),
 });
 
@@ -56,7 +55,6 @@ const serverSchema = z.object({
 const secretStrengthSchema = z.object({
   IP_HASH_SALT:             z.string().min(16).optional(),
   REVALIDATE_SECRET:        z.string().min(32).optional(),
-  CACHE_INVALIDATE_SECRET:  z.string().min(32).optional(),
   TESTIMONIAL_SUBMIT_TOKEN: z.string().min(32).optional(),
   // Optional: without it, /api/admin/testimonial-invite answers 503.
   TESTIMONIAL_INVITE_ADMIN_TOKEN: z.string().min(32).optional(),
