@@ -13,11 +13,11 @@ Windows Autopilot lets you deploy workstations at scale without imaging, without
 
 Traditional deployment: IT images a machine → configures it → ships to user.
 
-Autopilot deployment: Machine ships directly to user → user powers on → Azure AD / Intune does the rest automatically.
+Autopilot deployment: Machine ships directly to user → user powers on → Microsoft Entra ID / Intune does the rest automatically.
 
 **Requirements:**
 - Microsoft Intune (or third-party MDM)
-- Azure Active Directory (AAD)
+- Microsoft Entra ID (formerly Azure Active Directory)
 - Windows 10/11 Pro or Enterprise
 - Device hardware hashes uploaded to Intune
 
@@ -29,7 +29,7 @@ Before any machine can use Autopilot, its hardware hash must be in Intune. You c
 
 ```powershell
 # Run on the target machine — captures hash and uploads to Intune
-# Requires: Device must have internet access and not yet been AAD-joined
+# Requires: Device must have internet access and not yet been Microsoft Entra joined
 
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
@@ -67,7 +67,7 @@ Dell, HP, and Lenovo offer direct hash upload to your tenant at purchase time. A
 
 ### Via CSV upload:
 
-1. **Endpoint Manager admin center** → Devices → Windows → Windows Enrollment → Devices
+1. **Intune admin center** → Devices → Windows → Windows Enrollment → Devices
 2. Click **Import**
 3. Upload your CSV (column: Device Serial Number, Windows Product ID, Hardware Hash)
 
@@ -76,14 +76,14 @@ Allow 15–20 minutes for all hashes to sync.
 ### Verify registration:
 
 ```
-Endpoint Manager → Devices → Windows Autopilot Devices
+Intune admin center → Devices → Windows Autopilot Devices
 ```
 
 Status should show **Assigned** once the deployment profile is applied.
 
 ## Phase 3: Create a Deployment Profile
 
-In Endpoint Manager:
+In the Intune admin center:
 
 1. **Devices → Windows → Windows Enrollment → Deployment Profiles**
 2. **Create profile → Windows PC**
@@ -93,7 +93,7 @@ In Endpoint Manager:
 | Setting | Recommended Value |
 |---------|------------------|
 | Deployment mode | User-Driven |
-| Join to Azure AD as | Azure AD joined |
+| Join to Microsoft Entra ID as | Microsoft Entra joined |
 | EULA | Hide |
 | Privacy settings | Hide |
 | Change account options | Hide |
@@ -113,10 +113,10 @@ Before users power on, push these baseline policies via Intune:
 **1. BitLocker encryption:**
 - Devices → Configuration Profiles → Create → Windows 10+ → Endpoint Protection
 - Enable BitLocker with TPM only: silent encryption, with no user action, does not accept a startup PIN. If security policy requires a PIN, plan a step where the user sets it
-- Recovery key: back up to AAD automatically
+- Recovery key: back up to Microsoft Entra ID automatically
 
 **2. Windows Update rings:**
-- Feature updates: Semi-Annual Channel, 10-day deferral
+- Feature updates: General Availability Channel, 10-day deferral
 - Quality updates: 0-day deferral (security patches immediate)
 - Active hours: 8am–6pm (no forced restarts during work)
 
@@ -147,7 +147,7 @@ When a user receives their device and powers on:
 
 1. Machine boots to **branded OOBE** (your company logo/name if configured)
 2. User enters **corporate email address**
-3. Azure AD authenticates → MFA challenge (if configured)
+3. Microsoft Entra ID authenticates → MFA challenge (if configured)
 4. Autopilot profile downloads automatically
 5. Intune begins enrolling the device
 6. Apps and policies deploy in background (10–30 min depending on app volume)
@@ -164,13 +164,13 @@ dsregcmd /status
 
 # Key fields to verify:
 # AzureAdJoined : YES
-# DomainJoined : NO (for pure AAD)
+# DomainJoined : NO (for pure Microsoft Entra ID)
 # MDMUrl : https://enrollment.manage.microsoft.com/...
 ```
 
 ### Check Intune sync
 
-In Endpoint Manager → Devices → select device → **Sync** → verify last sync time.
+In the Intune admin center → Devices → select device → **Sync** → verify last sync time.
 
 ### Common issues and fixes
 
@@ -202,12 +202,12 @@ Event Viewer → Applications and Services Logs → Microsoft → Windows → Mo
 # Collect Autopilot/MDM logs
 MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
-# Or via Endpoint Manager: Device → Collect Diagnostics
+# Or via the Intune admin center: Device → Collect Diagnostics
 ```
 
 ## Scaling Tips (100+ Devices)
 
-- **Use Dynamic Device Groups** in AAD: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — only includes devices registered in Autopilot. A rule based on the Windows OS alone would also catch every other workstation.
+- **Use Dynamic Device Groups** in Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — only includes devices registered in Autopilot. A rule based on the Windows OS alone would also catch every other workstation.
 - **Pre-provision (White Glove)**: IT pre-runs the device provisioning phase before shipping to user. First user login is then just a few minutes.
 - **Ship direct from manufacturer**: Request Dell ProDeploy or HP Lifecycle Services to upload hashes at the factory — skip hash collection entirely.
 - **Stagger deployments**: Deploy 20–30 devices per day during initial rollout to catch issues before they affect hundreds of users.
@@ -228,9 +228,9 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 - [ ] Apps are installed before user reaches desktop (or ESP is configured to wait)
 
 **Post-deployment:**
-- [ ] Device appears in Endpoint Manager with correct name
+- [ ] Device appears in the Intune admin center with correct name
 - [ ] All policies show "Succeeded"
-- [ ] BitLocker recovery key in AAD
+- [ ] BitLocker recovery key in Microsoft Entra ID
 - [ ] Defender shows as healthy
 
 ## Conclusion

@@ -13,11 +13,11 @@ Windows Autopilot te permite desplegar estaciones de trabajo a gran escala sin i
 
 Despliegue tradicional: IT crea la imagen de una máquina → la configura → la envía al usuario.
 
-Despliegue con Autopilot: la máquina se envía directamente al usuario → el usuario la enciende → Azure AD / Intune hace el resto automáticamente.
+Despliegue con Autopilot: la máquina se envía directamente al usuario → el usuario la enciende → Microsoft Entra ID / Intune hace el resto automáticamente.
 
 **Requisitos:**
 - Microsoft Intune (o un MDM de terceros)
-- Azure Active Directory (AAD)
+- Microsoft Entra ID (antes Azure Active Directory)
 - Windows 10/11 Pro o Enterprise
 - Hardware hashes de los dispositivos cargados en Intune
 
@@ -29,7 +29,7 @@ Antes de que cualquier máquina pueda usar Autopilot, su hardware hash debe esta
 
 ```powershell
 # Ejecutar en la máquina objetivo — captura el hash y lo sube a Intune
-# Requiere: el dispositivo debe tener acceso a internet y no estar aún unido a AAD
+# Requiere: el dispositivo debe tener acceso a internet y no estar aún unido a Microsoft Entra ID
 
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
@@ -67,7 +67,7 @@ Dell, HP y Lenovo ofrecen carga directa de hash a tu tenant en el momento de la 
 
 ### Vía carga de CSV:
 
-1. **Centro de administración de Endpoint Manager** → Devices → Windows → Windows Enrollment → Devices
+1. **Centro de administración de Intune** → Devices → Windows → Windows Enrollment → Devices
 2. Haz clic en **Import**
 3. Sube tu CSV (columnas: Device Serial Number, Windows Product ID, Hardware Hash)
 
@@ -76,14 +76,14 @@ Permite entre 15 y 20 minutos para que todos los hashes se sincronicen.
 ### Verificar el registro:
 
 ```
-Endpoint Manager → Devices → Windows Autopilot Devices
+Centro de administración de Intune → Devices → Windows Autopilot Devices
 ```
 
 El estado debe mostrar **Assigned** una vez que se aplica el perfil de despliegue.
 
 ## Fase 3: Crear un perfil de despliegue
 
-En Endpoint Manager:
+En el centro de administración de Intune:
 
 1. **Devices → Windows → Windows Enrollment → Deployment Profiles**
 2. **Create profile → Windows PC**
@@ -93,7 +93,7 @@ En Endpoint Manager:
 | Configuración | Valor recomendado |
 |---------|------------------|
 | Modo de despliegue | User-Driven |
-| Unir a Azure AD como | Azure AD joined |
+| Unir a Microsoft Entra ID como | Microsoft Entra joined |
 | EULA | Ocultar |
 | Configuración de privacidad | Ocultar |
 | Opciones de cambio de cuenta | Ocultar |
@@ -113,10 +113,10 @@ Antes de que los usuarios enciendan sus equipos, despliega estas políticas base
 **1. Cifrado BitLocker:**
 - Devices → Configuration Profiles → Create → Windows 10+ → Endpoint Protection
 - Habilita BitLocker solo con TPM: el cifrado silencioso, sin acción del usuario, no admite un PIN de arranque. Si la política de seguridad exige un PIN, prevé un paso en el que el usuario lo defina
-- Clave de recuperación: respaldar automáticamente en AAD
+- Clave de recuperación: respaldar automáticamente en Microsoft Entra ID
 
 **2. Anillos de Windows Update:**
-- Actualizaciones de funcionalidad: canal semestral, aplazamiento de 10 días
+- Actualizaciones de funcionalidad: canal de disponibilidad general, aplazamiento de 10 días
 - Actualizaciones de calidad: aplazamiento 0 días (parches de seguridad inmediatos)
 - Horas activas: 8am–6pm (sin reinicios forzados durante el horario laboral)
 
@@ -147,7 +147,7 @@ Cuando un usuario recibe su dispositivo y lo enciende:
 
 1. La máquina arranca en el **OOBE con la marca corporativa** (tu logo/nombre de empresa si está configurado)
 2. El usuario introduce su **correo corporativo**
-3. Azure AD autentica → desafío MFA (si está configurado)
+3. Microsoft Entra ID autentica → desafío MFA (si está configurado)
 4. El perfil de Autopilot se descarga automáticamente
 5. Intune comienza a inscribir el dispositivo
 6. Las apps y políticas se despliegan en segundo plano (10–30 min según el volumen de apps)
@@ -164,13 +164,13 @@ dsregcmd /status
 
 # Campos clave a verificar:
 # AzureAdJoined : YES
-# DomainJoined : NO (para AAD puro)
+# DomainJoined : NO (para Microsoft Entra ID puro)
 # MDMUrl : https://enrollment.manage.microsoft.com/...
 ```
 
 ### Comprobar la sincronización de Intune
 
-En Endpoint Manager → Devices → selecciona el dispositivo → **Sync** → verifica la hora de la última sincronización.
+En el centro de administración de Intune → Devices → selecciona el dispositivo → **Sync** → verifica la hora de la última sincronización.
 
 ### Problemas comunes y soluciones
 
@@ -202,12 +202,12 @@ Event Viewer → Applications and Services Logs → Microsoft → Windows → Mo
 # Recolectar logs de Autopilot/MDM
 MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
-# O vía Endpoint Manager: Device → Collect Diagnostics
+# O vía el centro de administración de Intune: Device → Collect Diagnostics
 ```
 
 ## Consejos para escalar (100+ dispositivos)
 
-- **Usa grupos de dispositivos dinámicos** en AAD: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — solo incluye los dispositivos registrados en Autopilot. Una regla basada únicamente en el sistema Windows abarcaría también los demás equipos.
+- **Usa grupos de dispositivos dinámicos** en Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — solo incluye los dispositivos registrados en Autopilot. Una regla basada únicamente en el sistema Windows abarcaría también los demás equipos.
 - **Pre-provisioning (White Glove)**: IT ejecuta previamente la fase de aprovisionamiento del dispositivo antes de enviarlo al usuario. El primer login del usuario dura entonces solo unos minutos.
 - **Envío directo desde el fabricante**: solicita a Dell ProDeploy o HP Lifecycle Services que suban los hashes desde fábrica — te saltas por completo la recolección de hash.
 - **Escalona los despliegues**: despliega entre 20 y 30 dispositivos por día durante el rollout inicial para detectar problemas antes de que afecten a cientos de usuarios.
@@ -228,9 +228,9 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 - [ ] Las apps se instalan antes de que el usuario llegue al escritorio (o el ESP está configurado para esperar)
 
 **Post-despliegue:**
-- [ ] El dispositivo aparece en Endpoint Manager con el nombre correcto
+- [ ] El dispositivo aparece en el centro de administración de Intune con el nombre correcto
 - [ ] Todas las políticas muestran "Succeeded"
-- [ ] Clave de recuperación de BitLocker en AAD
+- [ ] Clave de recuperación de BitLocker en Microsoft Entra ID
 - [ ] Defender aparece como saludable
 
 ## Conclusión

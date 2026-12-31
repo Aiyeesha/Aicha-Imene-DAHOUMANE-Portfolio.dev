@@ -82,6 +82,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "VMware Workstation Pro 17 — Type 2 hypervisor, VMware NAT network",
+            "Hyper-V and VirtualBox — other hypervisors practised",
             "Windows Server 2022 — Domain controller (DCAD22)",
             "Active Directory DS — Identity management, OUs, accounts and policies",
             "DNS Server — Domain name resolution with internet forwarder",
@@ -188,6 +189,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "VMware Workstation Pro 17 — Hyperviseur de type 2, réseau NAT VMware",
+            "Hyper-V et VirtualBox — autres hyperviseurs pratiqués",
             "Windows Server 2022 — Contrôleur de domaine (DCAD22)",
             "Active Directory DS — Gestion des identités, OUs, comptes et politiques",
             "DNS Server — Résolution de noms de domaine avec redirecteur Internet",
@@ -296,6 +298,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "VMware Workstation Pro 17 — Hipervisor de tipo 2, red NAT de VMware",
+            "Hyper-V y VirtualBox — otros hipervisores practicados",
             "Windows Server 2022 — Controlador de dominio (DCAD22)",
             "Active Directory DS — Gestión de identidades, UO, cuentas y directivas",
             "DNS Server — Resolución de nombres de dominio con reenviador a Internet",

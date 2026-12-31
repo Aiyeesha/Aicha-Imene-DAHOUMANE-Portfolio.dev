@@ -346,7 +346,7 @@
       },
       {
         "label": "Telecomunicaciones",
-        "note": "App Lightning para equipos comerciales (Avenir Télécom) — Quick Actions, Aura, modelo de compartición."
+        "note": "App Lightning para equipos comerciales (Avenir Télécom) — Quick Actions, Aura, modelo de colaboración."
       },
       {
         "label": "Formación y EdTech",
@@ -608,7 +608,7 @@
     "ctaText": "Si el puesto toca a la vez Salesforce e infraestructura — integración, migración, puesta en producción trazable, automatización de despliegues — es exactamente el terreno donde este perfil ahorra tiempo a un equipo.",
     "ctaContact": "Presentar un puesto",
     "ctaCv": "Descargar el CV híbrido (PDF)",
-    "sfSecurityLink": "La seguridad en detalle: uso compartido, FLS, Apex, integraciones →",
+    "sfSecurityLink": "La seguridad en detalle: colaboración (sharing), FLS, Apex, integraciones →",
     "problemLabel": "El problema",
     "proofsLabel": "Pruebas",
     "verifiableLabel": "Verificable"
@@ -664,12 +664,12 @@
     "sfSecurity": "Seguridad Salesforce"
   },
   "sfSecurity": {
-    "metaTitle": "Seguridad Salesforce: uso compartido, FLS, Apex, integraciones",
-    "metaDescription": "Proteger una org Salesforce en cuatro niveles: uso compartido, acceso a campos, Apex que respeta al usuario, integraciones sin secretos.",
+    "metaTitle": "Seguridad Salesforce: colaboración, FLS, Apex, integraciones",
+    "metaDescription": "Proteger una org Salesforce en cuatro niveles: reglas de colaboración, acceso a campos, Apex que respeta al usuario, integraciones sin secretos.",
     "breadcrumbHome": "Inicio",
     "breadcrumbCurrent": "Seguridad Salesforce",
     "eyebrow": "Salesforce × seguridad",
-    "h1": "Seguridad Salesforce: del modelo de uso compartido al código Apex",
+    "h1": "Seguridad Salesforce: del modelo de colaboración al código Apex",
     "lead": "La seguridad de una org Salesforce se juega en cuatro niveles, y un fallo en uno de ellos anula los otros tres. Para cada uno, este es el principio que aplico y el proyecto donde lo puse en práctica.",
     "honesty": "Estas pruebas proceden de proyectos de formación (título francés RNCP nivel 6), proyectos personales o un caso de estudio reconstruido: se indica la naturaleza de cada uno. Mi trabajo en LD Digitales sigue siendo confidencial.",
     "principleLabel": "El principio",
@@ -677,17 +677,17 @@
     "layers": [
       {
         "title": "1. Quién ve qué registros",
-        "scope": "OWD, jerarquía de roles, reglas de uso compartido",
-        "principle": "Parto de lo más restrictivo (OWD privado) y abro el acceso mediante roles y reglas de uso compartido, nunca al revés: un acceso demasiado amplio al principio pasa desapercibido después.",
+        "scope": "OWD, jerarquía de roles, reglas de colaboración",
+        "principle": "Parto de lo más restrictivo (OWD privado) y abro el acceso mediante roles y reglas de colaboración, nunca al revés: un acceso demasiado amplio al principio pasa desapercibido después.",
         "items": [
           {
-            "text": "Roles Norte/Sur, reglas de uso compartido y OWD elegidos objeto por objeto: privado, público de lectura/escritura, controlado por el principal.",
+            "text": "Roles Norte/Sur, reglas de colaboración y OWD elegidos objeto por objeto: privado, público de lectura/escritura, controlado por el principal.",
             "proof": "Tours For Life",
             "nature": "Proyecto de formación RNCP 6",
             "href": "/projects/tours-for-life-salesforce-solution"
           },
           {
-            "text": "Modelo de seguridad por zona geográfica: un único perfil, roles y reglas de uso compartido.",
+            "text": "Modelo de seguridad por zona geográfica: un único perfil, roles y reglas de colaboración.",
             "proof": "LTP",
             "nature": "Proyecto de formación RNCP 6",
             "href": "/projects/ltp-apex-backend-prototype"
@@ -716,7 +716,7 @@
       {
         "title": "3. Código Apex que respeta los permisos del usuario",
         "scope": "with sharing, WITH USER_MODE, WITH SECURITY_ENFORCED, Security.stripInaccessible",
-        "principle": "Por defecto, Apex se ejecuta en modo sistema: sin precauciones, una clase se salta el uso compartido y la FLS. Declaro el uso compartido en cada clase y controlo los permisos en cada consulta y cada escritura. Para código nuevo, Salesforce recomienda ahora WITH USER_MODE.",
+        "principle": "Por defecto, Apex se ejecuta en modo sistema: sin precauciones, una clase se salta las reglas de colaboración y la FLS. Declaro el sharing en cada clase y controlo los permisos en cada consulta y cada escritura. Para código nuevo, Salesforce recomienda ahora WITH USER_MODE.",
         "items": [
           {
             "text": "WITH SECURITY_ENFORCED en las consultas, Security.stripInaccessible y controles CRUD/FLS explícitos en los filtros WHERE, que WITH SECURITY_ENFORCED no comprueba.",
@@ -803,7 +803,7 @@
     "usesTitle": "Configuración y herramientas",
     "usesSubtitle": "Herramientas, stacks y referencias en Salesforce, IT Ops y desarrollo web",
     "sfSecurityTitle": "Seguridad Salesforce",
-    "sfSecuritySubtitle": "Del modelo de uso compartido al código Apex: cuatro niveles, cada uno ligado a un proyecto",
+    "sfSecuritySubtitle": "Del modelo de colaboración al código Apex: cuatro niveles, cada uno ligado a un proyecto",
     "hybridTitle": "Perfil híbrido",
     "hybridSubtitle": "Salesforce + infraestructura + seguridad: la combinación, no la yuxtaposición",
     "blogTitle": "Blog y tutoriales",

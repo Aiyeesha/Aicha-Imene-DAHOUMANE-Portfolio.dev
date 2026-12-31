@@ -101,10 +101,6 @@ const details: ProjectDetails = {
               "value": "17"
             },
             {
-              "label": "File download attempts",
-              "value": "0 (blocked, isolated target)"
-            },
-            {
               "label": "Restore snapshots",
               "value": "2 (target + attacker)"
             }
@@ -188,10 +184,6 @@ const details: ProjectDetails = {
               "value": "17"
             },
             {
-              "label": "Tentatives de téléchargement de fichiers",
-              "value": "0 (bloquées, cible isolée)"
-            },
-            {
               "label": "Snapshots de restauration",
               "value": "2 (cible + attaquant)"
             }
@@ -273,10 +265,6 @@ const details: ProjectDetails = {
             {
               "label": "Comandos del atacante capturados",
               "value": "17"
-            },
-            {
-              "label": "Intentos de descarga de archivos",
-              "value": "0 (bloqueados, objetivo aislado)"
             },
             {
               "label": "Snapshots de restauración",

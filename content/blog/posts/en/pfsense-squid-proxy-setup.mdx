@@ -2,6 +2,7 @@
 title: "pfSense + Squid Proxy: Secure Internet Access with Content Filtering"
 excerpt: "How to set up pfSense as a perimeter firewall with Squid as a transparent proxy — including HTTPS inspection, ACLs, and SquidGuard content filtering."
 date: "2025-08-04"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
@@ -142,10 +143,10 @@ Search: squidguard → Install
 
 SquidGuard uses URL/domain blacklists to categorize and block content.
 
-Download a free blacklist (Shallalist is popular):
+Download a free blacklist, for example the one from Université Toulouse Capitole (Shallalist, mentioned in the first version of this article, is no longer distributed):
 ```
 Services → SquidGuard Proxy Filter → Blacklist
-URL: http://www.shallalist.de/Downloads/shallalist.tar.gz
+URL: https://dsi.ut-capitole.fr/blacklists/download/blacklists_for_pfsense.tar.gz
 Download → Apply
 ```
 
@@ -308,5 +309,5 @@ In a lab, pfSense + Squid + SquidGuard is a good way to understand web filtering
 **Useful Resources:**
 - [pfSense Documentation](https://docs.netgate.com/pfsense/en/latest/)
 - [Squid Proxy Configuration Guide](http://www.squid-cache.org/Doc/config/)
-- [Shallalist Blacklists](http://www.shallalist.de/)
+- [Université Toulouse Capitole blacklists](https://dsi.ut-capitole.fr/blacklists/)
 - [pfBlockerNG - Package Guide](https://docs.netgate.com/pfsense/en/latest/packages/pfblocker.html)

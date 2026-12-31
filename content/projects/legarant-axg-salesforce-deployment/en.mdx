@@ -69,7 +69,7 @@ The Apex layer is deployed via **Salesforce DX** (versioned metadata, no manual 
 | **OAuth flow per environment**: Client Credentials in prod, Username-Password confined to the sandbox | A single Username-Password flow everywhere (faster to wire) | Production relies on **no stored password**; only `client_id`/`client_secret` as config vars |
 | **Duplicate Rule in Alert mode**, not a hard block | Hard block on create | The contact may legitimately already exist on the AXG side: flag it, let the business user decide |
 | **`DELETE` = deactivation** (`IsActive = false`) | Physical record deletion | Insurance-sector retention rule — a regulatory constraint, not a technical preference |
-| **REST Composite API** for batch writes | Unit calls in a loop | Up to 25 sub-requests / 200 objects per call: lower API limit consumption and transactional consistency (rollback if a sub-request fails) |
+| **REST Composite API** for batch writes | Unit calls in a loop | Up to 25 sub-requests per call with Composite, or 200 records with sObject Collections: lower API limit consumption and transactional consistency with `allOrNone` (rollback if a write fails) |
 
 ## Security by design
 

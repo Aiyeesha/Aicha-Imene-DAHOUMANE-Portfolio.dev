@@ -2,6 +2,7 @@
 title: "pfSense + Squid Proxy: acceso a internet seguro con filtrado de contenido"
 excerpt: "Cómo configurar pfSense como firewall perimetral con Squid como proxy transparente — incluyendo inspección HTTPS, ACL y filtrado de contenido con SquidGuard."
 date: "2025-08-04"
+updatedDate: "2026-12-31"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
@@ -142,10 +143,10 @@ Buscar: squidguard → Install
 
 SquidGuard usa listas negras de URL/dominios para categorizar y bloquear contenido.
 
-Descarga una lista negra gratuita (Shallalist es muy popular):
+Descarga una lista negra gratuita, por ejemplo la de la Université Toulouse Capitole (Shallalist, citada en la primera versión de este artículo, ya no se distribuye):
 ```
 Services → SquidGuard Proxy Filter → Blacklist
-URL: http://www.shallalist.de/Downloads/shallalist.tar.gz
+URL: https://dsi.ut-capitole.fr/blacklists/download/blacklists_for_pfsense.tar.gz
 Download → Apply
 ```
 
@@ -308,5 +309,5 @@ En laboratorio, el conjunto pfSense + Squid + SquidGuard permite entender el fil
 **Recursos útiles:**
 - [Documentación de pfSense](https://docs.netgate.com/pfsense/en/latest/)
 - [Guía de configuración de Squid](http://www.squid-cache.org/Doc/config/)
-- [Listas negras de Shallalist](http://www.shallalist.de/)
+- [Listas negras de la Université Toulouse Capitole](https://dsi.ut-capitole.fr/blacklists/)
 - [pfBlockerNG - Guía del paquete](https://docs.netgate.com/pfsense/en/latest/packages/pfblocker.html)

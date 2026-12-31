@@ -105,7 +105,7 @@ const details: ProjectDetails = {
               "value": "1 (USER + PASS)"
             },
             {
-              "label": "Packets captured (Scapy script)",
+              "label": "Captured with the Scapy script",
               "value": "live ARP + TCP traffic"
             },
             {
@@ -195,7 +195,7 @@ const details: ProjectDetails = {
               "value": "1 (USER + PASS)"
             },
             {
-              "label": "Paquets capturés (script Scapy)",
+              "label": "Capturé avec le script Scapy",
               "value": "trafic ARP + TCP en direct"
             },
             {
@@ -285,7 +285,7 @@ const details: ProjectDetails = {
               "value": "1 (USER + PASS)"
             },
             {
-              "label": "Paquetes capturados (script Scapy)",
+              "label": "Capturado con el script Scapy",
               "value": "tráfico ARP + TCP en vivo"
             },
             {
