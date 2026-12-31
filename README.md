@@ -423,7 +423,7 @@ Browser
 │   ├── sitemap.ts              # Dynamic sitemap
 │   ├── robots.ts               # robots.txt
 │   └── manifest.ts             # PWA manifest
-├── components/                 # Reusable React components (Server + Client)
+├── components/                 # Reusable React components (Server + Client); navbar/ holds the header menus
 ├── content/
 │   ├── blog/
 │   │   ├── posts/{en,fr,es}/   # 13 MDX articles × 3 locales

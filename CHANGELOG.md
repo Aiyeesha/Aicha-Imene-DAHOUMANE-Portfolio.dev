@@ -32,6 +32,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Menu « Projets » au clavier** : Tab pressé à l'instant où le menu s'affiche ne perd plus le focus ; ↑ ouvre toujours sur la dernière entrée.
+- **Formulaire de contact** : compteur de caractères remis à zéro après l'envoi ; message traduit en cas de coupure réseau.
+- **Code du menu** : `components/Navbar.tsx` découpé en trois vues (`components/navbar/` : ordinateur, tiroir mobile, menu Projets), sans changement d'affichage.
+- **Tests** : envoi du formulaire, filtres de projets, menus et liens de navigation.
 - **Dépendances de développement** : `glob` 15 (GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553) et `parse5` 8.1.1 dans l'environnement de test (GHSA-wp8c-jm64-5g84).
 - **Vitesse des articles** : l'article le plus long est désormais mesuré par Lighthouse à chaque PR.
 - **Impression** : les frises et les chiffres animés de l'accueil et de « À propos » s'impriment sans avoir fait défiler la page.

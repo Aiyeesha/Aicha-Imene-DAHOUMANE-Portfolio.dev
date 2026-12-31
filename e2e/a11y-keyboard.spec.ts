@@ -75,6 +75,30 @@ test.describe("A11Y-7 — menu Projets au clavier", () => {
     await expect(trigger).toBeFocused();
   });
 
+  test("Tab pressé à l'instant où le menu s'affiche ne perd pas le focus", async ({ page }) => {
+    await gotoHydrated(page, "/en/about");
+    await page.locator('#desktop-nav button[data-section="projects"]').focus();
+    // Tab is sent from a MutationObserver, as soon as the menu is in the page
+    // and before anything deferred can run. Focus used to enter the menu a
+    // moment later, and ended up on <body>.
+    await page.evaluate(async () => {
+      const press = (key: string) =>
+        document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      const shown = new Promise<void>((resolve) => {
+        new MutationObserver((_, observer) => {
+          if (!document.querySelector('[role="menu"]')) return;
+          observer.disconnect();
+          press("Tab");
+          resolve();
+        }).observe(document.body, { childList: true, subtree: true });
+      });
+      press("ArrowDown");
+      await shown;
+    });
+    await expect(page.getByRole("menu")).toBeHidden();
+    await expect(page.locator('#desktop-nav button[data-section="projects"]')).toBeFocused();
+  });
+
   test("les entrées du menu sont hors de l'ordre de tabulation (focus géré aux flèches)", async ({ page }) => {
     await gotoHydrated(page, "/en/about");
     await page.locator('#desktop-nav button[data-section="projects"]').focus();

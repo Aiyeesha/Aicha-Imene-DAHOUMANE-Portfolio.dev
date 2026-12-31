@@ -43,12 +43,12 @@ module.exports = {
   coverageThreshold: {
     // Just under the measured level so a change that drops tests fails the
     // build. Jest leaves the files matched by a path threshold out of
-    // "global" (Nov 2026, without lib/security: 22.5 / 65+ / 50.5 / 22.5).
+    // "global" (Dec 2026, without lib/security: 34 / 72 / 60 / 34).
     global: {
-      statements: 22,
-      branches: 65,
-      functions: 50,
-      lines: 22,
+      statements: 33,
+      branches: 70,
+      functions: 58,
+      lines: 33,
     },
     // Security helpers are held to a much higher bar, file by file: each one
     // guards a trust boundary (auth, invitations, CSP reports, slugs, keys).

@@ -48,3 +48,46 @@ export const NAV_PAGE_PATHS: Record<(typeof PAGE_NAV_IDS)[number] | typeof PRIMA
 export function primaryNavIds(showTestimonials: boolean): PrimaryNavId[] {
   return PRIMARY_NAV_IDS.filter((id) => id !== "testimonials" || showTestimonials);
 }
+
+/** Any entry the header links to: the primary entries and the call to action. */
+export type NavId = PrimaryNavId | typeof PRIMARY_CTA_ID;
+
+// First path segment after the locale → entry marked as current there.
+const ROUTE_NAV_IDS: Record<string, NavId> = {
+  blog: "blog",
+  projects: "projects",
+  about: "about",
+  hybride: "hybrid",
+  certifications: "certifications",
+  "work-with-me": "workWithMe",
+};
+
+/**
+ * Entry of an inner page, sub-pages included. null on pages without a nav
+ * entry (status, colophon, legal…), so no item gets a wrong
+ * aria-current="page".
+ */
+export function routeNavId(pathname: string): NavId | null {
+  const segment = pathname.split("/")[2] ?? "";
+  return Object.hasOwn(ROUTE_NAV_IDS, segment) ? ROUTE_NAV_IDS[segment] : null;
+}
+
+/** Target of an entry: its page, or its section of the home page. */
+export function navHref(id: NavId, locale: string, isHome: boolean): string {
+  if (id === "about" || id === "hybrid" || id === "certifications" || id === PRIMARY_CTA_ID) {
+    return `/${locale}${NAV_PAGE_PATHS[id]}`;
+  }
+  if (isHome) return `#${id}`;
+  if (id === "blog" || id === "projects") return `/${locale}/${id}`;
+  return `/${locale}#${id}`;
+}
+
+/**
+ * True when the entry scrolls to a section of the home page, false when it
+ * opens a page. The blog and the projects are sections on the home page and
+ * pages everywhere else.
+ */
+export function isSectionLink(id: NavId, isHome: boolean): boolean {
+  if (id === "blog" || id === "projects") return isHome;
+  return (HOME_SECTION_IDS as readonly string[]).includes(id);
+}

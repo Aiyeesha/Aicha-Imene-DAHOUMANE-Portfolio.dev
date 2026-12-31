@@ -163,20 +163,22 @@ export default function ContactForm() {
           return;
         }
 
-        const msg = t(errorToKey(code));
-        throw new Error(msg);
+        setStatus({ kind: "error", message: t(errorToKey(code)) });
+        return;
       }
 
       // Reset the form (uncontrolled fields) and the controlled state.
       formEl.reset();
       setTopic("general");
+      setMsgLen(0);
       setRole("");
       setContract("");
       setWorkplace("");
       setStartDate("");
       setStatus({ kind: "success" });
-    } catch (err: any) {
-      setStatus({ kind: "error", message: err?.message || t("contact.errors.generic") });
+    } catch {
+      // Network failure: the browser's own message is technical and in English.
+      setStatus({ kind: "error", message: t("contact.errors.generic") });
     }
   }
 
