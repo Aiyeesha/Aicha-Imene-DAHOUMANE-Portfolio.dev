@@ -95,9 +95,9 @@ const details: ProjectDetails = {
               "value": "3"
             },
             {
-              "note": "Apex — required for deployment",
-              "label": "Test coverage",
-              "value": "> 75%"
+              "note": "Apex — set by Salesforce for deployment",
+              "label": "Minimum coverage required",
+              "value": "75%"
             }
           ],
           "title": "Results"
@@ -186,9 +186,9 @@ const details: ProjectDetails = {
               "value": "3"
             },
             {
-              "note": "Apex — requis pour déploiement",
-              "label": "Couverture de tests",
-              "value": "> 75%"
+              "note": "Apex — imposée par Salesforce pour déployer",
+              "label": "Couverture minimale exigée",
+              "value": "75%"
             }
           ],
           "title": "Résultats"
@@ -277,9 +277,9 @@ const details: ProjectDetails = {
               "value": "3"
             },
             {
-              "note": "Apex — requerida para el despliegue",
-              "label": "Cobertura de tests",
-              "value": "> 75%"
+              "note": "Apex — impuesta por Salesforce para desplegar",
+              "label": "Cobertura mínima exigida",
+              "value": "75%"
             }
           ],
           "title": "Resultados"
