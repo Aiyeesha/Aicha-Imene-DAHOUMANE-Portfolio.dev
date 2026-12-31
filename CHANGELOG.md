@@ -11,6 +11,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Projets** : trois projets de formation archivés (Heme Biotech, Parkit, Poch'Lib) ; leurs textes et images restent dans le dépôt (`docs/archive/projects/`) et leurs adresses renvoient vers la page Projets, qui en présente 30.
+- **Filtres de la page Projets** : 7 thèmes pour IT Ops et 6 pour Salesforce, au lieu d'une vingtaine de catégories (FR/EN/ES).
 - **Premier écran** : certification Salesforce Platform Foundations dans le badge et bouton CV (PDF) du parcours affiché, visible sans défiler sur téléphone.
 - **Compétences** : Proxmox, Ansible et Jenkins ajoutés comme pratique en labs personnels ; pfSense et Squid présentés de la même façon dans « À propos ».
 - **Expérience** : phrase sur le partage de pratiques et les revues de code croisées avec le mentor (FR/EN/ES).
