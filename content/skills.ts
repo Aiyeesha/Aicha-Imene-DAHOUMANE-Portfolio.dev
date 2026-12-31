@@ -71,7 +71,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         items: [
           "CI/CD avec GitHub Actions",
           "Automatisation par scripts (approche pragmatique)",
-          "Docker & environnements reproductibles (projets personnels)",
+          "Docker (notions)",
           "Supervision & alerting (Datto RMM en stage)",
           "Gestion de versions (Git)"
         ]
@@ -163,7 +163,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         items: [
           "CI/CD con GitHub Actions",
           "Automatización por scripts (enfoque pragmático)",
-          "Docker y entornos reproducibles (proyectos personales)",
+          "Docker (nociones)",
           "Monitorización y alertas (Datto RMM en prácticas)",
           "Control de versiones (Git)"
         ]
@@ -254,7 +254,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       items: [
         "CI/CD with GitHub Actions",
         "Pragmatic scripting & automation",
-        "Docker & reproducible environments (personal projects)",
+        "Docker (basics)",
         "Monitoring & alerting (Datto RMM, internship)",
         "Version control (Git)"
       ]

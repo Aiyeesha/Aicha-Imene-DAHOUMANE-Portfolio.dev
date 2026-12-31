@@ -149,14 +149,15 @@ export default function TrackAwareHero() {
           </a>
         </div>
 
-        {/* Certifications and diplomas, visible without a click (RNCP 6
-            diploma, active Trailhead, dated upcoming certification). */}
+        {/* Certifications and diplomas of the displayed track, visible
+            without a click: Salesforce certification or infrastructure
+            diploma (TSSR). */}
         <div className="mb-4 flex flex-wrap gap-2">
           <Link
             href={`/${locale}/certifications`}
             className="inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-3 py-1 text-xs text-muted hover:bg-black/10 dark:hover:bg-white/10 transition-colors soft-ring"
           >
-            🎓 {t("hero.credentialsSummary")}
+            🎓 {t(track === "itops" ? "hero.credentialsSummaryItops" : "hero.credentialsSummary")}
           </Link>
           {/* Hybrid profile: neutral entry point to the page showing
               Salesforce + infrastructure + security combined, on both tracks. */}

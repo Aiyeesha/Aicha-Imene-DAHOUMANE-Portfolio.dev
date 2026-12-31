@@ -9,11 +9,16 @@
 
 import { test, expect, type Page } from "@playwright/test";
 
-// Wait for hydration (data-track is set by a Providers effect) before any
-// interaction, as in track-toggle.spec.ts.
+// Wait for hydration before any interaction.
 async function gotoHydrated(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForFunction(() => document.documentElement.hasAttribute("data-track"));
+  // data-track is also in the server HTML, so it proves nothing: wait until
+  // React has attached to the header, then for its effects (key listeners).
+  await page.waitForFunction(() => {
+    const button = document.querySelector("header button");
+    return button !== null && Object.keys(button).some((key) => key.startsWith("__reactProps"));
+  });
+  await page.evaluate(() => new Promise<void>((resolve) => requestIdleCallback(() => resolve())));
 }
 
 // Text of the focused element (menu entry or button).
@@ -163,5 +168,16 @@ test.describe("Audit 2026-10-25 — focus au chargement et palette sans clavier"
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/fr\/certifications#sf-platform-administrator$/);
     await expect(page.locator("#sf-platform-administrator")).toBeVisible();
+  });
+
+  test("« cv » propose et sélectionne d'abord le CV, avant les projets CVE", async ({ page }) => {
+    await gotoHydrated(page, "/fr");
+    await page.keyboard.press("Control+k");
+    await expect(page.locator("[cmdk-input]")).toBeFocused();
+    await page.keyboard.type("cv");
+    await expect(page.locator("[cmdk-item]", { hasText: /CVE/ })).toHaveCount(1);
+    await expect(page.locator("[cmdk-item]").first()).toHaveText("Télécharger le CV");
+    // Enter opens the selected entry
+    await expect(page.locator('[cmdk-item][data-selected="true"]')).toHaveText("Télécharger le CV");
   });
 });
