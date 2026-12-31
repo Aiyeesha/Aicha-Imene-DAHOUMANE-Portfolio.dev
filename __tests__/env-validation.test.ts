@@ -16,7 +16,6 @@ const base = {
   CRON_SECRET: "c".repeat(32),
   IP_HASH_SALT: "s".repeat(16),
   REVALIDATE_SECRET: "r".repeat(32),
-  CACHE_INVALIDATE_SECRET: "i".repeat(32),
   TESTIMONIAL_SUBMIT_TOKEN: "t".repeat(32),
 };
 
@@ -59,7 +58,7 @@ describe("validateEnv", () => {
     expect(error).not.toHaveBeenCalled();
   });
 
-  it.each(["IP_HASH_SALT", "REVALIDATE_SECRET", "CACHE_INVALIDATE_SECRET", "TESTIMONIAL_SUBMIT_TOKEN"])(
+  it.each(["IP_HASH_SALT", "REVALIDATE_SECRET", "TESTIMONIAL_SUBMIT_TOKEN"])(
     "bloque le démarrage en production si %s manque",
     async (key) => {
       process.env.VERCEL_ENV = "production";

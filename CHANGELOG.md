@@ -11,6 +11,19 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **FASHA** : lien vers le bon dépôt (`Optimisez-un-backend-Apex`) ; fiche alignée sur le code corrigé.
+- **Fiches Salesforce** : portée réelle de `WITH SECURITY_ENFORCED` (iDEM Connect et page Sécurité Salesforce), sens de la relation bus / voyage (Tours For Life), Quick Actions possibles aussi en LWC (WireBrite), place de DevOps Center et absence de dépôt signalée (pipeline CI/CD) (FR/EN/ES).
+- **« Projet fil rouge »** : réservé à Legarant-AXG ; les autres projets RNCP sont des « projets de formation » (FR/EN/ES).
+- **Guides Salesforce** : limites de heap de Winter '27 (10 et 25 Mo), limite Queueable corrigée en espagnol, noms de sandbox de 10 caractères au maximum, garde de récursion en before insert, test avec `ORDER BY`, statut « Not verified » quand l'API SIRENE ne répond pas (FR/EN/ES).
+- **Guides Windows** : `auditpol` et compte Invité indépendants de la langue, clés de registre existantes préservées, protection réseau autorisée sur Windows Server, BitLocker sans PIN pour le chiffrement silencieux, MS16-072 (FR/EN/ES).
+- **Article déploiement** : versions anglaise et espagnole complétées au niveau du français.
+- **Anglais et espagnol** : poste chez LD Digitales présenté comme terminé, « permanent contract », noms d'équipes traduits, page À propos espagnole alignée, mentions légales et confidentialité précisées.
+- **Compétences** : Java présenté comme pratiqué en entreprise dans « À propos », comme sur l'accueil.
+- **Confidentialité** : champs facultatifs du formulaire listés ; le site ne dépose plus de cookie de langue.
+- **404** : suit le thème clair ou sombre.
+- **Colophon** : tableau lisible sur téléphone ; description du cache alignée sur le code.
+- **`/api/health`** : répond 200 (et non 207) quand un service est dégradé, 503 en cas de panne.
+- **Rappel d'examen** : avertissement au lieu d'un test en échec, pour ne pas bloquer les mises à jour de sécurité.
 - **Profil hybride** : cas 02 et 03 alignés sur les projets cités en preuve (SFDX Auth URL et Quick Deploy ; droits d'intégration de Legarant-AXG), sans mention de JWT ni de `WITH USER_MODE` (FR/EN/ES).
 - **Accessibilité** : liens assombris dans les encadrés des articles (contraste insuffisant), et article pfSense ajouté aux pages contrôlées par axe-core.
 - **CV ATS français** : niveau d'anglais « C1 compréhension orale, B2 lecture », comme dans les autres versions ; un test vérifie que chaque CV tient sur une page.
@@ -202,6 +215,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Compétences (page À propos)** : l'échelle de niveaux auto-déclarée (Débutant → Expert) laisse place à un usage vérifiable : « En poste » (LD Digitales), « En projet » (ce site, projets de formation) ou « Stages & formation » (MIDRANGE Group, TSSR). Quand un projet publié la montre, le badge devient un lien « Voir en pratique » (10 technologies sur 23). Un test vérifie que chaque preuve mène à une page publiée.
 - **Contenu statique** lu directement en mémoire, sans aller-retour Upstash à chaque rendu.
 - **CHANGELOG** : version 2.0.0 résumée, détail archivé dans `docs/archive/`.
+
+### Removed
+
+- **`/api/cache/invalidate`** et `CACHE_INVALIDATE_SECRET` : la route visait des clés Redis qui ne sont plus écrites depuis l'abandon de Supabase.
 
 ## [2.0.0] — 2026-11-19
 

@@ -39,10 +39,8 @@ export async function GET(req: NextRequest) {
   ]);
 
   // HTTP status from the global status
-  const httpStatus =
-    report.overall === "operational" ? 200 :
-    report.overall === "degraded"    ? 207 : // Multi-Status
-                                       503;  // Service Unavailable
+  // (degraded stays 200: the site still answers, and `overall` says so).
+  const httpStatus = report.overall === "outage" ? 503 : 200;
 
   // Strip internal details from public response:
   //   - latencyMs : reveals infrastructure timings (e.g. Redis: 66ms)

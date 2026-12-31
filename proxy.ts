@@ -38,6 +38,9 @@ const intlHandler = createMiddleware({
   locales: routing.locales,
   defaultLocale: routing.defaultLocale,
   localePrefix: "always",
+  // No NEXT_LOCALE cookie: the language lives in the URL, as the privacy
+  // policy states, and a Set-Cookie would keep the CDN from caching.
+  localeCookie: false,
 });
 
 // ── Per-request CSP with nonce ────────────────────────────────────────────────
@@ -277,17 +280,10 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("Content-Security-Policy-Report-Only", cspRO);
 
-  // Keep intlHandler's headers (x-next-intl-*…), except the NEXT_LOCALE
-  // cookie: any Set-Cookie makes the Vercel CDN mark the page private and
-  // never cache it. The cookie is redundant with localePrefix: "always"; the
-  // only loss is that / redirects to the default locale rather than the last
-  // one used.
+  // Keep intlHandler's headers (x-next-intl-*…).
   intlResponse.headers.forEach((value, key) => {
     if (key === "set-cookie") {
-      // Every cookie except NEXT_LOCALE
-      if (!value.startsWith("NEXT_LOCALE=")) {
-        response.headers.append(key, value);
-      }
+      response.headers.append(key, value);
     } else if (key === "link") {
       // next-intl's hreflang Link header has an x-default without a locale
       // prefix, inconsistent with the (correct) <link> tags in <head>, which

@@ -1,6 +1,6 @@
 // __tests__/scheduled-exams.test.ts
 // Booked Salesforce exams: label once the exam is confirmed, and a reminder
-// that fails one week after an exam so the result gets recorded (FAQ,
+// (warning) one week after an exam so the result gets recorded (FAQ,
 // About page, content/certifications.ts) instead of lingering as "booked".
 
 import { SCHEDULED_EXAMS, examTargetLabel } from "@/content/certifications";
@@ -42,14 +42,16 @@ describe("no exact exam date is published", () => {
 });
 
 describe("reminder: record exam results", () => {
-  it.each(Object.entries(SCHEDULED_EXAMS))(
-    "%s is not more than a week in the past",
-    (_key, e) => {
-      const deadline = new Date(`${e.iso}T00:00:00+01:00`);
-      deadline.setUTCDate(deadline.getUTCDate() + 8);
-      // Failing here means: the exam happened over a week ago. Move it to
-      // `certifications` (or reschedule it) and update the FAQ and About page.
-      expect(Date.now()).toBeLessThan(deadline.getTime());
+  it.each(Object.entries(SCHEDULED_EXAMS))("%s has a valid date", (key, e) => {
+    const deadline = new Date(`${e.iso}T00:00:00+01:00`);
+    expect(Number.isNaN(deadline.getTime())).toBe(false);
+    deadline.setUTCDate(deadline.getUTCDate() + 8);
+    // A warning, not a failure: a late result must not block security updates.
+    if (Date.now() >= deadline.getTime()) {
+      const text = `${key}: the exam was over a week ago. Move it to \`certifications\` (or reschedule it) and update the FAQ and About page.`;
+      console.warn(text);
+      // Shown as an annotation on the pull request in GitHub Actions.
+      if (process.env.GITHUB_ACTIONS) process.stdout.write(`::warning title=Exam result to record::${text}\n`);
     }
-  );
+  });
 });
