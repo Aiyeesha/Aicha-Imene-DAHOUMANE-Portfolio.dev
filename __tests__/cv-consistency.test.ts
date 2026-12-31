@@ -96,14 +96,17 @@ describe("CV / site consistency", () => {
 
   it("IT Ops CVs open the site on the IT Ops view, in the CV's language", () => {
     // Without ?track=itops (handled by proxy.ts) the recruiter would land on
-    // the default Salesforce view.
+    // the default Salesforce view. The labs entry links to the Projects page.
     const site = "https://aicha-imene-dahoumane-portfolio.vercel.app";
     for (const locale of Object.keys(MESSAGES) as Locale[]) {
       const { classic, ats } = cvFiles(locale);
       const itops = [...classic, ...ats].filter((f) => f.includes("-itops"));
       expect(itops).toHaveLength(2);
       for (const f of itops) {
-        expect([f, read(f).match(new RegExp(`href="${site}[^"]*"`, "g"))]).toEqual([f, [`href="${site}/${locale}?track=itops"`]]);
+        expect([f, read(f).match(new RegExp(`href="${site}[^"]*"`, "g"))]).toEqual([f, [
+          `href="${site}/${locale}?track=itops"`,
+          `href="${site}/${locale}/projects?track=itops"`,
+        ]]);
       }
     }
   });

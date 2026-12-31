@@ -74,6 +74,12 @@ export default function TrackAwareHero() {
   );
   const [src, setSrc] = useState<string>(avatarUrl);
 
+  // A CV exists for every locale and profile (public/cv/).
+  const cvUrl = `/cv/Aicha-Imene-DAHOUMANE-CV-${locale}-${track}.pdf`;
+  // Same look as the "hero" variant of BookingLink.
+  const cvBtn =
+    "inline-flex rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring transition-colors";
+
   // Proof tags per track.
   const proofTags: { label: string; href?: string }[] =
     track === "salesforce"
@@ -127,6 +133,22 @@ export default function TrackAwareHero() {
           <AvailabilityModal />
         </div>
 
+        {/* Mobile CTAs (< 640px): the avatar, badges and title push every
+            button below the fold on small screens, so contact and CV sit
+            right under the availability; both are hidden in the CTA row
+            below on mobile to avoid a duplicate. */}
+        <div className="mb-4 mt-3 flex flex-wrap gap-3 sm:hidden">
+          <a
+            className={`inline-flex rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
+            href="#contact"
+          >
+            {t("cta.workWithMe")}
+          </a>
+          <a href={cvUrl} target="_blank" rel="noreferrer" className={cvBtn}>
+            {t("recruiter.cv")}
+          </a>
+        </div>
+
         {/* Certifications and diplomas, visible without a click (RNCP 6
             diploma, active Trailhead, dated upcoming certification). */}
         <div className="mb-4 flex flex-wrap gap-2">
@@ -177,19 +199,6 @@ export default function TrackAwareHero() {
               </span>
             </h1>
 
-            {/* Mobile CTA (< 640px): on small screens the avatar, badges and
-                title push every button below the fold, so "Contact me" also sits
-                right under the H1; the one in the CTA row below is hidden on
-                mobile to avoid a duplicate. */}
-            <div className="mt-4 sm:hidden">
-              <a
-                className={`inline-flex rounded-full px-5 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring transition-opacity ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
-                href="#contact"
-              >
-                {t("cta.workWithMe")}
-              </a>
-            </div>
-
             {/* Tagline: why work with me */}
             <p className="mt-3 max-w-2xl text-muted text-base sm:text-lg leading-relaxed">
               {track === "salesforce" ? t("hero.intro_salesforce") : t("hero.intro_itops")}
@@ -221,6 +230,11 @@ export default function TrackAwareHero() {
             href="#contact"
           >
             {t("cta.workWithMe")}
+          </a>
+
+          {/* CV of the displayed profile, in the page language */}
+          <a href={cvUrl} target="_blank" rel="noreferrer" className={`${cvBtn} max-sm:hidden`}>
+            {t("recruiter.cv")}
           </a>
 
           {/* Secondary CTA: Proton Calendar booking page in a new tab (hidden

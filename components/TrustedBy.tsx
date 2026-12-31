@@ -79,8 +79,9 @@ function LogoItem({ company }: { company: (typeof companies)[0] }) {
         width={company.width}
         height={company.height}
         loading="lazy"
-        className="object-contain"
-        style={{ height: "auto", width: "auto" }}
+        // Same visual height for all: the files have very different ratios
+        // (LD Digitales is almost square and used to render 146px high).
+        className="h-11 w-auto max-w-40 object-contain"
         unoptimized={company.logo.endsWith(".svg")}
       />
     </div>

@@ -469,9 +469,9 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
             </Command.Group>
           </Command.List>
 
-          {/* Footer: keyboard legend */}
+          {/* Footer: keyboard legend, hidden on touch screens (no keyboard) */}
           {/* slate-600 / white-70: ≥ 4.5:1 on both panel backgrounds */}
-          <div className="border-t border-black/10 dark:border-white/10 px-4 py-2 flex items-center gap-4 text-xs text-slate-600 dark:text-white/70">
+          <div className="border-t border-black/10 dark:border-white/10 px-4 py-2 flex pointer-coarse:hidden items-center gap-4 text-xs text-slate-600 dark:text-white/70">
             <span><kbd className="font-mono">↑↓</kbd> {L.navigate}</span>
             <span><kbd className="font-mono">↵</kbd> {L.select}</span>
             <span><kbd className="font-mono">Esc</kbd> {L.shortcut}</span>

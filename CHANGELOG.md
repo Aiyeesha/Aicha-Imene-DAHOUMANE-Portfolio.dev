@@ -11,6 +11,12 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Premier écran** : certification Salesforce Platform Foundations dans le badge et bouton CV (PDF) du parcours affiché, visible sans défiler sur téléphone.
+- **Compétences** : Proxmox, Ansible et Jenkins ajoutés comme pratique en labs personnels ; pfSense et Squid présentés de la même façon dans « À propos ».
+- **Expérience** : phrase sur le partage de pratiques et les revues de code croisées avec le mentor (FR/EN/ES).
+- **Legarant-AXG** : lien vers le dépôt retiré du site et des CV jusqu'à la publication du code ; rôles de l'External ID et de la Matching Rule précisés.
+- **CV** : les labs personnels renvoient vers la page Projets ; les 18 PDF sont régénérés.
+- **Diplômes** : la page « Travailler avec moi » renvoie vers la page Certifications.
 - **Profil hybride** : les trois cas décrivent ce qui demande de la coordination, sans comparaison avec les profils spécialistes (FR/EN/ES).
 - **Certifications** : Salesforce Platform Foundations puis les titres RNCP 6, 5 et 4 en tête de page.
 - **Accueil** : 8 projets mis en avant, 4 par parcours ; la page Projets affiche tous les projets. Le menu Projets suit la même sélection.
@@ -24,6 +30,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Impression** : les frises et les chiffres animés de l'accueil et de « À propos » s'impriment sans avoir fait défiler la page.
+- **Logos** : même hauteur pour les quatre logos de l'accueil.
+- **Palette de commandes** : aides clavier masquées sur les écrans tactiles.
+- **README** : règles d'indexation conformes à `robots.txt`.
+- **Contrôles qualité** : seuil Lighthouse de performance relevé de 0,40 à 0,85 ; contrastes mesurés sans dégradé, en thème clair et sombre.
 - **Adresse du site** : une barre oblique finale dans `NEXT_PUBLIC_SITE_URL` ne casse plus les liens d'invitation ni le contrôle quotidien.
 - **Défauts d'affichage** :
   - avatar de l'accueil : cadre de nouveau centré sur l'image (ordinateur) ;

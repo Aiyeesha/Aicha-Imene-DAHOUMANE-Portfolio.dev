@@ -845,10 +845,18 @@ html.dark .section-stripe {
 
   /* Scroll-reveal blocks not yet scrolled into view are at opacity 0:
      without this rule they printed (and exported to PDF) as blank areas. */
-  [data-animating] {
+  [data-animating],
+  [data-reveal="hidden"],
+  [data-reveal="hidden"] * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  /* Animated counters show their digits in an aria-hidden span (hidden
+     above, and possibly still at 0): print the final value instead. */
+  span[role="img"][aria-label]::after {
+    content: attr(aria-label);
   }
 
   /* Main content: full width */
