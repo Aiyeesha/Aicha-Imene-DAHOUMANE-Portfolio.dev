@@ -142,9 +142,14 @@ List<Account> recent = [
 ];
 ```
 
-Usa `LIMIT 1` cuando esperes un único resultado:
+Usa `LIMIT 1` cuando esperes un único resultado, y pasa por una lista: asignar la consulta directamente a un `Account` lanza una `QueryException` si ningún registro coincide.
+
 ```apex
-Account acc = [SELECT Id FROM Account WHERE Name = 'Acme Corp' LIMIT 1];
+List<Account> accounts = [SELECT Id FROM Account WHERE Name = 'Acme Corp' LIMIT 1];
+if (accounts.isEmpty()) {
+    return; // ninguna cuenta encontrada: gestionarlo aquí
+}
+Account acc = accounts[0];
 ```
 
 ## 6. Usa `FOR UPDATE` con cuidado

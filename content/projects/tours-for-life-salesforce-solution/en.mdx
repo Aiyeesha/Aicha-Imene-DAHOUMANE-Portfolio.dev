@@ -34,7 +34,7 @@ The no-code choice is deliberate: two simple record-triggered rules, no bulk or 
 
 - **2 profiles**: Sales Director (full access), Sales Rep (create/edit prospects, convert them, view travelers and purchased trips).
 - **3 hierarchical roles**: Sales Management → North Sales Rep / South Sales Rep — management sees both territories.
-- **Per-object OWD**: `Private` on Prospect / Trip, `Public Read-Only` on Bus Fleet, `Controlled by Parent` on Purchased Trip.
+- **Per-object OWD**: `Private` on Prospect / Trip, `Public Read/Write` on Bus Fleet, `Controlled by Parent` on Purchased Trip.
 - **Sharing Rules by role (North / South)** on Prospect and Trip: territories are kept separate, with read-only visibility on the other zone's travelers.
 
 ## The architecture retrospective

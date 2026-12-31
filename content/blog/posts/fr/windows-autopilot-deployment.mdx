@@ -50,7 +50,13 @@ Get-WindowsAutoPilotInfo -OutputFile C:\AutopilotHWID.csv
 Quand un Dell neuf démarre sur l'OOBE pour la première fois :
 1. Appuyer sur **Shift+F10** pour ouvrir une invite de commandes
 2. Taper `PowerShell` pour entrer en PS
-3. Exécuter `Install-Script Get-WindowsAutoPilotInfo -Force && Get-WindowsAutoPilotInfo -Online`
+3. Exécuter ces commandes l'une après l'autre (`&&` n'existe pas dans Windows PowerShell 5.1) :
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+Install-Script -Name Get-WindowsAutoPilotInfo -Force
+Get-WindowsAutoPilotInfo -Online
+```
 
 ### Option C : Upload fabricant (Dell ProDeploy)
 
@@ -201,7 +207,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\LogsAutopilot.zip
 
 ## Conseils pour les déploiements à grande échelle (100+ appareils)
 
-- **Groupes dynamiques d'appareils** dans AAD : `(device.deviceOSType -eq "Windows")` — affecte automatiquement tous les appareils Windows au profil Autopilot, sans gestion manuelle.
+- **Groupes dynamiques d'appareils** dans AAD : `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — ne regroupe que les appareils enregistrés dans Autopilot. Une règle sur le seul système Windows engloberait aussi les autres postes.
 - **Pré-provisionnement (White Glove)** : l'IT exécute la phase de provisionnement en amont avant l'expédition. Le premier login utilisateur ne prend alors que quelques minutes.
 - **Expédition directe depuis le fabricant** : demander Dell ProDeploy ou HP Lifecycle Services pour uploader les hashs en usine — pas de collecte à faire.
 - **Échelonner les déploiements** : déployer 20–30 appareils par jour lors du démarrage pour détecter les problèmes avant qu'ils touchent des centaines d'utilisateurs.
@@ -229,7 +235,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\LogsAutopilot.zip
 
 ## Conclusion
 
-Windows Autopilot élimine l'effort manuel du déploiement par image tout en offrant une expérience homogène et prête pour l'entreprise à chaque utilisateur. L'investissement dans la configuration Intune est rentabilisé à grande échelle : une fois votre profil de déploiement et vos stratégies bien en place, chaque machine supplémentaire demande très peu de temps IT. Sur le déploiement des 200 postes Dell que j'ai mené, l'essentiel du travail portait sur la préparation d'Intune (profil de déploiement, stratégies, applications) ; ensuite, chaque poste s'enrôlait au premier démarrage.
+Windows Autopilot élimine l'effort manuel du déploiement par image tout en offrant une expérience homogène et prête pour l'entreprise à chaque utilisateur. L'investissement dans la configuration Intune est rentabilisé à grande échelle : une fois votre profil de déploiement et vos stratégies bien en place, chaque machine supplémentaire demande très peu de temps IT. Sur le déploiement des 200 postes Dell que j'ai mené pendant mon stage, l'essentiel du travail portait sur la préparation d'Intune (profil de déploiement, stratégies, applications) ; ensuite, chaque poste s'enrôlait au premier démarrage.
 
 ---
 

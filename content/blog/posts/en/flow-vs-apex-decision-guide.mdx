@@ -80,25 +80,28 @@ Logic:
 - User-friendly error message
 - No code needed for this case
 
-### 3. Calculated Field Updates
+### 3. Parent Record Updates
 
-**Example:** Calculate total Opportunity amount for an Account.
+**Example:** When an Opportunity is won, update its Account.
 
 ```
-Flow: "Calculate Account Total Opportunity Amount"
+Flow: "Update Account on Won Opportunity"
 Type: Record-Triggered Flow
-Trigger: Opportunity - After Save - Create, Update, Delete
+Trigger: Opportunity - After Save - Create, Update
+Entry condition: StageName = "Closed Won" (only when the record is updated to meet it)
 
 Logic:
-1. Get Records: Get parent Account
-2. Get Records: Sum all Opportunities.Amount for this Account
-3. Update Records: Update Account.Total_Opportunity_Amount__c
+1. Update Records: Account where Id = {!$Record.AccountId}
+   - Last_Won_Date__c = {!$Record.CloseDate}
+   - Status__c = "Customer"
 ```
 
 **Why Flow?**
-- Simple arithmetic calculation
+- A single update, with no loop and no query
 - Standard automation
 - Easily maintained by an admin
+
+> **For a total, don't build a Flow:** the total Opportunity amount of an Account is a native roll-up summary field, which Salesforce also recalculates on deletion. A delete-triggered Flow runs *before* the deletion, so the deleted record would still count in the total.
 
 ### 4. Transactional Email Sending
 

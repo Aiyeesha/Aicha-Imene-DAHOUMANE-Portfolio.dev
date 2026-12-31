@@ -146,7 +146,7 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "Cowrie honeypot deployed and isolated on a dedicated VMnet2 network",
-      "Hydra brute-force attack executed and analyzed (3 passwords recovered)",
+      "Hydra brute-force attack executed and analyzed (3 passwords recovered, then 15 accepted with the rockyou list)",
       "17 attacker commands captured and parsed with jq",
       "Attacker VM fully rebuilt after a lab lockout incident"
     ],
@@ -1527,7 +1527,7 @@ export const projects: Project[] = [
     "highlights": [
       "4-object data model: Prospect (Lead), Traveler (Person Account), distinct Trip and Purchased Trip objects, Bus Fleet linked to multiple trips",
       "2 record-triggered Flows: automatic available-seats decrement + confirmation email on prospect status change",
-      "North/South role-based security with Sharing Rules, per-object OWD (Private / Public Read-Only / Controlled by Parent)"
+      "North/South role-based security with Sharing Rules, per-object OWD (Private / Public Read/Write / Controlled by Parent)"
     ],
     "featured": false,
     "sortOrder": 30,

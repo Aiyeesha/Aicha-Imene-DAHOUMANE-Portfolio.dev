@@ -50,7 +50,13 @@ Get-WindowsAutoPilotInfo -OutputFile C:\AutopilotHWID.csv
 When a fresh Dell boots to OOBE for the first time:
 1. Press **Shift+F10** to open a command prompt
 2. Type `PowerShell` to enter PS
-3. Run `Install-Script Get-WindowsAutoPilotInfo -Force && Get-WindowsAutoPilotInfo -Online`
+3. Run these commands one after the other (`&&` does not exist in Windows PowerShell 5.1):
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+Install-Script -Name Get-WindowsAutoPilotInfo -Force
+Get-WindowsAutoPilotInfo -Online
+```
 
 ### Option C: Dell ProDeploy / Manufacturer Upload
 
@@ -200,7 +206,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Scaling Tips (100+ Devices)
 
-- **Use Dynamic Device Groups** in AAD: `(device.deviceOSType -eq "Windows")` — auto-assigns all Windows devices to Autopilot profile without manual management.
+- **Use Dynamic Device Groups** in AAD: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — only includes devices registered in Autopilot. A rule based on the Windows OS alone would also catch every other workstation.
 - **Pre-provision (White Glove)**: IT pre-runs the device provisioning phase before shipping to user. First user login is then just a few minutes.
 - **Ship direct from manufacturer**: Request Dell ProDeploy or HP Lifecycle Services to upload hashes at the factory — skip hash collection entirely.
 - **Stagger deployments**: Deploy 20–30 devices per day during initial rollout to catch issues before they affect hundreds of users.
@@ -228,7 +234,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Conclusion
 
-Windows Autopilot eliminates the manual effort of traditional imaging while delivering a consistent, corporate-ready experience to every user. The investment in Intune configuration pays off at scale: once your deployment profile and policies are solid, each additional machine takes very little IT time. On the 200-unit Dell rollout I ran, most of the work went into preparing Intune (deployment profile, policies, applications); after that, each device enrolled itself at first boot.
+Windows Autopilot eliminates the manual effort of traditional imaging while delivering a consistent, corporate-ready experience to every user. The investment in Intune configuration pays off at scale: once your deployment profile and policies are solid, each additional machine takes very little IT time. On the 200-unit Dell rollout I ran during my internship, most of the work went into preparing Intune (deployment profile, policies, applications); after that, each device enrolled itself at first boot.
 
 ---
 

@@ -32,20 +32,8 @@ const details: ProjectDetails = {
       "src": "/projects/it-ops-network-security/screenshot-5.webp"
     },
     {
-      "alt": "Screenshot 6",
-      "src": "/projects/it-ops-network-security/screenshot-6.webp"
-    },
-    {
       "alt": "Screenshot 7",
       "src": "/projects/it-ops-network-security/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 8",
-      "src": "/projects/it-ops-network-security/screenshot-8.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/it-ops-network-security/screenshot-9.webp"
     }
   ],
   "locales": {
@@ -57,6 +45,11 @@ const details: ProjectDetails = {
           "body": "Building on the virtualized lab (AD DS / DNS / DHCP / WDS on Windows Server 2022), I added a pfSense 2.6.0 firewall VM as the network gateway. Goal: secure outbound internet access for all LAN machines (192.168.100.0/24), filter web traffic through a Squid transparent proxy, and enforce access policies — replicating real-world enterprise perimeter security.",
           "type": "text",
           "title": "Context"
+        },
+        {
+          "body": "This lab dates from 2023. Netgate has since deprecated the Squid, SquidGuard and LightSquid packages because of unfixed vulnerabilities, and recommends uninstalling them. Today I would keep the firewall rules and server isolation, use pfBlockerNG for DNS blocking, and rely on a maintained product for HTTPS inspection.",
+          "type": "text",
+          "title": "Historical lab: do not deploy in production"
         },
         {
           "type": "bullets",
@@ -164,6 +157,11 @@ const details: ProjectDetails = {
           "title": "Contexte"
         },
         {
+          "body": "Ce lab date de 2023. Depuis, Netgate a déprécié les paquets Squid, SquidGuard et LightSquid en raison de failles non corrigées, et recommande de les désinstaller. Aujourd'hui, je garderais les règles de pare-feu et l'isolement des serveurs, j'utiliserais pfBlockerNG pour le blocage DNS et un produit maintenu pour l'inspection HTTPS.",
+          "type": "text",
+          "title": "Lab historique : à ne pas déployer en production"
+        },
+        {
           "type": "bullets",
           "items": [
             "Hyperviseur : VMware Workstation Pro 17",
@@ -267,6 +265,11 @@ const details: ProjectDetails = {
           "body": "En continuidad con el laboratorio virtualizado (AD DS / DNS / DHCP / WDS en Windows Server 2022), añadí una VM pfSense 2.6.0 como firewall para actuar de pasarela de red. Objetivo: asegurar el acceso saliente a Internet de todas las máquinas de la LAN privada (192.168.100.0/24), filtrar el tráfico web mediante un proxy transparente Squid y aplicar políticas de acceso — reproduciendo la seguridad perimetral de una infraestructura empresarial real.",
           "type": "text",
           "title": "Contexto"
+        },
+        {
+          "body": "Este laboratorio data de 2023. Desde entonces, Netgate ha declarado obsoletos los paquetes Squid, SquidGuard y LightSquid por vulnerabilidades sin corregir y recomienda desinstalarlos. Hoy mantendría las reglas de firewall y el aislamiento de los servidores, usaría pfBlockerNG para el bloqueo DNS y un producto mantenido para la inspección HTTPS.",
+          "type": "text",
+          "title": "Laboratorio histórico: no desplegar en producción"
         },
         {
           "type": "bullets",

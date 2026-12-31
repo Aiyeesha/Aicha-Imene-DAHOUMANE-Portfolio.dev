@@ -115,6 +115,15 @@ Set-NetFirewallProfile -Profile Domain,Public,Private `
     -DefaultInboundAction Block `
     -DefaultOutboundAction Allow
 
+# Restrict the existing rules first (RDP, WinRM): adding an allow rule
+# does not limit the ones that are already active.
+# Filtering by port works whatever the Windows display language.
+Get-NetFirewallPortFilter |
+    Where-Object { $_.LocalPort -in "3389", "5985", "5986" } |
+    Get-NetFirewallRule |
+    Where-Object { $_.Direction -eq "Inbound" -and $_.Action -eq "Allow" } |
+    Set-NetFirewallRule -RemoteAddress "192.168.10.0/24"
+
 # Allow RDP only from management subnet
 New-NetFirewallRule `
     -DisplayName "Allow RDP - Management Only" `
@@ -147,20 +156,34 @@ New-NetFirewallRule `
 ### Rename and Disable Built-in Administrator
 
 ```powershell
-# Rename the built-in Administrator account
-Rename-LocalUser -Name "Administrator" -NewName "srv-admin"
+# Stop at the first error: the old account must never be disabled
+# if creating the new one failed
+$ErrorActionPreference = "Stop"
 
-# Create a separate admin account for daily use
+# 1. Create a separate admin account for daily use
 # Password typed at the prompt: never written in clear text in a script
 New-LocalUser -Name "sysadmin-ops" `
     -Password (Read-Host -AsSecureString "Account password") `
-    -FullName "Operations Admin" `
-    -PasswordNeverExpires $false
+    -FullName "Operations Admin"
 
-Add-LocalGroupMember -Group "Administrators" -Member "sysadmin-ops"
+# 2. Add it to the administrators (the SID is the same in every language)
+Add-LocalGroupMember -SID "S-1-5-32-544" -Member "sysadmin-ops"
 
-# Disable the built-in (now renamed) account
-Disable-LocalUser -Name "srv-admin"
+# 3. Check that the account is in the group
+Get-LocalGroupMember -SID "S-1-5-32-544" | Where-Object Name -like "*\sysadmin-ops"
+```
+
+**Before going further**, sign in as `sysadmin-ops` and check that you can run PowerShell as administrator. Without this check, you could lose administrator access to the server. Then, from that new session, run:
+
+```powershell
+$ErrorActionPreference = "Stop"
+
+# Find the built-in account by its SID (it always ends with -500)
+$builtin = Get-LocalUser | Where-Object { $_.SID.Value -like "S-1-5-21-*-500" }
+
+# Rename it, then disable it
+Rename-LocalUser -SID $builtin.SID -NewName "srv-admin"
+Disable-LocalUser -SID $builtin.SID
 ```
 
 ### Disable Local Guest Account
@@ -230,8 +253,9 @@ Set-MpPreference -EnableNetworkProtection Enabled
 Set-MpPreference -PUAProtection Enabled
 
 # Attack Surface Reduction rules
+# Block Office from creating child processes
 Add-MpPreference -AttackSurfaceReductionRules_Ids `
-    "d4f940ab-401b-4efc-aadc-ad5f3c50688a" `  # Block Office from creating child processes
+    "d4f940ab-401b-4efc-aadc-ad5f3c50688a" `
     -AttackSurfaceReductionRules_Actions Enabled
 ```
 

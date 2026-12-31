@@ -677,7 +677,7 @@
         "principle": "Parto de lo más restrictivo (OWD privado) y abro el acceso mediante roles y reglas de uso compartido, nunca al revés: un acceso demasiado amplio al principio pasa desapercibido después.",
         "items": [
           {
-            "text": "Roles Norte/Sur, reglas de uso compartido y OWD elegidos objeto por objeto: privado, público de solo lectura, controlado por el principal.",
+            "text": "Roles Norte/Sur, reglas de uso compartido y OWD elegidos objeto por objeto: privado, público de lectura/escritura, controlado por el principal.",
             "proof": "Tours For Life",
             "nature": "Proyecto de formación RNCP 6",
             "href": "/projects/tours-for-life-salesforce-solution"

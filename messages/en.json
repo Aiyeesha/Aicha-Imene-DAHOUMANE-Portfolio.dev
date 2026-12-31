@@ -677,7 +677,7 @@
         "principle": "I start from the most restrictive setting (private OWD) and open access through roles and sharing rules, never the other way round: access that is too broad at the start goes unnoticed later.",
         "items": [
           {
-            "text": "North/South roles, sharing rules and OWD chosen object by object: private, public read-only, controlled by parent.",
+            "text": "North/South roles, sharing rules and OWD chosen object by object: private, public read/write, controlled by parent.",
             "proof": "Tours For Life",
             "nature": "RNCP 6 training project",
             "href": "/projects/tours-for-life-salesforce-solution"

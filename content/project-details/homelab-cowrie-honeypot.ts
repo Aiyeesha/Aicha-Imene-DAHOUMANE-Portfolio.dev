@@ -100,7 +100,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Brute-force attack",
-              "description": "I launched Hydra against the honeypot. My first attempt failed (default parallelism too high for Cowrie's Twisted-based SSH implementation); I fixed it by lowering the number of parallel tasks."
+              "description": "My very first Hydra run failed (too many parallel tasks for Cowrie's Twisted-based SSH implementation), so I lowered their number. I then ran two attacks: one with 3 passwords, another with the rockyou list, where Cowrie accepted 15 passwords."
             },
             {
               "title": "Forensic log analysis",
@@ -114,7 +114,7 @@ const details: ProjectDetails = {
           "items": [
             {
               "label": "Passwords compromised",
-              "value": "3 / 3 tested"
+              "value": "3 / 3 tested, then 15 with rockyou"
             },
             {
               "label": "Attacker commands captured",
@@ -187,7 +187,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Attaque par force brute",
-              "description": "J'ai lancé Hydra contre le honeypot. Ma première tentative a échoué (parallélisme par défaut trop élevé pour l'implémentation Twisted de Cowrie) ; je l'ai corrigée en réduisant le nombre de tâches parallèles."
+              "description": "Mon tout premier lancement de Hydra a échoué (trop de tâches parallèles pour l'implémentation SSH de Cowrie, basée sur Twisted) ; j'en ai donc réduit le nombre. J'ai ensuite mené deux attaques : une avec 3 mots de passe, une autre avec la liste rockyou, où Cowrie a accepté 15 mots de passe."
             },
             {
               "title": "Analyse forensique des logs",
@@ -201,7 +201,7 @@ const details: ProjectDetails = {
           "items": [
             {
               "label": "Mots de passe compromis",
-              "value": "3 / 3 testés"
+              "value": "3 / 3 testés, puis 15 avec rockyou"
             },
             {
               "label": "Commandes attaquant capturées",
@@ -274,7 +274,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Ataque de fuerza bruta",
-              "description": "Lancé Hydra contra el honeypot. Mi primer intento falló (paralelismo por defecto demasiado alto para la implementación SSH basada en Twisted de Cowrie); lo corregí reduciendo el número de tareas paralelas."
+              "description": "Mi primer lanzamiento de Hydra falló (demasiadas tareas paralelas para la implementación SSH de Cowrie, basada en Twisted), así que reduje su número. Después realicé dos ataques: uno con 3 contraseñas y otro con la lista rockyou, en el que Cowrie aceptó 15 contraseñas."
             },
             {
               "title": "Análisis forense de logs",
@@ -288,7 +288,7 @@ const details: ProjectDetails = {
           "items": [
             {
               "label": "Contraseñas comprometidas",
-              "value": "3 / 3 probadas"
+              "value": "3 / 3 probadas, después 15 con rockyou"
             },
             {
               "label": "Comandos del atacante capturados",

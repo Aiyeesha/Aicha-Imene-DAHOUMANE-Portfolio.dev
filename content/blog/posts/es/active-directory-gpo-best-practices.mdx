@@ -190,7 +190,9 @@ Computer Configuration → Administrative Templates → System → Removable Sto
 # GPO: Computer Configuration → Preferences → Control Panel Settings → Local Users and Groups
 # Crear/actualizar un grupo local: Administrators
 # Miembros: DOMAIN\Domain Admins, DOMAIN\IT-LocalAdmins-Group
-# Acción: Update (reemplaza a los miembros existentes)
+# Acción: Update
+# Marcar "Delete all member users" y "Delete all member groups":
+# sin estas dos casillas, la acción añade los grupos pero conserva a los miembros existentes
 ```
 
 Esto garantiza que solo los grupos de AD autorizados sean administradores locales — las cuentas locales no pueden acumularse.

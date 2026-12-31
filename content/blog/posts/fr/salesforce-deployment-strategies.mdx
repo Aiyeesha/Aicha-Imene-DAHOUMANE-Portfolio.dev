@@ -103,9 +103,11 @@ force-app/
 **Changements destructifs** (suppression de métadonnées) :
 
 ```bash
-# Créer destructiveChanges.xml puis déployer
+# destructiveChanges.xml liste les composants à supprimer ;
+# package.xml reste obligatoire, même s'il ne contient que la version d'API
 sf project deploy start \
-  --manifest destructiveChanges.xml \
+  --manifest package.xml \
+  --post-destructive-changes destructiveChanges.xml \
   --target-org production \
   --test-level RunLocalTests
 ```
