@@ -664,7 +664,7 @@
     "sfSecurity": "Seguridad Salesforce"
   },
   "sfSecurity": {
-    "metaTitle": "Seguridad Salesforce: colaboración (sharing), FLS, Apex, integraciones",
+    "metaTitle": "Seguridad Salesforce: colaboración, FLS, Apex, integraciones",
     "metaDescription": "Proteger una org Salesforce en cuatro niveles: reglas de colaboración, acceso a campos, Apex que respeta al usuario, integraciones sin secretos.",
     "breadcrumbHome": "Inicio",
     "breadcrumbCurrent": "Seguridad Salesforce",
