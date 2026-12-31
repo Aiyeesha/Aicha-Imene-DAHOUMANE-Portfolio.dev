@@ -11,7 +11,7 @@ export const GITHUB_REPOS: Record<string, string> = {
     "https://github.com/Aiyeesha/FASHA",
 
   "wirebright-visualforce-to-lightning":
-    "https://github.com/Aiyeesha/WireBrite-Consulting-Migration-Backup",
+    "https://github.com/Aiyeesha/WireBrite-Consulting-Migration-Backup-Visualforce-jsbProject-",
 
   "avenir-telecom-lightning-app":
     "https://github.com/Aiyeesha/Avenir-TELECOM",
