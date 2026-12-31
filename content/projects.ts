@@ -1477,11 +1477,11 @@ export const projects: Project[] = [
     },
     "techStack": [
       "Salesforce",
-      "Apex",
-      "LWC",
-      "SOQL",
-      "Git",
-      "Triggers"
+      "Flow Builder",
+      "Data Modeling",
+      "Reports & Dashboards",
+      "Data Loader",
+      "Workbench"
     ],
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
