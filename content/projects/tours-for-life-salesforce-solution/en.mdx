@@ -9,6 +9,8 @@ Tours for Life, a growing travel agency, wanted to digitize its commercial manag
 
 One need surfaced **during scoping**: managing the bus fleet directly in Salesforce, since a single bus can be assigned to several trips. It's the kind of late addition that tests how solid a data model is.
 
+**Where is the code?** There is no repository: the project was built directly in a Dev Org, and the expected deliverable was the documentation.
+
 ## The data model
 
 | Object | Role | Design choice |
@@ -53,7 +55,7 @@ Naming this isn't downplaying the deliverable — it's showing that a decision g
 
 Reports pinned to the Salesforce home page for daily use.
 
-## Decisions & assumed limitations
+## Decisions & accepted limitations
 
 | Decision | Alternative rejected | Why |
 |---|---|---|
@@ -66,7 +68,7 @@ Accepted limitations:
 
 - **Person Accounts is an irreversible org setting.** Enabled here knowingly, but it's a decision that commits the whole org — to validate with the client before, not after.
 - **`lookup` to Bus Fleet**: no roll-up summary on the bus side to total the seats sold (the Trip's "available seats" field is driven by Flow). An overbooking check at the bus level would still need adding.
-- **Solution demonstrated on sandbox**, not proven at a growing agency's real volume.
+- **Solution demonstrated in a Dev Org**, not proven at a growing agency's real volume.
 
 ## Results
 

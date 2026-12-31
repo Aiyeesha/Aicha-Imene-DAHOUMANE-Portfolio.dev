@@ -9,6 +9,8 @@ Tours for Life, agence de voyages en croissance, voulait digitaliser sa gestion 
 
 Un besoin est apparu **en cours de cadrage** : gérer la flotte de bus directement dans Salesforce, un même bus pouvant être affecté à plusieurs voyages. C'est le genre d'ajout tardif qui teste la solidité d'un modèle de données.
 
+**Où est le code ?** Il n'y a pas de dépôt : le projet a été réalisé directement dans une Dev Org, et le livrable attendu était la documentation.
+
 ## Le modèle de données
 
 | Objet | Rôle | Choix de conception |
@@ -66,7 +68,7 @@ Limites assumées :
 
 - **Person Accounts est un réglage d'org irréversible.** Activé ici en connaissance de cause, mais c'est une décision qui engage l'org entière — à valider avec le client avant, pas après.
 - **`lookup` vers la Flotte de bus** : pas de roll-up summary côté bus pour totaliser les places vendues (le champ « places disponibles » du Voyage est, lui, géré par Flow). Un contrôle de sur-réservation au niveau bus resterait à ajouter.
-- **Solution démontrée sur sandbox**, pas éprouvée sur le volume réel d'une agence en croissance.
+- **Solution démontrée dans une Dev Org**, pas éprouvée sur le volume réel d'une agence en croissance.
 
 ## Résultats
 
