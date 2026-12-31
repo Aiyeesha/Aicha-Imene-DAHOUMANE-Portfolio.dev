@@ -21,12 +21,12 @@ const MESSAGES: Record<AvailabilityLocale, unknown> = { fr, en, es };
 
 // Wordings that only make sense before the start date.
 const UPCOMING: Record<AvailabilityLocale, RegExp> = {
-  fr: /à partir du 7 décembre 2026|jusqu'au 30 novembre 2026|je quitte/i,
-  en: /from 7 December 2026|until November 30, 2026|I leave my/i,
-  es: /a partir del 7 de diciembre de 2026|hasta el 30 de noviembre de 2026|dejo mi puesto/i,
+  fr: /à partir du 7 décembre 2026|préavis jusqu'en décembre 2026|je quitte/i,
+  en: /from 7 December 2026|my notice until December 2026|I leave my/i,
+  es: /a partir del 7 de diciembre de 2026|preaviso hasta diciembre de 2026|dejo mi puesto/i,
 };
 
-// Notice-period wordings, false once the contract has ended (30 November).
+// Notice-period wordings, false once the contract has ended (December 2026).
 const NOTICE: Record<AvailabilityLocale, RegExp> = {
   fr: /préavis|je quitte/i,
   en: /notice period|working my notice|I leave my/i,
@@ -52,10 +52,10 @@ describe("availability switch date", () => {
     expect(isAvailableNow(new Date("2026-12-06T23:00:00.000Z"))).toBe(true);
   });
 
-  it("ends the contract on December 1, 2026 at midnight in Paris (after 30 November)", () => {
-    expect(CONTRACT_END.toISOString()).toBe("2026-11-30T23:00:00.000Z");
-    expect(isContractEnded(new Date("2026-11-30T22:59:59.999Z"))).toBe(false);
-    expect(isContractEnded(new Date("2026-11-30T23:00:00.000Z"))).toBe(true);
+  it("ends the contract on January 1, 2027 at midnight in Paris (after December 2026)", () => {
+    expect(CONTRACT_END.toISOString()).toBe("2026-12-31T23:00:00.000Z");
+    expect(isContractEnded(new Date("2026-12-31T22:59:59.999Z"))).toBe(false);
+    expect(isContractEnded(new Date("2026-12-31T23:00:00.000Z"))).toBe(true);
   });
 
   it("returns the upcoming labels before, the immediate ones after", () => {
@@ -72,15 +72,16 @@ describe("available-now message overrides", () => {
       expect(() => availableNowMessages(locale, MESSAGES[locale])).not.toThrow();
     });
 
-    it(`between the contract end and the start date, messages/${locale}.json keep the date but drop the notice`, () => {
-      const rewritten = messagesForDate(locale, MESSAGES[locale], new Date("2026-12-03T12:00:00Z"));
+    it(`once the contract has ended, messages/${locale}.json drop the notice and give the end month`, () => {
+      const rewritten = messagesForDate(locale, MESSAGES[locale], CONTRACT_END);
       const texts = strings(rewritten).map(([, text]) => text);
       expect(texts.filter((text) => NOTICE[locale].test(text))).toEqual([]);
-      expect(texts.some((text) => text.includes(AVAILABILITY[locale].from))).toBe(true);
+      expect(texts.some((text) => /décembre 2026|December 2026|diciembre de 2026/.test(text))).toBe(true);
+      expect(texts.filter((text) => /30 novembre|November 30|30 de noviembre/.test(text))).toEqual([]);
     });
 
     it(`leave no upcoming wording in messages/${locale}.json`, () => {
-      const rewritten = messagesForDate(locale, MESSAGES[locale], new Date("2026-12-08T12:00:00Z"));
+      const rewritten = messagesForDate(locale, MESSAGES[locale], CONTRACT_END);
       const stale = strings(rewritten).filter(([, text]) => UPCOMING[locale].test(text));
       expect(stale).toEqual([]);
     });

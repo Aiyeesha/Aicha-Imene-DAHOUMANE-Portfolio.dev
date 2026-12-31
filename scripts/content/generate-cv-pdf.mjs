@@ -103,7 +103,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-salesforce-ats.pdf",
-    scale: 0.99,
+    scale: 0.97,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",

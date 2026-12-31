@@ -54,18 +54,18 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
   const labels = {
     kicker:         tw("kicker"),
     h1:             tw("h1"),
-    // Past tense once the contract has ended (30 November); the start date
+    // Past tense once the contract has ended (December 2026); the start date
     // (startFrom) follows the availability separately.
     subtitle:       contractEnded
       ? pick({
-          fr: `Après trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, d'octobre 2023 à novembre 2026), je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
-          es: `Tras tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, de octubre de 2023 a noviembre de 2026), busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
-          en: `After three years of Salesforce development at LD Digitales (work-study, then full-time, October 2023 to November 2026), I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
+          fr: `Après trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, d'octobre 2023 à décembre 2026), je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
+          es: `Tras tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, de octubre de 2023 a diciembre de 2026), busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
+          en: `After three years of Salesforce development at LD Digitales (work-study, then full-time, October 2023 to December 2026), I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
         }, locale)
       : pick({
-          fr: `Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'au 30 novembre 2026, je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
-          es: `Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026, busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
-          en: `A full-time Salesforce Developer at LD Digitales, working my notice until November 30, 2026, I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
+          fr: `Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026, je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
+          es: `Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta diciembre de 2026, busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
+          en: `A full-time Salesforce Developer at LD Digitales, working my notice until December 2026, I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
         }, locale),
 
     availTitle:     tw("availTitle"),

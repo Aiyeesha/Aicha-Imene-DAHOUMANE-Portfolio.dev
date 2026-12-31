@@ -26,9 +26,9 @@ type Locale = keyof typeof MESSAGES;
 // match content/experience.tsx ("Oct. 2023 — Sept. 2025"). The ATS CVs
 // give the whole LD Digitales period instead (work-study, then CDI).
 const WORK_STUDY_PERIOD: Record<Locale, { classic: string; ats: string }> = {
-  fr: { classic: "Oct. 2023 — Sept. 2025", ats: "Octobre 2023 à novembre 2026 · alternance, puis CDI" },
-  en: { classic: "Oct 2023 — Sep 2025", ats: "October 2023 to November 2026 · work-study, then a permanent contract" },
-  es: { classic: "Oct. 2023 — Sept. 2025", ats: "Octubre de 2023 a noviembre de 2026 · formación dual y después contrato indefinido" },
+  fr: { classic: "Oct. 2023 — Sept. 2025", ats: "Octobre 2023 à décembre 2026 · alternance, puis CDI" },
+  en: { classic: "Oct 2023 — Sep 2025", ats: "October 2023 to December 2026 · work-study, then a permanent contract" },
+  es: { classic: "Oct. 2023 — Sept. 2025", ats: "Octubre de 2023 a diciembre de 2026 · formación dual y después contrato indefinido" },
 };
 
 // Contract sought: no CV states one, so the same file suits permanent,

@@ -1,13 +1,12 @@
 // lib/availability.ts
 // Single source of truth for the start date shown across the site.
 //
-// Three phases, switched automatically by the date (pages are rendered per
+// Two independent switches, driven by the date (pages are rendered per
 // request, so no redeploy is needed):
-// - before CONTRACT_END: "interviews now, available from 7 December 2026",
-//   notice period under way;
-// - from CONTRACT_END (the LD Digitales contract ended on 30 November): same
-//   availability, the notice wording becomes "ended on 30 November";
-// - from AVAILABLE_FROM on: "available immediately".
+// - AVAILABLE_FROM: "available from 7 December 2026" becomes "available
+//   immediately";
+// - CONTRACT_END (the LD Digitales contract ended in December 2026): the
+//   notice wording becomes past tense. Texts only show the month.
 //
 // TSX pages read availability(locale). messages/*.json cannot import code:
 // they hold the "upcoming" wording (checked by __tests__/availability.test.ts)
@@ -20,8 +19,8 @@
 /** First day of availability, midnight in Paris (UTC+1 in December). */
 export const AVAILABLE_FROM = new Date("2026-12-07T00:00:00+01:00");
 
-/** Day after the end of the LD Digitales contract (30 November 2026). */
-export const CONTRACT_END = new Date("2026-12-01T00:00:00+01:00");
+/** Day after the end of the LD Digitales contract (December 2026). */
+export const CONTRACT_END = new Date("2027-01-01T00:00:00+01:00");
 
 /** True once the current contract has ended. */
 export function isContractEnded(now: Date = new Date()): boolean {

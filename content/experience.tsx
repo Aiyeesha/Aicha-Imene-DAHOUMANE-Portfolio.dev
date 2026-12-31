@@ -24,7 +24,7 @@ export type ExperienceItem = {
 
 /**
  * `now` decides the wording of the current contract's note: "notice period
- * under way" until CONTRACT_END (lib/availability.ts, 1 December 2026), then
+ * under way" until CONTRACT_END (lib/availability.ts, 1 January 2027), then
  * just the end date.
  */
 export function getExperienceItems(locale: Locale, now: Date = new Date()): ExperienceItem[] {
@@ -36,9 +36,9 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         role: "Développeuse Salesforce",
         company: "LD Digitales",
         contract: "CDI",
-        period: "Oct. 2025 — Nov. 2026",
+        period: "Oct. 2025 — Déc. 2026",
         location: "Télétravail",
-        note: `CDI proposé à l'issue de l'alternance, sans période d'essai. ${ended ? "Fin de contrat le 30 novembre 2026." : "Préavis en cours, fin de contrat le 30 novembre 2026."}`,
+        note: `CDI proposé à l'issue de l'alternance, sans période d'essai. ${ended ? "Fin de contrat en décembre 2026." : "Préavis en cours, fin de contrat en décembre 2026."}`,
         highlights: [
           "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, sécurité, intégrations et mise en production. 20+ classes Apex sur les trois ans.",
           "Optimisation et refactoring du code Apex existant pour améliorer la qualité, la performance et la maintenabilité.",
@@ -88,9 +88,9 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
         role: "Desarrolladora Salesforce",
         company: "LD Digitales",
         contract: "Contrato indefinido",
-        period: "oct. 2025 — nov. 2026",
+        period: "oct. 2025 — dic. 2026",
         location: "Remoto",
-        note: `Conversión directa desde el contrato de formación en alternancia — sin periodo de prueba. ${ended ? "Fin del contrato el 30 de noviembre de 2026." : "Preaviso en curso, fin del contrato el 30 de noviembre de 2026."}`,
+        note: `Conversión directa desde el contrato de formación en alternancia — sin periodo de prueba. ${ended ? "Fin del contrato en diciembre de 2026." : "Preaviso en curso, fin del contrato en diciembre de 2026."}`,
         highlights: [
           "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, seguridad, integraciones y puesta en producción. Más de 20 clases Apex en los tres años.",
           "Refactorización del código Apex existente para mejorar la calidad, el rendimiento y la mantenibilidad.",
@@ -140,9 +140,9 @@ export function getExperienceItems(locale: Locale, now: Date = new Date()): Expe
       role: "Salesforce Developer",
       company: "LD Digitales",
       contract: "Permanent",
-      period: "Oct 2025 — Nov 2026",
+      period: "Oct 2025 — Dec 2026",
       location: "Remote",
-      note: `Direct conversion from apprenticeship — no probation period. ${ended ? "Contract ended November 30, 2026." : "Notice period under way, contract ends November 30, 2026."}`,
+      note: `Direct conversion from apprenticeship — no probation period. ${ended ? "Contract ended in December 2026." : "Notice period under way, contract ends in December 2026."}`,
       highlights: [
         "In a two-person team: Apex, Flow and LWC development, administration, security, integrations and releases. 20+ Apex classes over the three years.",
         "Refactored existing Apex codebases to improve quality, performance and maintainability.",
