@@ -8,7 +8,9 @@ const details: ProjectDetails = {
   "slug": "legarant-axg-salesforce-deployment",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Architecture diagram: the German AXG CRM sends its data to Salesforce through an Apex REST API secured with OAuth 2.0; Heroku Connect keeps Salesforce and the Heroku application (Node.js API, Postgres) in sync both ways; a mobile app calls that API; a pipeline promotes staging to production.",
+      "altFr": "Schéma d'architecture : le CRM allemand d'AXG envoie ses données à Salesforce par une API REST Apex sécurisée en OAuth 2.0 ; Heroku Connect synchronise dans les deux sens Salesforce et l'application Heroku (API Node.js, Postgres) ; une application mobile appelle cette API ; une pipeline fait passer le staging en production.",
+      "altEs": "Diagrama de arquitectura: el CRM alemán de AXG envía sus datos a Salesforce mediante una API REST Apex protegida con OAuth 2.0; Heroku Connect sincroniza en ambos sentidos Salesforce y la aplicación Heroku (API Node.js, Postgres); una aplicación móvil llama a esa API; un pipeline promueve de staging a producción.",
       "src": "/projects/legarant-axg-salesforce-deployment/cover.webp"
     },
     {

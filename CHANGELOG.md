@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Legarant-AXG** : la couverture devient un schéma d'architecture lisible, décrit en FR/EN/ES (source : `docs/covers/`) ; elle remplace un logo de 212 × 175 px.
 - **Projets** : trois projets de formation archivés (Heme Biotech, Parkit, Poch'Lib) ; leurs textes et images restent dans le dépôt (`docs/archive/projects/`) et leurs adresses renvoient vers la page Projets, qui en présente 30.
 - **Filtres de la page Projets** : 7 thèmes pour IT Ops et 6 pour Salesforce, au lieu d'une vingtaine de catégories (FR/EN/ES).
 - **Premier écran** : certification Salesforce Platform Foundations dans le badge et bouton CV (PDF) du parcours affiché, visible sans défiler sur téléphone.
