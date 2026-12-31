@@ -8,36 +8,34 @@ const details: ProjectDetails = {
   "slug": "ltp-apex-backend-prototype",
   "gallery": [
     {
-      "alt": "LTP Apex Backend - Vue 2",
-      "src": "/projects/ltp-apex-backend-prototype/screenshot-10.webp"
-    },
-    {
-      "alt": "LTP Apex Backend - Vue 3",
+      "alt": "Exchanges between the carriers and Salesforce",
+      "altFr": "Échanges entre les transporteurs et Salesforce",
+      "altEs": "Intercambios entre los transportistas y Salesforce",
       "src": "/projects/ltp-apex-backend-prototype/screenshot-11.webp"
     },
     {
-      "alt": "LTP Apex Backend - Vue 4",
+      "alt": "Data model",
+      "altFr": "Modèle de données",
+      "altEs": "Modelo de datos",
       "src": "/projects/ltp-apex-backend-prototype/screenshot-12.webp"
     },
     {
-      "alt": "LTP Apex Backend - Vue 5",
-      "src": "/projects/ltp-apex-backend-prototype/screenshot-13.webp"
-    },
-    {
-      "alt": "LTP Apex Backend - Vue 6",
+      "alt": "Permission matrix by profile",
+      "altFr": "Matrice des droits par profil",
+      "altEs": "Matriz de permisos por perfil",
       "src": "/projects/ltp-apex-backend-prototype/screenshot-14.webp"
     },
     {
-      "alt": "LTP Apex Backend - Vue 7",
+      "alt": "Tracking a delivery through a REST call",
+      "altFr": "Suivi d'une livraison par appel REST",
+      "altEs": "Seguimiento de una entrega mediante una llamada REST",
       "src": "/projects/ltp-apex-backend-prototype/screenshot-15.webp"
     },
     {
-      "alt": "LTP Apex Backend - Vue 8",
+      "alt": "CSV file import scheduled every 2 hours",
+      "altFr": "Import planifié des fichiers CSV toutes les 2 heures",
+      "altEs": "Importación de archivos CSV programada cada 2 horas",
       "src": "/projects/ltp-apex-backend-prototype/screenshot-16.webp"
-    },
-    {
-      "alt": "LTP Apex Backend - Vue 9",
-      "src": "/projects/ltp-apex-backend-prototype/screenshot-17.webp"
     }
   ],
   "locales": {

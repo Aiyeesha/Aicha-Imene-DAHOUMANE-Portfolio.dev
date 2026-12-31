@@ -8,68 +8,40 @@ const details: ProjectDetails = {
   "slug": "tours-for-life-salesforce-solution",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Profile permissions on each object",
+      "altFr": "Droits du profil sur chaque objet",
+      "altEs": "Permisos del perfil en cada objeto",
       "src": "/projects/tours-for-life-salesforce-solution/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-1.webp"
-    },
-    {
-      "alt": "Screenshot 2",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "Data model: leads, trips, bus fleet and purchased trips",
+      "altFr": "Modèle de données : prospects, voyages, flotte de bus et voyages achetés",
+      "altEs": "Modelo de datos: prospectos, viajes, flota de autobuses y viajes comprados",
       "src": "/projects/tours-for-life-salesforce-solution/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-5.webp"
+      "alt": "Default sharing of each object",
+      "altFr": "Partage par défaut de chaque objet",
+      "altEs": "Uso compartido predeterminado de cada objeto",
+      "src": "/projects/tours-for-life-salesforce-solution/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 6",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-6.webp"
-    },
-    {
-      "alt": "Screenshot 7",
+      "alt": "Role hierarchy: sales director, North and South",
+      "altFr": "Hiérarchie des rôles : direction, Nord et Sud",
+      "altEs": "Jerarquía de funciones: dirección, Norte y Sur",
       "src": "/projects/tours-for-life-salesforce-solution/screenshot-7.webp"
     },
     {
-      "alt": "Screenshot 8",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-8.webp"
-    },
-    {
-      "alt": "Screenshot 9",
+      "alt": "Flow that updates the number of available seats",
+      "altFr": "Flow qui met à jour le nombre de places disponibles",
+      "altEs": "Flow que actualiza el número de plazas disponibles",
       "src": "/projects/tours-for-life-salesforce-solution/screenshot-9.webp"
     },
     {
-      "alt": "Screenshot 10",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 11",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-11.webp"
-    },
-    {
-      "alt": "Screenshot 12",
+      "alt": "Trip sales dashboard",
+      "altFr": "Tableau de bord des ventes de voyages",
+      "altEs": "Panel de ventas de viajes",
       "src": "/projects/tours-for-life-salesforce-solution/screenshot-12.webp"
-    },
-    {
-      "alt": "Screenshot 13",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-14.webp"
-    },
-    {
-      "alt": "Screenshot 15",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-15.webp"
     }
   ],
   "locales": {

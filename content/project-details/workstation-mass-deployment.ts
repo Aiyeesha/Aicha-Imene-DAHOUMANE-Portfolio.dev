@@ -8,68 +8,40 @@ const details: ProjectDetails = {
   "slug": "workstation-mass-deployment",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Starting Autopilot provisioning",
+      "altFr": "Lancement du provisionnement Autopilot",
+      "altEs": "Inicio del aprovisionamiento con Autopilot",
       "src": "/projects/workstation-mass-deployment/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
+      "alt": "Preparing several workstations in parallel",
+      "altFr": "Préparation de plusieurs postes en parallèle",
+      "altEs": "Preparación de varios equipos en paralelo",
       "src": "/projects/workstation-mass-deployment/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/workstation-mass-deployment/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/workstation-mass-deployment/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
-      "src": "/projects/workstation-mass-deployment/screenshot-4.webp"
-    },
-    {
-      "alt": "Screenshot 5",
-      "src": "/projects/workstation-mass-deployment/screenshot-5.webp"
-    },
-    {
-      "alt": "Screenshot 6",
+      "alt": "Collecting the hardware hash with PowerShell",
+      "altFr": "Collecte de l'empreinte matérielle avec PowerShell",
+      "altEs": "Recogida del hash de hardware con PowerShell",
       "src": "/projects/workstation-mass-deployment/screenshot-6.webp"
     },
     {
-      "alt": "Screenshot 7",
-      "src": "/projects/workstation-mass-deployment/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 9",
+      "alt": "Deployment profile recognised by the workstation",
+      "altFr": "Profil de déploiement reconnu par le poste",
+      "altEs": "Perfil de despliegue reconocido por el equipo",
       "src": "/projects/workstation-mass-deployment/screenshot-9.webp"
     },
     {
-      "alt": "Screenshot 10",
-      "src": "/projects/workstation-mass-deployment/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 12",
+      "alt": "Workstation ready after 36 minutes",
+      "altFr": "Poste prêt après 36 minutes",
+      "altEs": "Equipo listo tras 36 minutos",
       "src": "/projects/workstation-mass-deployment/screenshot-12.webp"
     },
     {
-      "alt": "Screenshot 13",
-      "src": "/projects/workstation-mass-deployment/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
-      "src": "/projects/workstation-mass-deployment/screenshot-14.webp"
-    },
-    {
-      "alt": "Screenshot 15",
+      "alt": "Desktop PCs stored before imaging, then again before packing",
+      "altFr": "Unités centrales stockées avant l'installation de leur image, puis de nouveau avant l'emballage",
+      "altEs": "Ordenadores almacenados antes de instalar su imagen y de nuevo antes del embalaje",
       "src": "/projects/workstation-mass-deployment/screenshot-15.webp"
-    },
-    {
-      "alt": "Screenshot 16",
-      "src": "/projects/workstation-mass-deployment/screenshot-16.webp"
-    },
-    {
-      "alt": "Screenshot 17",
-      "src": "/projects/workstation-mass-deployment/screenshot-17.webp"
     }
   ],
   "locales": {

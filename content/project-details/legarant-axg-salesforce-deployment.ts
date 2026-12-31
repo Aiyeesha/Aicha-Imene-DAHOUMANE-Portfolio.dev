@@ -8,46 +8,34 @@ const details: ProjectDetails = {
   "slug": "legarant-axg-salesforce-deployment",
   "gallery": [
     {
-      "alt": "Architecture diagram: the German AXG CRM sends its data to Salesforce through an Apex REST API secured with OAuth 2.0; Heroku Connect keeps Salesforce and the Heroku application (Node.js API, Postgres) in sync both ways; a mobile app calls that API; a pipeline promotes staging to production.",
-      "altFr": "Schéma d'architecture : le CRM allemand d'AXG envoie ses données à Salesforce par une API REST Apex sécurisée en OAuth 2.0 ; Heroku Connect synchronise dans les deux sens Salesforce et l'application Heroku (API Node.js, Postgres) ; une application mobile appelle cette API ; une pipeline fait passer le staging en production.",
-      "altEs": "Diagrama de arquitectura: el CRM alemán de AXG envía sus datos a Salesforce mediante una API REST Apex protegida con OAuth 2.0; Heroku Connect sincroniza en ambos sentidos Salesforce y la aplicación Heroku (API Node.js, Postgres); una aplicación móvil llama a esa API; un pipeline promueve de staging a producción.",
+      "alt": "Overview: AXG, Salesforce and Heroku",
+      "altFr": "Vue d'ensemble : AXG, Salesforce et Heroku",
+      "altEs": "Vista general: AXG, Salesforce y Heroku",
       "src": "/projects/legarant-axg-salesforce-deployment/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-1.webp"
-    },
-    {
-      "alt": "Screenshot 2",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "Postman collection: 17 tests run on the sandbox",
+      "altFr": "Collection Postman : 17 tests exécutés sur la sandbox",
+      "altEs": "Colección de Postman: 17 pruebas ejecutadas en la sandbox",
       "src": "/projects/legarant-axg-salesforce-deployment/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-5.webp"
+      "alt": "Objects synced by Heroku Connect",
+      "altFr": "Objets synchronisés par Heroku Connect",
+      "altEs": "Objetos sincronizados por Heroku Connect",
+      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-3.webp"
     },
     {
-      "alt": "Screenshot 6",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-6.webp"
+      "alt": "Heroku app and its add-ons",
+      "altFr": "Application Heroku et ses modules",
+      "altEs": "Aplicación Heroku y sus complementos",
+      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-2.webp"
     },
     {
-      "alt": "Screenshot 7",
+      "alt": "Deployment procedure written for the project",
+      "altFr": "Procédure de déploiement rédigée pour le projet",
+      "altEs": "Procedimiento de despliegue redactado para el proyecto",
       "src": "/projects/legarant-axg-salesforce-deployment/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 8",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-8.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/legarant-axg-salesforce-deployment/screenshot-9.webp"
     }
   ],
   "locales": {

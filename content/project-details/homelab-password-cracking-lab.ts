@@ -12,10 +12,6 @@ const details: ProjectDetails = {
       "src": "/projects/homelab-password-cracking-lab/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/homelab-password-cracking-lab/screenshot-1.webp"
-    },
-    {
       "alt": "Screenshot 2",
       "src": "/projects/homelab-password-cracking-lab/screenshot-2.webp"
     },

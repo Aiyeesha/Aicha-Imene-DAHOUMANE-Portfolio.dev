@@ -15,6 +15,14 @@ export function isGenericAlt(alt: string | null | undefined): boolean {
 export type LocalizedAltSource = { alt: string; altFr?: string; altEs?: string };
 
 /**
+ * True when the image has a hand-written description in the three languages:
+ * it is then also displayed as a caption under the image.
+ */
+export function hasCaption(img: LocalizedAltSource): boolean {
+  return !isGenericAlt(img.alt) && Boolean(img.altFr && img.altEs);
+}
+
+/**
  * The alt text to render in `locale`, with the language it is written in.
  * A translation wins; without one, the English text is kept and marked
  * lang="en", so a screen reader reads it with the right voice instead of

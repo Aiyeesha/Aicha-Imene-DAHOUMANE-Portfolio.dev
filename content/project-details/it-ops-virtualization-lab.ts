@@ -8,84 +8,40 @@ const details: ProjectDetails = {
   "slug": "it-ops-virtualization-lab",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "VMware Workstation Pro 17, the lab hypervisor",
+      "altFr": "VMware Workstation Pro 17, hyperviseur du lab",
+      "altEs": "VMware Workstation Pro 17, hipervisor del laboratorio",
       "src": "/projects/it-ops-virtualization-lab/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
+      "alt": "Static IP address of the domain controller",
+      "altFr": "Adresse IP fixe du contrôleur de domaine",
+      "altEs": "Dirección IP fija del controlador de dominio",
       "src": "/projects/it-ops-virtualization-lab/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "DHCP address range and exclusions",
+      "altFr": "Plage d'adresses DHCP et exclusions",
+      "altEs": "Rango de direcciones DHCP y exclusiones",
       "src": "/projects/it-ops-virtualization-lab/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-5.webp"
+      "alt": "PXE response of the WDS deployment server",
+      "altFr": "Réponse PXE du serveur de déploiement WDS",
+      "altEs": "Respuesta PXE del servidor de despliegue WDS",
+      "src": "/projects/it-ops-virtualization-lab/screenshot-2.webp"
     },
     {
-      "alt": "Screenshot 6",
+      "alt": "Signing in to the WDS server during Windows setup",
+      "altFr": "Connexion au serveur WDS pendant l'installation de Windows",
+      "altEs": "Conexión al servidor WDS durante la instalación de Windows",
       "src": "/projects/it-ops-virtualization-lab/screenshot-6.webp"
     },
     {
-      "alt": "Screenshot 7",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 8",
+      "alt": "Permissions of the shared folder",
+      "altFr": "Droits du dossier partagé",
+      "altEs": "Permisos de la carpeta compartida",
       "src": "/projects/it-ops-virtualization-lab/screenshot-8.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-9.webp"
-    },
-    {
-      "alt": "Screenshot 10",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 11",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-11.webp"
-    },
-    {
-      "alt": "Screenshot 12",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-12.webp"
-    },
-    {
-      "alt": "Screenshot 13",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-14.webp"
-    },
-    {
-      "alt": "Screenshot 15",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-15.webp"
-    },
-    {
-      "alt": "Screenshot 16",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-16.webp"
-    },
-    {
-      "alt": "Screenshot 17",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-17.webp"
-    },
-    {
-      "alt": "Screenshot 18",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-18.webp"
-    },
-    {
-      "alt": "Screenshot 19",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-19.webp"
     }
   ],
   "locales": {
