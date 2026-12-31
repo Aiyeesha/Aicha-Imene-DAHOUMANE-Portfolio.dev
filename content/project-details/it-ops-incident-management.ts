@@ -20,7 +20,9 @@ const details: ProjectDetails = {
       "src": "/projects/it-ops-incident-management/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
+      "alt": "Autotask team dashboard: open incidents, alerts and tickets of the whole team",
+      "altFr": "Tableau de bord Autotask de l'équipe : incidents ouverts, alertes et tickets de toute l'équipe",
+      "altEs": "Panel de Autotask del equipo: incidentes abiertos, alertas y tickets de todo el equipo",
       "src": "/projects/it-ops-incident-management/screenshot-5.webp"
     }
   ],

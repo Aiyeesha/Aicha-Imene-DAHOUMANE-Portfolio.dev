@@ -8,20 +8,8 @@ const details: ProjectDetails = {
   "slug": "it-ops-rmm-supervision",
   "gallery": [
     {
-      "alt": "RMM Supervision — vue principale",
-      "src": "/projects/it-ops-rmm-supervision/2023-05-16%2016_44_15-.webp"
-    },
-    {
       "alt": "RMM Supervision — vue 2",
       "src": "/projects/it-ops-rmm-supervision/2023-05-16%2016_52_39-.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/it-ops-rmm-supervision/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
-      "src": "/projects/it-ops-rmm-supervision/screenshot-4.webp"
     },
     {
       "alt": "Screenshot 5",
