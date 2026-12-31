@@ -11,6 +11,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Accueil IT Ops** : le badge du premier écran affiche les titres TSSR (RNCP 5) et RNCP 6 ; le parcours Salesforce garde le sien (FR/EN/ES).
+- **Compétences** : Docker présenté comme « notions », comme dans les CV.
+- **Page Projets** : la note sur les projets Salesforce mentionne aussi le projet personnel.
+- **Palette de commandes** : un mot entier passe avant le début d'un mot plus long ; « cv » propose d'abord le CV.
 - **Legarant-AXG** : la couverture devient un schéma d'architecture lisible, décrit en FR/EN/ES (source : `docs/covers/`) ; elle remplace un logo de 212 × 175 px.
 - **Projets** : trois projets de formation archivés (Heme Biotech, Parkit, Poch'Lib) ; leurs textes et images restent dans le dépôt (`docs/archive/projects/`) et leurs adresses renvoient vers la page Projets, qui en présente 30.
 - **Filtres de la page Projets** : 7 thèmes pour IT Ops et 6 pour Salesforce, au lieu d'une vingtaine de catégories (FR/EN/ES).

@@ -27,6 +27,12 @@ describe("lib/search/paletteFilter", () => {
     expect(byKeyword).toBeGreaterThan(0);
   });
 
+  it("classe le mot entier avant le début d'un mot plus long", () => {
+    const cv = paletteFilter("Télécharger le CV", "cv");
+    expect(cv).toBeGreaterThan(paletteFilter(v("Veille CVE"), "cv"));
+    expect(cv).toBeGreaterThan(paletteFilter(v("CVE en production"), "cv"));
+  });
+
   it("exige que chaque mot corresponde quelque part", () => {
     expect(paletteFilter(v("Développement backend Apex"), "apex lwc")).toBe(0);
     expect(paletteFilter(v("Développement backend Apex"), "apex lwc", ["LWC"])).toBeGreaterThan(0);

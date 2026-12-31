@@ -20,7 +20,7 @@ import { OPEN_COMMAND_PALETTE_EVENT } from "@/lib/commandPaletteEvents";
 import { scrollToSection } from "@/lib/anchorScroll";
 import { showTestimonials } from "@/content/testimonials";
 import type { PaletteEntry, PaletteIndex } from "@/lib/search/paletteIndex";
-import { paletteFilter, VALUE_SEPARATOR } from "@/lib/search/paletteFilter";
+import { paletteFilter, VALUE_SEPARATOR, WHOLE_WORD_SCORE } from "@/lib/search/paletteFilter";
 
 // ── Styles injected once via <style> ─────────────────────────────────────────
 // cmdk only accepts class names, so the overlay and panel are styled here.
@@ -276,6 +276,42 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
   // ── Shared item class ────────────────────────────────────────────────────────
   const itemCls = "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm cursor-pointer outline-hidden";
 
+  // cmdk sorts items inside a group but keeps the groups in render order: a
+  // search for the CV ("cv", "download") would list the CVE projects first.
+  // The links group, which holds the CV, then moves to the top. Its items need
+  // an explicit value: cmdk reads the others from their rendered text, which
+  // an item mounted during a search does not have yet.
+  const cvFirst = searching && paletteFilter(L.downloadCv, search) >= WHOLE_WORD_SCORE;
+
+  // ── External links ──────────────────────────────────────────────────────────
+  const linksGroup = (
+    <Command.Group heading={L.links}>
+      <Command.Item
+        value={L.downloadCv}
+        onSelect={() => run(() => {
+          const a = document.createElement("a");
+          a.href = cvUrl;
+          a.download = `Aicha-Imene-DAHOUMANE-CV-${locale}-${track}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        })}
+        className={itemCls}
+      >
+        <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3" />
+        {L.downloadCv}
+      </Command.Item>
+      <Command.Item
+        value={L.linkedin}
+        onSelect={() => run(() => window.open(linkedInUrl, "_blank", "noreferrer"))}
+        className={itemCls}
+      >
+        <Icon d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z M2 9h4v12H2z M4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+        {L.linkedin}
+      </Command.Item>
+    </Command.Group>
+  );
+
   return (
     <>
       {/* cmdk styles, injected once */}
@@ -307,6 +343,8 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
           {/* Command list */}
           <Command.List>
             <Command.Empty>{L.noResults}</Command.Empty>
+
+            {cvFirst && linksGroup}
 
             {/* ── Content search (only while typing) ──────────────────── */}
             {searching && contentGroups.map(({ heading, entries, icon }) => (
@@ -443,30 +481,7 @@ export default function CommandPalette({ defaultOpen = false }: { defaultOpen?: 
               ))}
             </Command.Group>
 
-            {/* ── External links ──────────────────────────────────────── */}
-            <Command.Group heading={L.links}>
-              <Command.Item
-                onSelect={() => run(() => {
-                  const a = document.createElement("a");
-                  a.href = cvUrl;
-                  a.download = `Aicha-Imene-DAHOUMANE-CV-${locale}-${track}.pdf`;
-                  document.body.appendChild(a);
-                  a.click();
-                  document.body.removeChild(a);
-                })}
-                className={itemCls}
-              >
-                <Icon d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3" />
-                {L.downloadCv}
-              </Command.Item>
-              <Command.Item
-                onSelect={() => run(() => window.open(linkedInUrl, "_blank", "noreferrer"))}
-                className={itemCls}
-              >
-                <Icon d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z M2 9h4v12H2z M4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-                {L.linkedin}
-              </Command.Item>
-            </Command.Group>
+            {!cvFirst && linksGroup}
           </Command.List>
 
           {/* Footer: keyboard legend, hidden on touch screens (no keyboard) */}

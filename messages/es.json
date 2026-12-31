@@ -39,6 +39,7 @@
     "proof3": "Documentado y mantenible",
     "availability": "Indefinido",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 · Trailhead Expeditioner",
+    "credentialsSummaryItops": "TSSR (RNCP 5) · RNCP 6",
     "startHere": "Empieza aquí:",
     "switchToSalesforce": "Ver perfil Salesforce →",
     "switchToItops": "Ver perfil IT Ops →"
@@ -80,7 +81,7 @@
     "tabAll": "Todos",
     "tabBridge": "Cruzados",
     "tabSecurity": "Seguridad",
-    "ratioNote": "¿Por qué {itops} proyectos IT Ops frente a {salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son proyectos de formación y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto y su periodo."
+    "ratioNote": "¿Por qué {itops} proyectos IT Ops frente a {salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son, por tanto, proyectos de formación, un proyecto personal y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto y su periodo."
   },
   "sections": {
     "testimonials_title": "Testimonios",
