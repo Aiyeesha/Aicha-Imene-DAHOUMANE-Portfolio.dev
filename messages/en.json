@@ -563,7 +563,7 @@
         "soloTitle": "What takes coordination",
         "solo": "Deploying Salesforce metadata has its own rules: no native undo, dependency order between components, mandatory Apex tests in production. A DevOps pipeline has to account for them from the design stage, and the rollback procedure has to be written in advance.",
         "mineTitle": "What I deliver",
-        "mine": "DevOps practices applied to Salesforce delivery — automated validation of every Pull Request against the org, server-to-server JWT Bearer authentication, a private key wiped from the runner after every run, a documented SFDX rollback procedure — applied to how Salesforce releases are delivered, not just how they're coded.",
+        "mine": "DevOps practices applied to Salesforce delivery — automated validation of every Pull Request against the org, org credentials stored in GitHub Secrets (SFDX Auth URL), production release by Quick Deploy triggered manually after UAT, a documented rollback procedure — applied to how Salesforce releases are delivered, not just how they're coded.",
         "proofs": [
           {
             "label": "Personal project — Salesforce release procedure",
@@ -579,10 +579,14 @@
         "soloTitle": "What takes coordination",
         "solo": "Protection rests on two levels: server-side authentication, then the actual permissions on the Salesforce side (Permission Set, CRUD/FLS, sharing rules). Both have to be defined together so that access stays limited to what is strictly needed.",
         "mineTitle": "What I deliver",
-        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, CRUD/FLS checks, WITH USER_MODE queries — together with server-side authentication, in the same sprint. Access is scoped before go-live.",
+        "mine": "I design the integration's permissions on the Salesforce side — a dedicated integration user, an explicit Permission Set, with sharing classes and Security.stripInaccessible before every create or update — together with server-side authentication (OAuth Client Credentials in production). Access is defined before go-live.",
         "proofs": [
           {
-            "label": "RNCP 6 training project — iDEM Connect Apex backend",
+            "label": "RNCP 6 training project — Legarant-AXG integration",
+            "href": "/projects/legarant-axg-salesforce-deployment"
+          },
+          {
+            "label": "RNCP 6 training project — iDEM Connect CRUD/FLS checks",
             "href": "/projects/idemconnect-apex-backend"
           },
           {

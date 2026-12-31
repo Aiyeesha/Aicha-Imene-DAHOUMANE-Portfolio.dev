@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Profil hybride** : cas 02 et 03 alignés sur les projets cités en preuve (SFDX Auth URL et Quick Deploy ; droits d'intégration de Legarant-AXG), sans mention de JWT ni de `WITH USER_MODE` (FR/EN/ES).
 - **Accessibilité** : liens assombris dans les encadrés des articles (contraste insuffisant), et article pfSense ajouté aux pages contrôlées par axe-core.
 - **CV ATS français** : niveau d'anglais « C1 compréhension orale, B2 lecture », comme dans les autres versions ; un test vérifie que chaque CV tient sur une page.
 - **Compétences** : Java présenté comme pratiqué en entreprise, en formation et en labs, comme dans l'expérience.
