@@ -87,6 +87,8 @@ const UNPUBLISHED_BLOG_REDIRECTS = UNPUBLISHED_POSTS.map((slug) => ({
 
 // Projects removed from the gallery (status "draft" in content/projects.ts)
 // that a published project now contains: permanent (308) redirect to it.
+// Archived training projects go to the gallery instead, with a temporary
+// redirect: links shared earlier keep working and they may come back.
 // Other drafts are not listed: their page returns a real 404, which tells
 // search engines the URL is gone (a redirect to the gallery is a soft 404).
 const UNPUBLISHED_PROJECTS = [
@@ -97,6 +99,12 @@ const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) 
   source: `/:locale(en|fr|es)/projects/${slug}`,
   destination: `/:locale/projects/${target}`,
   permanent: true,
+}));
+
+const ARCHIVED_PROJECT_REDIRECTS = ["hemebiotech-java-debug", "parkit-java-testing", "pochlib-ui"].map((slug) => ({
+  source: `/:locale(en|fr|es)/projects/${slug}`,
+  destination: "/:locale/projects",
+  permanent: false,
 }));
 
 const nextConfig = {
@@ -169,6 +177,7 @@ const nextConfig = {
       // Unpublished blog posts point to the blog index. Temporary (307) so a post can be republished without a cached permanent redirect.
       ...UNPUBLISHED_BLOG_REDIRECTS,
       ...UNPUBLISHED_PROJECT_REDIRECTS,
+      ...ARCHIVED_PROJECT_REDIRECTS,
       // Single contact form: the old /contact page now lives in the home
       // page's #contact form. Temporary (307) so a dedicated page can return.
       {

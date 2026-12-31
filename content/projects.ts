@@ -109,7 +109,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 200,
-    "status": "published"
+    "status": "draft"
   },
   {
     "slug": "homelab-cowrie-honeypot",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 210,
-    "status": "published"
+    "status": "draft"
   },
   {
     "slug": "pochlib-ui",
@@ -478,7 +478,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 220,
-    "status": "published"
+    "status": "draft"
   },
   {
     "slug": "python-network-scanner",
@@ -1421,7 +1421,7 @@ export const projects: Project[] = [
     "track": "salesforce",
     "categories": [
       "Salesforce",
-      "Delivery"
+      "Solution"
     ],
     "tags": [
       "Lightning",
@@ -1621,6 +1621,7 @@ export const projects: Project[] = [
     "categories": [
       "Salesforce",
       "Architecture",
+      "Back-end",
       "Security",
       "Luxury & Fashion"
     ],
@@ -1789,7 +1790,7 @@ export const projects: Project[] = [
     "categories": [
       "DevOps",
       "Automation",
-      "Delivery"
+      "Deployment"
     ],
     "tags": [
       "CI/CD",

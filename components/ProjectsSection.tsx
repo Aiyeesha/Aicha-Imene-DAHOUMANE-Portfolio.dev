@@ -3,7 +3,7 @@
 // ProjectsSection.tsx
 // -------------------
 // "All projects" section: Salesforce / IT Ops / cross-domain / security tabs
-// with per-tab counts, category filters and full-text search. Category and
+// with per-tab counts, theme filters and full-text search. Category and
 // search reset when the track changes.
 
 import { useMemo, useRef, useState } from "react";
@@ -58,6 +58,7 @@ import { useTrack } from "@/app/[locale]/providers";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { getBadgeClass, tBadge, tCategory, tTag } from "@/i18n/projectTaxonomy";
+import { filtersFor, matchesFilter } from "@/lib/projectFilters";
 import type { ProjectCard } from "@/lib/data/projectCards";
 
 type ProjectsSectionProps = {
@@ -133,19 +134,16 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
     }
   }
 
-  // ── Categories available in the active tab ───────────────────
+  // ── Theme filters available in the active tab ────────────────
   const categories = useMemo(() => {
-    const set = new Set<string>();
-    projects
-      .filter((p) => {
-        if (!(includeFeatured || !p.featured)) return false;
-        if (activeTab === "all") return true;
-        if (activeTab === "bridge") return !!p.is_bridge;
-        if (activeTab === "security") return !!p.is_security;
-        return p.track === activeTab;
-      })
-      .forEach((p) => (p.categories ?? []).forEach((c) => set.add(c)));
-    return ["All", ...Array.from(set)];
+    const inTab = projects.filter((p) => {
+      if (!(includeFeatured || !p.featured)) return false;
+      if (activeTab === "all") return true;
+      if (activeTab === "bridge") return !!p.is_bridge;
+      if (activeTab === "security") return !!p.is_security;
+      return p.track === activeTab;
+    });
+    return ["All", ...filtersFor(inTab)];
   }, [activeTab, projects, includeFeatured]);
 
   const allCount = useMemo(() =>
@@ -208,7 +206,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
             : projects.filter((p) => p.track === activeTab && (includeFeatured || !p.featured))
       : projects.filter((p) => p.track === track && (includeFeatured || !p.featured));
     return base.filter((p) => {
-      const inCat = active === "All" ? true : (p.categories ?? []).includes(active);
+      const inCat = active === "All" ? true : matchesFilter(p, active);
       const text = ((p.title ?? "") + " " + (p.summary ?? "") + " " + (p.tags ?? []).join(" ")).toLowerCase();
       const inQ  = q.trim() === "" ? true : text.includes(q.trim().toLowerCase());
       return inCat && inQ;
@@ -315,6 +313,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
               key={c}
               type="button"
               onClick={() => setActive(c)}
+              aria-pressed={active === c}
               className={`shrink-0 rounded-full border px-4 py-2 text-sm soft-ring ${
                 active === c
                   ? track === "salesforce"
