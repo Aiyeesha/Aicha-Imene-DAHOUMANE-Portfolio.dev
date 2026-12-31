@@ -878,7 +878,6 @@ export const projects: Project[] = [
       "Squid Proxy",
       "Firewall",
       "Network Security",
-      "VPN",
       "FreeBSD"
     ],
     "highlights": [

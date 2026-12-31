@@ -309,7 +309,7 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
     "es": [
       "Modelo de datos de 5 objetos: Prospecto (Lead), Viajero (Person Account), objetos Viaje y Viaje Comprado distintos, Flota de autobuses vinculada a varios viajes",
       "2 Flows desencadenados por registro: descuento automático de plazas disponibles y correo de confirmación al cambiar el estado del prospecto",
-      "Seguridad por roles Norte/Sur con reglas de compartición y OWD por objeto (privado, público de lectura/escritura, controlado por el padre)"
+      "Seguridad por roles Norte/Sur con reglas de colaboración y OWD por objeto (privado, público de lectura/escritura, controlado por el padre)"
     ]
   },
   "idemconnect-apex-backend": {

@@ -84,7 +84,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Unprotected devices",
-              "value": "6 (UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
+              "value": "6 (including UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
             },
             {
               "label": "Total storage used",
@@ -270,7 +270,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Appareils non protégés",
-              "value": "6 (UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
+              "value": "6 (dont UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
             },
             {
               "label": "Stockage total utilisé",
@@ -456,7 +456,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Dispositivos no protegidos",
-              "value": "6 (UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
+              "value": "6 (entre ellos, UPS-01, VMware vCenter Server, ACRONIS, SRV-MAIL-01)"
             },
             {
               "label": "Almacenamiento total utilizado",

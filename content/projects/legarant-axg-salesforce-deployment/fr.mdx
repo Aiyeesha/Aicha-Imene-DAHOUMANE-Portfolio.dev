@@ -69,7 +69,7 @@ La couche Apex est déployée via **Salesforce DX** (métadonnées versionnées,
 | **OAuth différencié par environnement** : Client Credentials en prod, Username-Password confiné au sandbox | Un seul flow Username-Password partout (plus rapide à câbler) | La production ne repose sur **aucun mot de passe stocké** ; seuls `client_id`/`client_secret` en variables de config |
 | **Duplicate Rule en mode Alerte**, pas blocage strict | Blocage dur à la création | Le contact peut légitimement déjà exister côté AXG : on signale, l'utilisateur métier tranche |
 | **`DELETE` = désactivation** (`IsActive = false`) | Suppression physique de l'enregistrement | Règle de conservation du secteur assurance — contrainte réglementaire, pas préférence technique |
-| **API REST Composite** pour les écritures en lot | Appels unitaires en boucle | Jusqu'à 25 sous-requêtes / 200 objets par appel : consommation de limites API réduite et cohérence transactionnelle (rollback si une sous-requête échoue) |
+| **API REST Composite** pour les écritures en lot | Appels unitaires en boucle | Jusqu'à 25 sous-requêtes par appel avec Composite, ou 200 enregistrements avec sObject Collections : consommation de limites API réduite et cohérence transactionnelle avec `allOrNone` (rollback si une écriture échoue) |
 
 ## Sécurité par conception
 

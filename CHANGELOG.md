@@ -11,6 +11,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Fiches projets** : valeurs ambiguës clarifiées (Cowrie, Acronis, capture Scapy), étiquette VPN retirée du lab pfSense, Hyper-V et VirtualBox cités dans le lab de virtualisation, limites de WireBrite reprises du dépôt, API Composite et sObject Collections distinguées dans Legarant-AXG (FR/EN/ES).
+- **Articles** : noms actuels de Microsoft (Entra ID, Intune) dans le guide Autopilot, liste de filtrage encore distribuée dans l'article pfSense, dépôts Git pris en charge par DevOps Center (FR/EN/ES).
+- **Espagnol** : « reglas de colaboración », terme officiel de Salesforce, et mention Linguaskill dans les langues.
 - **Digit Learning et Tours For Life** : les fiches précisent que le projet a été réalisé dans une Dev Org, avec la documentation comme livrable, donc sans dépôt ; technologies de Digit Learning corrigées (Flows, et non Apex ou LWC) (FR/EN/ES).
 - **FASHA** : lien vers le bon dépôt (`Optimisez-un-backend-Apex`) ; fiche alignée sur le code corrigé.
 - **Fiches Salesforce** : portée réelle de `WITH SECURITY_ENFORCED` (iDEM Connect et page Sécurité Salesforce), sens de la relation bus / voyage (Tours For Life), Quick Actions possibles aussi en LWC (WireBrite), place de DevOps Center et absence de dépôt signalée (pipeline CI/CD) (FR/EN/ES).

@@ -236,12 +236,12 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
       },
       {
         title: "Administración y automatización",
-        pitch: "Configuro la org y automatizo los procesos de negocio con Flow, manteniendo el control de la seguridad: perfiles, permission sets, compartición.",
+        pitch: "Configuro la org y automatizo los procesos de negocio con Flow, manteniendo el control de la seguridad: perfiles, permission sets, reglas de colaboración.",
         description: "Modelo de datos, automatizaciones declarativas y control de accesos, del sandbox a producción.",
         bullets: [
           "Modelo de datos y objetos personalizados",
           "Record-Triggered Flows y Screen Flows",
-          "Perfiles, permission sets y reglas de compartición",
+          "Perfiles, permission sets y reglas de colaboración",
           "Informes y paneles"
         ],
         experience: "LD Digitales (formación dual y después contrato indefinido); perfil Trailhead Expeditioner.",

@@ -69,7 +69,7 @@ La capa Apex se despliega mediante **Salesforce DX** (metadatos versionados, sin
 | **Flujo OAuth por entorno**: Client Credentials en producción, Username-Password confinado a la sandbox | Un único flujo Username-Password en todas partes (más rápido de conectar) | La producción no depende de **ninguna contraseña almacenada**; solo `client_id`/`client_secret` como variables de configuración |
 | **Duplicate Rule en modo Alerta**, no bloqueo estricto | Bloqueo duro al crear | El contacto puede existir legítimamente ya del lado de AXG: se señala, decide el usuario de negocio |
 | **`DELETE` = desactivación** (`IsActive = false`) | Eliminación física del registro | Regla de conservación del sector de seguros — una restricción reglamentaria, no una preferencia técnica |
-| **API REST Composite** para escrituras por lotes | Llamadas unitarias en bucle | Hasta 25 subsolicitudes / 200 objetos por llamada: menor consumo de límites de API y coherencia transaccional (rollback si falla una subsolicitud) |
+| **API REST Composite** para escrituras por lotes | Llamadas unitarias en bucle | Hasta 25 subsolicitudes por llamada con Composite, o 200 registros con sObject Collections: menor consumo de límites de API y coherencia transaccional con `allOrNone` (rollback si falla una escritura) |
 
 ## Seguridad por diseño
 

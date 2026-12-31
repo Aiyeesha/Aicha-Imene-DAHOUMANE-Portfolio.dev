@@ -136,7 +136,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         {
           title: "Soft skills y forma de trabajar",
           items: [
-            "Francés (nativo), Inglés (C1 comprensión oral, B2 lectura), Español (B1), Italiano (A1)",
+            "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
             "Documentación técnica clara",
             "Comunicación activa con interlocutores no técnicos",
             "Colaboración remota (múltiples zonas horarias)",
@@ -181,7 +181,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       {
         title: "Idiomas y colaboración",
         items: [
-          "Francés (nativo), Inglés (C1 comprensión oral, B2 lectura), Español (B1), Italiano (A1)",
+          "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
           "Colaboración remota",
           "Comunicación estructurada",
           "Autonomía",
