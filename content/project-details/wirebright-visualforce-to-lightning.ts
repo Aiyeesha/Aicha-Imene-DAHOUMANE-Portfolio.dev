@@ -12,16 +12,8 @@ const details: ProjectDetails = {
       "src": "/projects/wirebright-visualforce-to-lightning/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-1.webp"
-    },
-    {
       "alt": "Screenshot 2",
       "src": "/projects/wirebright-visualforce-to-lightning/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-3.webp"
     },
     {
       "alt": "Screenshot 4",
@@ -34,14 +26,6 @@ const details: ProjectDetails = {
     {
       "alt": "Screenshot 6",
       "src": "/projects/wirebright-visualforce-to-lightning/screenshot-6.webp"
-    },
-    {
-      "alt": "Screenshot 7",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 8",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-8.webp"
     },
     {
       "alt": "Screenshot 9",
@@ -74,10 +58,6 @@ const details: ProjectDetails = {
     {
       "alt": "Screenshot 16",
       "src": "/projects/wirebright-visualforce-to-lightning/screenshot-16.webp"
-    },
-    {
-      "alt": "Screenshot 17",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-17.webp"
     }
   ],
   "locales": {

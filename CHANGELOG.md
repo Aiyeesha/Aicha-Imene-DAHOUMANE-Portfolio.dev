@@ -11,6 +11,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Galeries** : 17 captures en double et une capture au jour incertain retirées de dix projets.
+- **Badge des diplômes** : équivalences européennes EQF 5 et EQF 6 ajoutées en anglais et en espagnol.
 - **Lab pfSense** : captures recadrées et doublons retirés ; l'article et la page du projet signalent que Squid, SquidGuard et LightSquid sont dépréciés par Netgate et ne doivent plus être déployés (FR/EN/ES).
 - **Articles techniques** : commandes et explications corrigées dans sept guides (Windows Server, déploiement Salesforce, AD et GPO, Autopilot, Flow ou Apex, SOQL, triggers Apex) (FR/EN/ES).
 - **Tours For Life** : le partage par défaut de la flotte de bus est décrit tel que configuré (public en lecture/écriture).

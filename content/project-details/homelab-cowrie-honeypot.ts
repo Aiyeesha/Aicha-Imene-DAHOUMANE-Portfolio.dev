@@ -40,10 +40,6 @@ const details: ProjectDetails = {
       "src": "/projects/homelab-cowrie-honeypot/screenshot-7.webp"
     },
     {
-      "alt": "Screenshot 8",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-8.webp"
-    },
-    {
       "alt": "Screenshot 9",
       "src": "/projects/homelab-cowrie-honeypot/screenshot-9.webp"
     },

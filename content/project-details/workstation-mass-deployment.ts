@@ -52,14 +52,6 @@ const details: ProjectDetails = {
       "src": "/projects/workstation-mass-deployment/screenshot-12.webp"
     },
     {
-      "alt": "Screenshot 13",
-      "src": "/projects/workstation-mass-deployment/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
-      "src": "/projects/workstation-mass-deployment/screenshot-14.webp"
-    },
-    {
       "alt": "Screenshot 15",
       "src": "/projects/workstation-mass-deployment/screenshot-15.webp"
     },

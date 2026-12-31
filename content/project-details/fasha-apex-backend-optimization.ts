@@ -60,10 +60,6 @@ const details: ProjectDetails = {
       "src": "/projects/fasha-apex-backend-optimization/screenshot-12.webp"
     },
     {
-      "alt": "Screenshot 13",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-13.webp"
-    },
-    {
       "alt": "Screenshot 14",
       "src": "/projects/fasha-apex-backend-optimization/screenshot-14.webp"
     },

@@ -24,10 +24,6 @@ const details: ProjectDetails = {
       "src": "/projects/digit-learning-salesforce-update/screenshot-3.webp"
     },
     {
-      "alt": "Screenshot 4",
-      "src": "/projects/digit-learning-salesforce-update/screenshot-4.webp"
-    },
-    {
       "alt": "Data model — Mentor, Étudiants, Formations, Formations achetées",
       "src": "/projects/digit-learning-salesforce-update/screenshot-data-model.png"
     },

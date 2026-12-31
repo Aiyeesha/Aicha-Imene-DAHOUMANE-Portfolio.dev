@@ -18,10 +18,6 @@ const details: ProjectDetails = {
     {
       "alt": "Screenshot 2",
       "src": "/projects/avenir-telecom-lightning-app/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/avenir-telecom-lightning-app/screenshot-3.webp"
     }
   ],
   "locales": {

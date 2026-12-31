@@ -78,14 +78,6 @@ const details: ProjectDetails = {
     {
       "alt": "Screenshot 17",
       "src": "/projects/it-ops-virtualization-lab/screenshot-17.webp"
-    },
-    {
-      "alt": "Screenshot 18",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-18.webp"
-    },
-    {
-      "alt": "Screenshot 19",
-      "src": "/projects/it-ops-virtualization-lab/screenshot-19.webp"
     }
   ],
   "locales": {

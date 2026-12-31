@@ -58,18 +58,6 @@ const details: ProjectDetails = {
     {
       "alt": "Screenshot 12",
       "src": "/projects/tours-for-life-salesforce-solution/screenshot-12.webp"
-    },
-    {
-      "alt": "Screenshot 13",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-14.webp"
-    },
-    {
-      "alt": "Screenshot 15",
-      "src": "/projects/tours-for-life-salesforce-solution/screenshot-15.webp"
     }
   ],
   "locales": {

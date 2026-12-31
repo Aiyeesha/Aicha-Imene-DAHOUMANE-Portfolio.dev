@@ -12,10 +12,6 @@ const details: ProjectDetails = {
       "src": "/projects/homelab-network-sniffing/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/homelab-network-sniffing/screenshot-1.webp"
-    },
-    {
       "alt": "Screenshot 2",
       "src": "/projects/homelab-network-sniffing/screenshot-2.webp"
     },
