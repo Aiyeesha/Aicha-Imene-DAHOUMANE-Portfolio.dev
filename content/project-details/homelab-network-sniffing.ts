@@ -8,35 +8,39 @@ const details: ProjectDetails = {
   "slug": "homelab-network-sniffing",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "ARP and ICMP frames in Wireshark",
+      "altFr": "Trames ARP et ICMP dans Wireshark",
+      "altEs": "Tramas ARP e ICMP en Wireshark",
       "src": "/projects/homelab-network-sniffing/cover.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/homelab-network-sniffing/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/homelab-network-sniffing/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "Filtered HTTP traffic",
+      "altFr": "Trafic HTTP filtré",
+      "altEs": "Tráfico HTTP filtrado",
       "src": "/projects/homelab-network-sniffing/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
+      "alt": "HTTP exchange readable in clear text",
+      "altFr": "Échange HTTP lisible en clair",
+      "altEs": "Intercambio HTTP legible en texto claro",
       "src": "/projects/homelab-network-sniffing/screenshot-5.webp"
     },
     {
-      "alt": "Screenshot 6",
+      "alt": "FTP session: credentials sent in clear text",
+      "altFr": "Session FTP : les identifiants passent en clair",
+      "altEs": "Sesión FTP: las credenciales viajan en texto claro",
       "src": "/projects/homelab-network-sniffing/screenshot-6.webp"
     },
     {
-      "alt": "Screenshot 7",
+      "alt": "Python capture script using Scapy",
+      "altFr": "Script Python de capture avec Scapy",
+      "altEs": "Script de captura en Python con Scapy",
       "src": "/projects/homelab-network-sniffing/screenshot-7.webp"
     },
     {
-      "alt": "Screenshot 8",
+      "alt": "Live output of the script",
+      "altFr": "Résultat du script en direct",
+      "altEs": "Resultado del script en directo",
       "src": "/projects/homelab-network-sniffing/screenshot-8.webp"
     }
   ],

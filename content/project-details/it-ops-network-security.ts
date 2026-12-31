@@ -8,32 +8,40 @@ const details: ProjectDetails = {
   "slug": "it-ops-network-security",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Virtual networks of the lab",
+      "altFr": "Réseaux virtuels du lab",
+      "altEs": "Redes virtuales del laboratorio",
       "src": "/projects/it-ops-network-security/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
+      "alt": "Two network adapters for the firewall",
+      "altFr": "Deux cartes réseau pour le pare-feu",
+      "altEs": "Dos tarjetas de red para el firewall",
       "src": "/projects/it-ops-network-security/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
-      "src": "/projects/it-ops-network-security/screenshot-2.webp"
+      "alt": "Aliases for the client machines and the servers",
+      "altFr": "Alias des postes clients et des serveurs",
+      "altEs": "Alias de los equipos cliente y de los servidores",
+      "src": "/projects/it-ops-network-security/screenshot-7.webp"
     },
     {
-      "alt": "Screenshot 3",
-      "src": "/projects/it-ops-network-security/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "LAN rules: internet access denied to the servers",
+      "altFr": "Règles LAN : accès Internet refusé aux serveurs",
+      "altEs": "Reglas LAN: acceso a internet denegado a los servidores",
       "src": "/projects/it-ops-network-security/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
-      "src": "/projects/it-ops-network-security/screenshot-5.webp"
+      "alt": "Internal certificate authority",
+      "altFr": "Autorité de certification interne",
+      "altEs": "Autoridad de certificación interna",
+      "src": "/projects/it-ops-network-security/screenshot-3.webp"
     },
     {
-      "alt": "Screenshot 7",
-      "src": "/projects/it-ops-network-security/screenshot-7.webp"
+      "alt": "Squid, SquidGuard and LightSquid packages of the lab",
+      "altFr": "Paquets Squid, SquidGuard et LightSquid du lab",
+      "altEs": "Paquetes Squid, SquidGuard y LightSquid del laboratorio",
+      "src": "/projects/it-ops-network-security/screenshot-2.webp"
     }
   ],
   "locales": {

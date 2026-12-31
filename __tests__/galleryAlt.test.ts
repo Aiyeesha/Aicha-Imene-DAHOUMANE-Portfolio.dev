@@ -4,7 +4,7 @@
 // __tests__/galleryAlt.test.ts
 // Alt texts of the project galleries (lib/galleryAlt.ts).
 
-import { isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
+import { hasCaption, isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
 import { projectDetails } from "@/content/projectDetails";
 
 describe("lib/galleryAlt", () => {
@@ -26,6 +26,31 @@ describe("lib/galleryAlt", () => {
   it("garde l'anglais, marqué lang=en, sans traduction", () => {
     expect(localizedAlt({ alt: "Status page" }, "fr")).toEqual({ alt: "Status page", lang: "en" });
     expect(localizedAlt({ alt: "Status page" }, "es")).toEqual({ alt: "Status page", lang: "en" });
+  });
+
+  it("n'affiche une légende que si elle existe dans les trois langues", () => {
+    expect(hasCaption(img)).toBe(true);
+    expect(hasCaption({ alt: "Status page" })).toBe(false);
+    expect(hasCaption({ alt: "Cover", altFr: "Couverture", altEs: "Portada" })).toBe(false);
+  });
+
+  // Galleries reduced to a validated selection: every image has its caption.
+  it.each([
+    "fasha-apex-backend-optimization",
+    "wirebright-visualforce-to-lightning",
+    "tours-for-life-salesforce-solution",
+    "legarant-axg-salesforce-deployment",
+    "ltp-apex-backend-prototype",
+    "workstation-mass-deployment",
+    "it-ops-virtualization-lab",
+    "it-ops-network-security",
+    "homelab-cowrie-honeypot",
+    "homelab-network-sniffing",
+  ])("légende les 5 ou 6 captures de %s", (slug) => {
+    const gallery = projectDetails.find((d) => d.slug === slug)?.gallery ?? [];
+    expect(gallery.length).toBeGreaterThanOrEqual(5);
+    expect(gallery.length).toBeLessThanOrEqual(6);
+    expect(gallery.every(hasCaption)).toBe(true);
   });
 
   it("traduit en FR et ES chaque capture de l'étude de cas DevOps", () => {

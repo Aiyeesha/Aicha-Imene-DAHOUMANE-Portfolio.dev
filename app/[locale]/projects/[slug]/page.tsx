@@ -4,7 +4,7 @@ import { ogLocale, ogAlternateLocales } from "@/lib/i18n/ogLocale";
 import { getPublishedProjectBySlugWithAssetsCached } from "@/lib/data/projectBySlug.cached";
 import { notFound } from "next/navigation";
 import ImageGallery from "@/components/ImageGallery";
-import { isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
+import { hasCaption, isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
 import Image from "next/image";
 import ProjectClientLogo from "@/components/ProjectClientLogo";
 import Link from "next/link";
@@ -389,6 +389,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               />
             </div>
           </div>
+        )}
+        {/* Visible caption; same text as the alt, so hidden from screen readers */}
+        {coverImage && hasCaption(coverImage) && (
+          <p aria-hidden="true" className="mt-2 text-sm text-muted">{coverAlt.alt}</p>
         )}
 
         {/* ── LOCALE FALLBACK NOTICE ───────────────────────────────────────────

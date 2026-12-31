@@ -8,68 +8,40 @@ const details: ProjectDetails = {
   "slug": "fasha-apex-backend-optimization",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Apex tests: 14 passed, 80 to 100% coverage per class",
+      "altFr": "Tests Apex : 14 tests réussis, 80 à 100 % de couverture par classe",
+      "altEs": "Pruebas Apex: 14 superadas, del 80 al 100 % de cobertura por clase",
       "src": "/projects/fasha-apex-backend-optimization/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-1.webp"
-    },
-    {
-      "alt": "Screenshot 2",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
+      "alt": "Initial architecture, with the flaws I found",
+      "altFr": "Architecture de départ, avec les défauts relevés",
+      "altEs": "Arquitectura inicial, con los defectos detectados",
       "src": "/projects/fasha-apex-backend-optimization/screenshot-3.webp"
     },
     {
-      "alt": "Screenshot 4",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-4.webp"
-    },
-    {
-      "alt": "Screenshot 5",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-5.webp"
-    },
-    {
-      "alt": "Screenshot 6",
+      "alt": "Target architecture: trigger, handler, service and asynchronous jobs",
+      "altFr": "Architecture cible : déclencheur, handler, service et traitements asynchrones",
+      "altEs": "Arquitectura final: trigger, handler, servicio y procesos asíncronos",
       "src": "/projects/fasha-apex-backend-optimization/screenshot-6.webp"
     },
     {
-      "alt": "Screenshot 7",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 8",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-8.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-9.webp"
-    },
-    {
-      "alt": "Screenshot 10",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 11",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-11.webp"
-    },
-    {
-      "alt": "Screenshot 12",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-12.webp"
-    },
-    {
-      "alt": "Screenshot 14",
+      "alt": "A single trigger on Order, with no business logic",
+      "altFr": "Un seul déclencheur sur Order, sans logique métier",
+      "altEs": "Un solo trigger en Order, sin lógica de negocio",
       "src": "/projects/fasha-apex-backend-optimization/screenshot-14.webp"
     },
     {
-      "alt": "Screenshot 15",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-15.webp"
+      "alt": "Service that calculates revenue per account",
+      "altFr": "Service de calcul du chiffre d'affaires par compte",
+      "altEs": "Servicio de cálculo de la facturación por cuenta",
+      "src": "/projects/fasha-apex-backend-optimization/screenshot-10.webp"
     },
     {
-      "alt": "Screenshot 16",
-      "src": "/projects/fasha-apex-backend-optimization/screenshot-16.webp"
+      "alt": "Batch job scheduled every Sunday at 10 p.m.",
+      "altFr": "Traitement par lot planifié chaque dimanche à 22 h",
+      "altEs": "Proceso por lotes programado cada domingo a las 22 h",
+      "src": "/projects/fasha-apex-backend-optimization/screenshot-11.webp"
     }
   ],
   "locales": {

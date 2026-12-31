@@ -8,56 +8,40 @@ const details: ProjectDetails = {
   "slug": "wirebright-visualforce-to-lightning",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Before: the home page in Salesforce Classic",
+      "altFr": "Avant : l'accueil en Salesforce Classic",
+      "altEs": "Antes: la página de inicio en Salesforce Classic",
       "src": "/projects/wirebright-visualforce-to-lightning/cover.webp"
     },
     {
-      "alt": "Screenshot 2",
+      "alt": "After: the home page in Lightning Experience",
+      "altFr": "Après : l'accueil en Lightning Experience",
+      "altEs": "Después: la página de inicio en Lightning Experience",
       "src": "/projects/wirebright-visualforce-to-lightning/screenshot-2.webp"
     },
     {
-      "alt": "Screenshot 4",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-4.webp"
-    },
-    {
-      "alt": "Screenshot 5",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-5.webp"
-    },
-    {
-      "alt": "Screenshot 6",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-6.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-9.webp"
-    },
-    {
-      "alt": "Screenshot 10",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 11",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-11.webp"
-    },
-    {
-      "alt": "Screenshot 12",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-12.webp"
-    },
-    {
-      "alt": "Screenshot 13",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-13.webp"
-    },
-    {
-      "alt": "Screenshot 14",
+      "alt": "Review of what to migrate: JavaScript buttons and Visualforce pages",
+      "altFr": "Analyse des éléments à migrer : boutons JavaScript et pages Visualforce",
+      "altEs": "Análisis de los elementos por migrar: botones JavaScript y páginas Visualforce",
       "src": "/projects/wirebright-visualforce-to-lightning/screenshot-14.webp"
     },
     {
-      "alt": "Screenshot 15",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-15.webp"
+      "alt": "LWC component that searches opportunities",
+      "altFr": "Composant LWC de recherche d'opportunités",
+      "altEs": "Componente LWC de búsqueda de oportunidades",
+      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 16",
-      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-16.webp"
+      "alt": "“Update Status to Contacted” action in the lead menu",
+      "altFr": "Action « Update Status to Contacted » dans le menu du prospect",
+      "altEs": "Acción «Update Status to Contacted» en el menú del prospecto",
+      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-10.webp"
+    },
+    {
+      "alt": "Lead moved to the “Working - Contacted” status",
+      "altFr": "Prospect passé au statut « Working - Contacted »",
+      "altEs": "Prospecto en estado «Working - Contacted»",
+      "src": "/projects/wirebright-visualforce-to-lightning/screenshot-13.webp"
     }
   ],
   "locales": {

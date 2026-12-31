@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import SafeImage from "@/components/SafeImage";
-import { isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
+import { hasCaption, isGenericAlt, localizedAlt } from "@/lib/galleryAlt";
 
 /** alt is English; altFr / altEs translate it (lib/galleryAlt.ts). */
 export type GalleryImage = { src: string; alt: string; altFr?: string; altEs?: string };
@@ -12,7 +12,7 @@ export type GalleryImage = { src: string; alt: string; altFr?: string; altEs?: s
  * ImageGallery
  * ------------
  * Lightweight gallery:
- * - Main 16:9 preview
+ * - Main 16:9 preview, with its caption when one is written
  * - Thumbnail strip (horizontal scroll)
  * - No external dependencies
  */
@@ -52,6 +52,13 @@ export default function ImageGallery({
           />
         </div>
       </div>
+
+      {/* Visible caption; same text as the alt, so hidden from screen readers */}
+      {hasCaption(current) && (
+        <p aria-hidden="true" className="mt-2 text-sm text-muted">
+          {localizedAlt(current, locale).alt}
+        </p>
+      )}
 
       {safeImages.length > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">

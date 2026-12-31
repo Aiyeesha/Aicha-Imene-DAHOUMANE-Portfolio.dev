@@ -8,55 +8,39 @@ const details: ProjectDetails = {
   "slug": "homelab-cowrie-honeypot",
   "gallery": [
     {
-      "alt": "Cover",
+      "alt": "Attacker session and live Cowrie log",
+      "altFr": "Session de l'attaquant et journal Cowrie en direct",
+      "altEs": "Sesión del atacante y registro de Cowrie en directo",
       "src": "/projects/homelab-cowrie-honeypot/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-1.webp"
-    },
-    {
-      "alt": "Screenshot 2",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-2.webp"
-    },
-    {
-      "alt": "Screenshot 3",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-3.webp"
-    },
-    {
-      "alt": "Screenshot 4",
+      "alt": "Admin SSH moved to port 2200",
+      "altFr": "SSH d'administration déplacé sur le port 2200",
+      "altEs": "SSH de administración trasladado al puerto 2200",
       "src": "/projects/homelab-cowrie-honeypot/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-5.webp"
-    },
-    {
-      "alt": "Screenshot 6",
+      "alt": "Ports 22 and 23 redirected to the honeypot",
+      "altFr": "Ports 22 et 23 redirigés vers le honeypot",
+      "altEs": "Puertos 22 y 23 redirigidos al honeypot",
       "src": "/projects/homelab-cowrie-honeypot/screenshot-6.webp"
     },
     {
-      "alt": "Screenshot 7",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-7.webp"
-    },
-    {
-      "alt": "Screenshot 9",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-9.webp"
-    },
-    {
-      "alt": "Screenshot 10",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-10.webp"
-    },
-    {
-      "alt": "Screenshot 11",
-      "src": "/projects/homelab-cowrie-honeypot/screenshot-11.webp"
-    },
-    {
-      "alt": "Screenshot 12",
+      "alt": "Hydra with the rockyou list: 15 passwords accepted",
+      "altFr": "Hydra avec la liste rockyou : 15 mots de passe acceptés",
+      "altEs": "Hydra con la lista rockyou: 15 contraseñas aceptadas",
       "src": "/projects/homelab-cowrie-honeypot/screenshot-12.webp"
     },
     {
-      "alt": "Screenshot 13",
+      "alt": "Attacker commands recorded",
+      "altFr": "Commandes de l'attaquant enregistrées",
+      "altEs": "Comandos del atacante registrados",
+      "src": "/projects/homelab-cowrie-honeypot/screenshot-9.webp"
+    },
+    {
+      "alt": "JSON events filtered with jq",
+      "altFr": "Événements JSON filtrés avec jq",
+      "altEs": "Eventos JSON filtrados con jq",
       "src": "/projects/homelab-cowrie-honeypot/screenshot-13.webp"
     }
   ],
