@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Accueil** : expérience placée juste après l'introduction ; sur téléphone, expérience résumée avec « Voir la suite », trois projets et un lien vers le blog (18 écrans → 14).
 - **Pipeline CI/CD** : lien vers `legarant-axg`, présenté comme l'exemple public d'un autre projet (FR/EN/ES).
 - **Tours For Life** : précaution ajoutée sur le décompte des places lors d'une modification (FR/EN/ES).
 - **Article Triggers** : test de volume à 201 enregistrements, pour couvrir un second lot (FR/EN/ES).

@@ -48,7 +48,8 @@ export default function LatestPosts({ className = "", locale, track }: LatestPos
 
   return (
     <div className={className}>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Phones only get the link below: the cards took two screens. */}
+      <div className="mt-8 grid gap-4 max-sm:hidden sm:grid-cols-2 lg:grid-cols-3">
         {posts.length ? (
           posts.map((p) => {
             const postTrack = detectTrack(p.tags);
@@ -86,7 +87,7 @@ export default function LatestPosts({ className = "", locale, track }: LatestPos
         )}
       </div>
 
-      <div className="mt-5">
+      <div className="sm:mt-5">
         <Link
           href={`/${locale}/blog`}
           className="tap-target text-sm text-salesforce-700 dark:text-salesforce-200 hover:opacity-90"
