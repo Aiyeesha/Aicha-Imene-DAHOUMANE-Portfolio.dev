@@ -13,6 +13,7 @@ import {
   __resetServerErrorAlertThrottle,
   buildServerErrorMessage,
   fingerprintOf,
+  reportContactFailure,
   reportServerError,
   safePath,
 } from "@/lib/monitoring/serverErrorAlert";
@@ -51,6 +52,13 @@ describe("serverErrorAlert", () => {
     expect(msg).toContain("digest 123456789");
     expect(msg).not.toContain("SECRET");
     expect(msg).not.toContain("user@example.com");
+  });
+
+  it("alerts once when a contact message is not delivered", async () => {
+    await reportContactFailure("HTTP 404");
+    await reportContactFailure("HTTP 404");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).content).toContain("Reason: HTTP 404");
   });
 
   it("posts one alert in production", async () => {

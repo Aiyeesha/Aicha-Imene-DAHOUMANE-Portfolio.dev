@@ -4,6 +4,7 @@
 // and app/[locale]/status/page.tsx (direct server render). Each check returns
 // a status, a latency and an optional message; 4-second timeout per check.
 
+import { lastContactFailure } from "@/lib/contactDelivery";
 import { featuredWithoutContent, securityProjectCount } from "@/lib/contentChecks";
 
 export type ServiceStatus = "operational" | "degraded" | "outage";
@@ -81,9 +82,7 @@ async function checkContactForm(): Promise<ServiceHealth> {
       };
     }
 
-    // X-Auth-Token is required by Formhook for server-to-server requests. A
-    // HEAD without it is still < 500, but sending it checks real access, not
-    // just network reachability.
+    // X-Auth-Token is required by Formhook for server-to-server requests.
     const authToken = process.env.FORMHOOK_AUTH_TOKEN;
     const res = await withTimeout(
       fetch(endpoint, {
@@ -95,14 +94,17 @@ async function checkContactForm(): Promise<ServiceHealth> {
     );
 
     const latencyMs = Date.now() - start;
-    // Any status < 500 means Formhook is reachable (400/405 for an unsupported
-    // HEAD…); only a 5xx or a timeout means it is down.
-    const ok = res.status < 500;
+    // Formhook answers 405 to any HEAD: that only proves it is reachable.
+    // 401/403/404/410 would mean that messages are refused, and the last real
+    // message tells whether delivery works (lib/contactDelivery.ts).
+    const reachable = res.status < 500 && ![401, 403, 404, 410].includes(res.status);
+    const failure = reachable ? await lastContactFailure() : null;
+    const ok = reachable && failure === null;
     return {
       name: "Contact form",
       status: ok ? "operational" : "degraded",
       latencyMs,
-      message: ok ? undefined : `HTTP ${res.status}`,
+      message: ok ? undefined : failure ? `Last message not delivered (${failure})` : `HTTP ${res.status}`,
     };
   } catch (e) {
     return { name: "Contact form", status: "degraded", latencyMs: Date.now() - start, message: String(e) };

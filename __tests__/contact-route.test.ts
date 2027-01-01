@@ -7,8 +7,17 @@
 
 jest.mock("@/lib/ratelimit", () => ({
   contactRatelimit: {},
-  safeLimit: async () => ({ success: true, reset: Date.now() + 1000 }),
+  safeLimit: (...args: unknown[]) => safeLimit(...args),
 }));
+const safeLimit = jest.fn(async (..._args: unknown[]) => ({ success: true, reset: Date.now() + 1000 }));
+const recordContactFailure = jest.fn(async (_reason: string) => {});
+const recordContactSuccess = jest.fn(async () => {});
+jest.mock("@/lib/contactDelivery", () => ({
+  recordContactFailure: (reason: string) => recordContactFailure(reason),
+  recordContactSuccess: () => recordContactSuccess(),
+}));
+// after() needs a Next.js request scope: run the callback at once.
+jest.mock("next/server", () => ({ ...jest.requireActual("next/server"), after: (fn: () => unknown) => void fn() }));
 jest.mock("@/lib/logger", () => ({ log: { info: jest.fn(), error: jest.fn() } }));
 
 const valid = {
@@ -103,5 +112,27 @@ describe("POST /api/contact — délai Formhook", () => {
     expect(res.status).toBe(502);
     // The timeout signal is passed to fetch.
     expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
+    expect(recordContactFailure).toHaveBeenCalledWith("unreachable");
+  });
+
+  it("signale un envoi refusé par Formhook, puis l'efface au message suivant", async () => {
+    process.env.FORMHOOK_ENDPOINT = "https://formhook.example/submit";
+    jest.resetModules();
+    const { POST } = await import("@/app/api/contact/route");
+    globalThis.fetch = jest.fn().mockResolvedValue(new Response(null, { status: 404 })) as unknown as typeof fetch;
+    expect((await POST(post(valid))).status).toBe(502);
+    expect(recordContactFailure).toHaveBeenLastCalledWith("HTTP 404");
+
+    recordContactSuccess.mockClear();
+    globalThis.fetch = jest.fn().mockResolvedValue(new Response(null, { status: 200 })) as unknown as typeof fetch;
+    expect((await POST(post(valid))).status).toBe(200);
+    expect(recordContactSuccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("laisse passer le message quand Redis est en panne", async () => {
+    jest.resetModules();
+    const { POST } = await import("@/app/api/contact/route");
+    await POST(post(valid));
+    expect(safeLimit.mock.lastCall?.[2]).toEqual({ failOpen: true });
   });
 });

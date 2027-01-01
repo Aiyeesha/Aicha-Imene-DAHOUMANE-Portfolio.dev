@@ -23,18 +23,18 @@ describe("lib/ratelimit.ts — no-op limiter (Upstash env vars absent)", () => {
   it("fails OPEN (success: true) outside production — no friction in dev/CI", async () => {
     (process.env as Record<string, string | undefined>).NODE_ENV = "test";
     jest.resetModules();
-    const { contactRatelimit } = require("@/lib/ratelimit");
+    const { testimonialRatelimit } = require("@/lib/ratelimit");
 
-    const result = await contactRatelimit.limit("contact:ip:1.2.3.4");
+    const result = await testimonialRatelimit.limit("testimonial:ip:1.2.3.4");
     expect(result.success).toBe(true);
   });
 
   it("fails CLOSED (success: false) in production — no silent bypass on Redis outage", async () => {
     (process.env as Record<string, string | undefined>).NODE_ENV = "production";
     jest.resetModules();
-    const { contactRatelimit } = require("@/lib/ratelimit");
+    const { testimonialRatelimit } = require("@/lib/ratelimit");
 
-    const result = await contactRatelimit.limit("contact:ip:1.2.3.4");
+    const result = await testimonialRatelimit.limit("testimonial:ip:1.2.3.4");
     expect(result.success).toBe(false);
     expect(result.remaining).toBe(0);
   });

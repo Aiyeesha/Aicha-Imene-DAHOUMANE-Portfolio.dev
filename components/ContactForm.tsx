@@ -57,6 +57,18 @@ function errorToKey(code: string) {
   }
 }
 
+/**
+ * Shows the browser's own "required" and "invalid" bubbles in the language of
+ * the page: by default they follow the language of the browser.
+ */
+function validationProps(message: string) {
+  return {
+    onInvalid: (e: React.InvalidEvent<HTMLInputElement | HTMLTextAreaElement>) => e.currentTarget.setCustomValidity(message),
+    // Cleared on every keystroke, otherwise the field would stay invalid.
+    onInput: (e: React.InputEvent<HTMLInputElement | HTMLTextAreaElement>) => e.currentTarget.setCustomValidity(""),
+  };
+}
+
 export default function ContactForm() {
   const t = useTranslations();
   const locale = useLocale();
@@ -195,6 +207,7 @@ export default function ContactForm() {
             name="name"
             autoComplete="name"
             required
+            {...validationProps(t("contact.errors.name_too_short"))}
             minLength={2}
             maxLength={80}
             className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
@@ -210,6 +223,7 @@ export default function ContactForm() {
             type="email"
             autoComplete="email"
             required
+            {...validationProps(t("contact.errors.invalid_email"))}
             className="mt-2 w-full rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-slate-900 dark:text-white outline-hidden focus:border-salesforce-400/40 soft-ring"
             placeholder={t("contact.emailPlaceholder")}
           />
@@ -318,6 +332,7 @@ export default function ContactForm() {
             name="message"
             autoComplete="off"
             required
+            {...validationProps(t("contact.errors.message_too_short"))}
             minLength={10}
             maxLength={MSG_MAX}
             rows={5}
