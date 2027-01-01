@@ -88,7 +88,8 @@ describe("ExperienceTimeline", () => {
     const facts = (items: typeof base) => items.map(({ company, contract, period, location, note }) => ({ company, contract, period, location, note }));
     expect(facts(itops)).toEqual(facts(base));
     expect(itops[0].highlights[0]).toMatch(/^(Informatique interne|Internal IT|Informática interna)/);
-    expect(itops[1].highlights[0]).toMatch(/CI\/CD/);
+    expect(itops[1].highlights[0]).toMatch(/^(Informatique interne|Internal IT|Informática interna)/);
+    expect(itops[1].highlights[1]).toMatch(/CI\/CD/);
     // Reordered only: nothing is lost in the apprenticeship.
     expect([...itops[1].highlights].sort()).toEqual([...base[1].highlights].sort());
   });
