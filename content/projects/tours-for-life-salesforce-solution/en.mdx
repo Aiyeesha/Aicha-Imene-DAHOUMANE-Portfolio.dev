@@ -68,6 +68,7 @@ Accepted limitations:
 
 - **Person Accounts is an irreversible org setting.** Enabled here knowingly, but it's a decision that commits the whole org — to validate with the client before, not after.
 - **`lookup` to Bus Fleet**: no roll-up summary on the bus side to total the seats sold (the Trip's "available seats" field is driven by Flow). An overbooking check at the bus level would still need adding.
+- **Seat count**: on an update, the Flow must subtract only the difference between the old and new number of seats, otherwise they are counted twice. This case must be tested before any go-live.
 - **Solution demonstrated in a Dev Org**, not proven at a growing agency's real volume.
 
 ## Results

@@ -68,6 +68,7 @@ Limites assumées :
 
 - **Person Accounts est un réglage d'org irréversible.** Activé ici en connaissance de cause, mais c'est une décision qui engage l'org entière — à valider avec le client avant, pas après.
 - **`lookup` vers la Flotte de bus** : pas de roll-up summary côté bus pour totaliser les places vendues (le champ « places disponibles » du Voyage est, lui, géré par Flow). Un contrôle de sur-réservation au niveau bus resterait à ajouter.
+- **Décompte des places** : lors d'une modification, le Flow doit retirer seulement l'écart entre l'ancien et le nouveau nombre de places, sinon elles sont décomptées deux fois. Ce cas est à tester avant toute mise en production.
 - **Solution démontrée dans une Dev Org**, pas éprouvée sur le volume réel d'une agence en croissance.
 
 ## Résultats

@@ -82,7 +82,7 @@ const details: ProjectDetails = {
             "No automated rollback trigger: rollback is the documented manual procedure above, not a one-click tool — building true rollback tooling for Salesforce metadata would be its own separate project",
             "Branch protection relies on required status checks, not on a mandatory human review: on a single-maintainer pipeline, GitHub does not let authors approve their own Pull Request — a required reviewer is the first rule I would add with a second contributor",
             "No post-deploy smoke tests: the pipeline validates before deploying, not after — a gap I'd close first if this pipeline had to support a live production org today",
-            "The original repository was not kept: this page documents the design and the decisions, with no code to browse"
+            "The original repository was not kept: this page documents the design and the decisions. To see running code, another of my projects applies part of this approach (see \"Public example\")"
           ],
           "title": "Decisions & Limitations"
         },
@@ -101,6 +101,20 @@ const details: ProjectDetails = {
             }
           ],
           "title": "Results"
+        },
+        {
+          "type": "resources",
+          "title": "Public example",
+          "items": [
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg",
+              "label": "legarant-axg — another project: staging → main by pull request, automatic Node.js and Apex tests, manual deployment"
+            },
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg/blob/main/.github/workflows/apex.yml",
+              "label": "The workflow that runs the Apex tests as a dry run, without saving anything in the org"
+            }
+          ]
         }
       ]
     },
@@ -173,7 +187,7 @@ const details: ProjectDetails = {
             "Aucun déclenchement automatique de rollback : le rollback reste la procédure manuelle documentée ci-dessus, pas un outil en un clic — un vrai outillage de rollback pour les métadonnées Salesforce serait un projet à part entière",
             "La protection de branche repose sur des contrôles de statut obligatoires, pas sur une revue humaine imposée : sur un pipeline à une seule mainteneuse, GitHub ne permet pas d'approuver sa propre Pull Request — un relecteur obligatoire est la première règle que j'ajouterais avec une deuxième contributrice ou un deuxième contributeur",
             "Aucun test de fumée post-déploiement : le pipeline valide avant de déployer, pas après — la première limite que je comblerais si ce pipeline devait servir une org de production réelle aujourd'hui",
-            "Le dépôt d'origine n'a pas été conservé : cette page documente la conception et les décisions, sans code à consulter"
+            "Le dépôt d'origine n'a pas été conservé : cette page documente la conception et les décisions. Pour voir du code qui tourne, un autre de mes projets applique une partie de cette démarche (voir « Exemple public »)"
           ],
           "title": "Décisions & Limites"
         },
@@ -192,6 +206,20 @@ const details: ProjectDetails = {
             }
           ],
           "title": "Résultats"
+        },
+        {
+          "type": "resources",
+          "title": "Exemple public",
+          "items": [
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg",
+              "label": "legarant-axg — un autre projet : staging → main par pull request, tests Node.js et Apex automatiques, déploiement manuel"
+            },
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg/blob/main/.github/workflows/apex.yml",
+              "label": "Le workflow qui lance les tests Apex en simulation, sans rien enregistrer dans l'org"
+            }
+          ]
         }
       ]
     },
@@ -264,7 +292,7 @@ const details: ProjectDetails = {
             "Sin disparador automático de rollback: el rollback sigue siendo el procedimiento manual documentado arriba, no una herramienta de un clic — construir un rollback automatizado real para metadatos Salesforce sería un proyecto aparte",
             "La protección de rama se basa en comprobaciones de estado obligatorias, no en una revisión humana impuesta: en un pipeline con una sola mantenedora, GitHub no permite aprobar la propia Pull Request — un revisor obligatorio es la primera regla que añadiría con una segunda persona en el equipo",
             "Sin pruebas de humo tras el despliegue: el pipeline valida antes de desplegar, no después — la primera limitación que resolvería si este pipeline tuviera que dar servicio a una org de producción real hoy",
-            "El repositorio original no se conservó: esta página documenta el diseño y las decisiones, sin código que consultar"
+            "El repositorio original no se conservó: esta página documenta el diseño y las decisiones. Para ver código en funcionamiento, otro de mis proyectos aplica parte de este enfoque (véase «Ejemplo público»)"
           ],
           "title": "Decisiones y límites"
         },
@@ -283,6 +311,20 @@ const details: ProjectDetails = {
             }
           ],
           "title": "Resultados"
+        },
+        {
+          "type": "resources",
+          "title": "Ejemplo público",
+          "items": [
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg",
+              "label": "legarant-axg — otro proyecto: staging → main por pull request, pruebas de Node.js y Apex automáticas, despliegue manual"
+            },
+            {
+              "href": "https://github.com/Aiyeesha/legarant-axg/blob/main/.github/workflows/apex.yml",
+              "label": "El workflow que ejecuta las pruebas Apex en simulación, sin guardar nada en la org"
+            }
+          ]
         }
       ]
     }

@@ -228,10 +228,10 @@ private class AccountTriggerHandler_Test {
     }
     
     @isTest
-    static void testBulkInsert_200Records() {
-        // Test with 200 records to verify bulkification
+    static void testBulkInsert_201Records() {
+        // 201 records: the last one lands in a second chunk, which 200 would not test
         List<Account> accounts = new List<Account>();
-        for (Integer i = 0; i < 200; i++) {
+        for (Integer i = 0; i < 201; i++) {
             accounts.add(new Account(Name = 'Bulk Test ' + i));
         }
         
@@ -239,8 +239,8 @@ private class AccountTriggerHandler_Test {
         insert accounts;
         Test.stopTest();
         
-        System.assertEquals(200, [SELECT COUNT() FROM Account], 
-            'All 200 accounts should be inserted');
+        System.assertEquals(201, [SELECT COUNT() FROM Account], 
+            'All 201 accounts should be inserted');
     }
 }
 ```
@@ -335,7 +335,7 @@ public static void handle() {
 - [ ] Recursion protection
 - [ ] Explicit error handling
 - [ ] Unit tests > 85% coverage
-- [ ] Bulk tests (200+ records)
+- [ ] Bulk tests (201 records or more)
 - [ ] Public methods documented
 - [ ] Critical operations logged
 

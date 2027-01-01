@@ -13,7 +13,7 @@
     "tagline": "Salesforce & Infrastructure",
     "home": "Accueil",
     "seeAllProjects": "Voir tous les projets",
-    "securityClusterLink": "Cluster Sécurité ({count})",
+    "securityClusterLink": "Projets sécurité ({count})",
     "hybrid": "Profil hybride"
   },
   "hero": {
