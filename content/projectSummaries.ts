@@ -195,4 +195,14 @@ export function getProjectSummary(slug: string, locale: string): ProjectSummary 
   return summaries[slug]?.[loc] ?? null;
 }
 
+/** The work project page, and the training projects whose methods I also used there. */
+export const WORK_PROJECT_SLUG = "ld-digitales-salesforce-automation";
+export const METHODS_USED_AT_WORK: ReadonlySet<string> = new Set([
+  "legarant-axg-salesforce-deployment",
+  "idemconnect-apex-backend",
+  "fasha-apex-backend-optimization",
+  "wirebright-visualforce-to-lightning",
+  "avenir-telecom-lightning-app",
+]);
+
 export const summarySlugs = Object.keys(summaries);

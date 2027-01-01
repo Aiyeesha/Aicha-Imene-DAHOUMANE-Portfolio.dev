@@ -97,16 +97,6 @@ const details: ProjectDetails = {
               "label": "WireBrite: from Classic to Lightning",
               "href": "/en/projects/wirebright-visualforce-to-lightning",
               "note": "Training project, same methods"
-            },
-            {
-              "label": "Tours For Life: data model, Flows, profiles and OWD",
-              "href": "/en/projects/tours-for-life-salesforce-solution",
-              "note": "Training project, same methods"
-            },
-            {
-              "label": "Digit Learning: data model and Flows",
-              "href": "/en/projects/digit-learning-salesforce-update",
-              "note": "Training project, same methods"
             }
           ]
         }
@@ -192,16 +182,6 @@ const details: ProjectDetails = {
               "label": "WireBrite : de Classic à Lightning",
               "href": "/fr/projects/wirebright-visualforce-to-lightning",
               "note": "Projet de formation, mêmes méthodes"
-            },
-            {
-              "label": "Tours For Life : modèle de données, Flows, profils et OWD",
-              "href": "/fr/projects/tours-for-life-salesforce-solution",
-              "note": "Projet de formation, mêmes méthodes"
-            },
-            {
-              "label": "Digit Learning : modèle de données et Flows",
-              "href": "/fr/projects/digit-learning-salesforce-update",
-              "note": "Projet de formation, mêmes méthodes"
             }
           ]
         }
@@ -286,16 +266,6 @@ const details: ProjectDetails = {
             {
               "label": "WireBrite: de Classic a Lightning",
               "href": "/es/projects/wirebright-visualforce-to-lightning",
-              "note": "Proyecto de formación, mismos métodos"
-            },
-            {
-              "label": "Tours For Life: modelo de datos, Flows, perfiles y OWD",
-              "href": "/es/projects/tours-for-life-salesforce-solution",
-              "note": "Proyecto de formación, mismos métodos"
-            },
-            {
-              "label": "Digit Learning: modelo de datos y Flows",
-              "href": "/es/projects/digit-learning-salesforce-update",
               "note": "Proyecto de formación, mismos métodos"
             }
           ]

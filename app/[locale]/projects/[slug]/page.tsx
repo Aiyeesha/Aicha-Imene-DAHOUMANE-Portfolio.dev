@@ -15,7 +15,7 @@ import { getBadgeClass, tBadge } from "@/i18n/projectTaxonomy";
 import { resolveProjectMdxLocale } from "@/lib/data/projectMdx";
 import { pageTitle, clampDescription } from "@/lib/seo";
 import { seoTitle } from "@/content/seoTitles";
-import { getProjectSummary } from "@/content/projectSummaries";
+import { getProjectSummary, METHODS_USED_AT_WORK, WORK_PROJECT_SLUG } from "@/content/projectSummaries";
 
 // Revalidate project pages every 5 minutes
 export const revalidate = 300;
@@ -491,6 +491,20 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                     </dd>
                   </div>}
                 </dl>
+                {METHODS_USED_AT_WORK.has(slug) && (
+                  <p className="mt-4 border-t border-black/8 dark:border-white/8 pt-4 text-sm text-muted">
+                    {t.rich("usedAtWork", {
+                      link: (chunks) => (
+                        <Link
+                          href={`/${locale}/projects/${WORK_PROJECT_SLUG}`}
+                          className="tap-target underline underline-offset-2 soft-ring rounded-sm"
+                        >
+                          {chunks}
+                        </Link>
+                      ),
+                    })}
+                  </p>
+                )}
               </section>
             )}
 
