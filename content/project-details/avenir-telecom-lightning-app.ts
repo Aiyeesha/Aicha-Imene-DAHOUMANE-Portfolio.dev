@@ -18,9 +18,9 @@ const details: ProjectDetails = {
       "src": "/projects/avenir-telecom-lightning-app/screenshot-1.webp"
     },
     {
-      "alt": "Backlog on a Trello board, with priorities and checklists",
-      "altFr": "Backlog sur un tableau Trello, avec priorités et listes de contrôle",
-      "altEs": "Backlog en un tablero de Trello, con prioridades y listas de control",
+      "alt": "First version of the backlog on Trello, with priorities and checklists",
+      "altFr": "Première version du backlog sur Trello, avec priorités et listes de contrôle",
+      "altEs": "Primera versión del backlog en Trello, con prioridades y listas de control",
       "src": "/projects/avenir-telecom-lightning-app/screenshot-2.webp"
     }
   ],
