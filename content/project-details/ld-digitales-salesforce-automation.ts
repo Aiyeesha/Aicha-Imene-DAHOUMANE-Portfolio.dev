@@ -25,7 +25,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Context",
           "paragraphs": [
-            "I carried out this type of project twice at LD Digitales: first for a client, then for the company itself. In both cases, tasks done by hand took several hours.",
+            "I carried out this type of project twice at LD Digitales: first for a client, then for the company itself. In both cases, tasks done by hand took several hours, such as entering or importing data and distributing leads.",
             "The client, data, code and screenshots are confidential. This page therefore describes my work without going into detail."
           ]
         },
@@ -46,7 +46,8 @@ const details: ProjectDetails = {
             "Apex triggers and handlers to apply the business rules",
             "Apex batches for large volumes",
             "Flows and data model changes",
-            "Web-to-Lead, with automatic lead assignment by Flow or Apex depending on the project",
+            "Web-to-Lead, with automatic lead assignment by geographic area and by product or need, using Flow or Apex depending on the project",
+            "Sales and marketing automations to follow up with customers and build loyalty",
             "Salesforce Classic components rebuilt as Lightning Web Components"
           ]
         },
@@ -54,8 +55,8 @@ const details: ProjectDetails = {
           "type": "bullets",
           "title": "Integration",
           "items": [
-            "REST API and web services between Salesforce and external systems",
-            "Link between Salesforce and Heroku",
+            "REST API and web services to receive data from other tools in Salesforce",
+            "Link between Salesforce and Heroku, to feed an application",
             "Dedicated integration user, with its own rights"
           ]
         },
@@ -111,7 +112,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Contexte",
           "paragraphs": [
-            "J'ai mené ce type de projet deux fois chez LD Digitales : d'abord pour un client, puis pour l'entreprise elle-même. Dans les deux cas, des traitements faits à la main prenaient plusieurs heures.",
+            "J'ai mené ce type de projet deux fois chez LD Digitales : d'abord pour un client, puis pour l'entreprise elle-même. Dans les deux cas, des traitements faits à la main prenaient plusieurs heures, comme la saisie ou l'import de données et la répartition des leads.",
             "Le client, les données, le code et les captures sont confidentiels. Cette fiche décrit donc mon travail sans entrer dans le détail."
           ]
         },
@@ -132,7 +133,8 @@ const details: ProjectDetails = {
             "Triggers et handlers Apex pour appliquer les règles métier",
             "Batchs Apex pour les gros volumes",
             "Flows et évolution du modèle de données",
-            "Web-to-Lead, avec attribution automatique des leads par Flow ou par Apex selon le projet",
+            "Web-to-Lead, avec attribution automatique des leads selon la zone géographique et le produit ou le besoin, par Flow ou par Apex selon le projet",
+            "Automatisations commerciales et marketing pour recontacter et fidéliser les clients",
             "Composants Salesforce Classic refaits en Lightning Web Components"
           ]
         },
@@ -140,8 +142,8 @@ const details: ProjectDetails = {
           "type": "bullets",
           "title": "L'intégration",
           "items": [
-            "API REST et web services entre Salesforce et l'extérieur",
-            "Liaison entre Salesforce et Heroku",
+            "API REST et web services pour recevoir dans Salesforce les données d'autres outils",
+            "Liaison entre Salesforce et Heroku, pour alimenter une application",
             "Utilisateur d'intégration dédié, avec ses propres droits"
           ]
         },
@@ -197,7 +199,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Contexto",
           "paragraphs": [
-            "Realicé este tipo de proyecto dos veces en LD Digitales: primero para un cliente y después para la propia empresa. En ambos casos, tareas hechas a mano llevaban varias horas.",
+            "Realicé este tipo de proyecto dos veces en LD Digitales: primero para un cliente y después para la propia empresa. En ambos casos, tareas hechas a mano llevaban varias horas, como introducir o importar datos y repartir los leads.",
             "El cliente, los datos, el código y las capturas son confidenciales. Por eso esta ficha describe mi trabajo sin entrar en detalles."
           ]
         },
@@ -218,7 +220,8 @@ const details: ProjectDetails = {
             "Triggers y handlers Apex para aplicar las reglas de negocio",
             "Batches Apex para grandes volúmenes",
             "Flows y evolución del modelo de datos",
-            "Web-to-Lead, con asignación automática de los leads mediante Flow o Apex según el proyecto",
+            "Web-to-Lead, con asignación automática de los leads por zona geográfica y por producto o necesidad, mediante Flow o Apex según el proyecto",
+            "Automatizaciones comerciales y de marketing para volver a contactar y fidelizar a los clientes",
             "Componentes de Salesforce Classic rehechos en Lightning Web Components"
           ]
         },
@@ -226,8 +229,8 @@ const details: ProjectDetails = {
           "type": "bullets",
           "title": "La integración",
           "items": [
-            "API REST y web services entre Salesforce y el exterior",
-            "Enlace entre Salesforce y Heroku",
+            "API REST y web services para recibir en Salesforce los datos de otras herramientas",
+            "Enlace entre Salesforce y Heroku, para alimentar una aplicación",
             "Usuario de integración dedicado, con sus propios derechos"
           ]
         },

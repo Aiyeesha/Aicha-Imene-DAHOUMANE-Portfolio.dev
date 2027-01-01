@@ -10,19 +10,19 @@ export type ProjectSummary = { problem: string; role: string; result: string; li
 const summaries: Record<string, Record<"fr" | "en" | "es", ProjectSummary>> = {
   "ld-digitales-salesforce-automation": {
     fr: {
-      problem: "Des traitements faits à la main prenaient plusieurs heures.",
+      problem: "La saisie de données et la répartition des leads, faites à la main, prenaient plusieurs heures.",
       role: "J'ai préparé, développé, intégré et testé, dans une équipe de deux personnes.",
       result: "Environ 30 minutes de travail manuel au lieu de plusieurs heures, sur deux projets.",
       limit: "Le client, le code et les captures sont confidentiels.",
     },
     en: {
-      problem: "Tasks done by hand took several hours.",
+      problem: "Data entry and lead distribution, done by hand, took several hours.",
       role: "I prepared, built, integrated and tested, in a team of two.",
       result: "About 30 minutes of manual work instead of several hours, on two projects.",
       limit: "The client, code and screenshots are confidential.",
     },
     es: {
-      problem: "Tareas hechas a mano llevaban varias horas.",
+      problem: "Introducir datos y repartir los leads a mano llevaba varias horas.",
       role: "Preparé, desarrollé, integré y probé, en un equipo de dos personas.",
       result: "Unos 30 minutos de trabajo manual en lugar de varias horas, en dos proyectos.",
       limit: "El cliente, el código y las capturas son confidenciales.",
