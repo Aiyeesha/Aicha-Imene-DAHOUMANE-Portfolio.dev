@@ -24,7 +24,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Context",
           "paragraphs": [
-            "Most SOC dashboard demos display alerts that already exist somewhere else. This one generates them — reasoning over sequences of events instead of filtering pre-labeled data."
+            "Most SOC dashboard demos display alerts that already exist somewhere else. This one generates them: reasoning over sequences of events instead of filtering pre-labeled data."
           ]
         },
         {
@@ -34,7 +34,7 @@ const details: ProjectDetails = {
             "I built a windowing + dedup layer so a sustained attack does not spam duplicate anomalies",
             "I designed a deterministic demo scenario, anchored to a fixed time-of-day so tests never depend on real wall-clock time",
             "I added a Simulate attack traffic button replaying that scenario live from the dashboard",
-            "I wrote 20 Pytest tests — all 4 rules unit-tested with plain event dicts, zero database or clock dependency"
+            "I wrote 20 Pytest tests: all 4 rules unit-tested with plain event dicts, zero database or clock dependency"
           ],
           "title": "What I built"
         },
@@ -63,13 +63,13 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Log Anomaly Detector — Analyse de logs d'authentification par règles",
-      "heroSubtitle": "Moteur de détection par règles pour les logs d'authentification : tentatives de force brute, connexions impossibles géographiquement, vagues de credential stuffing et accès hors horaires — chaque règle est une fonction pure, testée unitairement, sans entrée-sortie.",
+      "heroSubtitle": "Moteur de détection par règles pour les logs d'authentification : tentatives de force brute, connexions impossibles géographiquement, vagues de credential stuffing et accès hors horaires, chaque règle est une fonction pure, testée unitairement, sans entrée-sortie.",
       "sections": [
         {
           "type": "text",
           "title": "Contexte",
           "paragraphs": [
-            "La plupart des démos « tableau de bord SOC » affichent des alertes qui existent déjà ailleurs. Celui-ci les génère — en raisonnant sur des séquences d'événements plutôt qu'en filtrant des données déjà étiquetées."
+            "La plupart des démos « tableau de bord SOC » affichent des alertes qui existent déjà ailleurs. Celui-ci les génère, en raisonnant sur des séquences d'événements plutôt qu'en filtrant des données déjà étiquetées."
           ]
         },
         {
@@ -79,7 +79,7 @@ const details: ProjectDetails = {
             "J'ai construit une couche de fenêtrage + déduplication pour qu'une attaque soutenue ne spamme pas d'anomalies en double",
             "J'ai conçu un scénario de démo déterministe, ancré à une heure fixe pour que les tests ne dépendent jamais de l'heure réelle",
             "J'ai ajouté un bouton Simulate attack traffic rejouant ce scénario en direct depuis le tableau de bord",
-            "J'ai écrit 20 tests Pytest — les 4 règles testées unitairement avec de simples dictionnaires d'événements, sans base de données ni dépendance à l'horloge"
+            "J'ai écrit 20 tests Pytest : les 4 règles testées unitairement avec de simples dictionnaires d'événements, sans base de données ni dépendance à l'horloge"
           ],
           "title": "Ce que j'ai construit"
         },
@@ -108,13 +108,13 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Log Anomaly Detector — Análisis de logs de autenticación por reglas",
-      "heroSubtitle": "Motor de detección por reglas para logs de autenticación: intentos de fuerza bruta, inicios de sesión geográficamente imposibles, oleadas de credential stuffing y accesos fuera de horario — cada regla es una función pura, probada unitariamente, sin entrada/salida.",
+      "heroSubtitle": "Motor de detección por reglas para logs de autenticación: intentos de fuerza bruta, inicios de sesión geográficamente imposibles, oleadas de credential stuffing y accesos fuera de horario, cada regla es una función pura, probada unitariamente, sin entrada/salida.",
       "sections": [
         {
           "type": "text",
           "title": "Contexto",
           "paragraphs": [
-            "La mayoría de las demos de dashboard SOC muestran alertas que ya existen en otro lugar. Este las genera — razonando sobre secuencias de eventos en lugar de filtrar datos ya etiquetados."
+            "La mayoría de las demos de dashboard SOC muestran alertas que ya existen en otro lugar. Este las genera, razonando sobre secuencias de eventos en lugar de filtrar datos ya etiquetados."
           ]
         },
         {
@@ -124,7 +124,7 @@ const details: ProjectDetails = {
             "Construí una capa de ventaneo + deduplicación para que un ataque sostenido no sature de anomalías duplicadas",
             "Diseñé un escenario de demostración determinista, anclado a una hora fija para que las pruebas nunca dependan del reloj real",
             "Añadí un botón Simulate attack traffic que reproduce ese escenario en vivo desde el dashboard",
-            "Escribí 20 pruebas Pytest — las 4 reglas probadas unitariamente con simples diccionarios de eventos, sin base de datos ni dependencia del reloj"
+            "Escribí 20 pruebas Pytest: las 4 reglas probadas unitariamente con simples diccionarios de eventos, sin base de datos ni dependencia del reloj"
           ],
           "title": "Lo que construí"
         },

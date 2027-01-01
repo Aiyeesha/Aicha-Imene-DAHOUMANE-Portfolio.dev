@@ -47,7 +47,7 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Mass Workstation Deployment — 264 Dell Devices",
-      "heroSubtitle": "Certified data erasure, Sysprep imaging and Windows Autopilot — 264 Dell devices deployed at MIDRANGE Group.",
+      "heroSubtitle": "Certified data erasure, Sysprep imaging and Windows Autopilot: 264 Dell devices deployed at MIDRANGE Group.",
       "sections": [
         {
           "type": "text",
@@ -60,7 +60,7 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "Repurposed hardware must be certified-erased before re-enrollment — a simple format is not sufficient for compliance. Required: traceable erasure standard (NIST 800-88) with per-device certificates.",
+            "Repurposed hardware must be certified-erased before re-enrollment: a simple format is not sufficient for compliance. Required: traceable erasure standard (NIST 800-88) with per-device certificates.",
             "Sysprep imaging requires a stable golden image: drivers, Windows updates, and corporate apps must all be baked in before capturing. Any delta after capture means a new image cycle.",
             "Windows Autopilot needs each device's hardware hash to be registered before it is provisioned. On new Dell hardware, Dell ImageAssist collects it quickly.",
             "BitLocker and Defender were applied by following the company's internal documentation, which I do not detail here.",
@@ -73,7 +73,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Phase 1 — Blancco data erasure (64 Dell Optiplex)",
-              "description": "Each repurposed Optiplex was booted from a Blancco USB key. An erasure task was created (NIST 800-88 standard), all disks selected, and erasure launched. Blancco overwrites every sector and verifies. A tamper-proof PDF compliance certificate is auto-generated per machine. All 64 machines ran overnight in parallel — 2 to 3 hours each depending on disk size."
+              "description": "Each repurposed Optiplex was booted from a Blancco USB key. An erasure task was created (NIST 800-88 standard), all disks selected, and erasure launched. Blancco overwrites every sector and verifies. A tamper-proof PDF compliance certificate is auto-generated per machine. All 64 machines ran overnight in parallel: 2 to 3 hours each depending on disk size."
             },
             {
               "title": "Phase 2 — Sysprep golden image (64 Dell Optiplex)",
@@ -100,7 +100,7 @@ const details: ProjectDetails = {
               "value": "264"
             },
             {
-              "note": "One per wiped Optiplex — NIST 800-88 compliant",
+              "note": "One per wiped Optiplex: NIST 800-88 compliant",
               "label": "Blancco certificates",
               "value": "64"
             },
@@ -117,7 +117,7 @@ const details: ProjectDetails = {
           "items": [
             "Blancco and Autopilot are complementary, not competing tools: Blancco handles the compliance layer for repurposed hardware, Autopilot handles provisioning for new hardware.",
             "Dell ImageAssist and PowerShell both collect the hardware hash that Autopilot needs.",
-            "Sysprep golden images must be rebuilt for each hardware model — drivers are hardware-specific. A single image covering all Optiplex SKUs requires careful driver injection.",
+            "Sysprep golden images must be rebuilt for each hardware model: drivers are hardware-specific. A single image covering all Optiplex SKUs requires careful driver injection.",
             "Staggering Autopilot rollouts (batches of 20–30/day) surfaces a problem early, before it affects hundreds of users.",
             "Generating Blancco certificates at the time of erasure (not retroactively) is the only way to guarantee an unbroken chain of custody for compliance audits."
           ],
@@ -126,10 +126,10 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "No documented fallback for a device failing mid-process — an Optiplex failing Blancco erasure (disk fault) or a Latitude failing Autopilot enrollment (hardware defect) was handled case-by-case, not as part of the repeatable process",
-            "The rollout covers day-1 provisioning only: no defined re-provisioning path for a device that comes back later (employee offboarding, hardware swap, repair return) — that's a separate lifecycle process this project didn't scope",
-            "Autopilot needs a reliable internet connection while the device is being prepared — no offline fallback was planned",
-            "20–30 devices/day was chosen to catch problems early without slowing the rollout too much — a larger batch size was not tested"
+            "No documented fallback for a device failing mid-process: an Optiplex failing Blancco erasure (disk fault) or a Latitude failing Autopilot enrollment (hardware defect) was handled case-by-case, not as part of the repeatable process",
+            "The rollout covers day-1 provisioning only: no defined re-provisioning path for a device that comes back later (employee offboarding, hardware swap, repair return), that's a separate lifecycle process this project didn't scope",
+            "Autopilot needs a reliable internet connection while the device is being prepared: no offline fallback was planned",
+            "20–30 devices/day was chosen to catch problems early without slowing the rollout too much: a larger batch size was not tested"
           ],
           "title": "Known Limitations & Decisions"
         },
@@ -155,7 +155,7 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Déploiement en masse de postes de travail — 264 appareils Dell",
-      "heroSubtitle": "Effacement certifié, image Sysprep et Windows Autopilot — 264 appareils Dell déployés chez MIDRANGE Group.",
+      "heroSubtitle": "Effacement certifié, image Sysprep et Windows Autopilot : 264 appareils Dell déployés chez MIDRANGE Group.",
       "sections": [
         {
           "type": "text",
@@ -168,7 +168,7 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "Le matériel reconditionné doit être effacé de manière certifiée avant réenrôlement — un simple formatage ne suffit pas pour la conformité. Exigence : norme d'effacement traçable (NIST 800-88) avec certificats par appareil.",
+            "Le matériel reconditionné doit être effacé de manière certifiée avant réenrôlement : un simple formatage ne suffit pas pour la conformité. Exigence : norme d'effacement traçable (NIST 800-88) avec certificats par appareil.",
             "L'image Sysprep nécessite une image dorée stable : pilotes, mises à jour Windows et applications métier doivent tous être intégrés avant la capture. Tout delta après la capture impose un nouveau cycle d'image.",
             "Windows Autopilot nécessite que l'empreinte matérielle de chaque poste soit enregistrée avant son provisionnement. Sur du matériel Dell neuf, Dell ImageAssist la relève rapidement.",
             "BitLocker et Defender ont été appliqués en suivant la documentation interne de l'entreprise, que je ne détaille pas ici.",
@@ -181,7 +181,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Phase 1 — Effacement des données Blancco (64 Dell Optiplex)",
-              "description": "Chaque Optiplex reconditionné a été démarré depuis une clé USB Blancco. Une tâche d'effacement a été créée (norme NIST 800-88), tous les disques sélectionnés, et l'effacement lancé. Blancco écrase chaque secteur et vérifie. Un certificat PDF de conformité inviolable est généré automatiquement par machine. Les 64 machines ont tourné en parallèle la nuit — 2 à 3 heures chacune selon la capacité du disque."
+              "description": "Chaque Optiplex reconditionné a été démarré depuis une clé USB Blancco. Une tâche d'effacement a été créée (norme NIST 800-88), tous les disques sélectionnés, et l'effacement lancé. Blancco écrase chaque secteur et vérifie. Un certificat PDF de conformité inviolable est généré automatiquement par machine. Les 64 machines ont tourné en parallèle la nuit : 2 à 3 heures chacune selon la capacité du disque."
             },
             {
               "title": "Phase 2 — Image Sysprep dorée (64 Dell Optiplex)",
@@ -208,7 +208,7 @@ const details: ProjectDetails = {
               "value": "264"
             },
             {
-              "note": "Un par Optiplex effacé — conformité NIST 800-88",
+              "note": "Un par Optiplex effacé : conformité NIST 800-88",
               "label": "Certificats Blancco",
               "value": "64"
             },
@@ -225,7 +225,7 @@ const details: ProjectDetails = {
           "items": [
             "Blancco et Autopilot sont complémentaires, pas concurrents : Blancco gère la couche conformité pour le matériel reconditionné, Autopilot gère le provisionnement du matériel neuf.",
             "Dell ImageAssist et PowerShell permettent tous deux de relever l'empreinte matérielle dont Autopilot a besoin.",
-            "Les images Sysprep dorées doivent être reconstruites pour chaque modèle matériel — les pilotes sont spécifiques au hardware. Une seule image couvrant tous les SKU Optiplex nécessite une injection de pilotes soigneuse.",
+            "Les images Sysprep dorées doivent être reconstruites pour chaque modèle matériel : les pilotes sont spécifiques au hardware. Une seule image couvrant tous les SKU Optiplex nécessite une injection de pilotes soigneuse.",
             "Échelonner les déploiements Autopilot (lots de 20–30/jour) fait remonter un problème tôt, avant qu'il touche des centaines d'utilisateurs.",
             "Générer les certificats Blancco au moment de l'effacement (pas rétroactivement) est le seul moyen de garantir une chaîne de traçabilité ininterrompue pour les audits de conformité."
           ],
@@ -234,10 +234,10 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "Aucun repli documenté pour un poste en échec en cours de process — un Optiplex échouant à l'effacement Blancco (disque défectueux) ou un Latitude échouant à l'enrôlement Autopilot (défaut matériel) était traité au cas par cas, pas intégré au processus reproductible",
-            "Le déploiement couvre uniquement la mise en service jour 1 : aucun parcours de re-provisioning défini pour un poste qui revient plus tard (départ collaborateur, échange matériel, retour SAV) — c'est un processus de cycle de vie séparé, hors périmètre de ce projet",
-            "Autopilot demande une connexion internet fiable pendant la préparation du poste — aucun repli hors ligne n'était prévu",
-            "Le rythme de 20-30 postes/jour a été choisi pour détecter tôt un problème sans trop ralentir le déploiement — un lot plus large n'a pas été essayé"
+            "Aucun repli documenté pour un poste en échec en cours de process : un Optiplex échouant à l'effacement Blancco (disque défectueux) ou un Latitude échouant à l'enrôlement Autopilot (défaut matériel) était traité au cas par cas, pas intégré au processus reproductible",
+            "Le déploiement couvre uniquement la mise en service jour 1 : aucun parcours de re-provisioning défini pour un poste qui revient plus tard (départ collaborateur, échange matériel, retour SAV), c'est un processus de cycle de vie séparé, hors périmètre de ce projet",
+            "Autopilot demande une connexion internet fiable pendant la préparation du poste : aucun repli hors ligne n'était prévu",
+            "Le rythme de 20-30 postes/jour a été choisi pour détecter tôt un problème sans trop ralentir le déploiement : un lot plus large n'a pas été essayé"
           ],
           "title": "Limites connues & décisions"
         },
@@ -276,7 +276,7 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "El hardware reacondicionado debe borrarse de forma certificada antes de su reinscripción — un simple formateo no es suficiente para el cumplimiento normativo. Se requiere: un estándar de borrado trazable (NIST 800-88) con certificados por dispositivo.",
+            "El hardware reacondicionado debe borrarse de forma certificada antes de su reinscripción: un simple formateo no es suficiente para el cumplimiento normativo. Se requiere: un estándar de borrado trazable (NIST 800-88) con certificados por dispositivo.",
             "La imagen Sysprep requiere una imagen dorada estable: controladores, actualizaciones de Windows y aplicaciones corporativas deben estar integrados antes de la captura. Cualquier cambio posterior a la captura implica un nuevo ciclo de imagen.",
             "Windows Autopilot necesita que el hash de hardware de cada equipo esté registrado antes de su aprovisionamiento. En hardware Dell nuevo, Dell ImageAssist lo recoge rápidamente.",
             "BitLocker y Defender se aplicaron siguiendo la documentación interna de la empresa, que no detallo aquí.",
@@ -289,7 +289,7 @@ const details: ProjectDetails = {
           "steps": [
             {
               "title": "Fase 1 — Borrado de datos con Blancco (64 Dell Optiplex)",
-              "description": "Cada Optiplex reacondicionado se arrancó desde una memoria USB de Blancco. Se creó una tarea de borrado (estándar NIST 800-88), se seleccionaron todos los discos y se lanzó el borrado. Blancco sobrescribe cada sector y verifica. Se genera automáticamente un certificado PDF de conformidad a prueba de manipulaciones por cada máquina. Las 64 máquinas se ejecutaron en paralelo durante la noche — de 2 a 3 horas cada una según el tamaño del disco."
+              "description": "Cada Optiplex reacondicionado se arrancó desde una memoria USB de Blancco. Se creó una tarea de borrado (estándar NIST 800-88), se seleccionaron todos los discos y se lanzó el borrado. Blancco sobrescribe cada sector y verifica. Se genera automáticamente un certificado PDF de conformidad a prueba de manipulaciones por cada máquina. Las 64 máquinas se ejecutaron en paralelo durante la noche: de 2 a 3 horas cada una según el tamaño del disco."
             },
             {
               "title": "Fase 2 — Imagen dorada con Sysprep (64 Dell Optiplex)",
@@ -316,7 +316,7 @@ const details: ProjectDetails = {
               "value": "264"
             },
             {
-              "note": "Uno por cada Optiplex borrado — conforme a NIST 800-88",
+              "note": "Uno por cada Optiplex borrado: conforme a NIST 800-88",
               "label": "Certificados Blancco",
               "value": "64"
             },
@@ -333,7 +333,7 @@ const details: ProjectDetails = {
           "items": [
             "Blancco y Autopilot son complementarios, no competidores: Blancco gestiona la capa de conformidad para el hardware reacondicionado, Autopilot gestiona el aprovisionamiento del hardware nuevo.",
             "Dell ImageAssist y PowerShell permiten recoger el hash de hardware que necesita Autopilot.",
-            "Las imágenes doradas de Sysprep deben reconstruirse para cada modelo de hardware — los controladores son específicos del hardware. Una única imagen que cubra todos los SKU de Optiplex requiere una inyección cuidadosa de controladores.",
+            "Las imágenes doradas de Sysprep deben reconstruirse para cada modelo de hardware: los controladores son específicos del hardware. Una única imagen que cubra todos los SKU de Optiplex requiere una inyección cuidadosa de controladores.",
             "Escalonar los despliegues de Autopilot (lotes de 20–30/día) permite detectar un problema pronto, antes de que afecte a cientos de usuarios.",
             "Generar los certificados Blancco en el momento del borrado (no de forma retroactiva) es la única forma de garantizar una cadena de custodia ininterrumpida para las auditorías de conformidad."
           ],
@@ -342,10 +342,10 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "Sin repliegue documentado para un equipo que falla a mitad de proceso — un Optiplex que falla en el borrado Blancco (disco defectuoso) o un Latitude que falla en la inscripción Autopilot (defecto de hardware) se gestionaba caso por caso, sin formar parte del proceso repetible",
-            "El despliegue cubre solo la puesta en marcha del día 1: no hay un proceso de re-aprovisionamiento definido para un equipo que vuelve más tarde (baja de empleado, cambio de hardware, retorno de reparación) — es un proceso de ciclo de vida aparte, fuera del alcance de este proyecto",
-            "Autopilot requiere una conexión a internet fiable durante la preparación del equipo — no se previó ninguna alternativa sin conexión",
-            "El ritmo de 20-30 equipos/día se eligió para detectar pronto un problema sin ralentizar demasiado el despliegue — no se probó un lote mayor"
+            "Sin repliegue documentado para un equipo que falla a mitad de proceso: un Optiplex que falla en el borrado Blancco (disco defectuoso) o un Latitude que falla en la inscripción Autopilot (defecto de hardware) se gestionaba caso por caso, sin formar parte del proceso repetible",
+            "El despliegue cubre solo la puesta en marcha del día 1: no hay un proceso de re-aprovisionamiento definido para un equipo que vuelve más tarde (baja de empleado, cambio de hardware, retorno de reparación), es un proceso de ciclo de vida aparte, fuera del alcance de este proyecto",
+            "Autopilot requiere una conexión a internet fiable durante la preparación del equipo: no se previó ninguna alternativa sin conexión",
+            "El ritmo de 20-30 equipos/día se eligió para detectar pronto un problema sin ralentizar demasiado el despliegue: no se probó un lote mayor"
           ],
           "title": "Límites conocidos y decisiones"
         },

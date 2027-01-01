@@ -23,8 +23,8 @@ export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> =
   fr: [
     {
       key: "profile.p4_salesforce",
-      from: "l'examen Platform Administrator est programmé en janvier 2027, suivi de",
-      to: "l'examen Platform Administrator a été passé en janvier 2027 (résultat à venir) et sera suivi de",
+      from: "L'examen Platform Administrator est programmé en janvier 2027, suivi de",
+      to: "L'examen Platform Administrator a été passé en janvier 2027 (résultat à venir) et sera suivi de",
     },
     {
       key: "faq.items.3.a",
@@ -43,8 +43,8 @@ export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> =
   en: [
     {
       key: "profile.p4_salesforce",
-      from: "the Platform Administrator exam is scheduled for January 2027, followed by",
-      to: "the Platform Administrator exam was taken in January 2027 (result pending), to be followed by",
+      from: "The Platform Administrator exam is scheduled for January 2027, followed by",
+      to: "The Platform Administrator exam was taken in January 2027 (result pending), to be followed by",
     },
     {
       key: "faq.items.3.a",
@@ -63,8 +63,8 @@ export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> =
   es: [
     {
       key: "profile.p4_salesforce",
-      from: "el examen Platform Administrator está programado para enero de 2027, seguido de",
-      to: "el examen Platform Administrator se realizó en enero de 2027 (resultado pendiente) y le seguirán",
+      from: "El examen Platform Administrator está programado para enero de 2027, seguido de",
+      to: "El examen Platform Administrator se realizó en enero de 2027 (resultado pendiente) y le seguirán",
     },
     {
       key: "faq.items.3.a",

@@ -24,9 +24,9 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
           title: "Programmation & plateformes",
           items: [
             "JavaScript / TypeScript (projets personnels, dont ce portfolio) · Java (entreprise, formation et labs)",
-            "PostgreSQL · MySQL (intermédiaire) — requêtes, schémas, intégrations Salesforce via Heroku Connect (projet Legarant-AXG)",
-            "Heroku (intermédiaire) — déploiement d’applications connectées à Salesforce via Heroku Connect, pipeline staging → production, variables d’environnement (projet Legarant-AXG)",
-            "API REST / SOAP — conception et intégration",
+            "PostgreSQL · MySQL (intermédiaire) : requêtes, schémas, intégrations Salesforce via Heroku Connect (projet Legarant-AXG)",
+            "Heroku (intermédiaire) : déploiement d’applications connectées à Salesforce via Heroku Connect, pipeline staging → production, variables d’environnement (projet Legarant-AXG)",
+            "API REST / SOAP : conception et intégration",
             "Tests unitaires & assertions",
             "Git & workflows GitHub",
             "VS Code, développement piloté par la CLI"
@@ -44,7 +44,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         {
           title: "Soft skills & manière de travailler",
           items: [
-            "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
+            "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture, Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
             "Documentation technique claire",
             "Communication active avec des interlocuteurs non techniques",
             "Collaboration à distance",
@@ -89,7 +89,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       {
         title: "Langues & collaboration",
         items: [
-          "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
+          "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture, Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
           "Collaboration à distance",
           "Communication structurée",
           "Autonomie",
@@ -116,9 +116,9 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
           title: "Programación y plataformas",
           items: [
             "JavaScript / TypeScript (proyectos personales, incluido este portfolio) · Java (empresa, formación y laboratorios)",
-            "PostgreSQL · MySQL (intermedio) — consultas, esquemas, integraciones Salesforce vía Heroku Connect (proyecto Legarant-AXG)",
-            "Heroku (intermedio) — despliegue de aplicaciones conectadas a Salesforce vía Heroku Connect, pipeline staging → producción, variables de entorno (proyecto Legarant-AXG)",
-            "API REST / SOAP — diseño e integración",
+            "PostgreSQL · MySQL (intermedio): consultas, esquemas, integraciones Salesforce vía Heroku Connect (proyecto Legarant-AXG)",
+            "Heroku (intermedio): despliegue de aplicaciones conectadas a Salesforce vía Heroku Connect, pipeline staging → producción, variables de entorno (proyecto Legarant-AXG)",
+            "API REST / SOAP: diseño e integración",
             "Pruebas unitarias y aserciones",
             "Git y flujos de trabajo en GitHub",
             "VS Code, desarrollo guiado por CLI"
@@ -136,7 +136,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         {
           title: "Soft skills y forma de trabajar",
           items: [
-            "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
+            "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura, Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
             "Documentación técnica clara",
             "Comunicación activa con interlocutores no técnicos",
             "Colaboración remota",
@@ -181,7 +181,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       {
         title: "Idiomas y colaboración",
         items: [
-          "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
+          "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura, Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
           "Colaboración remota",
           "Comunicación estructurada",
           "Autonomía",
@@ -208,8 +208,8 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
         title: "Programming & platforms",
         items: [
           "JavaScript / TypeScript (personal projects, including this portfolio) · Java (work, training and labs)",
-          "PostgreSQL · MySQL (intermediate) — queries, schemas, Salesforce integrations via Heroku Connect (Legarant-AXG project)",
-          "Heroku (intermediate) — Salesforce-connected app deployments via Heroku Connect, staging → production pipeline, environment variables (Legarant-AXG project)",
+          "PostgreSQL · MySQL (intermediate): queries, schemas, Salesforce integrations via Heroku Connect (Legarant-AXG project)",
+          "Heroku (intermediate): Salesforce-connected app deployments via Heroku Connect, staging → production pipeline, environment variables (Legarant-AXG project)",
           "REST / SOAP API design and integration",
           "Unit tests & assertions",
           "Git & GitHub workflows",
@@ -228,7 +228,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
       {
         title: "Ways of working",
         items: [
-          "French (native), English (C1 listening, B2 reading — Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
+          "French (native), English (C1 listening, B2 reading, Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
           "Clear technical documentation",
           "Active communication with non-technical stakeholders",
           "Remote collaboration",
@@ -272,7 +272,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
     {
       title: "Languages & collaboration",
       items: [
-        "French (native), English (C1 listening, B2 reading — Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
+        "French (native), English (C1 listening, B2 reading, Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
         "Remote collaboration",
         "Structured communication",
         "Autonomy",

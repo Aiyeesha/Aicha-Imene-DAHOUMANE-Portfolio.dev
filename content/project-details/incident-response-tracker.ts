@@ -24,7 +24,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Context",
           "paragraphs": [
-            "A dashboard of alerts is only half the job — someone has to own each one until it is resolved, and prove the SLA was followed. This tracker enforces that workflow instead of leaving it to convention."
+            "A dashboard of alerts is only half the job: someone has to own each one until it is resolved, and prove the SLA was followed. This tracker enforces that workflow instead of leaving it to convention."
           ]
         },
         {
@@ -32,7 +32,7 @@ const details: ProjectDetails = {
           "items": [
             "I built a pure state_machine module defining every legal transition and per-severity SLA target, with zero I/O",
             "I added FastAPI endpoints that reject illegal transitions with a 409 and the list of allowed next states",
-            "I implemented a timestamped audit timeline — every status change, comment, and assignment recorded",
+            "I implemented a timestamped audit timeline: every status change, comment, and assignment recorded",
             "I built a React master-detail dashboard with inline status transition buttons",
             "I wrote 15 Pytest tests, including pure unit tests of the state machine independent of the database"
           ],
@@ -69,7 +69,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Contexte",
           "paragraphs": [
-            "Un tableau d'alertes ne fait que la moitié du travail — quelqu'un doit prendre en charge chaque alerte jusqu'à sa résolution, et prouver que le SLA a été respecté. Ce tracker impose ce workflow au lieu de le laisser à la convention."
+            "Un tableau d'alertes ne fait que la moitié du travail : quelqu'un doit prendre en charge chaque alerte jusqu'à sa résolution, et prouver que le SLA a été respecté. Ce tracker impose ce workflow au lieu de le laisser à la convention."
           ]
         },
         {
@@ -77,7 +77,7 @@ const details: ProjectDetails = {
           "items": [
             "J'ai construit un module state_machine pur définissant chaque transition légale et la cible SLA par sévérité, sans aucun I/O",
             "J'ai ajouté des endpoints FastAPI qui rejettent les transitions illégales avec un 409 et la liste des états suivants autorisés",
-            "J'ai implémenté une chronologie d'audit horodatée — chaque changement de statut, commentaire et assignation enregistré",
+            "J'ai implémenté une chronologie d'audit horodatée : chaque changement de statut, commentaire et assignation enregistré",
             "J'ai construit un tableau de bord React maître-détail avec boutons de transition de statut intégrés",
             "J'ai écrit 15 tests Pytest, dont des tests unitaires purs de la machine à états indépendants de la base de données"
           ],
@@ -114,7 +114,7 @@ const details: ProjectDetails = {
           "type": "text",
           "title": "Contexto",
           "paragraphs": [
-            "Un panel de alertas es solo la mitad del trabajo — alguien debe hacerse cargo de cada una hasta resolverla, y demostrar que se siguió el SLA. Este tracker impone ese flujo de trabajo en lugar de dejarlo a la convención."
+            "Un panel de alertas es solo la mitad del trabajo: alguien debe hacerse cargo de cada una hasta resolverla, y demostrar que se siguió el SLA. Este tracker impone ese flujo de trabajo en lugar de dejarlo a la convención."
           ]
         },
         {
@@ -122,7 +122,7 @@ const details: ProjectDetails = {
           "items": [
             "Construí un módulo state_machine puro que define cada transición legal y el objetivo SLA por severidad, sin ningún I/O",
             "Añadí endpoints FastAPI que rechazan las transiciones ilegales con un 409 y la lista de estados siguientes permitidos",
-            "Implementé una cronología de auditoría con marca de tiempo — cada cambio de estado, comentario y asignación registrado",
+            "Implementé una cronología de auditoría con marca de tiempo: cada cambio de estado, comentario y asignación registrado",
             "Construí un dashboard React maestro-detalle con botones de transición de estado integrados",
             "Escribí 15 pruebas Pytest, incluyendo pruebas unitarias puras de la máquina de estados independientes de la base de datos"
           ],

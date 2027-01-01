@@ -78,7 +78,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
               </div>
 
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                <span className="font-semibold text-slate-700 dark:text-slate-200">{labels.problem} — </span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">{labels.problem}. </span>
                 {s.problem}
               </p>
 
@@ -98,7 +98,7 @@ export default async function HybrideContent({ locale }: { locale: string }) {
               </div>
 
               <p className="mt-4 text-sm text-muted leading-relaxed">
-                <span className="font-semibold text-slate-700 dark:text-slate-200">{s.sectorLabel} — </span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">{s.sectorLabel}. </span>
                 {s.sector}
               </p>
 
