@@ -46,6 +46,7 @@ const details: ProjectDetails = {
             "Apex triggers and handlers to apply the business rules",
             "Apex batches for large volumes",
             "Flows and data model changes",
+            "Web-to-Lead, with automatic lead assignment by Flow or Apex depending on the project",
             "Salesforce Classic components rebuilt as Lightning Web Components"
           ]
         },
@@ -131,6 +132,7 @@ const details: ProjectDetails = {
             "Triggers et handlers Apex pour appliquer les règles métier",
             "Batchs Apex pour les gros volumes",
             "Flows et évolution du modèle de données",
+            "Web-to-Lead, avec attribution automatique des leads par Flow ou par Apex selon le projet",
             "Composants Salesforce Classic refaits en Lightning Web Components"
           ]
         },
@@ -216,6 +218,7 @@ const details: ProjectDetails = {
             "Triggers y handlers Apex para aplicar las reglas de negocio",
             "Batches Apex para grandes volúmenes",
             "Flows y evolución del modelo de datos",
+            "Web-to-Lead, con asignación automática de los leads mediante Flow o Apex según el proyecto",
             "Componentes de Salesforce Classic rehechos en Lightning Web Components"
           ]
         },
