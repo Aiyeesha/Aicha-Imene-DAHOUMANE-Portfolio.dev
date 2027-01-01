@@ -78,12 +78,12 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
 
     lookingTitle:   tw("lookingTitle"),
     domainsLabel:   tw("domainsLabel"),
-    // Two target roles: DevOps is the orientation of the systems & network
+    // Salesforce is the main search, IT Ops comes second. DevOps is the orientation of the systems & network
     // role, not a separate engineer title.
     domains:        pick({
-      fr: ["Administratrice & Développeuse Salesforce", "Administratrice systèmes & réseaux orientée DevOps"],
-      es: ["Administradora & Desarrolladora Salesforce", "Administradora de sistemas y redes orientada a DevOps"],
-      en: ["Salesforce Administrator & Developer", "DevOps-oriented Systems & Network Administrator"],
+      fr: ["Administratrice, développeuse ou consultante Salesforce", "En complément : administratrice systèmes & réseaux orientée DevOps"],
+      es: ["Administradora, desarrolladora o consultora Salesforce", "También: administradora de sistemas y redes orientada a DevOps"],
+      en: ["Salesforce Administrator, Developer or Consultant", "Also open to: DevOps-oriented Systems & Network Administrator"],
     }, locale),
     domainsOpen:    tw("domainsOpen"),
     durationLabel:  tw("durationLabel"),

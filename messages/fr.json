@@ -384,9 +384,9 @@
     "languagesLabel": "Langues",
     "languagesValue": "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
-    "rolesValue": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice & Développeuse Salesforce",
+    "rolesValue": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValueSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
     "availabilityLabel": "Disponibilité",
     "availabilityValue": "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
     "goalLabel": "Objectif",
@@ -486,7 +486,7 @@
       },
       {
         "q": "Quels postes visez-vous ?",
-        "a": "Deux postes, clairement définis : développeuse ou administratrice Salesforce, et administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting). Mon profil hybride prend toute sa valeur là où ces domaines se croisent — intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner."
+        "a": "Je cherche d'abord un poste Salesforce : administratrice, développeuse ou consultante. J'étudie aussi les postes d'administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting) qui me correspondent. Mon profil hybride prend toute sa valeur là où ces domaines se croisent — intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner."
       },
       {
         "q": "Avez-vous une certification Salesforce ?",
@@ -529,8 +529,8 @@
     "sector": "Secteurs d'activité",
     "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
     "roles": "Postes visés",
-    "rolesValuesSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice & Développeuse Salesforce",
+    "rolesValuesSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
     "cta": "Prendre contact →"
   },
   "hybrid": {
@@ -834,7 +834,7 @@
   "workWithMePage": {
     "metaTitle": "Me recruter — Aïcha Imène DAHOUMANE",
     "metaDescription": "Disponibilité, contrats recherchés, postes visés et déroulé d'un recrutement : l'essentiel pour recruter un profil Salesforce & IT Ops en Île-de-France.",
-    "domainsOpen": "Mon profil hybride prend toute sa valeur là où ces domaines se croisent : intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner.",
+    "domainsOpen": "Ma recherche principale est Salesforce. Mon profil hybride prend toute sa valeur là où ces domaines se croisent : intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner.",
     "durationLabel": "Contrat",
     "modeLabel": "Mode et secteurs",
     "processTitle": "Comment se passe un recrutement avec moi",
