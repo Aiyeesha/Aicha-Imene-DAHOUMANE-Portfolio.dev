@@ -136,8 +136,28 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      {/* PROJECTS: right below the hero, as the first evidence a recruiter
-          looks for. section-stripe (alternate background). */}
+      {/* EXPERIENCE: right below the hero, so a recruiter sees the current job
+          history before the projects. On phones each role shows its first
+          lines, the rest opens with a native <details> (no JavaScript). */}
+      <section id="experience" className="py-14">
+        <Reveal>
+          <h2 className="text-3xl font-semibold">{t("sections.experience_title")}</h2>
+        </Reveal>
+        {/* Always expanded from the sm breakpoint up. */}
+        <div className="mt-8">
+          <Reveal delayMs={110}>
+            <ExperienceTimeline items={experienceItems} moreLabel={t("sections.experience_more")} />
+          </Reveal>
+        </div>
+
+        {/* Compact certifications block (details on /certifications) */}
+        <Reveal delayMs={150}>
+          <CertificationsHighlight locale={locale} />
+        </Reveal>
+      </section>
+
+      {/* PROJECTS: evidence, after the experience. Three cards on phones, four
+          from the sm breakpoint up. section-stripe (alternate background). */}
       <section id="projects" className="section-stripe py-14">
         <div>
           <Reveal>
@@ -206,24 +226,6 @@ export default async function Home({ params }: Props) {
         <TrackAwareSkills locale={locale} />
       </section>
 
-      {/* EXPERIENCE — default background */}
-      <section id="experience" className="py-14">
-        <Reveal>
-          <h2 className="text-3xl font-semibold">{t("sections.experience_title")}</h2>
-        </Reveal>
-        {/* Always-expanded timeline, full width. */}
-        <div className="mt-8">
-          <Reveal delayMs={110}>
-            <ExperienceTimeline items={experienceItems} />
-          </Reveal>
-        </div>
-
-        {/* Compact certifications block (details on /certifications) */}
-        <Reveal delayMs={150}>
-          <CertificationsHighlight locale={locale} />
-        </Reveal>
-      </section>
-
       {/* TESTIMONIALS / COMPANY LOGOS — default background.
           showTestimonials (env flag + at least one real entry) shows real
           testimonials; otherwise the "They trusted me" logo strip. */}
@@ -257,7 +259,7 @@ export default async function Home({ params }: Props) {
         <Reveal delayMs={70}>
           <p className="mt-3 text-muted">{t("sections.blog_subtitle")}</p>
         </Reveal>
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           {/* No track: the latest posts across tracks (a per-track choice
               would block SSR). */}
           <LatestPosts locale={locale} />

@@ -104,10 +104,11 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
     // width (otherwise the page overflows at 320px). Same as ProjectsSection.
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {featured.map((p, i) => (
-        <Reveal className="h-full" key={p.slug} delayMs={i * 80}>
+        // Phones show the first three cards; "view all" leads to the rest.
+        <Reveal className={i > 2 ? "h-full max-sm:hidden" : "h-full"} key={p.slug} delayMs={i * 80}>
           <GlowCard className="card flex h-full flex-col overflow-hidden">
             {/* Cover image */}
-            <div className="relative h-40 w-full bg-black/5 dark:bg-white/5">
+            <div className="relative h-32 w-full bg-black/5 sm:h-40 dark:bg-white/5">
               <CoverImage
                 src={projectCardImage(p.slug, p.gallery)?.src ?? null}
                 fallback={projectCardImage(p.slug, p.gallery)?.fallback ?? undefined}
@@ -119,7 +120,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
                 <ProjectClientLogo slug={p.slug} alt="" size="tile" loading="lazy" />
               </div>
             {/* flex-1 + mt-auto on the CTAs: buttons aligned across a row of cards */}
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
             {/* Header: title, then the badge on its own line. Side by side, a long
                 badge ("Projet de formation — Titre RNCP 6") squeezed the title onto
                 3–4 lines. */}
@@ -147,9 +148,9 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
               {p.result}
             </p>
 
-            <p className="mt-3 text-sm text-muted">{p.summary}</p>
+            <p className="mt-3 text-sm text-muted max-sm:line-clamp-2">{p.summary}</p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
               {(p.tags ?? []).slice(0, 4).map((tag) => (
                 <span key={tag} className="chip">
                   {tTag(tag, locale)}
