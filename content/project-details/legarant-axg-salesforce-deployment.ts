@@ -41,15 +41,15 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Salesforce deployment with Heroku (Legarant‑AXG)",
-      "heroSubtitle": "Integrate AXG into Legarant's Salesforce CRM and deliver the integration layer for a mobile app — Apex REST API, Heroku Connect sync, traceable go-live."
+      "heroSubtitle": "Integrate AXG into Legarant's Salesforce CRM and deliver the integration layer for a mobile app: Apex REST API, Heroku Connect sync, traceable go-live."
     },
     "fr": {
       "title": "Déploiement Salesforce avec Heroku (Legarant‑AXG)",
-      "heroSubtitle": "Intégrer AXG dans le CRM Salesforce de Legarant et livrer la couche d'intégration d'une application mobile — API REST Apex, synchronisation Heroku Connect, mise en production tracée."
+      "heroSubtitle": "Intégrer AXG dans le CRM Salesforce de Legarant et livrer la couche d'intégration d'une application mobile : API REST Apex, synchronisation Heroku Connect, mise en production tracée."
     },
     "es": {
       "title": "Despliegue de Salesforce con Heroku (Legarant‑AXG)",
-      "heroSubtitle": "Integrar AXG en el CRM Salesforce de Legarant y entregar la capa de integración de una aplicación móvil — API REST Apex, sincronización con Heroku Connect, puesta en producción trazable."
+      "heroSubtitle": "Integrar AXG en el CRM Salesforce de Legarant y entregar la capa de integración de una aplicación móvil: API REST Apex, sincronización con Heroku Connect, puesta en producción trazable."
     }
   }
 };

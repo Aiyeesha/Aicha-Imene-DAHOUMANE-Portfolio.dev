@@ -61,7 +61,7 @@ export const aboutContent = {
 
         `I began exploring Salesforce independently in late 2021, then alongside my TAI and TSSR programs — Trailhead, documentation, personal projects. That self-driven curiosity led me to specialize. From October 2023 to September 2025, I completed my work-study at LD Digitales (remote) as a Salesforce Developer, alongside the Développeur Concepteur Logiciel title from OpenClassrooms (RNCP Level 6). I built and maintained Apex classes and batch jobs, created 20+ automation Flows, designed reusable Lightning Web Components, and implemented CI/CD pipelines with Salesforce CLI and GitHub Actions. From October 2025 to December 2026, I held a full-time Salesforce Developer position (CDI) at LD Digitales — 3 years of professional Salesforce experience, concrete deliverables on real business projects, and end-to-end practice of the development lifecycle (design, testing, deployment).`,
 
-        `This full-time role is part of why this portfolio's project gallery includes noticeably more IT Ops projects than Salesforce ones: my Salesforce work in post is bound by client confidentiality and can't be shown there as-is, unlike my personal IT Ops projects — a volume imbalance that reflects a constraint, not a specialization choice.`
+        `This full-time role is part of why this portfolio's project gallery includes noticeably more IT Ops projects than Salesforce ones: my on-the-job Salesforce work is bound by client confidentiality and can't be shown there as-is, unlike my personal IT Ops projects — a volume imbalance that reflects a constraint, not a specialization choice.`
       ]
     },
 

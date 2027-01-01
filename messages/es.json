@@ -28,15 +28,12 @@
     "subtitle_itops": "De los puestos y servidores a las redes y los pipelines — hasta las integraciones con Salesforce.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — construido para durar.",
     "value_itops": "Infraestructura · Automatización · CI/CD — construido para escalar.",
-    "proof1_salesforce": "Fiable en producción",
-    "proof2_salesforce": "Probado y documentado",
+    "proof1_salesforce": "3 años de experiencia en el puesto",
+    "proof2_salesforce": "Pruebas Apex públicas en GitHub",
     "proof3_salesforce": "Desplegado con CI/CD",
-    "proof1_itops": "Automatizado",
-    "proof2_itops": "Resiliente por diseño",
-    "proof3_itops": "Prioridad a la operación",
-    "proof1": "Fiable en producción",
-    "proof2": "Escalable por diseño",
-    "proof3": "Documentado y mantenible",
+    "proof1_itops": "264 equipos desplegados",
+    "proof2_itops": "Dos prácticas en un MSP",
+    "proof3_itops": "CI/CD y supervisión en este sitio",
     "availability": "Indefinido",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 (EQF 6) · Trailhead Expeditioner",
     "credentialsSummaryItops": "TSSR (RNCP 5 / EQF 5) · RNCP 6 (EQF 6)",
@@ -81,7 +78,8 @@
     "tabAll": "Todos",
     "tabBridge": "Cruzados",
     "tabSecurity": "Seguridad",
-    "ratioNote": "¿Por qué {itops} proyectos IT Ops frente a {salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son, por tanto, proyectos de formación, un proyecto personal y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto y su periodo."
+    "ratioNote": "¿Por qué {itops} proyectos IT Ops frente a {salesforce} proyectos Salesforce? Mi trabajo Salesforce en el puesto es confidencial y no puede publicarse: los proyectos Salesforce que se presentan aquí son, por tanto, proyectos de formación, un proyecto personal y un caso de estudio reconstruido. Los proyectos IT Ops, sobre todo personales, no tienen esa restricción. Cada página indica la naturaleza del proyecto, y su periodo cuando se conoce.",
+    "moreProjects": "Otros proyectos y labs ({count})"
   },
   "sections": {
     "testimonials_title": "Testimonios",
@@ -322,12 +320,12 @@
     "flows": "Flows de automatización",
     "workload": "En lugar de varias horas de trabajo manual",
     "projects": "Proyectos realizados en el puesto (confidenciales)",
-    "rmm": "Equipos supervisados en remoto (Datto RMM)",
-    "tickets": "Tickets gestionados por el equipo (Autotask)",
-    "alerts": "Alertas de copia de seguridad seguidas",
-    "deployments": "Puestos desplegados",
+    "deployments": "Equipos Dell desplegados",
     "periodSalesforce": "LD Digitales — oct. 2023 a dic. 2026",
-    "periodItops": "Dos prácticas de un mes en MIDRANGE Group — entre febrero y mayo de 2023"
+    "periodItops": "Dos prácticas de un mes en MIDRANGE Group — entre febrero y mayo de 2023",
+    "autopilot": "De ellos, vía Windows Autopilot",
+    "reimaged": "De ellos, reinstalados (Sysprep, WDS/PXE)",
+    "support": "Equipos en el parque con soporte"
   },
   "services": {
     "maturityTitle": "Madurez operativa",
@@ -349,7 +347,7 @@
       },
       {
         "label": "Telecomunicaciones",
-        "note": "App Lightning para equipos comerciales (Avenir Télécom) — Quick Actions, Aura, modelo de colaboración."
+        "note": "Proyecto de formación Avenir Télécom: 20 user stories estimadas, cuaderno de pruebas y catálogo Apex para una app comercial Lightning."
       },
       {
         "label": "Formación y EdTech",
@@ -390,7 +388,7 @@
     "p4_itops": "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta diciembre de 2026 — mis habilidades de IT Ops y DevOps, adquiridas en formación, durante mis prácticas en MIDRANGE Group y en mis laboratorios personales, siguen plenamente aplicables en un puesto híbrido. El proyecto Legarant-AXG (la capa Apex REST Y la aplicación Heroku que la acompaña, con su runbook de despliegue) muestra que este cruce no es solo una línea de currículum: la misma persona diseña la integración Salesforce y opera la infraestructura de la que depende. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel» (OpenClassrooms, 2025).",
     "atAGlanceTitle": "En resumen",
     "basedInLabel": "Ubicada en",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Híbrido · Presencial · 100 % en remoto posible",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Preferiblemente híbrido o presencial · 100 % en remoto posible",
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1 comprensión oral, B2 lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
@@ -525,7 +523,7 @@
     "contracts": "Contratos",
     "contractValues": "Indefinido",
     "workMode": "Modalidades de trabajo",
-    "workModeValues": "Híbrido · Presencial · 100 % en remoto posible",
+    "workModeValues": "Preferiblemente híbrido o presencial · 100 % en remoto posible",
     "locationMobility": "Ubicación y movilidad",
     "locationMobilityValues": "Con base en Val-d'Oise (95), Île-de-France · Abierta a la movilidad y a la reubicación, en Francia o en el extranjero",
     "sector": "Sectores de actividad",
@@ -541,7 +539,7 @@
     "breadcrumbHome": "Inicio",
     "breadcrumbCurrent": "Perfil híbrido",
     "h1": "Donde Salesforce y la infraestructura forman un todo",
-    "lead": "Trabajo tanto del lado Salesforce como del lado infraestructura. En un mismo proyecto puedo tomar juntas las decisiones de ambos lados, y hablo el lenguaje de los especialistas de cada ámbito: los intercambios entre equipos son más cortos y más claros. Las pruebas citadas a continuación proceden de proyectos de formación y proyectos personales; cada página indica su naturaleza y su periodo.",
+    "lead": "Trabajo tanto del lado Salesforce como del lado infraestructura. En un mismo proyecto puedo tomar juntas las decisiones de ambos lados, y hablo el lenguaje de los especialistas de cada ámbito: los intercambios entre equipos son más cortos y más claros. Las pruebas citadas a continuación proceden de proyectos de formación y proyectos personales; cada página indica su naturaleza, y su periodo cuando se conoce.",
     "scenariosTitle": "Tres casos donde la combinación cambia el resultado",
     "scenarios": [
       {
@@ -848,7 +846,7 @@
     "availLimited": "Disponibilidad limitada",
     "availNo": "No disponible",
     "availContracts": "Contrato indefinido — todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH",
-    "availMode": "Val-d'Oise (95), Île-de-France · abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Híbrido · Presencial · 100 % en remoto posible",
+    "availMode": "Val-d'Oise (95), Île-de-France · abierta a la movilidad y a la reubicación, en Francia o en el extranjero · Preferiblemente híbrido o presencial · 100 % en remoto posible",
     "lookingTitle": "Lo que busco",
     "domainsLabel": "Puestos buscados",
     "ctaSubtitle": "Preséntame el puesto en pocas líneas — respondo en 48 h.",
@@ -884,7 +882,14 @@
     "techStack": "Tecnologías",
     "viewSource": "Ver el código",
     "liveDemo": "Ver el proyecto",
-    "allProjects": "Todos los proyectos"
+    "allProjects": "Todos los proyectos",
+    "summaryTitle": "En breve",
+    "summaryProblem": "Problema",
+    "summaryRole": "Mi papel",
+    "summaryResult": "Resultado",
+    "summaryLimit": "Límite",
+    "summaryCode": "Código",
+    "summaryNoCode": "Sin repositorio: el proyecto se realizó en una Dev Org y el entregable era la documentación."
   },
   "colophonPage": {
     "metaTitle": "Colofón — Cómo está construido este sitio",

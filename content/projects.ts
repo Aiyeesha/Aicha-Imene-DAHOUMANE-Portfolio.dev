@@ -150,7 +150,7 @@ export const projects: Project[] = [
       "17 attacker commands captured and parsed with jq",
       "Attacker VM fully rebuilt after a lab lockout incident"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 22,
     "status": "published",
     "isSecurity": true
@@ -352,7 +352,7 @@ export const projects: Project[] = [
       "Applied GPOs, roaming profiles, and a mapped shared drive (\\\\DCAD22\\Partage)",
       "Joined a Windows 10 client to the domain with admin-controlled WDS approval"
     ],
-    "featured": false,
+    "featured": true,
     "sortOrder": 50,
     "status": "published"
   },
@@ -483,6 +483,7 @@ export const projects: Project[] = [
   {
     "slug": "python-network-scanner",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Port Scanner — Async TCP Scanner & Detection Lab",
     "excerpt": "Zero-dependency asyncio TCP port scanner, secure by default (private networks only), that rates every open service by risk with a defensive recommendation — plus a hardened local web UI and a Blue Team detection kit (Wireshark, Suricata, Sigma) replayed in CI.",
     "track": "itops",
@@ -531,6 +532,7 @@ export const projects: Project[] = [
   {
     "slug": "python-password-checker",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Password Checker — Strength & Breach Analyzer",
     "excerpt": "Zero-dependency Python CLI and bilingual web app estimating a password's effective entropy (common words, leet speak, keyboard walks, sequences) and checking breaches via the Pwned Passwords k-anonymity API — only 5 hash characters ever leave the device.",
     "track": "itops",
@@ -578,6 +580,7 @@ export const projects: Project[] = [
   {
     "slug": "risk-assessment-matrix",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Risk Assessment Matrix — ISO 27005 & EBIOS RM Risk Register",
     "excerpt": "A methodical risk register for small and mid-sized organisations, aligned with ISO/IEC 27005:2022 and EBIOS Risk Manager: a configurable, CI-checked method (5×5 and EBIOS RM 4×4 presets), inherent and residual risk, formal acceptance by the right authority, reviews — with self-contained HTML reports, safe CSV import/export and a web interface.",
     "track": "itops",
@@ -1089,6 +1092,7 @@ export const projects: Project[] = [
   {
     "slug": "vulnerability-assessment-report",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Vulnerability Assessment Report — scoped audit, CVSS 4.0 & CISA KEV",
     "excerpt": "An end-to-end vulnerability assessment toolkit: a written, authorised scope checked before anything runs, Nmap/OpenVAS/Nuclei import, rate-limited non-intrusive checks with an audit log, CVSS 4.0 scoring, prioritisation with CISA's KEV catalogue, and a self-contained report — plus a web interface to explore the remediation plan.",
     "track": "itops",
@@ -1181,6 +1185,7 @@ export const projects: Project[] = [
   {
     "slug": "cve-watchlist",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "CVE Watchlist — daily vulnerability watch with NVD, CISA KEV & EPSS",
     "excerpt": "A vulnerability watch for an inventory of products: precise CPE matching against the NVD, prioritisation driven by known exploitation (CISA KEV) and exploitation probability (FIRST EPSS) before CVSS severity, documented risk decisions, day-to-day change tracking — and a GitHub Action that runs the real watch every day and publishes it to a web interface.",
     "track": "itops",
@@ -1296,6 +1301,7 @@ export const projects: Project[] = [
   {
     "slug": "incident-response-playbook",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Incident Response Playbook — Bilingual SOC Procedures & Checks",
     "excerpt": "Seven step-by-step incident response playbooks (ransomware, data breach, phishing, compromised account…) in French and English, aligned with NIST SP 800-61r3, MITRE ATT&CK and EU/French legal deadlines — validated in CI by a zero-dependency Python tool, with a web interface for triage, legal deadline countdowns and checklists.",
     "track": "itops",
@@ -1411,6 +1417,7 @@ export const projects: Project[] = [
   {
     "slug": "avenir-telecom-lightning-app",
     "nature": "rncp",
+    "period": { "fr": "remis en mars 2025", "en": "submitted Mar 2025", "es": "entregado en mar. 2025" },
     "title": "Lightning app delivery & backlog (Avenir Télécom)",
     "excerpt": "Scrum product backlog (20 user stories) and test plan for Avenir Télécom's field Lightning app, with real-time DeviQo integration and Dev Org hardening, then a Kanban evolutions backlog after an audit and a 3-month pilot.",
     "track": "salesforce",
@@ -1451,6 +1458,7 @@ export const projects: Project[] = [
   {
     "slug": "digit-learning-salesforce-update",
     "nature": "rncp",
+    "period": { "fr": "remis en déc. 2023", "en": "submitted Dec 2023", "es": "entregado en dic. 2023" },
     "title": "Salesforce application update (Digit Learning)",
     "excerpt": "Internal quality audit and Salesforce modernization for Digit Learning: a new Purchased Training junction object to lift the \"one student = one training\" limitation, automated enrollment and mentor assignment, and 3 new management reports.",
     "track": "salesforce",
@@ -1491,6 +1499,7 @@ export const projects: Project[] = [
   {
     "slug": "tours-for-life-salesforce-solution",
     "nature": "rncp",
+    "period": { "fr": "remis en févr. 2024", "en": "submitted Feb 2024", "es": "entregado en feb. 2024" },
     "title": "Salesforce solution design (Tours For Life)",
     "excerpt": "Salesforce Sales Cloud solution design for Tours for Life: Person Accounts for the Prospect → Traveler conversion, separate Trip / Purchased Trip / Bus Fleet objects, Flow automations (seat decrement, confirmation email) and a North/South role-based security model.",
     "track": "salesforce",
@@ -1531,6 +1540,7 @@ export const projects: Project[] = [
   {
     "slug": "idemconnect-apex-backend",
     "nature": "rncp",
+    "period": { "fr": "remis en sept. 2025", "en": "submitted Sep 2025", "es": "entregado en sept. 2025" },
     "title": "Apex backend development (iDEM Connect)",
     "excerpt": "Full Apex backend (trigger + handlers, batch, scheduler) for iDEM Connect: 3 business rules implemented, 23 tests at 100% pass rate, 90% org-wide coverage, structured technical documentation with a requirements-to-tests traceability matrix.",
     "track": "salesforce",
@@ -1572,6 +1582,7 @@ export const projects: Project[] = [
   {
     "slug": "wirebright-visualforce-to-lightning",
     "nature": "rncp",
+    "period": { "fr": "remis en nov. 2024", "en": "submitted Nov 2024", "es": "entregado en nov. 2024" },
     "title": "Visualforce to Lightning migration (WireBrite)",
     "excerpt": "Technical specifications and Classic-to-Lightning migration prototype for EG Manufacture: converting a Visualforce page into a Lightning Web Component and a JavaScript button into an Aura Quick Action, with detailed cost estimates and risk management.",
     "track": "salesforce",
@@ -1654,6 +1665,7 @@ export const projects: Project[] = [
   {
     "slug": "fasha-apex-backend-optimization",
     "nature": "rncp",
+    "period": { "fr": "remis en juin 2025", "en": "submitted Jun 2025", "es": "entregado en jun. 2025" },
     "title": "Apex backend optimization (FASHA)",
     "excerpt": "Audited and fixed a buggy Apex backend for FASHA: a trigger that broke past 100 orders per account, an amount calculation that was silently wrong on bulk import, code with no reliable tests — full refactor into a bulk-safe handler pattern, >85% coverage.",
     "track": "salesforce",
@@ -1694,6 +1706,7 @@ export const projects: Project[] = [
   {
     "slug": "legarant-axg-salesforce-deployment",
     "nature": "rncp_capstone",
+    "period": { "fr": "remis en sept. 2025", "en": "submitted Sep 2025", "es": "entregado en sept. 2025" },
     "title": "Salesforce deployment with Heroku (Legarant‑AXG)",
     "excerpt": "Deployment strategy and documentation: environments, release process, API tests, and a traceable staging-to-production promotion procedure.",
     "track": "salesforce",

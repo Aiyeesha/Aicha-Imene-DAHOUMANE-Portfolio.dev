@@ -10,11 +10,11 @@ EG Manufacture, spécialiste de la tapisserie, gérait ses leads et ses comptes 
 - une **page Visualforce** de recherche d'opportunités sur la fiche compte ;
 - un **bouton JavaScript** de mise à jour de statut sur le lead.
 
-Le cabinet WireBrite Consulting pilotait la migration. La mission n'était pas « recoder l'app », mais **cadrer la migration de façon défendable** : spécifications techniques et fonctionnelles, options de conversion chiffrées, matrice de risques — puis livrer un premier prototype des deux composants critiques.
+Le cabinet WireBrite Consulting pilotait la migration. La mission était de **cadrer la migration** (spécifications techniques et fonctionnelles, options de conversion chiffrées, matrice de risques), puis de livrer un premier prototype des deux composants critiques.
 
 ## L'inventaire & le chiffrage
 
-Un chiffrage de migration crédible n'est pas un forfait, il est **décomposé** :
+Le chiffrage est détaillé poste par poste :
 
 | Poste | Détail | Estimation |
 |---|---|---|
@@ -36,7 +36,7 @@ C'est là que se joue la partie architecture :
 
 ## Les prototypes livrés
 
-**`AccountOpportunitiesSearch` (LWC)** — champ de recherche dynamique + `lightning-datatable`, alimenté par `@wire` vers `AccountOpportunitiesController.getOpportunities()` :
+**`AccountOpportunitiesSearch` (LWC)** : champ de recherche dynamique + `lightning-datatable`, alimenté par `@wire` vers `AccountOpportunitiesController.getOpportunities()` :
 
 ```apex
 @AuraEnabled(cacheable=true)
@@ -45,7 +45,7 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 }
 ```
 
-**`UpdateLeadStatus` (Aura Quick Action)** — `force:lightningQuickAction` + `force:hasRecordId`, appelle `LeadStatusController.updateStatus()`, avec **notification toast** (`notificationsLibrary`) en cas d'erreur et **rafraîchissement automatique de la vue**.
+**`UpdateLeadStatus` (Aura Quick Action)** : `force:lightningQuickAction` + `force:hasRecordId`, appelle `LeadStatusController.updateStatus()`, avec **notification toast** (`notificationsLibrary`) en cas d'erreur et **rafraîchissement automatique de la vue**.
 
 **Captures comparatives Classic vs Lightning** sur 3 écrans (accueil, fiche compte, fiche lead), documentant les gains UX concrets : widgets KPI, actions rapides sans rechargement de page, chemin de statut visuel pour les leads.
 
@@ -57,12 +57,12 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 | Faible adoption par les utilisateurs | Haute probabilité | Sessions de formation (~7–8 h, dont admin avancé) + documentation de support |
 | Performance des LWC | Faible impact | Optimisation du code, `cacheable=true` |
 
-**Diagnostic outillé** via le *Lightning Experience Configuration Converter* : 1 bouton JavaScript non converti, 18 actions/boutons non encore déployés, **0 page Visualforce nécessitant une action immédiate**. Le converter n'est pas un gadget — il transforme « on verra à la migration » en une liste finie.
+**Diagnostic outillé** via le *Lightning Experience Configuration Converter* : 1 bouton JavaScript non converti, 18 actions/boutons non encore déployés, **0 page Visualforce nécessitant une action immédiate**.
 
 ## Le plan de déploiement & les KPI
 
 - **KPI post-migration** : adoption Lightning **> 90 %**, temps de réponse des composants suivi.
-- **Feuille de route** au-delà des 2 composants : rapports Lightning, automatisation Flow, nouveaux LWC — la migration est un point de départ, pas une fin.
+- **Feuille de route** au-delà des 2 composants : rapports Lightning, automatisation Flow, nouveaux LWC.
 - **Formation** : ~7–8 h, avec un volet admin avancé pour rendre l'équipe autonome sur la suite.
 
 ## Décisions & limites assumées
@@ -70,13 +70,13 @@ public static List<Opportunity> getOpportunities(Id accountId, String keyword) {
 | Décision | Alternative écartée | Pourquoi |
 |---|---|---|
 | **Aura pour la Quick Action** | LWC | Choix retenu pour le prototype ; un LWC le permet aussi depuis Summer '21 et serait préféré aujourd'hui |
-| **`cacheable=true`** sur la requête d'opportunités | Requête non cacheable | Recherche en lecture seule, répétée — le cache client réduit les allers-retours |
+| **`cacheable=true`** sur la requête d'opportunités | Requête non cacheable | Recherche en lecture seule, répétée : le cache client réduit les allers-retours |
 | **Chiffrage décomposé** | Forfait global | Un devis de migration se discute poste par poste ; un forfait ne se défend pas |
 | **Prototype des 2 composants critiques** | Migration complète en une passe | Prouver la faisabilité et fiabiliser le chiffrage avant d'engager les 17 jours |
 
 Limites assumées :
 
-- **2 composants prototypés, pas l'application entière** — la valeur est dans la qualité du cadrage et la fiabilité du chiffrage, validés par un prototype fonctionnel, pas dans une migration bout en bout.
+- **2 composants prototypés** : le reste de l'application n'a pas été migré.
 - **Estimations non confrontées au réel** : 17 jours est un chiffrage étayé, pas un temps mesuré.
 - **Captures documentant les gains *attendus***, pas des gains mesurés post-adoption.
 - **Ni test Apex ni test Jest** dans le prototype, et les contrôleurs ne vérifient pas les droits CRUD/FLS : à ajouter avant toute mise en production.
@@ -89,9 +89,3 @@ Limites assumées :
 | Chiffrage projet décomposé | 17 jours de dev |
 | Adoption Lightning ciblée (KPI de suivi) | > 90 % |
 | Évaluation du titre RNCP | 2/2 compétences validées |
-
-## Ce que ce projet démontre
-
-La **discipline de migration legacy** : un chiffrage décomposé qui se discute, une matrice de risques avec mitigations, un **choix de techno cible par composant**, réexaminé avec le recul, un diagnostic outillé, et un plan de déploiement avec KPI. C'est exactement ce qu'un client paie à un cabinet — cadrer une migration de façon crédible avant d'y engager un budget.
-
-> Projet de formation du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : contexte, composants et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture chiffrage / risques / choix de techno / déploiement attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.

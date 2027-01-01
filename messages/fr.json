@@ -28,15 +28,12 @@
     "subtitle_itops": "Des postes et serveurs aux réseaux et aux pipelines — jusqu'aux intégrations Salesforce.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — pensé pour durer.",
     "value_itops": "Infrastructure · Automatisation · CI/CD — conçu pour évoluer.",
-    "proof1_salesforce": "Fiable en production",
-    "proof2_salesforce": "Testé & documenté",
+    "proof1_salesforce": "3 ans d'expérience en poste",
+    "proof2_salesforce": "Tests Apex publics sur GitHub",
     "proof3_salesforce": "Déployé par CI/CD",
-    "proof1_itops": "Automatisé",
-    "proof2_itops": "Résilient par conception",
-    "proof3_itops": "Priorité à l'exploitation",
-    "proof1": "Fiable en production",
-    "proof2": "Scalable",
-    "proof3": "Documenté & maintenable",
+    "proof1_itops": "264 postes déployés",
+    "proof2_itops": "Deux stages en infogérance",
+    "proof3_itops": "CI/CD et supervision sur ce site",
     "availability": "CDI",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 · Trailhead Expeditioner",
     "credentialsSummaryItops": "TSSR (RNCP 5) · RNCP 6",
@@ -81,7 +78,8 @@
     "tabAll": "Tous",
     "tabBridge": "Croisés",
     "tabSecurity": "Sécurité",
-    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont donc des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet et sa période."
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont donc des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
+    "moreProjects": "Autres projets et labs ({count})"
   },
   "sections": {
     "testimonials_title": "Témoignages",
@@ -276,7 +274,7 @@
     },
     "kicker": "Thèmes",
     "title": "Tous les tags",
-    "subtitle": "Choisis un tag pour filtrer la liste des articles.",
+    "subtitle": "Choisissez un tag pour filtrer la liste des articles.",
     "back": "Retour"
   },
   "a11y": {
@@ -322,12 +320,12 @@
     "flows": "Flows d'automatisation",
     "workload": "Au lieu de plusieurs heures de traitement manuel",
     "projects": "Projets réalisés en poste (confidentiels)",
-    "rmm": "Équipements supervisés à distance (Datto RMM)",
-    "tickets": "Tickets suivis par l'équipe (Autotask)",
-    "alerts": "Alertes de sauvegarde suivies",
-    "deployments": "Postes déployés",
+    "deployments": "Postes Dell déployés",
     "periodSalesforce": "LD Digitales — oct. 2023 à déc. 2026",
-    "periodItops": "Deux stages d'un mois chez MIDRANGE Group — entre février et mai 2023"
+    "periodItops": "Deux stages d'un mois chez MIDRANGE Group — entre février et mai 2023",
+    "autopilot": "Dont via Windows Autopilot",
+    "reimaged": "Dont réimagés (Sysprep, WDS/PXE)",
+    "support": "Postes dans le parc pris en support"
   },
   "services": {
     "discuss": "En parler pour un poste",
@@ -349,7 +347,7 @@
       },
       {
         "label": "Télécom",
-        "note": "Application Lightning pour les équipes commerciales (Avenir Télécom) — Quick Actions, Aura, modèle de partage."
+        "note": "Projet de formation Avenir Télécom : 20 user stories chiffrées, cahier de tests et référentiel Apex pour une application commerciale Lightning."
       },
       {
         "label": "Formation & EdTech",
@@ -382,7 +380,7 @@
     "p4": "Je donne le meilleur de moi-même dans des environnements où l'autonomie, la transparence et l'apprentissage continu sont valorisés. Mon objectif est de contribuer à des projets Salesforce et IT Ops ambitieux — en France ou à l'international, en équipe distribuée.",
     "atAGlanceTitle": "En bref",
     "basedInLabel": "Basée à",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — ouverte à la mobilité et à la relocalisation, en France comme à l'international · De préférence hybride ou sur site · Télétravail complet possible",
     "languagesLabel": "Langues",
     "languagesValue": "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
@@ -525,7 +523,7 @@
     "contracts": "Contrats",
     "contractValues": "CDI",
     "workMode": "Modes de travail",
-    "workModeValues": "Hybride · Sur site · Télétravail complet possible",
+    "workModeValues": "De préférence hybride ou sur site · Télétravail complet possible",
     "locationMobility": "Localisation et mobilité",
     "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Ouverte à la mobilité et à la relocalisation, en France comme à l'international",
     "sector": "Secteurs d'activité",
@@ -541,7 +539,7 @@
     "breadcrumbHome": "Accueil",
     "breadcrumbCurrent": "Profil hybride",
     "h1": "Là où Salesforce et l'infrastructure ne font qu'un",
-    "lead": "Je travaille à la fois côté Salesforce et côté infrastructure. Sur un même projet, je peux prendre ensemble les décisions des deux côtés, et je parle le langage des spécialistes de chaque domaine : les échanges entre équipes sont plus courts et plus clairs. Les preuves citées ci-dessous sont des projets de formation et des projets personnels ; chaque page indique sa nature et sa période.",
+    "lead": "Je travaille à la fois côté Salesforce et côté infrastructure. Sur un même projet, je peux prendre ensemble les décisions des deux côtés, et je parle le langage des spécialistes de chaque domaine : les échanges entre équipes sont plus courts et plus clairs. Les preuves citées ci-dessous sont des projets de formation et des projets personnels ; chaque page indique sa nature, et sa période quand elle est connue.",
     "scenariosTitle": "Trois cas où la combinaison change le résultat",
     "scenarios": [
       {
@@ -848,7 +846,7 @@
     "availLimited": "Disponibilité limitée",
     "availNo": "Non disponible",
     "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
-    "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
+    "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · De préférence hybride ou sur site · Télétravail complet possible",
     "lookingTitle": "Ce que je recherche",
     "domainsLabel": "Postes visés",
     "ctaSubtitle": "Présentez-moi le poste en quelques lignes — je réponds sous 48 h.",
@@ -884,7 +882,14 @@
     "techStack": "Technologies",
     "viewSource": "Voir le code",
     "liveDemo": "Voir le projet",
-    "allProjects": "Tous les projets"
+    "allProjects": "Tous les projets",
+    "summaryTitle": "En bref",
+    "summaryProblem": "Problème",
+    "summaryRole": "Mon rôle",
+    "summaryResult": "Résultat",
+    "summaryLimit": "Limite",
+    "summaryCode": "Code",
+    "summaryNoCode": "Pas de dépôt : projet réalisé dans une Dev Org, le livrable était la documentation."
   },
   "colophonPage": {
     "metaTitle": "Colophon — Comment ce site est construit",

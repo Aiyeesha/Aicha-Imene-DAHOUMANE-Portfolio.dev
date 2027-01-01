@@ -1,6 +1,6 @@
 ---
 title: "Conception de solution Salesforce (Tours For Life)"
-heroSubtitle: "Conception d'une solution Sales Cloud de bout en bout pour une agence de voyages : conversion Prospect → Voyageur en Person Account, séparation catalogue / réservation (Voyage vs Voyage Acheté), gestion de flotte, 2 Flows no-code, sécurité par zone Nord/Sud — avec une rétrospective d'architecture assumée."
+heroSubtitle: "Conception d'une solution Sales Cloud de bout en bout pour une agence de voyages : conversion Prospect → Voyageur en Person Account, séparation catalogue / réservation (Voyage vs Voyage Acheté), gestion de flotte, 2 Flows no-code, sécurité par zone Nord/Sud, avec une rétrospective d'architecture assumée."
 ---
 
 ## Le contexte
@@ -15,11 +15,11 @@ Un besoin est apparu **en cours de cadrage** : gérer la flotte de bus directeme
 
 | Objet | Rôle | Choix de conception |
 |---|---|---|
-| **Prospect** | Lead standard, onglet renommé | Téléphone obligatoire dès la saisie — un prospect sans numéro n'est pas exploitable |
-| **Voyageur** | `Account` avec Person Accounts activé | Record Type dédié « Account to Voyageur » : permet de **convertir un prospect en particulier sans compte entreprise** — le cas normal pour du B2C |
-| **Voyage** | Nouvel objet — le catalogue | Destination, départ/arrivée, prix, statut, places disponibles |
-| **Voyage Acheté** | Nouvel objet **distinct du Voyage** — la réservation | Lien Voyageur + Voyage, bagages, places achetées, n° de bus |
-| **Flotte de bus** | Nouvel objet | Voyage porte un `lookup` vers Flotte de bus — un bus, plusieurs voyages |
+| **Prospect** | Lead standard, onglet renommé | Téléphone obligatoire dès la saisie : un prospect sans numéro n'est pas exploitable |
+| **Voyageur** | `Account` avec Person Accounts activé | Record Type dédié « Account to Voyageur » : permet de **convertir un prospect en particulier sans compte entreprise**, le cas normal pour du B2C |
+| **Voyage** | Nouvel objet : le catalogue | Destination, départ/arrivée, prix, statut, places disponibles |
+| **Voyage Acheté** | Nouvel objet **distinct du Voyage** : la réservation | Lien Voyageur + Voyage, bagages, places achetées, n° de bus |
+| **Flotte de bus** | Nouvel objet | Voyage porte un `lookup` vers Flotte de bus : un bus, plusieurs voyages |
 
 La décision de modélisation centrale : **séparer le catalogue (`Voyage`) de la transaction (`Voyage Acheté`)**. Fusionner les deux aurait dupliqué les données du voyage à chaque réservation et rendu impossible un simple « combien de places reste-t-il ? ». Deux objets, une relation, et la capacité redevient une donnée dérivée.
 
@@ -27,23 +27,21 @@ La décision de modélisation centrale : **séparer le catalogue (`Voyage`) de l
 
 Deux **Record-Triggered Flows**, aucun Apex :
 
-- **Flow n°1** — email de confirmation envoyé automatiquement au prospect quand son statut passe de « prise d'information » à « intéressé(e) ».
-- **Flow n°2** — décrémentation automatique du champ « Places disponibles » du Voyage à chaque création/modification d'un Voyage Acheté associé.
+- **Flow n°1** : email de confirmation envoyé automatiquement au prospect quand son statut passe de « prise d'information » à « intéressé(e) ».
+- **Flow n°2** : décrémentation automatique du champ « Places disponibles » du Voyage à chaque création/modification d'un Voyage Acheté associé.
 
-Le choix du no-code est délibéré : deux règles simples déclenchées sur enregistrement, sans traitement de masse ni asynchrone. **Flow est le bon outil ici** — de l'Apex serait de la sur-ingénierie. Savoir où s'arrête le no-code compte autant que savoir coder.
+Les deux règles sont simples et se déclenchent sur un enregistrement, sans traitement de masse ni asynchrone : Flow suffit, l'Apex n'apporterait rien ici.
 
 ## Le modèle de sécurité par zone
 
 - **2 profils** : Directeur Commercial (accès complet), Commercial (créer/modifier des prospects, les convertir, consulter voyageurs et voyages achetés).
-- **3 rôles hiérarchiques** : Direction Commerciale → Commerciale Nord / Commerciale Sud — la direction voit les deux portefeuilles.
+- **3 rôles hiérarchiques** : Direction Commerciale → Commerciale Nord / Commerciale Sud. La direction voit les deux portefeuilles.
 - **OWD différenciés par objet** : `Private` sur Prospect / Voyage, `Public Read/Write` sur Flotte de bus, `Controlled by Parent` sur Voyage Acheté.
 - **Sharing Rules par rôle (Nord / Sud)** sur Prospect et Voyage : les portefeuilles sont cloisonnés, avec visibilité lecture seule sur les voyageurs de l'autre zone.
 
 ## La rétrospective d'architecture
 
 Avec le recul, le choix **un profil par niveau** (Directeur / Commercial) n'est pas le plus évolutif. Un seul profil « Commercial » + un **Permission Set** accordant les droits de direction serait plus maintenable : les Permission Sets se cumulent et s'auditent, un profil supplémentaire est un point de divergence de plus à tenir à jour à chaque évolution.
-
-Le mentionner, ce n'est pas dévaloriser le livrable — c'est montrer qu'une décision se **revisite**.
 
 ## Rapports
 
@@ -62,11 +60,11 @@ Rapports épinglés sur la page d'accueil Salesforce pour un usage quotidien.
 | **Person Accounts** pour les Voyageurs | Contact rattaché à un Account générique | Les voyageurs sont des particuliers ; Person Accounts est le modèle Salesforce du B2C |
 | **Voyage / Voyage Acheté séparés** | Un seul objet Voyage portant la réservation | Catalogue ≠ transaction : sépare la donnée stable de la donnée par réservation |
 | **`lookup` de Voyage** vers Flotte de bus | Master-detail | Retirer un bus de la flotte ne doit pas supprimer ses voyages ; pas de suppression en cascade souhaitée |
-| **Automatisation 100 % Flow** | Trigger Apex | Deux règles simples record-triggered — le no-code est adapté, l'Apex serait injustifié |
+| **Automatisation 100 % Flow** | Trigger Apex | Deux règles simples record-triggered : le no-code est adapté, l'Apex serait injustifié |
 
 Limites assumées :
 
-- **Person Accounts est un réglage d'org irréversible.** Activé ici en connaissance de cause, mais c'est une décision qui engage l'org entière — à valider avec le client avant, pas après.
+- **Person Accounts est un réglage d'org irréversible.** La décision engage toute l'org : elle est à valider avec le client avant l'activation.
 - **`lookup` vers la Flotte de bus** : pas de roll-up summary côté bus pour totaliser les places vendues (le champ « places disponibles » du Voyage est, lui, géré par Flow). Un contrôle de sur-réservation au niveau bus resterait à ajouter.
 - **Décompte des places** : lors d'une modification, le Flow doit retirer seulement l'écart entre l'ancien et le nouveau nombre de places, sinon elles sont décomptées deux fois. Ce cas est à tester avant toute mise en production.
 - **Solution démontrée dans une Dev Org**, pas éprouvée sur le volume réel d'une agence en croissance.
@@ -79,9 +77,3 @@ Limites assumées :
 | Rôles hiérarchiques | 3 (Direction + Commerciale Nord / Sud) |
 | Automatisations Flow (sans Apex) | 2 |
 | Évaluation du titre RNCP | 4/4 compétences validées |
-
-## Ce que ce projet démontre
-
-Les **fondamentaux Sales Cloud faits proprement** : Person Accounts pour le B2C, un modèle de données qui sépare catalogue et transaction, une automatisation no-code assumée là où elle suffit, un modèle de sécurité par rôle et zone. Et une **rétrospective d'architecture explicite** — la preuve qu'un choix se remet en question, pas qu'on l'oublie une fois le livrable rendu.
-
-> Projet de formation du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms) : contexte, besoins et contraintes imposés, livrable soutenu devant un jury. Il est approfondi ici avec la lecture modélisation / choix d'outil / sécurité / rétrospective attendue en contexte professionnel — au-delà du périmètre strict de l'exercice.

@@ -184,13 +184,18 @@ export default async function AboutPage({ params }: PageProps) {
         {/* JOURNEY: vertical timeline, one step per paragraph */}
         {journey?.title || (journey?.paragraphs?.length ?? 0) > 0 ? (
           <section className="rounded-2xl border p-6">
-            <SectionTitle>{journey?.title ?? t("journeyTitle")}</SectionTitle>
-            {Array.isArray(journey?.paragraphs) ? (
-              <VisualTimeline
-                steps={journey!.paragraphs!}
-                ariaLabel={journey?.title ?? t("journeyTitle")}
-              />
-            ) : null}
+            {/* Closed by default: the career timeline above already gives the steps */}
+            <details>
+              <summary className="tap-target cursor-pointer soft-ring rounded-sm">
+                <h2 className="inline text-xl font-semibold">{journey?.title ?? t("journeyTitle")}</h2>
+              </summary>
+              {Array.isArray(journey?.paragraphs) ? (
+                <VisualTimeline
+                  steps={journey!.paragraphs!}
+                  ariaLabel={journey?.title ?? t("journeyTitle")}
+                />
+              ) : null}
+            </details>
           </section>
         ) : null}
 

@@ -1,19 +1,19 @@
 ---
 title: "Actualización de la aplicación Salesforce (Digit Learning)"
-heroSubtitle: "Auditoría de calidad de una org Salesforce de 2 años y luego modernización: un objeto de unión para eliminar el límite «un estudiante = una formación», automatización de la inscripción y la asignación de mentores, 3 informes de seguimiento, migración de datos — con un análisis de impacto cuantificado."
+heroSubtitle: "Auditoría de calidad de una org Salesforce de 2 años y luego modernización: un objeto de unión para eliminar el límite «un estudiante = una formación», automatización de la inscripción y la asignación de mentores, 3 informes de seguimiento, migración de datos, con un análisis de impacto cuantificado."
 ---
 
 ## Contexto
 
 Digit Learning, escuela en línea de formación profesional, llevaba unos 2 años usando Salesforce con objetos de negocio dedicados (Estudiante, Mentor, Formación). La jefa de proyecto encargó una **auditoría de calidad interna** seguida de un plan de modernización.
 
-No es un proyecto «desde cero»: es el caso más habitual en la vida real de un equipo Salesforce — **mejorar una org existente sin romperla**. La auditoría, el correctivo estructural adecuado, la migración de datos y la medición de la ganancia son aquí el núcleo del trabajo.
+El trabajo se hacía sobre una org ya en uso: había que mejorarla **sin romper lo existente**.
 
 **¿Dónde está el código?** No hay repositorio: el proyecto se realizó directamente en una Dev Org, y el entregable esperado era la documentación.
 
 ## La auditoría de calidad
 
-Método: entrevistas con los usuarios clave — comerciales **y** dirección, para cruzar puntos de vista en lugar de partir de una sola voz.
+Método: entrevistas con los usuarios clave, comerciales **y** dirección, para cruzar puntos de vista en lugar de partir de una sola voz.
 
 | Hallazgo | Señalado por | Impacto |
 |---|---|---|
@@ -24,17 +24,18 @@ Método: entrevistas con los usuarios clave — comerciales **y** dirección, pa
 
 ## El correctivo estructural: el objeto de unión
 
-El correctivo no es un apaño — es el **modelo adecuado**. Un nuevo objeto **Formación Comprada** en **master-detail hacia Estudiante y hacia Formación** convierte la relación en un verdadero many-to-many:
+Un nuevo objeto **Formación Comprada**, en **master-detail hacia Estudiante y hacia Formación**, convierte la relación en un many-to-many:
 
 - lleva sus propios atributos: fechas de inicio/fin, tipo, precio;
 - elimina definitivamente el límite de «una formación por estudiante» y permite varias inscripciones;
-- habilita los **roll-up summaries** (plazas disponibles / aforo máximo en Formación) — la capacidad restante pasa a ser un valor calculado, no un campo que mantener a mano.
+- permite un **roll-up summary en Estudiante**, que totaliza las formaciones seguidas.
 
 Los objetos existentes se enriquecen en consecuencia: Estudiante (historial de formaciones, estado *cliente activo* / *antiguo cliente*), Mentor (disponibilidad), Formación (plazas disponibles, aforo máximo).
 
 ## La automatización
 
-- **Inscripción + asignación de mentores automatizadas con Flows** — recomendación directa de la auditoría, implementada para devolver a los comerciales el tiempo que les costaba la captura de datos.
+- **Inscripción + asignación de mentores automatizadas con Flows**: recomendación directa de la auditoría, implementada para devolver a los comerciales el tiempo que les costaba la captura de datos.
+- **Plazas disponibles actualizadas por un Flow** con cada Formación Comprada.
 - **Seguimiento estructurado de antiguos clientes** + un proceso de **revisión periódica de la pertinencia de las formaciones**: el catálogo deja de desviarse por falta de revisión.
 
 ## Los 3 informes entregados
@@ -48,31 +49,31 @@ Los objetos existentes se enriquecen en consecuencia: Estudiante (historial de f
 ## Despliegue y migración
 
 - **Despliegue** de la aplicación vía Workbench (paquete zip, *Migration > Deploy*).
-- **Migración de los datos existentes** (estudiantes, mentores, formaciones) vía Data Loader, en orden de dependencia — la parte arriesgada de cualquier evolución de org: recuperar lo existente sin pérdidas ni duplicados.
+- **Migración de los datos existentes** (estudiantes, mentores, formaciones) vía Data Loader, en orden de dependencia, para recuperar lo existente sin pérdidas ni duplicados.
 
-## Impacto medido
+## Impacto estimado
 
 | Proceso | Antes | Después | Medición |
 |---|---|---|---|
-| Asignación de mentor + inscripción | > 30 min / estudiante | 5 min / estudiante | Cronometraje por estudiante, antes/después |
-| Seguimiento de antiguos clientes | > 15 min / contacto | 10 min / contacto | Cronometraje por contacto |
-| Gestión y revisión del catálogo | > 30 min / revisión | 15 min / revisión | Cronometraje por revisión |
+| Asignación de mentor + inscripción | > 30 min / estudiante | 5 min / estudiante | Estimación de las entrevistas del escenario |
+| Seguimiento de antiguos clientes | > 15 min / contacto | 10 min / contacto | Estimación de las entrevistas del escenario |
+| Gestión y revisión del catálogo | > 30 min / revisión | 15 min / revisión | Estimación de las entrevistas del escenario |
 
-El análisis de impacto es **cualitativo y cuantitativo**: el tiempo ahorrado se cuantifica por proceso, no en agregado — que es lo que lo hace defendible.
+Estas cifras se dan por proceso, a partir de las entrevistas del escenario. No se cronometraron.
 
 ## Decisiones y limitaciones asumidas
 
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
-| **Objeto de unión master-detail** | Varios campos de lookup en Estudiante | Un many-to-many limpio, con atributos por inscripción y roll-up summaries; los lookups múltiples habrían topado con un límite y roto la capacidad calculada |
-| **Roll-up summary** para las plazas disponibles | Un contador mantenido por automatización | Un valor calculado por la plataforma no se desincroniza |
+| **Objeto de unión master-detail** | Varios campos de lookup en Estudiante | Un many-to-many limpio, con atributos por inscripción; varios lookups habrían limitado el número de formaciones por estudiante |
+| **Flow** para las plazas disponibles | Un campo actualizado a mano | El número de plazas sigue cada inscripción, sin volver a introducirlo |
 | **Migración con Data Loader en orden de dependencia** | Importación objeto por objeto sin secuenciar | Las relaciones master-detail exigen que el padre exista antes que el hijo |
 
 Limitaciones asumidas:
 
-- **El master-detail provoca la eliminación en cascada**: eliminar un Estudiante elimina sus Formaciones Compradas. Aceptable aquí (una inscripción sin estudiante no tiene sentido), pero es una restricción que hay que conocer de antemano, no un efecto secundario descubierto más tarde.
-- **Ganancias medidas sobre conjuntos de datos de Dev Org**, no sobre el volumen de producción completo de Digit Learning — el orden de magnitud es sólido, la cifra exacta habría que confirmarla a escala.
-- **Tiempo ahorrado por proceso, no rendimiento global** del equipo: la medición cubre una tarea aislada, no todo el pipeline comercial.
+- **El master-detail implica la eliminación en cascada**: eliminar un Estudiante elimina sus Formaciones Compradas. Es aceptable aquí, porque una inscripción sin estudiante no tiene sentido.
+- **Ganancias estimadas, no comprobadas en producción**: el proyecto se realizó en una Dev Org.
+- **Plazas disponibles en un campo normal**: el Flow debe cubrir también las modificaciones y eliminaciones; si no, el número de plazas pasa a ser incorrecto.
 
 ## Resultados
 
@@ -82,9 +83,3 @@ Limitaciones asumidas:
 | Informes de seguimiento entregados | 3 |
 | Ganancia en el proceso más pesado | 30 min → 5 min por estudiante |
 | Evaluación del título RNCP | 5/5 competencias validadas |
-
-## Lo que demuestra este proyecto
-
-La competencia más usada en la vida real de un equipo Salesforce: **modernizar una org existente sin romperla**. Una auditoría basada en entrevistas cruzadas, un correctivo que elige el **modelo de datos adecuado** en lugar de un atajo, una migración secuenciada de los datos existentes, y un **análisis de impacto cuantificado por proceso** que demuestra la ganancia en lugar de afirmarla.
-
-> Proyecto de formación del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, org y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la lectura de auditoría / elección de modelo / migración / medición de impacto esperada en un contexto profesional — más allá del alcance estricto del ejercicio.

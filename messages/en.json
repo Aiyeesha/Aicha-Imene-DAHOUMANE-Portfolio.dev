@@ -28,15 +28,12 @@
     "subtitle_itops": "From workstations and servers to networks and pipelines — all the way to Salesforce integrations.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — built to last.",
     "value_itops": "Infrastructure · Automation · CI/CD — built to scale.",
-    "proof1_salesforce": "Production-ready",
-    "proof2_salesforce": "Tested & documented",
+    "proof1_salesforce": "3 years of on-the-job experience",
+    "proof2_salesforce": "Public Apex tests on GitHub",
     "proof3_salesforce": "Deployed via CI/CD",
-    "proof1_itops": "Automated",
-    "proof2_itops": "Resilient by design",
-    "proof3_itops": "Ops-first mindset",
-    "proof1": "Production-ready",
-    "proof2": "Scalable by design",
-    "proof3": "Documented & maintainable",
+    "proof1_itops": "264 workstations deployed",
+    "proof2_itops": "Two internships at an MSP",
+    "proof3_itops": "CI/CD and monitoring on this site",
     "availability": "Permanent",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 (EQF 6) · Trailhead Expeditioner",
     "credentialsSummaryItops": "TSSR (RNCP 5 / EQF 5) · RNCP 6 (EQF 6)",
@@ -81,7 +78,8 @@
     "tabAll": "All",
     "tabBridge": "Cross-domain",
     "tabSecurity": "Security",
-    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are therefore training projects, one personal project and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type and period."
+    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are therefore training projects, one personal project and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type, and its period when known.",
+    "moreProjects": "Other projects and labs ({count})"
   },
   "sections": {
     "testimonials_title": "Testimonials",
@@ -322,12 +320,12 @@
     "flows": "Automation Flows",
     "workload": "Instead of several hours of manual work",
     "projects": "Projects delivered in role (confidential)",
-    "rmm": "Endpoints monitored remotely (Datto RMM)",
-    "tickets": "Tickets handled by the team (Autotask)",
-    "alerts": "Backup alerts followed up",
-    "deployments": "Workstations deployed",
+    "deployments": "Dell workstations deployed",
     "periodSalesforce": "LD Digitales — Oct 2023 to Dec 2026",
-    "periodItops": "Two one-month internships at MIDRANGE Group — between February and May 2023"
+    "periodItops": "Two one-month internships at MIDRANGE Group — between February and May 2023",
+    "autopilot": "Including via Windows Autopilot",
+    "reimaged": "Including re-imaged (Sysprep, WDS/PXE)",
+    "support": "Workstations in the supported fleet"
   },
   "services": {
     "discuss": "Discuss this for a role",
@@ -349,7 +347,7 @@
       },
       {
         "label": "Telecom",
-        "note": "Lightning app for sales teams (Avenir Télécom) — Quick Actions, Aura, sharing model."
+        "note": "Avenir Télécom training project: 20 costed user stories, a test plan and an Apex reference for a Lightning sales app."
       },
       {
         "label": "Training & EdTech",
@@ -390,7 +388,7 @@
     "p4_itops": "Salesforce Developer on a permanent contract at LD Digitales, working my notice until December 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",
     "basedInLabel": "Based in",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
+    "basedInValue": "Val-d'Oise (95), Île-de-France — open to mobility and relocation, in France or abroad · Preferably hybrid or on-site · Fully remote possible",
     "languagesLabel": "Languages",
     "languagesValue": "French (native), English (C1 listening, B2 reading — Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
     "rolesLabel": "Target roles",
@@ -525,7 +523,7 @@
     "contracts": "Contracts",
     "contractValues": "Permanent",
     "workMode": "Work modes",
-    "workModeValues": "Hybrid · On-site · Fully remote possible",
+    "workModeValues": "Preferably hybrid or on-site · Fully remote possible",
     "locationMobility": "Location & mobility",
     "locationMobilityValues": "Based in Val-d'Oise (95), Île-de-France · Open to mobility and relocation, in France or abroad",
     "sector": "Industries",
@@ -541,7 +539,7 @@
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Hybrid profile",
     "h1": "Where Salesforce and infrastructure work as one",
-    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type and period.",
+    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type, and its period when known.",
     "scenariosTitle": "Three cases where the combination changes the outcome",
     "scenarios": [
       {
@@ -848,7 +846,7 @@
     "availLimited": "Limited availability",
     "availNo": "Not available",
     "availContracts": "Permanent contract — any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate",
-    "availMode": "Val-d'Oise (95), Île-de-France · open to mobility and relocation, in France or abroad · Hybrid · On-site · Fully remote possible",
+    "availMode": "Val-d'Oise (95), Île-de-France · open to mobility and relocation, in France or abroad · Preferably hybrid or on-site · Fully remote possible",
     "lookingTitle": "What I'm looking for",
     "domainsLabel": "Target roles",
     "ctaSubtitle": "Tell me about the role in a few lines — I reply within 48 hours.",
@@ -884,7 +882,14 @@
     "techStack": "Tech stack",
     "viewSource": "View source",
     "liveDemo": "Live demo",
-    "allProjects": "All projects"
+    "allProjects": "All projects",
+    "summaryTitle": "In short",
+    "summaryProblem": "Problem",
+    "summaryRole": "My role",
+    "summaryResult": "Result",
+    "summaryLimit": "Limit",
+    "summaryCode": "Code",
+    "summaryNoCode": "No repository: the project was built in a Dev Org, and the deliverable was the documentation."
   },
   "colophonPage": {
     "metaTitle": "Colophon — How this site is built",
