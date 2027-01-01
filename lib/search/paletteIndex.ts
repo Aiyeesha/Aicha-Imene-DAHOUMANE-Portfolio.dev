@@ -71,9 +71,9 @@ const EARNED_CERTS: CertDef[] = [
   {
     id: "tai-greta-valdoise",
     name: {
-      fr: "Technicien(ne) d'Assistance Informatique",
+      fr: "Technicienne d'Assistance Informatique",
       en: "IT Support Technician",
-      es: "Técnico/a de Asistencia Informática",
+      es: "Técnica de Asistencia Informática",
     },
     issuer: "GRETA du Val d'Oise",
     extra: ["TAI", "RNCP 4"],

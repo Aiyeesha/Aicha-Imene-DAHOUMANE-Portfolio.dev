@@ -12,19 +12,27 @@ const details: ProjectDetails = {
       "src": "/projects/homelab-password-cracking-lab/cover.webp"
     },
     {
-      "alt": "Screenshot 2",
+      "alt": "Hashcat benchmark: MD5 is tested far faster than bcrypt",
+      "altFr": "Test de vitesse Hashcat : MD5 est testé bien plus vite que bcrypt",
+      "altEs": "Prueba de velocidad de Hashcat: MD5 se prueba mucho más rápido que bcrypt",
       "src": "/projects/homelab-password-cracking-lab/screenshot-2.webp"
     },
     {
-      "alt": "Screenshot 3",
+      "alt": "John the Ripper: 2 of 4 MD5 test hashes cracked",
+      "altFr": "John the Ripper : 2 empreintes MD5 de test trouvées sur 4",
+      "altEs": "John the Ripper: 2 de 4 hashes MD5 de prueba descifrados",
       "src": "/projects/homelab-password-cracking-lab/screenshot-3.webp"
     },
     {
-      "alt": "Screenshot 4",
+      "alt": "Hashcat mask attack finds a four-character test password",
+      "altFr": "Attaque par masque Hashcat : un mot de passe de test de quatre caractères est trouvé",
+      "altEs": "Ataque por máscara con Hashcat: encuentra una contraseña de prueba de cuatro caracteres",
       "src": "/projects/homelab-password-cracking-lab/screenshot-4.webp"
     },
     {
-      "alt": "Screenshot 5",
+      "alt": "John the Ripper on Linux test accounts: 1 of 3 passwords found",
+      "altFr": "John the Ripper sur des comptes Linux de test : 1 mot de passe trouvé sur 3",
+      "altEs": "John the Ripper en cuentas Linux de prueba: 1 de 3 contraseñas encontrada",
       "src": "/projects/homelab-password-cracking-lab/screenshot-5.webp"
     }
   ],

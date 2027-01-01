@@ -12,15 +12,21 @@ const details: ProjectDetails = {
       "src": "/projects/digit-learning-salesforce-update/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
+      "alt": "Original data model: each student is linked to a single training",
+      "altFr": "Modèle de données d'origine : chaque étudiant est lié à une seule formation",
+      "altEs": "Modelo de datos original: cada estudiante está vinculado a una sola formación",
       "src": "/projects/digit-learning-salesforce-update/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
+      "alt": "Scheduled Flow that updates the student status: prospect, active client or former client",
+      "altFr": "Flow planifié qui met à jour le statut de l'étudiant : prospect, client actif ou ancien client",
+      "altEs": "Flow programado que actualiza el estado del estudiante: prospecto, cliente activo o antiguo cliente",
       "src": "/projects/digit-learning-salesforce-update/screenshot-2.webp"
     },
     {
-      "alt": "Screenshot 3",
+      "alt": "New data model in Schema Builder, with the Purchased Training junction object",
+      "altFr": "Nouveau modèle de données dans Schema Builder, avec l'objet de jonction Formation Achetée",
+      "altEs": "Nuevo modelo de datos en Schema Builder, con el objeto de unión Formación Comprada",
       "src": "/projects/digit-learning-salesforce-update/screenshot-3.webp"
     },
     {

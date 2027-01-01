@@ -114,6 +114,7 @@ export const projects: Project[] = [
   {
     "slug": "homelab-cowrie-honeypot",
     "nature": "personal",
+    "period": { "fr": "juil. 2026", "en": "Jul 2026", "es": "jul. 2026" },
     "title": "SSH/Telnet Honeypot with Cowrie",
     "excerpt": "Deployed a Cowrie honeypot on an isolated VMware lab to capture, log, and analyze an SSH brute-force attack: including a full rebuild of the attacker machine after a real incident.",
     "track": "itops",
@@ -199,6 +200,7 @@ export const projects: Project[] = [
   {
     "slug": "homelab-password-cracking-lab",
     "nature": "personal",
+    "period": { "fr": "juil. 2026", "en": "Jul 2026", "es": "jul. 2026" },
     "title": "Password Cracking: Hashing, Salting & Stretching",
     "excerpt": "Hands-on study of password storage (hashing, salting, stretching) with John the Ripper and Hashcat, including a measured MD5 vs bcrypt benchmark and full troubleshooting of a GPU-less Hashcat environment.",
     "track": "itops",
@@ -483,7 +485,7 @@ export const projects: Project[] = [
   {
     "slug": "python-network-scanner",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "févr. – nov. 2026", "en": "Feb – Nov 2026", "es": "feb. – nov. 2026" },
     "title": "Port Scanner — Async TCP Scanner & Detection Lab",
     "excerpt": "Zero-dependency asyncio TCP port scanner, secure by default (private networks only), that rates every open service by risk with a defensive recommendation: plus a hardened local web UI and a Blue Team detection kit (Wireshark, Suricata, Sigma) replayed in CI.",
     "track": "itops",
@@ -532,7 +534,7 @@ export const projects: Project[] = [
   {
     "slug": "python-password-checker",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "févr. – nov. 2026", "en": "Feb – Nov 2026", "es": "feb. – nov. 2026" },
     "title": "Password Checker — Strength & Breach Analyzer",
     "excerpt": "Zero-dependency Python CLI and bilingual web app estimating a password's effective entropy (common words, leet speak, keyboard walks, sequences) and checking breaches via the Pwned Passwords k-anonymity API: only 5 hash characters ever leave the device.",
     "track": "itops",
@@ -580,7 +582,7 @@ export const projects: Project[] = [
   {
     "slug": "risk-assessment-matrix",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "mai – nov. 2026", "en": "May – Nov 2026", "es": "may. – nov. 2026" },
     "title": "Risk Assessment Matrix — ISO 27005 & EBIOS RM Risk Register",
     "excerpt": "A methodical risk register for small and mid-sized organisations, aligned with ISO/IEC 27005:2022 and EBIOS Risk Manager: a configurable, CI-checked method (5×5 and EBIOS RM 4×4 presets), inherent and residual risk, formal acceptance by the right authority, reviews, with self-contained HTML reports, safe CSV import/export and a web interface.",
     "track": "itops",
@@ -629,6 +631,7 @@ export const projects: Project[] = [
   {
     "slug": "security-monitoring-dashboard",
     "nature": "personal",
+    "period": { "fr": "mai – juil. 2026", "en": "May – Jul 2026", "es": "may. – jul. 2026" },
     "title": "Security Monitoring Dashboard (FastAPI + React)",
     "excerpt": "Full-stack security monitoring dashboard built with FastAPI and React/TypeScript. Streams security events in real time via WebSocket, classifies alerts by severity, and tracks MTTR: now with SQLite persistence, API-key-protected ingestion, and a Pytest test suite.",
     "track": "itops",
@@ -1092,7 +1095,7 @@ export const projects: Project[] = [
   {
     "slug": "vulnerability-assessment-report",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "mai – nov. 2026", "en": "May – Nov 2026", "es": "may. – nov. 2026" },
     "title": "Vulnerability Assessment Report — scoped audit, CVSS 4.0 & CISA KEV",
     "excerpt": "An end-to-end vulnerability assessment toolkit: a written, authorised scope checked before anything runs, Nmap/OpenVAS/Nuclei import, rate-limited non-intrusive checks with an audit log, CVSS 4.0 scoring, prioritisation with CISA's KEV catalogue, and a self-contained report, plus a web interface to explore the remediation plan.",
     "track": "itops",
@@ -1141,6 +1144,7 @@ export const projects: Project[] = [
   {
     "slug": "incident-response-tracker",
     "nature": "personal",
+    "period": { "fr": "juil. 2026", "en": "Jul 2026", "es": "jul. 2026" },
     "title": "Incident Response Tracker — SOC Ticketing Workflow",
     "excerpt": "Ticketing workflow for security incidents enforcing a strict lifecycle via a state machine, a per-severity SLA clock, and a timestamped audit trail of every status change, comment, and assignment.",
     "track": "itops",
@@ -1185,7 +1189,7 @@ export const projects: Project[] = [
   {
     "slug": "cve-watchlist",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "juil. – nov. 2026", "en": "Jul – Nov 2026", "es": "jul. – nov. 2026" },
     "title": "CVE Watchlist — daily vulnerability watch with NVD, CISA KEV & EPSS",
     "excerpt": "A vulnerability watch for an inventory of products: precise CPE matching against the NVD, prioritisation driven by known exploitation (CISA KEV) and exploitation probability (FIRST EPSS) before CVSS severity, documented risk decisions, day-to-day change tracking, and a GitHub Action that runs the real watch every day and publishes it to a web interface.",
     "track": "itops",
@@ -1234,6 +1238,7 @@ export const projects: Project[] = [
   {
     "slug": "log-anomaly-detector",
     "nature": "personal",
+    "period": { "fr": "juil. – nov. 2026", "en": "Jul – Nov 2026", "es": "jul. – nov. 2026" },
     "title": "Log Anomaly Detector — Rule-Based Auth Log Analysis",
     "excerpt": "Rule-based detection engine for authentication logs, surfacing brute-force attempts, impossible-travel logins, credential-stuffing bursts, and off-hours access: each rule a pure, unit-tested function with zero I/O.",
     "track": "itops",
@@ -1301,7 +1306,7 @@ export const projects: Project[] = [
   {
     "slug": "incident-response-playbook",
     "nature": "personal",
-    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
+    "period": { "fr": "mai – nov. 2026", "en": "May – Nov 2026", "es": "may. – nov. 2026" },
     "title": "Incident Response Playbook — Bilingual SOC Procedures & Checks",
     "excerpt": "Seven step-by-step incident response playbooks (ransomware, data breach, phishing, compromised account…) in French and English, aligned with NIST SP 800-61r3, MITRE ATT&CK and EU/French legal deadlines: validated in CI by a zero-dependency Python tool, with a web interface for triage, legal deadline countdowns and checklists.",
     "track": "itops",
@@ -1351,6 +1356,7 @@ export const projects: Project[] = [
   {
     "slug": "risque360",
     "nature": "personal",
+    "period": { "fr": "juil. 2026", "en": "Jul 2026", "es": "jul. 2026" },
     "title": "risque360 — STRIDE Threat Modeling, Vendor Risk & Incident Recalibration",
     "excerpt": "Unified risk register combining three sources under one Likelihood × Impact scoring engine: STRIDE threat modeling per application component, vendor/third-party risk scored by a transparent heuristic, and an incident log that suggests a probability recalibration over a rolling 12-month window, never applied without an explicit click.",
     "track": "itops",
