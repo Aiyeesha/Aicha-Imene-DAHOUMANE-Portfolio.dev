@@ -47,7 +47,7 @@ const details: ProjectDetails = {
             "Apex batches for large volumes",
             "Flows and data model changes",
             "Web-to-Lead, with automatic lead assignment by geographic area and by product or need, using Flow or Apex depending on the project",
-            "Sales and marketing automations to follow up with customers and build loyalty",
+            "Automated customer follow-up: status update, review request, then a loyalty offer, discount or promotion",
             "Salesforce Classic components rebuilt as Lightning Web Components"
           ]
         },
@@ -134,7 +134,7 @@ const details: ProjectDetails = {
             "Batchs Apex pour les gros volumes",
             "Flows et évolution du modèle de données",
             "Web-to-Lead, avec attribution automatique des leads selon la zone géographique et le produit ou le besoin, par Flow ou par Apex selon le projet",
-            "Automatisations commerciales et marketing pour recontacter et fidéliser les clients",
+            "Suivi client automatisé : mise à jour du statut, demande d'avis, puis proposition de fidélisation, de réduction ou de promotion",
             "Composants Salesforce Classic refaits en Lightning Web Components"
           ]
         },
@@ -221,7 +221,7 @@ const details: ProjectDetails = {
             "Batches Apex para grandes volúmenes",
             "Flows y evolución del modelo de datos",
             "Web-to-Lead, con asignación automática de los leads por zona geográfica y por producto o necesidad, mediante Flow o Apex según el proyecto",
-            "Automatizaciones comerciales y de marketing para volver a contactar y fidelizar a los clientes",
+            "Seguimiento automatizado de clientes: actualización del estado, solicitud de opinión y después propuesta de fidelización, descuento o promoción",
             "Componentes de Salesforce Classic rehechos en Lightning Web Components"
           ]
         },
