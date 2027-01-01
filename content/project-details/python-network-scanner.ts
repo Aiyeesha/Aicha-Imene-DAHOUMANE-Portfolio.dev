@@ -13,11 +13,11 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Local web interface — light theme (French)",
-      "src": "/projects/python-network-scanner/web-light-fr.png"
+      "src": "/projects/python-network-scanner/web-light-fr.webp"
     },
     {
       "alt": "Local web interface — dark theme (English)",
-      "src": "/projects/python-network-scanner/web-dark-en.png"
+      "src": "/projects/python-network-scanner/web-dark-en.webp"
     }
   ],
   "locales": {
