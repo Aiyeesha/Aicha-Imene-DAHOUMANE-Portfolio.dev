@@ -12,7 +12,7 @@ export const aboutContent = {
 
         `J'ai découvert Salesforce seule, fin 2021, avec Trailhead et la documentation, puis en parallèle de mes formations TAI et TSSR. Ça m'a plu et je m'y suis spécialisée. D'octobre 2023 à septembre 2025, j'ai fait mon alternance chez LD Digitales (en remote) comme développeuse Salesforce, en préparant le titre Développeur Concepteur Logiciel chez OpenClassrooms (niveau 6 RNCP). J'ai développé et maintenu des classes Apex et des batchs, créé 20+ Flows, conçu des composants Lightning Web Components et mis en place des pipelines CI/CD avec Salesforce CLI et GitHub Actions. D'octobre 2025 à décembre 2026, j'ai continué en CDI dans la même entreprise.`,
 
-        `Vous verrez ici plus de projets IT Ops que de projets Salesforce. C'est parce que mon travail Salesforce en poste est confidentiel : je ne peux pas le montrer, alors que mes projets IT Ops sont personnels.`
+        `Vous verrez ici plus de projets IT Ops que de projets Salesforce. C'est parce que mon travail Salesforce en poste est confidentiel : je peux le décrire, mais pas montrer le code, alors que mes projets IT Ops sont personnels.`
       ]
     },
 
@@ -61,7 +61,7 @@ export const aboutContent = {
 
         `I discovered Salesforce on my own in late 2021, with Trailhead and the documentation, then alongside my TAI and TSSR programs. I enjoyed it and specialized in it. From October 2023 to September 2025, I did my work-study at LD Digitales (remote) as a Salesforce developer, while preparing the Développeur Concepteur Logiciel diploma at OpenClassrooms (RNCP Level 6). I built and maintained Apex classes and batch jobs, created 20+ Flows, designed Lightning Web Components and set up CI/CD pipelines with Salesforce CLI and GitHub Actions. From October 2025 to December 2026, I continued on a permanent contract at the same company.`,
 
-        `You will see more IT Ops projects than Salesforce projects here. That is because my on-the-job Salesforce work is confidential: I cannot show it, whereas my IT Ops projects are personal.`
+        `You will see more IT Ops projects than Salesforce projects here. That is because my on-the-job Salesforce work is confidential: I can describe it but not show the code, whereas my IT Ops projects are personal.`
       ]
     },
 
@@ -110,7 +110,7 @@ export const aboutContent = {
 
         `Descubrí Salesforce por mi cuenta a finales de 2021, con Trailhead y la documentación, y después en paralelo a mis formaciones TAI y TSSR. Me gustó y me especialicé. De octubre de 2023 a septiembre de 2025 hice mi formación dual en LD Digitales (en remoto) como desarrolladora Salesforce, mientras preparaba el título Développeur Concepteur Logiciel en OpenClassrooms (nivel 6 RNCP). Desarrollé y mantuve clases Apex y batchs, creé más de 20 Flows, diseñé Lightning Web Components y puse en marcha pipelines CI/CD con Salesforce CLI y GitHub Actions. De octubre de 2025 a diciembre de 2026 seguí con contrato indefinido en la misma empresa.`,
 
-        `Aquí verás más proyectos IT Ops que proyectos Salesforce. Es porque mi trabajo Salesforce en el puesto es confidencial: no puedo mostrarlo, mientras que mis proyectos IT Ops son personales.`
+        `Aquí verás más proyectos IT Ops que proyectos Salesforce. Es porque mi trabajo Salesforce en el puesto es confidencial: puedo describirlo, pero no mostrar el código, mientras que mis proyectos IT Ops son personales.`
       ]
     },
 

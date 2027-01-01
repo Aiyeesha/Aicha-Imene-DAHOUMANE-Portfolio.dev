@@ -26,7 +26,7 @@ export type Project = {
   status: string;
   isBridge?: boolean;
   isSecurity?: boolean;
-  /** Project nature (training, internship, personal, reconstructed); see lib/projectNature.ts. */
+  /** Project nature (job, training, internship, personal, reconstructed); see lib/projectNature.ts. */
   nature: ProjectNature;
   /** Project-specific period, when known and different from its nature's. */
   period?: ProjectPeriod;
@@ -1864,6 +1864,47 @@ export const projects: Project[] = [
     "featured": false,
     "sortOrder": 99,
     "status": "draft"
+  },
+  {
+    "slug": "ld-digitales-salesforce-automation",
+    "nature": "work",
+    "title": "Salesforce automation and integration (LD Digitales)",
+    "excerpt": "Work done in my job, first for a client of LD Digitales, then for the company itself: Apex, Flows, LWC, REST API, Heroku and access rights.",
+    "track": "salesforce",
+    "categories": [
+      "Salesforce",
+      "Integration",
+      "Security"
+    ],
+    "tags": [
+      "Apex",
+      "Flow",
+      "LWC",
+      "REST",
+      "Security"
+    ],
+    "badge": {
+      "tone": "client",
+      "label": "WORK PROJECT"
+    },
+    "techStack": [
+      "Salesforce",
+      "Apex",
+      "Flow",
+      "Lightning Web Components",
+      "REST API",
+      "Heroku"
+    ],
+    "highlights": [
+      "Several hours of manual processing cut to about 30 minutes, on two projects",
+      "Apex, Flows, LWC, REST API, web services and Heroku",
+      "Access rights: OWD, FLS, profiles, Permission Sets and an integration user"
+    ],
+    "featured": true,
+    "sortOrder": -10,
+    "status": "published",
+    "isBridge": true,
+    "isSecurity": true
   },
   {
     "slug": "nova-manufacturing-classic-to-lightning",

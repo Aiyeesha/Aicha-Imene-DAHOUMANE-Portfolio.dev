@@ -1,7 +1,7 @@
 // __tests__/projectSummaries.test.ts
 // Summaries stay short, complete in the three languages, and tied to a
 // published project.
-import { getProjectSummary, summarySlugs } from "@/content/projectSummaries";
+import { getProjectSummary, summarySlugs, METHODS_USED_AT_WORK, WORK_PROJECT_SLUG } from "@/content/projectSummaries";
 import { projects } from "@/content/projects";
 
 describe("projectSummaries", () => {
@@ -12,6 +12,13 @@ describe("projectSummaries", () => {
         expect(text.length).toBeGreaterThan(20);
         expect(text.length).toBeLessThanOrEqual(130);
       }
+    }
+  });
+
+  it("the work project and the projects that link to it are published and have a summary", () => {
+    for (const slug of [WORK_PROJECT_SLUG, ...METHODS_USED_AT_WORK]) {
+      expect(projects.find((p) => p.slug === slug)?.status).toBe("published");
+      expect(getProjectSummary(slug, "fr")).not.toBeNull();
     }
   });
 

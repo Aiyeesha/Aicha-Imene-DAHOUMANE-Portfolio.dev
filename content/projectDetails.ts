@@ -77,6 +77,7 @@ import legarant_axg_salesforce_deployment from "@/content/project-details/legara
 import cicd_pipeline_setup from "@/content/project-details/cicd-pipeline-setup";
 import portfolio_devops_operations from "@/content/project-details/portfolio-devops-operations";
 import industrak_salesforce from "@/content/project-details/industrak-salesforce";
+import ld_digitales_salesforce_automation from "@/content/project-details/ld-digitales-salesforce-automation";
 import nova_manufacturing_classic_to_lightning from "@/content/project-details/nova-manufacturing-classic-to-lightning";
 
 export const projectDetails: ProjectDetails[] = [
@@ -126,5 +127,6 @@ export const projectDetails: ProjectDetails[] = [
   cicd_pipeline_setup,
   portfolio_devops_operations,
   industrak_salesforce,
+  ld_digitales_salesforce_automation,
   nova_manufacturing_classic_to_lightning,
 ];

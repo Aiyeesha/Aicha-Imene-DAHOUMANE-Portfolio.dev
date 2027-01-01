@@ -261,6 +261,7 @@ const BADGE_LABELS: Record<SupportedLocale, Record<string, string>> = {
   "CAPSTONE RNCP 6": "RNCP 6 capstone project",
   "SIMULATION PROJECT": "Professional simulation",
   "ANONYMIZED ENGAGEMENT": "Anonymized engagement",
+  "WORK PROJECT": "Work project",
   "RECONSTRUCTED CASE STUDY": "Reconstructed case study"
 },
   fr: {
@@ -275,6 +276,7 @@ const BADGE_LABELS: Record<SupportedLocale, Record<string, string>> = {
   "CAPSTONE RNCP 6": "Projet fil rouge — Titre RNCP 6",
   "SIMULATION PROJECT": "Simulation professionnelle",
   "ANONYMIZED ENGAGEMENT": "Mission anonymisée",
+  "WORK PROJECT": "Projet en poste",
   "RECONSTRUCTED CASE STUDY": "Étude de cas reconstituée"
 },
   es: {
@@ -289,6 +291,7 @@ const BADGE_LABELS: Record<SupportedLocale, Record<string, string>> = {
   "CAPSTONE RNCP 6": "Proyecto integrador — Título RNCP 6",
   "SIMULATION PROJECT": "Simulación profesional",
   "ANONYMIZED ENGAGEMENT": "Encargo anonimizado",
+  "WORK PROJECT": "Proyecto en el puesto",
   "RECONSTRUCTED CASE STUDY": "Caso de estudio reconstruido"
 },
 };

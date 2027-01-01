@@ -15,6 +15,7 @@ export type ProjectNature =
   | "openclassrooms"  // other OpenClassrooms training projects
   | "greta_tai"       // TAI programme exercises (Greta du Val d'Oise)
   | "greta_tssr"      // TSSR programme exercises (Greta du Val d'Oise)
+  | "work"            // work done in my job (LD Digitales), anonymised
   | "internship"      // MIDRANGE Group internships
   | "personal"        // personal project
   | "reconstructed";  // reconstructed case study (fictional scenario)
@@ -107,6 +108,19 @@ const NATURES: Record<ProjectNature, NatureInfo> = {
       es: "Laboratorio realizado en el marco de la formación, en un entorno virtualizado.",
     },
   },
+  work: {
+    label: {
+      fr: "Projet en poste — LD Digitales (alternance, puis CDI)",
+      en: "Work project — LD Digitales (work-study, then permanent contract)",
+      es: "Proyecto en el puesto — LD Digitales (formación dual y después contrato indefinido)",
+    },
+    period: { fr: "oct. 2023 – déc. 2026", en: "Oct 2023 – Dec 2026", es: "oct. 2023 – dic. 2026" },
+    note: {
+      fr: "Travail réel réalisé en poste. Le client, les données et le code sont confidentiels.",
+      en: "Real work done in my job. The client, data and code are confidential.",
+      es: "Trabajo real realizado en mi puesto. El cliente, los datos y el código son confidenciales.",
+    },
+  },
   internship: {
     label: {
       fr: "Stage en entreprise — MIDRANGE Group (ESN / MSP)",
@@ -150,6 +164,11 @@ const INTERNSHIP_PERIOD_PREFIX: Localized = {
   en: "Internship period: ",
   es: "Periodo de prácticas: ",
 };
+const WORK_PERIOD_PREFIX: Localized = {
+  fr: "Période en poste : ",
+  en: "Employment period: ",
+  es: "Periodo en el puesto: ",
+};
 
 export type ResolvedNature = {
   nature: ProjectNature;
@@ -167,7 +186,10 @@ export type ResolvedNature = {
 function inheritedPeriod(nature: ProjectNature, info: NatureInfo, loc: Locale): string | null {
   const own = info.period?.[loc];
   if (!own) return null;
-  const prefix = nature === "internship" ? INTERNSHIP_PERIOD_PREFIX : PROGRAMME_PERIOD_PREFIX;
+  const prefix =
+    nature === "work" ? WORK_PERIOD_PREFIX
+    : nature === "internship" ? INTERNSHIP_PERIOD_PREFIX
+    : PROGRAMME_PERIOD_PREFIX;
   return prefix[loc] + own;
 }
 

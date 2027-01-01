@@ -25,6 +25,7 @@ export const PUBLISHED_PROJECT_SLUGS: readonly string[] = [
   "it-ops-acronis-backup",
   "it-ops-network-security",
   "it-ops-virtualization-lab",
+  "ld-digitales-salesforce-automation",
   "legarant-axg-salesforce-deployment",
   "log-anomaly-detector",
   "ltp-apex-backend-prototype",

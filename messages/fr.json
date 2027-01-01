@@ -78,7 +78,7 @@
     "tabAll": "Tous",
     "tabBridge": "Croisés",
     "tabSecurity": "Sécurité",
-    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont donc des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel : une fiche le décrit, sans code ni capture. Les autres projets Salesforce sont des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
     "moreProjects": "Autres projets et labs ({count})"
   },
   "sections": {
@@ -877,6 +877,7 @@
     "viewSource": "Voir le code",
     "liveDemo": "Voir le projet",
     "allProjects": "Tous les projets",
+    "usedAtWork": "J'ai aussi utilisé les mêmes méthodes en poste, <link>chez LD Digitales</link>.",
     "summaryTitle": "En bref",
     "summaryProblem": "Problème",
     "summaryRole": "Mon rôle",
