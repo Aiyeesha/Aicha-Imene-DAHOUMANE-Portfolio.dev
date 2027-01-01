@@ -2,11 +2,11 @@
 
 // components/RecruiterPaths.tsx
 // ------------------------------
-// "What role are you hiring for?" block, right below the home hero. It
-// starts from the recruiter's need and routes in one click:
+// "What role are you hiring for?" block, between the experience and the
+// projects. It starts from the recruiter's need and routes in one click:
 //   - hybrid profile   → /hybride page + hybrid CV (highlighted card);
-//   - Salesforce role  → switch to the "salesforce" track, scroll to skills;
-//   - IT Ops role      → switch to the "itops" track, scroll to skills.
+//   - Salesforce role  → switch to the "salesforce" track, scroll to projects;
+//   - IT Ops role      → switch to the "itops" track, scroll to projects.
 // The header toggle still drives all track-aware content; this block is an
 // explicit entry point to it.
 
@@ -25,11 +25,11 @@ export default function RecruiterPaths() {
   const cvFor = (profile: "hybrid" | Track) =>
     `/cv/Aicha-Imene-DAHOUMANE-CV-${locale}-${profile}.pdf`;
 
-  // Switch the displayed profile, then scroll to skills (the first
+  // Switch the displayed profile, then scroll to projects (the first
   // track-aware section below this block).
   const choose = (next: Track) => {
     setTrack(next);
-    document.getElementById("skills")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const cardBase =

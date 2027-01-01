@@ -98,6 +98,9 @@ const ITOPS_ICONS = [
   <IconUsers key="soft" />
 ];
 
+// Skills always visible on phones; the others open with a native <details>.
+const MOBILE_ITEMS = 3;
+
 export default function TrackAwareSkills({ locale }: { locale: Locale }) {
   const { track } = useTrack();
   const t = useTranslations("sections");
@@ -109,7 +112,10 @@ export default function TrackAwareSkills({ locale }: { locale: Locale }) {
 
   return (
     <div className="mt-6 grid gap-4 md:grid-cols-2">
-      {groups.map((g, idx) => (
+      {groups.map((g, idx) => {
+        // A single hidden line would cost as much room as the button.
+        const rest = g.items.length > MOBILE_ITEMS + 1 ? g.items.slice(MOBILE_ITEMS) : [];
+        return (
         // Even columns slide in from the left, odd ones from the right
         <Reveal key={g.title} delayMs={110 + idx * 60} from={idx % 2 === 0 ? "left" : "right"}>
           <div className="card p-6">
@@ -132,13 +138,27 @@ export default function TrackAwareSkills({ locale }: { locale: Locale }) {
 
             {/* Skills list; explicit dark colour avoids inheriting a transitioning body colour */}
             <ul className="list-disc space-y-1 pl-5 text-sm text-muted dark:text-slate-400">
-              {g.items.map((it) => (
-                <li key={it}>{it}</li>
+              {g.items.map((it, i) => (
+                <li key={it} className={rest.length > 0 && i >= MOBILE_ITEMS ? "max-sm:hidden" : undefined}>{it}</li>
               ))}
             </ul>
+            {rest.length > 0 && (
+              <details className="mt-2 text-sm sm:hidden">
+                <summary className={`tap-target cursor-pointer font-medium ${track === "salesforce" ? "text-salesforce-700 dark:text-salesforce-300" : "text-itops-700 dark:text-itops-300"}`}>
+                  {t("experience_more")} ({rest.length})
+                  <span className="sr-only"> — {g.title}</span>
+                </summary>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-muted dark:text-slate-400">
+                  {rest.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
         </Reveal>
-      ))}
+        );
+      })}
 
       {/* IT Ops view: reminder of the Salesforce half of the profile */}
       {track === "itops" && (

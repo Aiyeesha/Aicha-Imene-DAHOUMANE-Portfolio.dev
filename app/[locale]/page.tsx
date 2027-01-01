@@ -156,6 +156,11 @@ export default async function Home({ params }: Props) {
         </Reveal>
       </section>
 
+      {/* WHAT ROLE ARE YOU HIRING FOR? Recruiter entry point: hybrid profile
+          or Salesforce / IT Ops track, with the matching CV.
+          Before the projects, which follow the chosen track. */}
+      <RecruiterPaths />
+
       {/* PROJECTS: evidence, after the experience. Three cards on phones, four
           from the sm breakpoint up. section-stripe (alternate background). */}
       <section id="projects" className="section-stripe py-14">
@@ -177,10 +182,6 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
-
-      {/* WHAT ROLE ARE YOU HIRING FOR? Recruiter entry point: hybrid profile
-          or Salesforce / IT Ops track, with the matching CV. */}
-      <RecruiterPaths />
 
       {/* SALESFORCE ⇄ INFRA BRIDGE: the most direct evidence of the hybrid
           profile, placed early: Legarant-AXG, then the CI/CD pipeline (both
