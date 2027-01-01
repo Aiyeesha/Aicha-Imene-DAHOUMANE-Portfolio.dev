@@ -6,16 +6,6 @@ import type { ProjectDetails } from "@/content/projectDetails";
 
 const details: ProjectDetails = {
   "slug": "incident-response-tracker",
-  "gallery": [
-    {
-      "alt": "Cover",
-      "src": "/projects/incident-response-tracker/cover.webp"
-    },
-    {
-      "alt": "Incident detail with audit timeline",
-      "src": "/projects/incident-response-tracker/screenshot-1.webp"
-    }
-  ],
   "locales": {
     "en": {
       "title": "Incident Response Tracker — SOC Ticketing Workflow",

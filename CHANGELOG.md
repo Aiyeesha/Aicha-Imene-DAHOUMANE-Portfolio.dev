@@ -25,6 +25,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **README** : résumé bilingue en tête, avec les liens utiles.
 - **Stage MIDRANGE** : page Autopilot alignée sur le travail réel (préparation des postes, sans configuration d'Intune), page Acronis réécrite (suivi, part de l'équipe) et détails d'infrastructure du client retirés, captures comprises (FR/EN/ES).
 - **Projets archivés** : Datto RMM et Autotask quittent la galerie, captures retirées ; leurs liens renvoient vers la liste des projets.
+- **Projets cybersécurité** : dashboard de surveillance, suivi d'incidents, détecteur d'anomalies et risque360 archivés (code privé, fiches courtes ou en doublon) ; leurs liens renvoient vers la liste des projets.
 - **Guide Autopilot** : précise que les étapes Intune viennent de la documentation Microsoft (FR/EN/ES).
 - **Expérience** : informatique interne chez LD Digitales ajoutée, comme dans les CV.
 - **CV** : « 99,8 % de précision » retiré, ordre « hybride, sur site ou télétravail » aligné sur la FAQ, suivi des sauvegardes Acronis.

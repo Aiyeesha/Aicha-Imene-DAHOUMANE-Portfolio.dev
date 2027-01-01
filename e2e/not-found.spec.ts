@@ -52,7 +52,7 @@ test.describe("Pages 404 — HTML complet côté serveur", () => {
 });
 
 test("un projet archivé renvoie vers la page Projets", async ({ request }) => {
-  for (const slug of ["hemebiotech-java-debug", "parkit-java-testing", "pochlib-ui", "it-ops-rmm-supervision", "it-ops-incident-management"]) {
+  for (const slug of ["hemebiotech-java-debug", "parkit-java-testing", "pochlib-ui", "it-ops-rmm-supervision", "it-ops-incident-management", "security-monitoring-dashboard", "incident-response-tracker", "log-anomaly-detector", "risque360"]) {
     const res = await request.get(`/es/projects/${slug}`, { maxRedirects: 0 });
     expect([slug, res.status(), res.headers()["location"]]).toEqual([slug, 307, "/es/projects"]);
   }

@@ -87,7 +87,7 @@ const UNPUBLISHED_BLOG_REDIRECTS = UNPUBLISHED_POSTS.map((slug) => ({
 
 // Projects removed from the gallery (status "draft" in content/projects.ts)
 // that a published project now contains: permanent (308) redirect to it.
-// Archived training projects go to the gallery instead, with a temporary
+// Archived projects go to the gallery instead, with a temporary
 // redirect: links shared earlier keep working and they may come back.
 // Other drafts are not listed: their page returns a real 404, which tells
 // search engines the URL is gone (a redirect to the gallery is a soft 404).
@@ -107,6 +107,10 @@ const ARCHIVED_PROJECT_REDIRECTS = [
   "pochlib-ui",
   "it-ops-rmm-supervision",
   "it-ops-incident-management",
+  "security-monitoring-dashboard",
+  "incident-response-tracker",
+  "log-anomaly-detector",
+  "risque360",
 ].map((slug) => ({
   source: `/:locale(en|fr|es)/projects/${slug}`,
   destination: "/:locale/projects",

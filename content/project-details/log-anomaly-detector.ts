@@ -6,16 +6,6 @@ import type { ProjectDetails } from "@/content/projectDetails";
 
 const details: ProjectDetails = {
   "slug": "log-anomaly-detector",
-  "gallery": [
-    {
-      "alt": "Cover",
-      "src": "/projects/log-anomaly-detector/cover.webp"
-    },
-    {
-      "alt": "An anomaly marked resolved",
-      "src": "/projects/log-anomaly-detector/screenshot-1.webp"
-    }
-  ],
   "locales": {
     "en": {
       "title": "Log Anomaly Detector — Rule-Based Auth Log Analysis",
