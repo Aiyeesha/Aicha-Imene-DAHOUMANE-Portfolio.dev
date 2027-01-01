@@ -6,16 +6,6 @@ import type { ProjectDetails } from "@/content/projectDetails";
 
 const details: ProjectDetails = {
   "slug": "it-ops-rmm-supervision",
-  "gallery": [
-    {
-      "alt": "RMM Supervision — vue 2",
-      "src": "/projects/it-ops-rmm-supervision/2023-05-16%2016_52_39-.webp"
-    },
-    {
-      "alt": "Screenshot 5",
-      "src": "/projects/it-ops-rmm-supervision/screenshot-5.webp"
-    }
-  ],
   "locales": {
     "en": {
       "title": "Infrastructure Monitoring with Datto RMM",

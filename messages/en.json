@@ -321,7 +321,7 @@
     "projects": "Projects delivered in role (confidential)",
     "rmm": "Endpoints monitored remotely (Datto RMM)",
     "tickets": "Tickets handled by the team (Autotask)",
-    "alerts": "Backup alerts triaged",
+    "alerts": "Backup alerts followed up",
     "deployments": "Workstations deployed",
     "periodSalesforce": "LD Digitales — Oct 2023 to Dec 2026",
     "periodItops": "Two one-month internships at MIDRANGE Group — between February and May 2023"

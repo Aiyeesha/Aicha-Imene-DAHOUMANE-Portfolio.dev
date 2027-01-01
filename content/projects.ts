@@ -729,7 +729,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 10,
-    "status": "published"
+    "status": "draft"
   },
   {
     "slug": "workstation-mass-deployment",
@@ -758,7 +758,6 @@ export const projects: Project[] = [
       "Blancco",
       "Sysprep",
       "WinPE / DISM",
-      "Microsoft Entra ID",
       "PowerShell"
     ],
     "highlights": [
@@ -809,7 +808,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 30,
-    "status": "published"
+    "status": "draft"
   },
   {
     "slug": "it-ops-acronis-backup",

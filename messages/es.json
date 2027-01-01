@@ -321,7 +321,7 @@
     "projects": "Proyectos realizados en el puesto (confidenciales)",
     "rmm": "Equipos supervisados en remoto (Datto RMM)",
     "tickets": "Tickets gestionados por el equipo (Autotask)",
-    "alerts": "Alertas de copia de seguridad clasificadas",
+    "alerts": "Alertas de copia de seguridad seguidas",
     "deployments": "Puestos desplegados",
     "periodSalesforce": "LD Digitales — oct. 2023 a dic. 2026",
     "periodItops": "Dos prácticas de un mes en MIDRANGE Group — entre febrero y mayo de 2023"

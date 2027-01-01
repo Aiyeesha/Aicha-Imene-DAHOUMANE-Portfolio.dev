@@ -103,7 +103,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Diagnostic & résolution d'incidents"
         ],
         experience: "Deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023).",
-        proof: "Études de cas supervision RMM, sauvegardes Acronis et gestion d'incidents."
+        proof: "Étude de cas sur le suivi des sauvegardes Acronis."
       },
       {
         title: "Automatisation & CI/CD",
@@ -201,7 +201,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Incident diagnosis & resolution"
         ],
         experience: "Two one-month internships at MIDRANGE Group (between February and May 2023).",
-        proof: "RMM monitoring, Acronis backup and incident management case studies."
+        proof: "Acronis backup monitoring case study."
       },
       {
         title: "Automation & CI/CD",
@@ -299,7 +299,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Diagnóstico y resolución de incidencias"
         ],
         experience: "Dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023).",
-        proof: "Casos de estudio de supervisión RMM, copias de seguridad Acronis y gestión de incidencias."
+        proof: "Caso de estudio sobre el seguimiento de las copias de seguridad Acronis."
       },
       {
         title: "Automatización y CI/CD",
