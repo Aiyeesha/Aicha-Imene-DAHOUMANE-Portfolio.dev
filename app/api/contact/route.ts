@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { contactRatelimit, safeLimit } from "@/lib/ratelimit";
 import { log } from "@/lib/logger";
+import { recordContactFailure, recordContactSuccess } from "@/lib/contactDelivery";
 import { validate, isAllowedOrigin, singleLine } from "@/lib/contactValidation";
 import { getClientIp } from "@/lib/security/clientIp";
 import { readJsonBody } from "@/lib/security/readJsonBody";
@@ -93,7 +94,8 @@ export async function POST(req: Request) {
   const ip = getClientIp(req);
   const identifier = `contact:ip:${ip}`;
 
-  const rl = await safeLimit(contactRatelimit, identifier);
+  // failOpen: a Redis outage must never block a first message (lib/ratelimit.ts).
+  const rl = await safeLimit(contactRatelimit, identifier, { failOpen: true });
 
   if (!rl.success) {
     // rl.reset is typically a timestamp (ms). Compute retry-after defensively.
@@ -128,6 +130,7 @@ export async function POST(req: Request) {
     } catch (err) {
       // Timeout or network error: same response as an upstream failure.
       log.error("contact/formhook-unreachable", { error: err instanceof Error ? err.name : "unknown" });
+      after(() => recordContactFailure("unreachable"));
       return NextResponse.json({ ok: false, error: "upstream_failed" }, { status: 502 });
     }
 
@@ -135,10 +138,13 @@ export async function POST(req: Request) {
       // Status only: Formhook's error body can echo the submitted fields
       // (name, e-mail, message), which must not end up in the logs.
       log.error("contact/formhook-failed", { status: resp.status });
+      const { status } = resp;
+      after(() => recordContactFailure(`HTTP ${status}`));
       return NextResponse.json({ ok: false, error: "upstream_failed" }, { status: 502 });
     }
 
     log.info("contact/sent-via-formhook", { topic, locale: clientLocale });
+    after(() => recordContactSuccess());
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
@@ -147,6 +153,7 @@ export async function POST(req: Request) {
   // The visitor sees the "use another channel" error (upstream_failed).
   if (process.env.NODE_ENV === "production") {
     log.error("contact/formhook-not-configured", {});
+    after(() => recordContactFailure("not configured"));
     return NextResponse.json({ ok: false, error: "upstream_failed" }, { status: 503 });
   }
 

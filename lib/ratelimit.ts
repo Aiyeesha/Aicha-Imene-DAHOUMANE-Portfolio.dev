@@ -20,9 +20,10 @@ const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 // Local dev and CI: success=true (no friction without Redis). Production:
 // success=false (fail closed), so an Upstash outage never silently disables
 // flood protection.
-// `failOpen` exempts public read-only and telemetry routes, for which failing
-// closed would switch the feature off for every visitor (blog search,
-// blog/latest and health, CSP and error reports), as safeLimit() does.
+// `failOpen` exempts the contact form and public read-only and telemetry
+// routes, for which failing closed would switch the feature off for every
+// visitor (blog search, blog/latest and health, CSP and error reports), as
+// safeLimit() does.
 const isProd = process.env.NODE_ENV === "production";
 function createNoOpRatelimit(maxReq: number, windowMs: number, { failOpen = false } = {}) {
   const closed = isProd && !failOpen;
@@ -62,13 +63,15 @@ if (!redis) {
 }
 
 // ── /api/contact ───────────────────────────────────────────────────────
-// 5 requests / 10 minutes / IP (configurable through env vars)
+// 5 requests / 10 minutes / IP (configurable through env vars). Fails open: when
+// Redis is down, a recruiter must not be told "too many requests" on a first
+// message. The honeypot, the origin check and Formhook's own limits remain.
 const contactMax = Number(process.env.CONTACT_RATE_LIMIT_MAX_REQUESTS || "5");
 const contactWindowSec = Number(process.env.CONTACT_RATE_LIMIT_WINDOW_SECONDS || "600");
 
 export const contactRatelimit = redis
   ? createRatelimit(redis, contactMax, contactWindowSec, "portfolio:rl:contact")
-  : createNoOpRatelimit(contactMax, contactWindowSec * 1000);
+  : createNoOpRatelimit(contactMax, contactWindowSec * 1000, { failOpen: true });
 
 // ── /api/blog/latest ──────────────────────────────────────────────────
 // 30 requests / 60s / IP: a read-only route with no spam risk

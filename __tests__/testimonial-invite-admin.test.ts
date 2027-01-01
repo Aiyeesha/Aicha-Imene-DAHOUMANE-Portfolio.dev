@@ -49,7 +49,7 @@ describe("POST /api/admin/testimonial-invite", () => {
   it("génère un lien avec le jeton dédié, sans consommer le quota", async () => {
     const res = await post(`Bearer ${TOKEN}`);
     expect(res.status).toBe(201);
-    expect((await res.json()).url).toMatch(/\/fr\/testimonial-submit\?invite=[0-9a-f]{64}&exp=\d+$/);
+    expect((await res.json()).url).toMatch(/\/fr\/testimonial-submit\?invite=[0-9a-f]{16}\.[0-9a-f]{64}&exp=\d+$/);
     expect(limiter.limit).not.toHaveBeenCalled();
   });
 

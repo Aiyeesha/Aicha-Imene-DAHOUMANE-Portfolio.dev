@@ -66,18 +66,14 @@ export function fingerprintOf(error: unknown, context: ErrorContextInfo): string
   return `${safePath(context.routePath)}|${nameOf(error)}|${digestOf(error)}`;
 }
 
-export async function reportServerError(
-  error: unknown,
-  request: ErrorRequestInfo,
-  context: ErrorContextInfo,
-): Promise<void> {
+/** Posts `msg` to the webhook, at most once per fingerprint per 10 minutes. */
+async function sendAlert(fp: string, buildMessage: (env: string) => string): Promise<void> {
   try {
     const webhookUrl = process.env.ALERT_WEBHOOK_URL;
     // Production deployments only: previews and local runs stay quiet.
     const env = process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "unknown";
     if (!webhookUrl || env !== "production") return;
 
-    const fp = fingerprintOf(error, context);
     const now = Date.now();
     if (now - (lastSent.get(fp) ?? 0) < WINDOW_MS) return;
 
@@ -89,7 +85,7 @@ export async function reportServerError(
     lastSent.set(fp, now);
     if (lastSent.size > 200) lastSent.clear(); // bounded memory
 
-    const msg = buildServerErrorMessage(error, request, context, env);
+    const msg = buildMessage(env);
     await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -101,6 +97,23 @@ export async function reportServerError(
   } catch (e) {
     console.warn("[server-error-alert] webhook failed:", e instanceof Error ? e.name : "unknown");
   }
+}
+
+export async function reportServerError(
+  error: unknown,
+  request: ErrorRequestInfo,
+  context: ErrorContextInfo,
+): Promise<void> {
+  await sendAlert(fingerprintOf(error, context), (env) => buildServerErrorMessage(error, request, context, env));
+}
+
+/**
+ * A visitor's message could not be delivered. `reason` is a fixed word or an
+ * HTTP status, never anything typed in the form.
+ */
+export async function reportContactFailure(reason: string): Promise<void> {
+  const safe = reason.replace(/[^\w -]/g, "").slice(0, 40);
+  await sendAlert(`contact|${safe}`, (env) => `✉️ Contact form: a message was not delivered (${env})\nReason: ${safe}`);
 }
 
 /** Test helper: forget the in-memory throttle. */

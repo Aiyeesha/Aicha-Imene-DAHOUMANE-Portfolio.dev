@@ -9,6 +9,9 @@
 //   - elsewhere (local, previews) a missing endpoint is not a degradation;
 //   - runHealthChecksCached() reuses a report for 60 seconds.
 
+const lastContactFailure = jest.fn(async (): Promise<string | null> => null);
+jest.mock("@/lib/contactDelivery", () => ({ lastContactFailure: () => lastContactFailure() }));
+
 import { resetHealthCache, runHealthChecks, runHealthChecksCached } from "@/lib/health";
 
 const ENV = { ...process.env };
@@ -37,6 +40,31 @@ describe("contact form check", () => {
   it("is not a degradation outside production", async () => {
     process.env.VERCEL_ENV = "preview";
     expect((await contact())?.status).toBe("operational");
+  });
+
+  describe("with a configured endpoint", () => {
+    const originalFetch = globalThis.fetch;
+    const answer = (status: number) => {
+      process.env.FORMHOOK_ENDPOINT = "https://formhook.example/f/abc";
+      globalThis.fetch = jest.fn().mockResolvedValue({ status, ok: status < 400 }) as unknown as typeof fetch;
+    };
+    afterEach(() => { globalThis.fetch = originalFetch; });
+
+    it.each([405, 400, 200])("is operational on HTTP %i (Formhook refuses HEAD with 405)", async (status) => {
+      answer(status);
+      expect((await contact())?.status).toBe("operational");
+    });
+
+    it.each([401, 403, 404, 410, 500])("is degraded on HTTP %i", async (status) => {
+      answer(status);
+      expect(await contact()).toMatchObject({ status: "degraded", message: `HTTP ${status}` });
+    });
+
+    it("is degraded while the last real message was not delivered", async () => {
+      answer(405);
+      lastContactFailure.mockResolvedValueOnce("HTTP 404");
+      expect(await contact()).toMatchObject({ status: "degraded", message: "Last message not delivered (HTTP 404)" });
+    });
   });
 });
 

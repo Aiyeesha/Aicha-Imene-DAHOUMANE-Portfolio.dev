@@ -43,6 +43,12 @@ const exp = Math.floor(Date.now() / 1000) + 3600;
 describe("lib/security/testimonialInvite", () => {
   it("valide une invitation signée et non expirée", () => {
     expect(isInviteValid(SECRET, signInvite(SECRET, exp), exp)).toBe(true);
+    // Links sent before the random id was added.
+    expect(isInviteValid(SECRET, signInvite(SECRET, exp, ""), exp)).toBe(true);
+    // Two links with the same expiry are different, and an id cannot be swapped.
+    const [a, b] = [signInvite(SECRET, exp), signInvite(SECRET, exp)];
+    expect(a).not.toBe(b);
+    expect(isInviteValid(SECRET, `${a.split(".")[0]}.${b.split(".")[1]}`, exp)).toBe(false);
     expect(isInviteValid(SECRET, signInvite(SECRET, exp), exp - 7200)).toBe(false);
     expect(isInviteValid(SECRET, signInvite("autre-secret", exp), exp)).toBe(false);
   });
@@ -83,7 +89,8 @@ describe("POST /api/testimonial-submit", () => {
 
   afterAll(() => send.mockRestore());
 
-  const invite = () => signInvite(SECRET, exp);
+  const link = signInvite(SECRET, exp);
+  const invite = () => link;
   const body = (over: Record<string, unknown> = {}) => ({
     full_name: "Ada Lovelace",
     role: "Formatrice",

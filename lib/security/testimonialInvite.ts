@@ -11,7 +11,7 @@
 //     changing TESTIMONIAL_SUBMIT_TOKEN revokes them all.
 
 import "server-only";
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { redis } from "@/lib/redis";
 import { getSiteUrl } from "@/lib/siteUrl";
 
@@ -27,14 +27,24 @@ function safeHexEqual(a: Buffer, hex: string): boolean {
   return timingSafeEqual(a, Buffer.from(hex, "hex"));
 }
 
+// An invitation is "<random id>.<signature>": the id makes two links created in
+// the same second different, so using one does not use up the other. Links sent
+// before that change have no id and stay valid until they expire (14 days).
+const NONCE = /^[0-9a-f]{16}$/;
+const signedData = (expUnix: number, nonce: string) => `testimonial-invite:${expUnix}${nonce && `:${nonce}`}`;
+
 /** Valid invitation link (correct signature, not expired). */
 export function isInviteValid(secret: string, invite: string, expUnix: number, nowMs = Date.now()): boolean {
   if (!secret || !Number.isFinite(expUnix) || expUnix <= Math.floor(nowMs / 1000)) return false;
-  return safeHexEqual(hmac(secret, `testimonial-invite:${expUnix}`), invite);
+  const dot = invite.indexOf(".");
+  const nonce = dot === -1 ? "" : invite.slice(0, dot);
+  if (dot !== -1 && !NONCE.test(nonce)) return false;
+  return safeHexEqual(hmac(secret, signedData(expUnix, nonce)), invite.slice(dot + 1));
 }
 
-export function signInvite(secret: string, expUnix: number): string {
-  return hmac(secret, `testimonial-invite:${expUnix}`).toString("hex");
+export function signInvite(secret: string, expUnix: number, nonce = randomBytes(8).toString("hex")): string {
+  const signature = hmac(secret, signedData(expUnix, nonce)).toString("hex");
+  return nonce ? `${nonce}.${signature}` : signature;
 }
 
 export type InviteLocale = "en" | "fr" | "es";

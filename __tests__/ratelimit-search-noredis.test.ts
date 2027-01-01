@@ -3,7 +3,7 @@
  */
 // __tests__/ratelimit-search-noredis.test.ts
 // Without Upstash (CI runs `next start`, NODE_ENV=production), the no-op
-// limiters fail closed, which suits write routes (contact, admin). The blog
+// limiters fail closed, which suits admin and testimonial routes. The blog
 // search is a public read route: failing closed would switch search off
 // entirely, so its no-op limiter lets requests through; same for blog/latest,
 // health and the CSP and error reports (otherwise /api/health answers 429).
@@ -32,8 +32,9 @@ describe("searchRatelimit sans Redis, en production", () => {
     }
   });
 
-  it("garde le refus par défaut pour les routes d'écriture (contact)", async () => {
-    const { contactRatelimit, safeLimit } = await load();
-    expect((await safeLimit(contactRatelimit, "contact:ip:203.0.113.7")).success).toBe(false);
+  it("laisse passer le formulaire de contact, mais pas les témoignages", async () => {
+    const { contactRatelimit, testimonialRatelimit, safeLimit } = await load();
+    expect((await safeLimit(testimonialRatelimit, "testimonial:ip:203.0.113.7")).success).toBe(false);
+    expect((await safeLimit(contactRatelimit, "contact:ip:203.0.113.7", { failOpen: true })).success).toBe(true);
   });
 });

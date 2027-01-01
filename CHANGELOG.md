@@ -104,6 +104,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Formulaire de contact** : un message non distribué déclenche une alerte et s'affiche sur la page de statut jusqu'au prochain envoi réussi ; une panne de Redis n'affiche plus « trop de requêtes ».
+- **Formulaire de contact** : messages de validation dans la langue de la page, plus dans celle du navigateur (FR/EN/ES).
+- **Invitations de témoignage** : deux liens créés dans la même seconde sont désormais différents ; les liens déjà envoyés restent valables.
 - **Langue de la page** : `<html lang>` suit le changement de langue sans rechargement, pour que les lecteurs d'écran prennent la bonne voix ; test ajouté (FR/EN/ES).
 - **Menu « Projets » au clavier** : Tab pressé à l'instant où le menu s'affiche ne perd plus le focus ; ↑ ouvre toujours sur la dernière entrée.
 - **Formulaire de contact** : compteur de caractères remis à zéro après l'envoi ; message traduit en cas de coupure réseau.
