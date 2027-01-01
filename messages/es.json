@@ -392,9 +392,9 @@
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1 comprensión oral, B2 lectura, Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
-    "rolesValue": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValueSalesforce": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce",
+    "rolesValue": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValueSalesforce": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce · Ciberseguridad (nivel principiante)",
     "availabilityLabel": "Disponibilidad",
     "availabilityValue": "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya · Indefinido · Todos los sectores",
     "goalLabel": "Objetivo",
@@ -486,7 +486,7 @@
       },
       {
         "q": "¿A qué puestos aspiras?",
-        "a": "Busco ante todo un puesto Salesforce: administradora, desarrolladora o consultora. También valoro puestos de administradora de sistemas y redes orientada a DevOps (CI/CD, automatización, scripting) que encajen con mi perfil."
+        "a": "Estoy abierta a los puestos que encajen con mi perfil híbrido: administradora, desarrolladora o consultora Salesforce, administradora de sistemas y redes orientada a DevOps (CI/CD, automatización, scripting), o un puesto con una parte de ciberseguridad, donde soy principiante."
       },
       {
         "q": "¿Tienes alguna certificación Salesforce?",
@@ -529,8 +529,8 @@
     "sector": "Sectores de actividad",
     "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH",
     "roles": "Puestos buscados",
-    "rolesValuesSalesforce": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce",
+    "rolesValuesSalesforce": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce · Ciberseguridad (nivel principiante)",
     "cta": "Ponte en contacto →"
   },
   "hybrid": {
@@ -834,7 +834,7 @@
   "workWithMePage": {
     "metaTitle": "Contratarme — Aïcha Imène DAHOUMANE",
     "metaDescription": "Disponibilidad, contratos buscados, puestos y proceso de selección: lo esencial para contratar un perfil Salesforce & IT Ops en Île-de-France.",
-    "domainsOpen": "Mi búsqueda principal es Salesforce. También me interesa un puesto que combine Salesforce e infraestructura.",
+    "domainsOpen": "Estoy abierta a todos estos ámbitos y a los puestos que combinen varios.",
     "durationLabel": "Contrato",
     "modeLabel": "Modalidad y sectores",
     "processTitle": "Cómo es un proceso de selección conmigo",
