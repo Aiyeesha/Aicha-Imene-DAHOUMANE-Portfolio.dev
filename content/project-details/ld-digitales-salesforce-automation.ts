@@ -69,7 +69,7 @@ const details: ProjectDetails = {
             "Field-level security (FLS)",
             "Different profiles and Permission Sets depending on the users",
             "Page layouts and display adapted to profiles and permissions",
-            "Multi-factor authentication (MFA) for user login"
+            "Multi-factor authentication (MFA): configuration and user support"
           ]
         },
         {
@@ -159,7 +159,7 @@ const details: ProjectDetails = {
             "Droits sur les champs (FLS)",
             "Profils et Permission Sets différents selon les utilisateurs",
             "Page layouts et affichage adaptés selon les profils et les permissions",
-            "Authentification multifacteur (MFA) pour la connexion des utilisateurs"
+            "Authentification multifacteur (MFA) : configuration et aide aux utilisateurs"
           ]
         },
         {
@@ -249,7 +249,7 @@ const details: ProjectDetails = {
             "Derechos sobre los campos (FLS)",
             "Perfiles y Permission Sets distintos según los usuarios",
             "Page layouts y visualización adaptados según los perfiles y los permisos",
-            "Autenticación multifactor (MFA) para el inicio de sesión de los usuarios"
+            "Autenticación multifactor (MFA): configuración y ayuda a los usuarios"
           ]
         },
         {
