@@ -67,7 +67,8 @@ const details: ProjectDetails = {
           "items": [
             "Record sharing: default settings (OWD) defined per object",
             "Field-level security (FLS)",
-            "Different profiles and Permission Sets depending on the users"
+            "Different profiles and Permission Sets depending on the users",
+            "Page layouts and display adapted to profiles and permissions"
           ]
         },
         {
@@ -155,7 +156,8 @@ const details: ProjectDetails = {
           "items": [
             "Partage des enregistrements : réglages par défaut (OWD) définis par objet",
             "Droits sur les champs (FLS)",
-            "Profils et Permission Sets différents selon les utilisateurs"
+            "Profils et Permission Sets différents selon les utilisateurs",
+            "Page layouts et affichage adaptés selon les profils et les permissions"
           ]
         },
         {
@@ -243,7 +245,8 @@ const details: ProjectDetails = {
           "items": [
             "Acceso a los registros: ajustes por defecto (OWD) definidos por objeto",
             "Derechos sobre los campos (FLS)",
-            "Perfiles y Permission Sets distintos según los usuarios"
+            "Perfiles y Permission Sets distintos según los usuarios",
+            "Page layouts y visualización adaptados según los perfiles y los permisos"
           ]
         },
         {
