@@ -104,6 +104,14 @@ export default function Providers({
     }
   }, []);
 
+  // Keep <html lang> in step with the displayed language. The root layout sets
+  // it on the server, but it is not rendered again when the visitor switches
+  // language (client-side navigation): without this, a screen reader keeps
+  // reading the new text with the previous language's voice (WCAG 3.1.1).
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   // Sync data-track on <html> so CSS can target it for the page gradient.
   useEffect(() => {
     document.documentElement.setAttribute("data-track", track);

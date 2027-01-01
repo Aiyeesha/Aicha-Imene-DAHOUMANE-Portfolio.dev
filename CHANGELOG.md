@@ -91,6 +91,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Langue de la page** : `<html lang>` suit le changement de langue sans rechargement, pour que les lecteurs d'écran prennent la bonne voix ; test ajouté (FR/EN/ES).
 - **Menu « Projets » au clavier** : Tab pressé à l'instant où le menu s'affiche ne perd plus le focus ; ↑ ouvre toujours sur la dernière entrée.
 - **Formulaire de contact** : compteur de caractères remis à zéro après l'envoi ; message traduit en cas de coupure réseau.
 - **Code du menu** : `components/Navbar.tsx` découpé en trois vues (`components/navbar/` : ordinateur, tiroir mobile, menu Projets), sans changement d'affichage.
