@@ -17,6 +17,7 @@ import { useTrack } from "@/app/[locale]/providers";
 // suffix   : shown after the number ("+", "%", …)
 // labelKey : translation key in messages/{locale}.json#metrics
 const SALESFORCE_METRICS = [
+  // The result first, then the volume.
   { value: 30, suffix: " min", labelKey: "metrics.workload"  },
   { value: 10, suffix: "+", labelKey: "metrics.projects"  },
   { value: 20, suffix: "+", labelKey: "metrics.flows"     },
