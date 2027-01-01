@@ -1,13 +1,13 @@
 ---
 title: "Salesforce Sandbox Management: Types, Refresh Strategy, and Deployment Workflow"
-excerpt: "How to manage Salesforce sandboxes effectively — choosing the right sandbox type, refresh planning, data masking for compliance, and a clean deployment workflow from dev to production."
+excerpt: "How to manage Salesforce sandboxes effectively: choosing the right sandbox type, refresh planning, data masking for compliance, and a clean deployment workflow from dev to production."
 date: "2025-12-08"
 updatedDate: "2026-09-26"
 tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"]
 projects: ["cicd-pipeline-setup"]
 ---
 
-Salesforce sandbox management is often an afterthought — until you have a broken deployment, corrupted test data, or a compliance audit asking why production data is sitting in a developer sandbox. Here's how to do it right.
+Salesforce sandbox management is often an afterthought, until you have a broken deployment, corrupted test data, or a compliance audit asking why production data is sitting in a developer sandbox. Here's how to do it right.
 
 ## Sandbox Types: Which One for What
 
@@ -18,7 +18,7 @@ Salesforce sandbox management is often an afterthought — until you have a brok
 | **Partial** | Full copy | Subset (up to 10,000 records per object, 5 GB in total) | 5 days | QA testing with representative data |
 | **Full** | Full copy | Full copy | 29 days | UAT, staging, performance testing |
 
-**Cost note:** Developer sandboxes are typically included in Enterprise/Unlimited licenses (you get several). Partial and Full sandboxes are limited — usually 1 of each. Plan carefully.
+**Cost note:** Developer sandboxes are typically included in Enterprise/Unlimited licenses (you get several). Partial and Full sandboxes are limited: usually 1 of each. Plan carefully.
 
 ## The Recommended Sandbox Strategy
 
@@ -151,7 +151,7 @@ public class MaskContactsBatch implements Database.Batchable<SObject> {
 
 ### With Salesforce CLI + Change Sets
 
-**Step 1: In dev sandbox — retrieve your changes**
+**Step 1: In dev sandbox, retrieve your changes**
 ```bash
 # Pull changes from sandbox to local project
 sf project retrieve start --target-org dev-lwc

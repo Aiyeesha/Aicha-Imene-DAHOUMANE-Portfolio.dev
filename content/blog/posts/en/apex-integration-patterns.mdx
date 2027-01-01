@@ -1,6 +1,6 @@
 ---
 title: "Apex Integration Patterns: REST, Callouts, and Named Credentials"
-excerpt: "Build reliable Salesforce integrations — REST callouts with Named Credentials, handling async limits, retry logic with Queueable, Platform Events, and external service mocking."
+excerpt: "Build reliable Salesforce integrations: REST callouts with Named Credentials, handling async limits, retry logic with Queueable, Platform Events, and external service mocking."
 date: "2026-02-17"
 updatedDate: "2026-09-26"
 tags: ["Salesforce", "Apex", "Integration", "API"]
@@ -20,7 +20,7 @@ Integrating Salesforce with external systems involves more than making an HTTP c
 
 ---
 
-## Named Credentials — Never Hardcode Endpoints
+## Named Credentials: Never Hardcode Endpoints
 
 Named Credentials store endpoint URLs and authentication details securely, outside your code. They survive sandbox refreshes and org migrations without code changes.
 
@@ -28,11 +28,11 @@ Named Credentials store endpoint URLs and authentication details securely, outsi
 Setup → Security → Named Credentials → External Credentials tab → New
 ```
 
-Configuration uses two objects — the model Salesforce has recommended since Winter '23, legacy Named Credentials being deprecated:
+Configuration uses two objects: the model Salesforce has recommended since Winter '23, legacy Named Credentials being deprecated:
 
 1. **External Credential** `Stripe`
    - Authentication protocol: Custom
-   - Principal: `StripePrincipal` (Named Principal), with an `ApiKey` authentication parameter whose value — the Stripe secret key — is entered in Setup only, never in code or in the repository
+   - Principal: `StripePrincipal` (Named Principal), with an `ApiKey` authentication parameter whose value (the Stripe secret key) is entered in Setup only, never in code or in the repository
    - Custom header: `Authorization` = `{!'Bearer ' & $Credential.Stripe.ApiKey}`
 2. **Named Credential** `Stripe_API`
    - URL: `https://api.stripe.com`
@@ -253,10 +253,10 @@ static void testCreateCustomerError() {
 
 ## Common Pitfalls
 
-- **Callouts in triggers**: synchronous triggers can't make callouts — use `@future(callout=true)` or a Queueable with `Database.AllowsCallouts` (a Platform Event trigger can't make callouts either)
-- **Secrets in code**: never store API keys in Apex classes or Custom Metadata — use Named Credentials
-- **No timeout set**: default callout timeout is 10s — always set explicitly with `req.setTimeout(5000)` for critical paths
-- **DML before callout**: Apex blocks callouts after DML in the same transaction — restructure or use async
+- **Callouts in triggers**: synchronous triggers can't make callouts; use `@future(callout=true)` or a Queueable with `Database.AllowsCallouts` (a Platform Event trigger can't make callouts either)
+- **Secrets in code**: never store API keys in Apex classes or Custom Metadata; use Named Credentials
+- **No timeout set**: default callout timeout is 10s; always set explicitly with `req.setTimeout(5000)` for critical paths
+- **DML before callout**: Apex blocks callouts after DML in the same transaction; restructure or use async
 
 ---
 

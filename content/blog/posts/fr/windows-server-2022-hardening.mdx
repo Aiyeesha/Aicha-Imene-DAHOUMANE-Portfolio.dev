@@ -1,18 +1,18 @@
 ---
 title: "Durcissement de Windows Server 2022 : checklist pratique"
-excerpt: "Guide de durcissement pas à pas pour Windows Server 2022 — désactivation des protocoles obsolètes, configuration des stratégies d'audit, pare-feu local et gestion des accès privilégiés."
+excerpt: "Guide de durcissement pas à pas pour Windows Server 2022 : désactivation des protocoles obsolètes, configuration des stratégies d'audit, pare-feu local et gestion des accès privilégiés."
 date: "2025-09-08"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-Un Windows Server 2022 fraîchement installé n'est pas un serveur sécurisé. Les paramètres par défaut privilégient la compatibilité à la sécurité. Ce guide passe en revue les étapes de durcissement essentielles — applicables à la plupart des rôles. Seule exception : la gestion des comptes locaux (section 4) ne concerne pas un contrôleur de domaine, qui n'en a pas.
+Un Windows Server 2022 fraîchement installé n'est pas un serveur sécurisé. Les paramètres par défaut privilégient la compatibilité à la sécurité. Ce guide passe en revue les étapes de durcissement essentielles : applicables à la plupart des rôles. Seule exception : la gestion des comptes locaux (section 4) ne concerne pas un contrôleur de domaine, qui n'en a pas.
 
 ## Avant de commencer
 
 **Référentiels de base :**
-- [Microsoft Security Compliance Toolkit](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) — modèles GPO pré-construits
+- [Microsoft Security Compliance Toolkit](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) : modèles GPO pré-construits
 - Benchmark CIS pour Windows Server 2022
 - Guide de l'ANSSI pour le durcissement Windows
 
@@ -54,7 +54,7 @@ Set-Service -Name "Spooler" -StartupType Disabled
 
 ## 2. Désactiver les protocoles et suites de chiffrement obsolètes
 
-### SMBv1 (vecteur EternalBlue — WannaCry, NotPetya)
+### SMBv1 (vecteur EternalBlue : WannaCry, NotPetya)
 
 ```powershell
 # Désactiver SMBv1 (devrait être désactivé par défaut sous Server 2022, à vérifier)
@@ -112,7 +112,7 @@ GPO : Configuration ordinateur → Paramètres Windows → Paramètres de sécur
 
 ## 3. Configuration du pare-feu Windows
 
-Activez le pare-feu Windows même si vous avez un pare-feu périmétrique — défense en profondeur.
+Activez le pare-feu Windows même si vous avez un pare-feu périmétrique : défense en profondeur.
 
 ```powershell
 # Activer tous les profils
@@ -335,7 +335,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 ## Conclusion
 
-Le durcissement de sécurité n'est pas une tâche ponctuelle — c'est une baseline que vous appliquez lors du provisionnement et maintenez dans le temps. Automatisez ces étapes avec PowerShell DSC ou Ansible pour garantir que chaque nouveau serveur respecte la baseline. Combinez avec des scans de vulnérabilités réguliers (Nessus, OpenVAS) pour détecter les dérives au fil du temps.
+Appliquez ces réglages dès l'installation, puis contrôlez-les régulièrement. PowerShell DSC ou Ansible évitent de le refaire à la main sur chaque serveur.
 
 ---
 

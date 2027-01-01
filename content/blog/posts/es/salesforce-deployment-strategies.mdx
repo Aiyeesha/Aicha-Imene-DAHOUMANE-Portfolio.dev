@@ -1,6 +1,6 @@
 ---
 title: "Despliegues en Salesforce: Change Sets vs. CLI vs. DevOps Center"
-excerpt: "Compara los tres métodos principales de despliegue en Salesforce — cuándo usar Change Sets, Salesforce CLI (SFDX) o DevOps Center según tu proyecto."
+excerpt: "Compara los tres métodos principales de despliegue en Salesforce: cuándo usar Change Sets, Salesforce CLI (SFDX) o DevOps Center según tu proyecto."
 date: "2025-12-16"
 updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
@@ -8,7 +8,7 @@ featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
 ---
 
-Desplegar a producción es uno de los momentos más arriesgados de cualquier proyecto Salesforce. Elegir la herramienta equivocada — o usar la correcta de forma incorrecta — provoca metadatos que faltan, dependencias rotas y rollbacks de emergencia. Aquí tienes un desglose práctico de las tres opciones principales.
+Desplegar a producción es uno de los momentos más arriesgados de cualquier proyecto Salesforce. Elegir la herramienta equivocada (o usar la correcta de forma incorrecta) provoca metadatos que faltan, dependencias rotas y rollbacks de emergencia. Aquí tienes un desglose práctico de las tres opciones principales.
 
 ---
 
@@ -22,7 +22,7 @@ Desplegar a producción es uno de los momentos más arriesgados de cualquier pro
 
 ---
 
-## Change Sets — Simple pero limitado
+## Change Sets: Simple pero limitado
 
 Los change sets son point-and-click: añades componentes en el org de origen, los subes y luego despliegas desde el org de destino. No requiere terminal.
 
@@ -32,10 +32,10 @@ Los change sets son point-and-click: añades componentes en el org de origen, lo
 - Un hotfix de emergencia puntual
 
 **Límites importantes que debes conocer:**
-- Sin mecanismo de rollback — debes deshacer los cambios manualmente
-- Sin vista de diff — no sabes qué cambió respecto al destino
+- Sin mecanismo de rollback: debes deshacer los cambios manualmente
+- Sin vista de diff: no sabes qué cambió respecto al destino
 - No puede desplegar cambios destructivos (eliminación de campos/objetos)
-- Sin automatización — cada despliegue es manual
+- Sin automatización: cada despliegue es manual
 - Sin control de versiones (sin Git)
 - Dependencias no resueltas automáticamente → errores de despliegue frecuentes
 
@@ -48,7 +48,7 @@ Los change sets son point-and-click: añades componentes en el org de origen, lo
 
 ---
 
-## Salesforce CLI (SFDX) — El estándar del desarrollador
+## Salesforce CLI (SFDX): El estándar del desarrollador
 
 SFDX trata los metadatos de tu org como código fuente almacenado en un repositorio Git. Despliegas usando el comando `sf` (CLI v2).
 
@@ -119,7 +119,7 @@ sf project deploy start \
 
 ---
 
-## DevOps Center — Pipelines de equipo sin código
+## DevOps Center: Pipelines de equipo sin código
 
 DevOps Center es la herramienta de pipeline nativa de Salesforce (disponible desde Winter '23). Crea un pipeline respaldado por Git con entornos (Dev → QA → UAT → Production) y hace seguimiento de los work items.
 
@@ -182,7 +182,7 @@ jobs:
 
 ## Errores comunes
 
-- **Dependencias faltantes**: siempre ejecuta `sf project deploy validate` antes de desplegar a producción — detecta referencias faltantes
+- **Dependencias faltantes**: siempre ejecuta `sf project deploy validate` antes de desplegar a producción; detecta referencias faltantes
 - **Conflictos de perfiles**: los perfiles son notoriamente difíciles de fusionar; usa Permission Sets en su lugar y excluye los perfiles de los despliegues cuando sea posible
 - **Desplegar de más**: limita tus despliegues a los componentes cambiados usando `--manifest package.xml`, no `force-app/` completo
 - **Sin plan de rollback**: documenta un script de rollback antes de cada despliegue a producción. Salesforce no tiene un rollback de un clic

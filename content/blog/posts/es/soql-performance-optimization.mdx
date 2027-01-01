@@ -1,6 +1,6 @@
 ---
 title: "Optimización de rendimiento SOQL: de consultas lentas a resultados en menos de un segundo"
-excerpt: "Técnicas prácticas para escribir consultas SOQL más rápidas en Salesforce — índices, filtros selectivos, planes de consulta y anti-patrones comunes a eliminar."
+excerpt: "Técnicas prácticas para escribir consultas SOQL más rápidas en Salesforce: índices, filtros selectivos, planes de consulta y anti-patrones comunes a eliminar."
 date: "2025-05-05"
 updatedDate: "2026-11-04"
 tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"]
@@ -15,7 +15,7 @@ Antes de optimizar, entiende el modelo de ejecución. Salesforce funciona sobre 
 
 - **Selectividad**: una consulta es "selectiva" si su filtro coincide con un pequeño porcentaje del total de registros. Salesforce requiere selectividad para usar un índice.
 - **Tipos de índice**: los campos estándar (Id, Name, SystemModstamp, etc.) están auto-indexados. Los campos personalizados pueden indexarse bajo solicitud.
-- **Full table scan**: si no existe un filtro selectivo, Salesforce escanea todos los registros — lento y bloqueado a partir de ciertos umbrales.
+- **Full table scan**: si no existe un filtro selectivo, Salesforce escanea todos los registros; lento y bloqueado a partir de ciertos umbrales.
 
 ## 1. Usa la herramienta Query Plan
 
@@ -29,8 +29,8 @@ La herramienta Query Plan en Developer Console es tu primera arma:
 
 | Coste (columna *Cost*) | Qué significa |
 |------------------------|--------------|
-| **< 1** | Filtro selectivo — el optimizador puede usar el índice |
-| **≥ 1** | No selectivo — probable recorrido completo de la tabla: ¡optimiza! |
+| **< 1** | Filtro selectivo: el optimizador puede usar el índice |
+| **≥ 1** | No selectivo; probable recorrido completo de la tabla: ¡optimiza! |
 
 **Umbrales de selectividad oficiales** (proporción de registros a los que apunta el filtro):
 - índice estándar: 30 % del primer millón de registros, luego 15 % por encima, con un tope de 1 millón;
@@ -78,7 +78,7 @@ List<Account> accounts = [
 
 ## 3. Evita SOQL dentro de bucles
 
-Esto es una violación de governor limit esperando a ocurrir — y además es lento.
+Esto es una violación de governor limit esperando a ocurrir, y además es lento.
 
 ```apex
 // ❌ SOQL dentro de un bucle — 1 consulta por registro = mal
@@ -163,7 +163,7 @@ List<Account> accounts = [
 ];
 ```
 
-Usa `FOR UPDATE` solo cuando necesites bloqueo a nivel de fila para evitar actualizaciones concurrentes. Evítalo en flujos de solo lectura intensivos — bloquea otras transacciones.
+Usa `FOR UPDATE` solo cuando necesites bloqueo a nivel de fila para evitar actualizaciones concurrentes. Evítalo en flujos de solo lectura intensivos: bloquea otras transacciones.
 
 ## 7. Literales de fecha vs. fechas dinámicas
 
@@ -234,7 +234,7 @@ Candidatos para indexación personalizada:
 
 Antes de desplegar una consulta a producción:
 
-- [ ] Ejecutaste Query Plan — coste < 1 en el plan elegido
+- [ ] Ejecutaste Query Plan: coste < 1 en el plan elegido
 - [ ] Al menos un campo indexado en la cláusula WHERE
 - [ ] Ningún SOQL dentro de bucles
 - [ ] LIMIT aplicado donde corresponda

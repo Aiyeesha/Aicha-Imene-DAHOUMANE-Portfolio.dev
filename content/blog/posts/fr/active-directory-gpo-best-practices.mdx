@@ -6,7 +6,7 @@ tags: ["IT Ops", "Active Directory", "GPO", "Windows Server", "Security"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-Un Active Directory mal conçu ou un enchevêtrement de GPO conflictuelles est l'une des dettes techniques les plus douloureuses qu'une équipe IT puisse hériter. Voici comment le concevoir correctement dès le départ — ou nettoyer ce que vous avez.
+Un Active Directory mal conçu ou un enchevêtrement de GPO conflictuelles est l'une des dettes techniques les plus douloureuses qu'une équipe IT puisse hériter. Voici comment le concevoir correctement dès le départ, ou nettoyer ce que vous avez.
 
 ## Structure d'OU : la fondation
 
@@ -25,7 +25,7 @@ domain.local
     └── Commercial
 ```
 
-**Problème :** Si l'IT Paris et l'IT Lyon ont besoin de la même GPO, vous l'appliquez aux deux OU — ou utilisez des filtres WMI. Duplication et dérive.
+**Problème :** Si l'IT Paris et l'IT Lyon ont besoin de la même GPO, vous l'appliquez aux deux OU, ou utilisez des filtres WMI. Duplication et dérive.
 
 ### Recommandé : découpage fonctionnel + type
 
@@ -74,7 +74,7 @@ GPO: Utilisateurs-Lecteurs-Réseau-Commercial
 
 ### 2. Paramètres ordinateur vs. utilisateur
 
-Les GPO ont deux volets — Configuration ordinateur et Configuration utilisateur. Gardez-les séparés :
+Les GPO ont deux volets : Configuration ordinateur et Configuration utilisateur. Gardez-les séparés :
 
 | Critère | GPO Config ordinateur | GPO Config utilisateur |
 |--|----------------------|----------------------|
@@ -91,7 +91,7 @@ Les GPO ont deux volets — Configuration ordinateur et Configuration utilisateu
 
 Par défaut, les GPO des OU parents s'appliquent aux OU enfants. Vous pouvez contrôler cela avec :
 
-- **Bloquer l'héritage** sur une OU : l'OU enfant ignore les GPO parents. À utiliser avec parcimonie — source de confusion.
+- **Bloquer l'héritage** sur une OU : l'OU enfant ignore les GPO parents. À utiliser avec parcimonie : source de confusion.
 - **Appliquée** sur un lien GPO : force la GPO à s'appliquer même si l'enfant bloque l'héritage. Pour les stratégies critiques de sécurité.
 - **Filtrage de sécurité** : par défaut, les GPO s'appliquent aux « Utilisateurs authentifiés ». Remplacer par un groupe spécifique pour une application ciblée, en gardant le droit **Lecture** (sans « Appliquer ») pour « Utilisateurs authentifiés » ou « Ordinateurs du domaine » : depuis la mise à jour MS16-072, une GPO utilisateur est lue avec le compte de l'ordinateur et ne s'applique plus sans ce droit.
 
@@ -203,7 +203,7 @@ Toutes les classes de stockage amovible : Refuser tout accès : Activé
 # sans ces deux cases, l'action ajoute les groupes mais ne retire pas les membres existants
 ```
 
-Cela garantit que seuls les groupes AD autorisés sont administrateurs locaux — les comptes locaux ne peuvent pas s'accumuler.
+Cela garantit que seuls les groupes AD autorisés sont administrateurs locaux : les comptes locaux ne peuvent pas s'accumuler.
 
 ### Stratégie d'audit
 
@@ -285,13 +285,13 @@ Get-ADComputer -Filter {LastLogonDate -lt $cutoff -and Enabled -eq $true} `
 
 **Sécurité :**
 - [ ] Les comptes d'administration sont séparés des comptes du quotidien
-- [ ] LM/NTLM v1 désactivés — NTLMv2 ou Kerberos uniquement
+- [ ] LM/NTLM v1 désactivés : NTLMv2 ou Kerberos uniquement
 - [ ] Restrictions USB en place pour le personnel non-IT
 - [ ] Groupe d'admins locaux contrôlé par GPO (pas d'exceptions individuelles)
 
 ## Conclusion
 
-Active Directory est la colonne vertébrale de votre environnement Windows — sa conception impacte la sécurité, la maintenabilité et la scalabilité pendant des années. Investissez du temps dans une structure d'OU propre, nommez vos GPO de façon explicite, et gardez chaque GPO focalisée sur un seul objectif. Les quelques heures passées à bien concevoir cela vous économiseront des centaines d'heures de débogage par la suite.
+En résumé : une structure d'OU simple, des GPO au nom clair, et un seul objectif par GPO. Vous gagnerez du temps à chaque dépannage.
 
 ---
 

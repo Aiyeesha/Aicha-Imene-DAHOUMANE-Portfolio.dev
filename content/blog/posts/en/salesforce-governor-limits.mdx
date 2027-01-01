@@ -1,17 +1,17 @@
 ---
 title: "Salesforce Governor Limits: Understanding, Monitoring, and Avoiding Them"
-excerpt: "A practical guide to Salesforce governor limits — the most critical ones, how to monitor your consumption, and patterns to stay well within bounds."
+excerpt: "A practical guide to Salesforce governor limits: the most critical ones, how to monitor your consumption, and patterns to stay well within bounds."
 date: "2025-11-03"
 updatedDate: "2026-12-31"
 tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"]
 projects: ["fasha-apex-backend-optimization"]
 ---
 
-Governor limits are the rules Salesforce enforces to ensure no single org monopolizes shared platform resources. Understanding them is essential — hit them in production and you get exceptions, broken automations, and unhappy users.
+Governor limits are the rules Salesforce enforces to ensure no single org monopolizes shared platform resources. Understanding them is essential: hit them in production and you get exceptions, broken automations, and unhappy users.
 
 ## Why Governor Limits Exist
 
-Salesforce is a multi-tenant platform. Your org shares compute, database, and API resources with thousands of others. Governor limits prevent any one org from consuming disproportionate resources. They're not bugs — they're the architecture.
+Salesforce is a multi-tenant platform. Your org shares compute, database, and API resources with thousands of others. Governor limits prevent any one org from consuming disproportionate resources. They're not bugs: they're the architecture.
 
 ## The Limits That Actually Bite
 
@@ -184,7 +184,7 @@ public void execute(Database.BatchableContext bc, List<Account> scope) {
 
 ## Queueable Apex: Better Than `@future`
 
-Queueable jobs are the modern replacement for `@future` — they support chaining and type-safe parameters:
+Queueable jobs are the modern replacement for `@future`: they support chaining and type-safe parameters:
 
 ```apex
 public with sharing class SyncQueueable implements Queueable, Database.AllowsCallouts {
@@ -216,11 +216,11 @@ System.enqueueJob(new SyncQueueable(accountIds));
 
 ### LimitException in Production
 
-1. **Check debug logs** — identify which line threw the exception
-2. **Find the root cause** — usually a trigger calling a method that does SOQL/DML in a loop
-3. **Check recursion** — is the trigger calling itself? Use a recursion guard based on the Ids already processed (a plain boolean skips the following 200-record chunks)
-4. **Refactor** — apply bulkification patterns
-5. **Consider async** — move heavy processing to Batch or Queueable
+1. **Check debug logs**: identify which line threw the exception
+2. **Find the root cause**: usually a trigger calling a method that does SOQL/DML in a loop
+3. **Check recursion**: is the trigger calling itself? Use a recursion guard based on the Ids already processed (a plain boolean skips the following 200-record chunks)
+4. **Refactor**: apply bulkification patterns
+5. **Consider async**: move heavy processing to Batch or Queueable
 
 ### Common Scenario: Trigger + Record-Triggered Flow Double-Fire
 
@@ -256,7 +256,7 @@ if (toProcess.isEmpty()) return;
 
 In Developer Console → **Logs** → open a debug log → click **Execution Overview** tab.
 
-You'll see a chart of governor limit consumption throughout the transaction — useful for identifying which method is consuming the most SOQL queries or heap.
+You'll see a chart of governor limit consumption throughout the transaction: useful for identifying which method is consuming the most SOQL queries or heap.
 
 ## Summary Table: Anti-Patterns → Solutions
 
@@ -271,7 +271,7 @@ You'll see a chart of governor limit consumption throughout the transaction — 
 
 ## Conclusion
 
-Governor limits force you to write better code — bulkified, efficient, and mindful of resource consumption. The patterns here (bulk queries, single DML, async callouts, aggregate SOQL) are not workarounds — they're the foundation of professional Salesforce development. Apply them consistently and you'll rarely see a `LimitException` outside of tests.
+To remember: group your queries and DML, move callouts to async, and use SOQL aggregates.
 
 ---
 

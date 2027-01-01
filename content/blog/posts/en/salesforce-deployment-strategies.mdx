@@ -1,6 +1,6 @@
 ---
 title: "Salesforce Deployment: Change Sets vs CLI vs DevOps Center"
-excerpt: "Compare the three main Salesforce deployment methods — when to use Change Sets, Salesforce CLI (SFDX), or DevOps Center for your project."
+excerpt: "Compare the three main Salesforce deployment methods: when to use Change Sets, Salesforce CLI (SFDX), or DevOps Center for your project."
 date: "2025-12-16"
 updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
@@ -8,7 +8,7 @@ featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
 ---
 
-Deploying to production is one of the riskiest moments in any Salesforce project. Choosing the wrong tool — or using the right tool incorrectly — leads to missed metadata, broken dependencies, and emergency rollbacks. Here's a practical breakdown of the three main options.
+Deploying to production is one of the riskiest moments in any Salesforce project. Choosing the wrong tool (or using the right tool incorrectly) leads to missed metadata, broken dependencies, and emergency rollbacks. Here's a practical breakdown of the three main options.
 
 ---
 
@@ -22,7 +22,7 @@ Deploying to production is one of the riskiest moments in any Salesforce project
 
 ---
 
-## Change Sets — Simple but Limited
+## Change Sets: Simple but Limited
 
 Change sets are point-and-click: you add components in the source org, upload, then deploy from the target. No terminal required.
 
@@ -32,10 +32,10 @@ Change sets are point-and-click: you add components in the source org, upload, t
 - One-off emergency hotfix
 
 **Hard limits to know:**
-- No rollback mechanism — you must manually undo changes
-- No diff view — you don't know what changed vs. the target
+- No rollback mechanism: you must manually undo changes
+- No diff view: you don't know what changed vs. the target
 - Can't deploy destructive changes (field/object deletions)
-- No automation — every deploy is manual
+- No automation: every deploy is manual
 - No version control (no Git)
 - Dependencies not resolved automatically → frequent deployment errors
 
@@ -48,7 +48,7 @@ Change sets are point-and-click: you add components in the source org, upload, t
 
 ---
 
-## Salesforce CLI (SFDX) — Developer Standard
+## Salesforce CLI (SFDX): Developer Standard
 
 SFDX treats your org metadata as source code stored in a Git repository. You deploy using the `sf` command (v2 CLI).
 
@@ -119,7 +119,7 @@ sf project deploy start \
 
 ---
 
-## DevOps Center — Team Pipelines Without Code
+## DevOps Center: Team Pipelines Without Code
 
 DevOps Center is Salesforce's built-in pipeline tool (available since Winter '23). It creates a Git-backed pipeline with environments (Dev → QA → UAT → Production) and tracks work items.
 
@@ -182,7 +182,7 @@ jobs:
 
 ## Common Pitfalls
 
-- **Missing dependencies**: Always check `sf project deploy validate` before pushing to production — it catches missing references
+- **Missing dependencies**: Always check `sf project deploy validate` before pushing to production; it catches missing references
 - **Profile conflicts**: Profiles are notoriously hard to merge; use Permission Sets instead and exclude profiles from deploys when possible
 - **Deploying too much**: Scope your deploys to changed components only using `--manifest package.xml`, not `force-app/` entirely
 - **No rollback plan**: Document a rollback script before every production deploy. Salesforce doesn't have a one-click rollback

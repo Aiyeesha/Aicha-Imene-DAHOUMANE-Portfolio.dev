@@ -1,6 +1,6 @@
 ---
 title: "pfSense + Squid : accès internet sécurisé avec filtrage de contenu"
-excerpt: "Comment configurer pfSense comme pare-feu périmétrique avec Squid en proxy transparent — inspection HTTPS, ACL et filtrage SquidGuard."
+excerpt: "Comment configurer pfSense comme pare-feu périmétrique avec Squid en proxy transparent : inspection HTTPS, ACL et filtrage SquidGuard."
 date: "2025-08-04"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
@@ -9,7 +9,7 @@ projects: ["it-ops-network-security"]
 
 > **Lab historique, à ne pas déployer en production (31 décembre 2026) :** Netgate a [déprécié les paquets Squid, SquidGuard et LightSquid](https://www.netgate.com/blog/deprecation-of-squid-add-on-package-for-pfsense-software) en raison de failles non corrigées et recommande de les désinstaller. Cet article reste en ligne comme compte rendu de lab. Pour un besoin actuel, pfBlockerNG bloque des domaines au niveau DNS sur pfSense ; l'inspection HTTPS et le filtrage par catégorie demandent un produit maintenu (passerelle web sécurisée ou pare-feu avec filtrage intégré).
 
-pfSense est l'une des distributions pare-feu open source les plus puissantes disponibles. Combiné à Squid et SquidGuard, il permettait de monter en lab un accès internet filtré — inspection SSL, filtrage de contenu, gestion de bande passante et journalisation détaillée. Voici comment le mettre en place correctement.
+pfSense est l'une des distributions pare-feu open source les plus puissantes disponibles. Combiné à Squid et SquidGuard, il permettait de monter en lab un accès internet filtré : inspection SSL, filtrage de contenu, gestion de bande passante et journalisation détaillée. Voici comment le mettre en place correctement.
 
 ## Vue d'ensemble de l'architecture
 
@@ -24,7 +24,7 @@ pfSense est l'une des distributions pare-feu open source les plus puissantes dis
 
 **Interface WAN :** reçoit l'IP publique de l'opérateur
 **Interface LAN :** 192.168.1.1/24 (ou votre plage interne)
-Squid fonctionne en **proxy transparent** sur le port 3128 — les clients n'ont pas besoin de configuration proxy manuelle.
+Squid fonctionne en **proxy transparent** sur le port 3128 : les clients n'ont pas besoin de configuration proxy manuelle.
 
 ## Phase 1 : Configuration initiale de pfSense
 
@@ -195,7 +195,7 @@ Règles cible dans cet horaire :
 
 ## Phase 4 : Mise en cache et performance
 
-Squid met en cache les objets web localement — réduit la bande passante et accélère les requêtes répétées.
+Squid met en cache les objets web localement : réduit la bande passante et accélère les requêtes répétées.
 
 ```
 Services → Serveur Proxy Squid → Gestion du cache
@@ -212,7 +212,7 @@ Taille maximale d'objet : 4 Mo
 État → Serveur Proxy Squid → Statistiques du cache
 ```
 
-Observez les hits de cache — ils augmentent au fil du temps à mesure que les utilisateurs parcourent des sites communs.
+Observez les hits de cache : ils augmentent au fil du temps à mesure que les utilisateurs parcourent des sites communs.
 
 ## Phase 5 : Journalisation et supervision
 

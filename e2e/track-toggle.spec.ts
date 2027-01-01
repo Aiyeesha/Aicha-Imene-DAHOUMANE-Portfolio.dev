@@ -84,7 +84,7 @@ test.describe("Track toggle", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     // The H1 is shared by both tracks; only the subtitle
     // (messages/en.json, hero.subtitle_*) tells them apart.
-    const itopsTitle = /From workstations and servers/i;
+    const itopsTitle = /Workstations, servers, networks/i;
     const salesforceTitle = /From the CRM to the servers/i;
 
     await page.getByRole("button", { name: /switch to it ops/i }).click();

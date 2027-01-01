@@ -1,13 +1,13 @@
 ---
 title: "Gestión de sandboxes en Salesforce: tipos, estrategia de refresh y flujo de despliegue"
-excerpt: "Cómo gestionar los sandboxes de Salesforce de forma eficaz — elegir el tipo de sandbox adecuado, planificar el refresh, enmascarar datos para cumplimiento normativo y un flujo de despliegue limpio de dev a producción."
+excerpt: "Cómo gestionar los sandboxes de Salesforce de forma eficaz: elegir el tipo de sandbox adecuado, planificar el refresh, enmascarar datos para cumplimiento normativo y un flujo de despliegue limpio de dev a producción."
 date: "2025-12-08"
 updatedDate: "2026-09-26"
 tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"]
 projects: ["cicd-pipeline-setup"]
 ---
 
-La gestión de sandboxes en Salesforce suele quedar en segundo plano — hasta que tienes un despliegue roto, datos de test corruptos o una auditoría de cumplimiento normativo preguntando por qué hay datos de producción en un sandbox de desarrollo. Aquí te explico cómo hacerlo bien.
+La gestión de sandboxes en Salesforce suele quedar en segundo plano, hasta que tienes un despliegue roto, datos de test corruptos o una auditoría de cumplimiento normativo preguntando por qué hay datos de producción en un sandbox de desarrollo. Aquí te explico cómo hacerlo bien.
 
 ## Tipos de sandbox: cuál usar para qué
 
@@ -18,7 +18,7 @@ La gestión de sandboxes en Salesforce suele quedar en segundo plano — hasta q
 | **Partial** | Copia completa | Subconjunto (hasta 10.000 registros por objeto, 5 GB en total) | 5 días | Testing de QA con datos representativos |
 | **Full** | Copia completa | Copia completa | 29 días | UAT, staging, tests de rendimiento |
 
-**Nota sobre costes:** los sandboxes Developer suelen estar incluidos en las licencias Enterprise/Unlimited (recibes varios). Los sandboxes Partial y Full son limitados — normalmente 1 de cada uno. Planifica con cuidado.
+**Nota sobre costes:** los sandboxes Developer suelen estar incluidos en las licencias Enterprise/Unlimited (recibes varios). Los sandboxes Partial y Full son limitados: normalmente 1 de cada uno. Planifica con cuidado.
 
 ## La estrategia de sandbox recomendada
 
@@ -151,7 +151,7 @@ public class MaskContactsBatch implements Database.Batchable<SObject> {
 
 ### Con Salesforce CLI + Change Sets
 
-**Paso 1: en el sandbox de dev — recupera tus cambios**
+**Paso 1: en el sandbox de dev, recupera tus cambios**
 ```bash
 # Extrae los cambios del sandbox al proyecto local
 sf project retrieve start --target-org dev-lwc

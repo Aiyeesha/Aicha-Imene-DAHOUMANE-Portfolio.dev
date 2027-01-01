@@ -1,6 +1,6 @@
 ---
 title: "Optimisation des performances SOQL : des requêtes lentes aux résultats en moins d'une seconde"
-excerpt: "Techniques concrètes pour écrire des requêtes SOQL plus rapides dans Salesforce — index, filtres sélectifs, Query Plan et anti-patterns à éliminer."
+excerpt: "Techniques concrètes pour écrire des requêtes SOQL plus rapides dans Salesforce : index, filtres sélectifs, Query Plan et anti-patterns à éliminer."
 date: "2025-05-05"
 updatedDate: "2026-11-04"
 tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"]
@@ -15,7 +15,7 @@ Avant d'optimiser, comprendre le modèle d'exécution. Salesforce repose sur une
 
 - **Sélectivité** : une requête est « sélective » si son filtre correspond à un petit pourcentage du total des enregistrements. Salesforce exige la sélectivité pour utiliser un index.
 - **Types d'index** : les champs standards (Id, Name, SystemModstamp, etc.) sont auto-indexés. Les champs personnalisés peuvent être indexés sur demande.
-- **Full table scan** : sans filtre sélectif, Salesforce parcourt tous les enregistrements — lent et bloqué au-delà d'un certain seuil.
+- **Full table scan** : sans filtre sélectif, Salesforce parcourt tous les enregistrements ; lent et bloqué au-delà d'un certain seuil.
 
 ## 1. Utiliser le Query Plan Tool
 
@@ -29,8 +29,8 @@ Le Query Plan Tool dans la Developer Console est votre premier outil :
 
 | Coût (colonne *Cost*) | Signification |
 |-----------------------|--------------|
-| **< 1** | Filtre sélectif — l'optimiseur peut utiliser l'index |
-| **≥ 1** | Non sélectif — parcours complet de la table probable : à optimiser |
+| **< 1** | Filtre sélectif : l'optimiseur peut utiliser l'index |
+| **≥ 1** | Non sélectif ; parcours complet de la table probable : à optimiser |
 
 **Seuils de sélectivité officiels** (part des enregistrements ciblés par le filtre) :
 - index standard : 30 % du premier million d'enregistrements, puis 15 % au-delà, plafonné à 1 million ;
@@ -75,7 +75,7 @@ List<Account> accounts = [
 
 ## 3. Pas de SOQL dans les boucles
 
-C'est la cause n°1 de violations des governor limits — et c'est lent.
+C'est la cause n°1 de violations des governor limits, et c'est lent.
 
 ```apex
 // ❌ SOQL dans une boucle — 1 requête par enregistrement
@@ -160,7 +160,7 @@ List<Account> accounts = [
 ];
 ```
 
-N'utilisez `FOR UPDATE` que lorsque vous avez besoin d'un verrouillage au niveau ligne pour empêcher des mises à jour concurrentes. Évitez-le dans les flux à forte lecture — il bloque les autres transactions.
+N'utilisez `FOR UPDATE` que lorsque vous avez besoin d'un verrouillage au niveau ligne pour empêcher des mises à jour concurrentes. Évitez-le dans les flux à forte lecture : il bloque les autres transactions.
 
 ## 7. Les littéraux de date vs. les dates dynamiques
 
@@ -231,7 +231,7 @@ Candidats à l'indexation personnalisée :
 
 Avant de déployer une requête en production :
 
-- [ ] Query Plan exécuté — coût < 1 sur le plan retenu
+- [ ] Query Plan exécuté : coût < 1 sur le plan retenu
 - [ ] Au moins un champ indexé dans la clause WHERE
 - [ ] Aucun SOQL dans les boucles
 - [ ] LIMIT appliqué partout où c'est approprié

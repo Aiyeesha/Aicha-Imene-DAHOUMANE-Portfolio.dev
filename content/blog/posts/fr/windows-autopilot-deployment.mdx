@@ -1,6 +1,6 @@
 ---
 title: "Windows Autopilot : déployer des postes en masse, pas à pas"
-excerpt: "Guide pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune — de la collecte des hashs matériels au premier login utilisateur."
+excerpt: "Guide pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune : de la collecte des hashs matériels au premier login utilisateur."
 date: "2025-06-02"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
@@ -102,7 +102,7 @@ Dans le centre d'administration Intune :
 | Type de compte utilisateur | Utilisateur standard |
 | Langue/région | Configurée selon le pays |
 | Clavier | Ignorer |
-| Modèle de nom d'appareil | Oui — ex. `CORP-%RAND:5%` |
+| Modèle de nom d'appareil | Oui : ex. `CORP-%RAND:5%` |
 
 **Affecter le profil** à un groupe d'appareils (statique ou dynamique).
 
@@ -177,7 +177,7 @@ Dans le centre d'administration Intune → Appareils → sélectionner l'apparei
 ### Problèmes courants et solutions
 
 **Problème :** Appareil introuvable dans Autopilot
-**Solution :** Vérifier que le hash matériel a bien été importé. Contrôler le format CSV — le numéro de série doit correspondre exactement.
+**Solution :** Vérifier que le hash matériel a bien été importé. Contrôler le format CSV : le numéro de série doit correspondre exactement.
 
 **Problème :** Page de statut d'enrôlement (ESP) bloquée sur « Identification »
 **Solution :** Vérifier que l'appareil peut atteindre les endpoints Autopilot. URLs requises :
@@ -210,9 +210,9 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\LogsAutopilot.zip
 
 ## Conseils pour les déploiements à grande échelle (100+ appareils)
 
-- **Groupes dynamiques d'appareils** dans Microsoft Entra ID : `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — ne regroupe que les appareils enregistrés dans Autopilot. Une règle sur le seul système Windows engloberait aussi les autres postes.
+- **Groupes dynamiques d'appareils** dans Microsoft Entra ID : `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` ; ne regroupe que les appareils enregistrés dans Autopilot. Une règle sur le seul système Windows engloberait aussi les autres postes.
 - **Pré-provisionnement (White Glove)** : l'IT exécute la phase de provisionnement en amont avant l'expédition. Le premier login utilisateur ne prend alors que quelques minutes.
-- **Expédition directe depuis le fabricant** : demander Dell ProDeploy ou HP Lifecycle Services pour uploader les hashs en usine — pas de collecte à faire.
+- **Expédition directe depuis le fabricant** : demander Dell ProDeploy ou HP Lifecycle Services pour uploader les hashs en usine ; pas de collecte à faire.
 - **Échelonner les déploiements** : déployer 20–30 appareils par jour lors du démarrage pour détecter les problèmes avant qu'ils touchent des centaines d'utilisateurs.
 
 ## Checklist de déploiement

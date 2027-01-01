@@ -1,13 +1,13 @@
 ---
 title: "Gestion des sandboxes Salesforce : types, stratégie de rafraîchissement et workflow de déploiement"
-excerpt: "Comment gérer efficacement les sandboxes Salesforce — choisir le bon type, planifier les rafraîchissements, anonymiser les données pour la conformité et mettre en place un workflow de déploiement propre de dev à production."
+excerpt: "Comment gérer efficacement les sandboxes Salesforce : choisir le bon type, planifier les rafraîchissements, anonymiser les données pour la conformité et mettre en place un workflow de déploiement propre de dev à production."
 date: "2025-12-08"
 updatedDate: "2026-09-26"
 tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"]
 projects: ["cicd-pipeline-setup"]
 ---
 
-La gestion des sandboxes Salesforce est souvent une réflexion après coup — jusqu'au jour où vous avez un déploiement cassé, des données de test corrompues, ou un audit de conformité demandant pourquoi des données de production se trouvent dans un sandbox développeur. Voici comment faire les choses correctement.
+La gestion des sandboxes Salesforce est souvent une réflexion après coup, jusqu'au jour où vous avez un déploiement cassé, des données de test corrompues, ou un audit de conformité demandant pourquoi des données de production se trouvent dans un sandbox développeur. Voici comment faire les choses correctement.
 
 ## Types de sandbox : lequel pour quoi
 
@@ -18,7 +18,7 @@ La gestion des sandboxes Salesforce est souvent une réflexion après coup — j
 | **Partial** | Copie complète | Sous-ensemble (jusqu'à 10 000 enregistrements par objet, 5 Go au total) | 5 jours | Tests QA avec données représentatives |
 | **Full** | Copie complète | Copie complète | 29 jours | UAT, staging, tests de performance |
 
-**Note sur les coûts :** Les sandboxes Developer sont généralement inclus dans les licences Enterprise/Unlimited (vous en avez plusieurs). Les sandboxes Partial et Full sont limités — souvent 1 de chaque. Planifiez soigneusement.
+**Note sur les coûts :** Les sandboxes Developer sont généralement inclus dans les licences Enterprise/Unlimited (vous en avez plusieurs). Les sandboxes Partial et Full sont limités, souvent 1 de chaque. Planifiez soigneusement.
 
 ## La stratégie de sandbox recommandée
 
@@ -152,7 +152,7 @@ public class AnonymiserContactsBatch implements Database.Batchable<SObject> {
 
 ### Avec la CLI Salesforce + Change Sets
 
-**Étape 1 : Dans le sandbox dev — récupérer vos changements**
+**Étape 1 : Dans le sandbox dev, récupérer vos changements**
 ```bash
 # Récupérer les changements depuis le sandbox vers le projet local
 sf project retrieve start --target-org dev-lwc
