@@ -22,7 +22,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Entretiens dès maintenant, disponible à partir du 7 décembre 2026", to: "Disponible immédiatement" },
     { key: "metadata.descriptionItops", from: "Disponible à partir du 7 décembre 2026", to: "Disponible immédiatement" },
     { key: "profile.availabilityValue", from: "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant", to: "Disponible immédiatement" },
-    { key: "faq.items.0.a", value: "Je suis disponible immédiatement, pour des entretiens comme pour une prise de poste. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin le 30 novembre 2026." },
+    { key: "faq.items.0.a", value: "Je suis disponible immédiatement, pour des entretiens comme pour une prise de poste. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin en décembre 2026." },
     { key: "availModal.badge", value: "Disponible immédiatement" },
     { key: "availModal.delayValue", value: "Disponible immédiatement" },
   ],
@@ -31,7 +31,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Interviews now, available from 7 December 2026", to: "Available immediately" },
     { key: "metadata.descriptionItops", from: "Available from 7 December 2026", to: "Available immediately" },
     { key: "profile.availabilityValue", from: "Available from 7 December 2026 · Interviews now", to: "Available immediately" },
-    { key: "faq.items.0.a", value: "I'm available immediately, both for interviews and to start. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended on November 30, 2026." },
+    { key: "faq.items.0.a", value: "I'm available immediately, both for interviews and to start. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended in December 2026." },
     { key: "availModal.badge", value: "Available immediately" },
     { key: "availModal.delayValue", value: "Available immediately" },
   ],
@@ -40,7 +40,7 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
     { key: "metadata.description", from: "Entrevistas desde ya, disponible a partir del 7 de diciembre de 2026", to: "Disponible de inmediato" },
     { key: "metadata.descriptionItops", from: "Disponible a partir del 7 de diciembre de 2026", to: "Disponible de inmediato" },
     { key: "profile.availabilityValue", from: "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya", to: "Disponible de inmediato" },
-    { key: "faq.items.0.a", value: "Estoy disponible de inmediato, tanto para entrevistas como para incorporarme. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó el 30 de noviembre de 2026." },
+    { key: "faq.items.0.a", value: "Estoy disponible de inmediato, tanto para entrevistas como para incorporarme. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó en diciembre de 2026." },
     { key: "availModal.badge", value: "Disponible de inmediato" },
     { key: "availModal.delayValue", value: "Disponible de inmediato" },
   ],
@@ -48,23 +48,23 @@ export const AVAILABLE_NOW_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
 
 
 /**
- * Rewrites applied from CONTRACT_END (1 December 2026, the LD Digitales
- * contract ended on 30 November) until AVAILABLE_FROM: the notice-period
- * wording becomes past tense while the start date stays upcoming. Applied
- * before AVAILABLE_NOW_OVERRIDES, which then take over from AVAILABLE_FROM.
+ * Rewrites applied from CONTRACT_END (1 January 2027, the LD Digitales
+ * contract ended in December 2026): the notice-period wording becomes past
+ * tense. Applied before AVAILABLE_NOW_OVERRIDES, which replace the shared FAQ
+ * answer.
  */
 export const CONTRACT_ENDED_OVERRIDES: Record<AvailabilityLocale, Rule[]> = {
   fr: [
-    { key: "profile.p4_itops", from: "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'au 30 novembre 2026", to: "Trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, jusqu'en novembre 2026)" },
-    { key: "faq.items.0.a", value: "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin le 30 novembre 2026." },
+    { key: "profile.p4_itops", from: "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026", to: "Trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, jusqu'en décembre 2026)" },
+    { key: "faq.items.0.a", value: "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Mon poste de Développeuse Salesforce chez LD Digitales (alternance à partir d'octobre 2023, puis CDI) a pris fin en décembre 2026." },
   ],
   en: [
-    { key: "profile.p4_itops", from: "Salesforce Developer on a permanent contract at LD Digitales, working my notice until November 30, 2026", to: "Three years of Salesforce development at LD Digitales (work-study, then permanent contract, until November 2026)" },
-    { key: "faq.items.0.a", value: "I'm available for interviews right away, with a start date from 7 December 2026. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended on November 30, 2026." },
+    { key: "profile.p4_itops", from: "Salesforce Developer on a permanent contract at LD Digitales, working my notice until December 2026", to: "Three years of Salesforce development at LD Digitales (work-study, then permanent contract, until December 2026)" },
+    { key: "faq.items.0.a", value: "I'm available for interviews right away, with a start date from 7 December 2026. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended in December 2026." },
   ],
   es: [
-    { key: "profile.p4_itops", from: "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta el 30 de noviembre de 2026", to: "Tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, hasta noviembre de 2026)" },
-    { key: "faq.items.0.a", value: "Estoy disponible para entrevistas desde ya, con incorporación a partir del 7 de diciembre de 2026. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó el 30 de noviembre de 2026." },
+    { key: "profile.p4_itops", from: "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta diciembre de 2026", to: "Tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, hasta diciembre de 2026)" },
+    { key: "faq.items.0.a", value: "Estoy disponible para entrevistas desde ya, con incorporación a partir del 7 de diciembre de 2026. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó en diciembre de 2026." },
   ],
 };
 

@@ -103,7 +103,7 @@
     "profile_subtitle": "Des systèmes & réseaux au développement Salesforce",
     "bridge_title": "Où mes deux mondes se rencontrent",
     "bridge_points": [
-      "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku qui les consomme — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, Heroku Connect, jusqu'au runbook de déploiement.",
+      "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku synchronisée par Heroku Connect — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, jusqu'au runbook de déploiement.",
       "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : l'External ID évite les doublons à la reprise, la Matching Rule signale les cas restants, et l'environnement de staging existait avant la première ligne d'Apex."
     ],
     "bridge_cta": "Voir l'étude de cas Legarant-AXG",
@@ -323,14 +323,14 @@
     "tickets": "Tickets suivis par l'équipe (Autotask)",
     "alerts": "Alertes de sauvegarde triées",
     "deployments": "Postes déployés",
-    "periodSalesforce": "LD Digitales — oct. 2023 à nov. 2026",
+    "periodSalesforce": "LD Digitales — oct. 2023 à déc. 2026",
     "periodItops": "Deux stages d'un mois chez MIDRANGE Group — entre février et mai 2023"
   },
   "services": {
     "discuss": "En parler pour un poste",
     "maturityTitle": "Maturité d'exploitation",
     "maturityBody": "Ce portfolio est lui-même exploité comme un produit en production, pas juste montré : /status expose l'état réel de ses services (site, cache, formulaire de contact, intégrité du contenu), relevé chaque jour, avec latence et disponibilité sur 30 jours — pas une page statique. Le colophon détaille comment il est construit et sécurisé : CSP à nonce, en-têtes de sécurité, limites de débit, audits Lighthouse et axe en intégration continue, dépendances surveillées.",
-    "maturityBodySalesforce": "La même discipline s'applique à mes livraisons Salesforce : pipeline CI/CD avec validations Apex automatiques et déploiements traçables sandbox → production (voir le projet Legarant-AXG, qui relie Salesforce et l'infrastructure). Ce portfolio en est la preuve à l'échelle : /status expose la santé réelle de ses services, relevée chaque jour, et le colophon détaille ses choix de sécurité et son intégration continue.",
+    "maturityBodySalesforce": "La même discipline s'applique à mes livraisons Salesforce : pipeline CI/CD avec validations Apex automatiques et déploiements traçables staging → production (voir le projet Legarant-AXG, qui relie Salesforce et l'infrastructure). Ce portfolio en est la preuve à l'échelle : /status expose la santé réelle de ses services, relevée chaque jour, et le colophon détaille ses choix de sécurité et son intégration continue.",
     "maturityStatusCta": "Voir le statut du site",
     "maturityChangelogCta": "Voir comment ce site est construit",
     "sectorsTitle": "Secteurs abordés dans mes études de cas",
@@ -397,11 +397,11 @@
     "p1_salesforce": "Développeuse & administratrice Salesforce : je conçois des solutions fiables, sécurisées et maintenables, avec une attention forte à l'expérience utilisateur et à la qualité de livraison.",
     "p2_salesforce": "Je travaille sur Apex, Flows, modèles de données, sécurité (permission sets, sharing), et sur des pipelines CI/CD (Salesforce CLI, GitHub Actions) pour livrer proprement en production.",
     "p3_salesforce": "Mon background systèmes & DevOps me permet d'aborder Salesforce avec une logique d'exploitation : observabilité, gestion des risques, documentation et automatisation — pour des solutions qui tiennent dans la durée.",
-    "p4_salesforce": "En CDI chez LD Digitales d'octobre 2025 à novembre 2026, après deux ans d'alternance dans la même entreprise : 3 ans d'expérience Salesforce en production. Le projet Legarant-AXG (Heroku Connect, gestion d'environnements, mise en prod tracée) reste la preuve la plus directe de ce croisement Salesforce/infra : pas une couche applicative posée sur une infra que quelqu'un d'autre gère, mais la même personne des deux côtés. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel », spécialisation Salesforce (OpenClassrooms, 2025), et un profil Trailhead actif (rang Expeditioner, 96 badges) — la certification Salesforce Platform Foundations est obtenue (décembre 2026) et l'examen Platform Administrator est programmé en janvier 2027, suivi de Platform App Builder et Platform Developer en 2027.",
+    "p4_salesforce": "En CDI chez LD Digitales d'octobre 2025 à décembre 2026, après deux ans d'alternance dans la même entreprise : 3 ans d'expérience Salesforce en production. Le projet Legarant-AXG (Heroku Connect, gestion d'environnements, mise en prod tracée) reste la preuve la plus directe de ce croisement Salesforce/infra : pas une couche applicative posée sur une infra que quelqu'un d'autre gère, mais la même personne des deux côtés. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel », spécialisation Salesforce (OpenClassrooms, 2025), et un profil Trailhead actif (rang Expeditioner, 96 badges) — la certification Salesforce Platform Foundations est obtenue (décembre 2026) et l'examen Platform Administrator est programmé en janvier 2027, suivi de Platform App Builder et Platform Developer en 2027.",
     "p1_itops": "IT Ops & DevOps : lors de mes deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023), j'ai supervisé à distance plus de 550 équipements via Datto RMM, participé au triage et au suivi des tickets Autotask de l'équipe (316 tickets, dont une partie résolue par moi-même à distance) et déployé 264 postes Dell (64 réimagés depuis une image Sysprep après effacement certifié NIST 800-88, 200 via Windows Autopilot).",
     "p2_itops": "En formation TAI puis TSSR (Greta du Val-d'Oise), j'ai installé et administré des environnements Windows Server — AD DS, DNS, DHCP, GPO, virtualisation — en documentant chaque procédure sous forme de runbook. En dehors des formations et des stages, je pratique aussi Linux et Windows, serveur et desktop, dans mes labs personnels : filtrage pfSense/Squid, virtualisation avec Proxmox, automatisation avec Ansible et Jenkins.",
     "p3_itops": "Je garde une attention particulière à la continuité de service : 85 alertes de sauvegarde Acronis triées pendant les stages.",
-    "p4_itops": "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'au 30 novembre 2026 — les compétences IT Ops & DevOps, acquises en formation, en stages chez MIDRANGE Group et dans mes labs personnels, restent pleinement mobilisables sur un poste hybride. Le projet Legarant-AXG (couche Apex REST ET application Heroku associée, runbook de déploiement inclus) montre que ce croisement n'est pas qu'une ligne de CV : la même personne conçoit l'intégration Salesforce et exploite l'infrastructure qui la fait tourner. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
+    "p4_itops": "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026 — les compétences IT Ops & DevOps, acquises en formation, en stages chez MIDRANGE Group et dans mes labs personnels, restent pleinement mobilisables sur un poste hybride. Le projet Legarant-AXG (couche Apex REST ET application Heroku associée, runbook de déploiement inclus) montre que ce croisement n'est pas qu'une ligne de CV : la même personne conçoit l'intégration Salesforce et exploite l'infrastructure qui la fait tourner. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
   },
   "mdx": {
     "copy": "Copier",
@@ -477,7 +477,7 @@
     "items": [
       {
         "q": "Quelle est votre disponibilité ?",
-        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) le 30 novembre 2026 : mon préavis est en cours."
+        "a": "Je suis disponible dès maintenant pour des entretiens, avec une prise de poste possible à partir du 7 décembre 2026. Je quitte mon poste de Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis octobre 2023) en décembre 2026 : mon préavis est en cours."
       },
       {
         "q": "Quels types de contrat recherchez-vous ?",
@@ -547,7 +547,7 @@
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "La couche Apex REST et l'infrastructure Heroku dépendent l'une de l'autre : format des échanges, limites d'API, environnements, ordre de mise en production. Chaque choix d'un côté doit être vérifié de l'autre.",
         "mineTitle": "Ce que je livre",
-        "mine": "Les deux : les endpoints Apex REST, l'application Node.js/PostgreSQL qui les consomme, Heroku Connect configuré objet par objet, deux environnements isolés reliés par une pipeline, jusqu'au runbook de déploiement. L'environnement de staging existait avant que la première ligne d'Apex ne soit écrite — pas après.",
+        "mine": "Les deux : les endpoints Apex REST, l'application Node.js/PostgreSQL synchronisée par Heroku Connect, configuré objet par objet, deux environnements isolés reliés par une pipeline, jusqu'au runbook de déploiement. L'environnement de staging existait avant que la première ligne d'Apex ne soit écrite — pas après.",
         "proofs": [
           {
             "label": "Projet fil rouge RNCP 6 — Déploiement Legarant-AXG",

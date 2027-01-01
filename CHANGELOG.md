@@ -11,6 +11,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Legarant-AXG** : place réelle de l'API Apex REST et de Heroku Connect, contrôle des doublons, traitement des lots, champ `Active__c`, Developer Edition et Playground au lieu de « sandbox », 3 endpoints et 12 opérations, tests Apex ajoutés (FR/EN/ES, CV compris).
+- **LD Digitales** : fin de contrat affichée en décembre 2026 sur tout le site et les CV ; la page Services ne laisse plus croire à un poste en cours.
+- **Pipeline CI/CD** : les 75 % de couverture sont présentés comme le minimum exigé par Salesforce, pas comme un résultat.
 - **Fiches projets** : valeurs ambiguës clarifiées (Cowrie, Acronis, capture Scapy), étiquette VPN retirée du lab pfSense, Hyper-V et VirtualBox cités dans le lab de virtualisation, limites de WireBrite reprises du dépôt, API Composite et sObject Collections distinguées dans Legarant-AXG (FR/EN/ES).
 - **Articles** : noms actuels de Microsoft (Entra ID, Intune) dans le guide Autopilot, liste de filtrage encore distribuée dans l'article pfSense, dépôts Git pris en charge par DevOps Center (FR/EN/ES).
 - **Espagnol** : « reglas de colaboración », terme officiel de Salesforce, et mention Linguaskill dans les langues.

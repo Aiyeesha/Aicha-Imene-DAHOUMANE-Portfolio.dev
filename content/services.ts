@@ -35,7 +35,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Lightning Web Components réutilisables",
           "Tests unitaires & TestDataFactory"
         ],
-        experience: "Développeuse Salesforce chez LD Digitales (alternance puis CDI, depuis oct. 2023).",
+        experience: "Développeuse Salesforce chez LD Digitales (alternance puis CDI, d'oct. 2023 à déc. 2026).",
         proof: "Études de cas iDEM Connect et FASHA (projets du titre RNCP 6)."
       },
       {
@@ -133,7 +133,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Reusable Lightning Web Components",
           "Unit tests & TestDataFactory"
         ],
-        experience: "Salesforce Developer at LD Digitales (work-study, then permanent, since Oct 2023).",
+        experience: "Salesforce Developer at LD Digitales (work-study, then permanent, Oct 2023 to Dec 2026).",
         proof: "iDEM Connect and FASHA case studies (RNCP Level 6 diploma projects)."
       },
       {
@@ -231,7 +231,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Lightning Web Components reutilizables",
           "Pruebas unitarias y TestDataFactory"
         ],
-        experience: "Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, desde oct. 2023).",
+        experience: "Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, de oct. 2023 a dic. 2026).",
         proof: "Casos de estudio iDEM Connect y FASHA (proyectos del título RNCP nivel 6)."
       },
       {
