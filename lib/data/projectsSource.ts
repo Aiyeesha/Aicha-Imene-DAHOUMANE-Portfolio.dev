@@ -61,7 +61,7 @@ export type ProjectWithAssets = {
   updated_at?: string | null;
   /** Always empty — retained so existing consumers keep type-checking. */
   project_assets: ProjectAsset[];
-  /** Nature (training, internship, personal, reconstructed), period and note, already localised. */
+  /** Nature (training, internship, personal), period and note, already localised. */
   nature?: ResolvedNature | null;
 };
 

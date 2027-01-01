@@ -26,7 +26,7 @@ export type Project = {
   status: string;
   isBridge?: boolean;
   isSecurity?: boolean;
-  /** Project nature (job, training, internship, personal, reconstructed); see lib/projectNature.ts. */
+  /** Project nature (job, training, internship, personal); see lib/projectNature.ts. */
   nature: ProjectNature;
   /** Project-specific period, when known and different from its nature's. */
   period?: ProjectPeriod;
@@ -1904,49 +1904,6 @@ export const projects: Project[] = [
     "sortOrder": -10,
     "status": "published",
     "isBridge": true,
-    "isSecurity": true
-  },
-  {
-    "slug": "nova-manufacturing-classic-to-lightning",
-    "nature": "reconstructed",
-    "title": "Salesforce Classic to Lightning Experience Migration (Nova Manufacturing)",
-    "excerpt": "Full Classic to Lightning migration for an international industrial equipment manufacturer (~150 sales reps across 3 sites/hubs in Europe): rebuilt Visualforce pages and JS buttons as LWC/Flow, and systematically hardened legacy Apex security (with sharing, stripInaccessible, consolidating 8 near-duplicate profiles into 5 Permission Set Groups).",
-    "track": "salesforce",
-    "categories": [
-      "Salesforce",
-      "Architecture",
-      "Security",
-      "Migration"
-    ],
-    "tags": [
-      "Apex",
-      "LWC",
-      "Flow",
-      "Security",
-      "Migration"
-    ],
-    "badge": {
-      "tone": "simulation",
-      "label": "RECONSTRUCTED CASE STUDY"
-    },
-    "techStack": [
-      "Lightning Web Components",
-      "Apex",
-      "SOQL",
-      "Flow",
-      "Permission Set Groups",
-      "Named Credentials",
-      "Salesforce Security Model"
-    ],
-    "updatedAt": "2026-07-26T20:41:45.278831+00:00",
-    "highlights": [
-      "Hardened security on 4 legacy Apex classes plus secure-by-design on 4 new classes built for the project: systematic with sharing and stripInaccessible() across all 8",
-      "Consolidated 8 near-duplicate profiles into 5 Permission Set Groups",
-      "Full Visualforce/JS Buttons/Process Builder migration to LWC/Flow, bulk-tested on 200+ records"
-    ],
-    "featured": false,
-    "sortOrder": 100,
-    "status": "published",
     "isSecurity": true
   },
 ];

@@ -1,7 +1,7 @@
 // lib/projectNature.ts
 // ---------------------
 // Nature and period of each project, shown in a banner on project pages and
-// on cards, so real work, training and reconstructions are clearly told
+// on cards, so real work, training and personal projects are clearly told
 // apart. Each project declares its nature in content/projects.ts; this module
 // provides the label, period and explanatory note in the three languages.
 //
@@ -17,8 +17,7 @@ export type ProjectNature =
   | "greta_tssr"      // TSSR programme exercises (Greta du Val d'Oise)
   | "work"            // work done in my job (LD Digitales), anonymised
   | "internship"      // MIDRANGE Group internships
-  | "personal"        // personal project
-  | "reconstructed";  // reconstructed case study (fictional scenario)
+  | "personal";       // personal project
 
 type Locale = "fr" | "en" | "es";
 type Localized = Record<Locale, string>;
@@ -140,14 +139,6 @@ const NATURES: Record<ProjectNature, NatureInfo> = {
       fr: "Réalisé sur mon temps personnel, hors cadre professionnel et hors formation.",
       en: "Built on my own time, outside of work and coursework.",
       es: "Realizado en mi tiempo personal, fuera del ámbito profesional y de la formación.",
-    },
-  },
-  reconstructed: {
-    label: { fr: "Étude de cas reconstituée", en: "Reconstructed case study", es: "Caso de estudio reconstruido" },
-    note: {
-      fr: "Scénario, entreprise et chiffres fictifs ; ni une mission client, ni une mission réalisée en poste.",
-      en: "Fictional scenario, company and figures; neither a client engagement nor work done in my job.",
-      es: "Escenario, empresa y cifras ficticios; ni un encargo de cliente ni un trabajo realizado en mi puesto.",
     },
   },
 };
