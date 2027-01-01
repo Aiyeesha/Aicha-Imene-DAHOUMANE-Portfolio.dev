@@ -2,7 +2,7 @@
 title: "pfSense + Squid Proxy: Secure Internet Access with Content Filtering"
 excerpt: "How to set up pfSense as a perimeter firewall with Squid as a transparent proxy, including HTTPS inspection, ACLs, and SquidGuard content filtering."
 date: "2025-08-04"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
@@ -221,7 +221,7 @@ Look for cache hits: should increase over time as users browse common sites.
 ```
 Services → Squid Proxy Server → General → Logging
 Enable Access Logging: ✅
-Log File Rotate: 7 days
+Log File Rotate: 30 days
 ```
 
 Logs are stored at `/var/squid/logs/access.log`.
@@ -246,7 +246,7 @@ Install the **Status Traffic Totals** package for bandwidth monitoring:
 System → Package Manager → Status Traffic Totals → Install
 ```
 
-Then: **Status → Traffic Totals** shows per-IP bandwidth usage.
+Then: **Status → Traffic Totals** shows traffic per interface (WAN, LAN…), not per IP address. For per-device details, use the Squid access logs, read with LightSquid.
 
 ### Alerting on Security Events
 
@@ -254,11 +254,11 @@ Then: **Status → Traffic Totals** shows per-IP bandwidth usage.
 Status → System Logs → Firewall
 ```
 
-Set up email alerts for:
+pfSense notifications (**System → Advanced → Notifications**) report system events, such as a gateway going down. To monitor firewall blocks, send the logs to a syslog server, which keeps them and raises the alerts:
 ```
-System → Advanced → Notifications
-SMTP server: your mail relay
-Alert on firewall blocks: ✅
+Status → System Logs → Settings
+Send log messages to remote syslog server: ✅
+Remote Syslog Contents: Firewall Events
 ```
 
 ## Common Issues and Fixes
@@ -282,10 +282,7 @@ Services → Squid Proxy Server → SSL/MITM → Splice (bypass inspection) for:
 **Fix:** Enable SquidGuard in `Services → SquidGuard → General → Enable`. Apply settings. Blacklist must be downloaded.
 
 **Issue:** High CPU on pfSense
-**Fix:** Reduce SSL inspection scope. Bypass large file downloads (`.iso`, `.exe` extensions):
-```
-Services → Squid → General → Maximum Download Size: 100 MB
-```
+**Fix:** Reduce SSL inspection scope. Add trusted domains that serve large files, such as Windows updates, to the SSL bypass list. Don't use **Maximum Download Size** for this: it blocks larger files, it doesn't exclude them from inspection.
 
 ## Security Hardening Checklist
 
@@ -298,7 +295,7 @@ Services → Squid → General → Maximum Download Size: 100 MB
 - [ ] SSH disabled on pfSense (or key-only authentication)
 - [ ] pfBlockerNG installed for DNS-based ad/malware blocking
 - [ ] Firewall default deny on all interfaces
-- [ ] Automatic updates scheduled (System → Update → Auto Update)
+- [ ] Updates checked regularly and installed by hand, after a configuration backup (System → Update)
 
 ## Conclusion
 

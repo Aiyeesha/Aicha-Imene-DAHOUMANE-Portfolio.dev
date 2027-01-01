@@ -19,7 +19,8 @@ import { useTrack } from "@/app/[locale]/providers";
 const SALESFORCE_METRICS = [
   // The result first, then the volume.
   { value: 30, suffix: " min", labelKey: "metrics.workload"  },
-  { value: 10, suffix: "+", labelKey: "metrics.projects"  },
+  // "About 15": her own count, hence the prefix.
+  { value: 15, prefix: "~", suffix: "", labelKey: "metrics.projects"  },
   { value: 20, suffix: "+", labelKey: "metrics.flows"     },
   { value: 20, suffix: "+", labelKey: "metrics.apex"      },
 ] as const;
@@ -45,7 +46,7 @@ export default function GlobalMetrics() {
       <div className="mt-10 border-t border-black/8 dark:border-white/8 pt-10">
         {/* 4 columns (2 on mobile); dl > div > dt + dd is valid markup */}
         <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {METRICS.map(({ value, suffix, labelKey }, i) => (
+          {METRICS.map(({ value, suffix, labelKey, ...rest }, i) => (
             // Reveal renders a <div> holding dt (label) and dd (value);
             // flex-col-reverse shows the number above the label.
             <Reveal key={labelKey} delayMs={i * 60} className="flex flex-col-reverse items-center text-center gap-1">
@@ -57,7 +58,7 @@ export default function GlobalMetrics() {
               <dd className={`text-3xl font-display font-bold tabular-nums ${
                 track === "salesforce" ? "text-salesforce-600 dark:text-salesforce-400" : "text-itops-600 dark:text-itops-400"
               }`}>
-                <AnimatedCounter value={value} suffix={suffix} />
+                <AnimatedCounter value={value} prefix={"prefix" in rest ? rest.prefix : ""} suffix={suffix} />
               </dd>
             </Reveal>
           ))}

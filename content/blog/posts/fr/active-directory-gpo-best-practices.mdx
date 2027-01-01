@@ -2,6 +2,7 @@
 title: "Active Directory et GPO : administration et bonnes pratiques de sécurité"
 excerpt: "Guide pratique pour structurer la hiérarchie d'OU de votre AD, concevoir des GPO maintenables et sécurisées, et éviter les erreurs d'administration les plus fréquentes."
 date: "2025-07-07"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Active Directory", "GPO", "Windows Server", "Security"]
 projects: ["it-ops-virtualization-lab"]
 ---
@@ -118,12 +119,15 @@ Configuration ordinateur → Paramètres Windows → Paramètres de sécurité
 
 Longueur minimale du mot de passe : 12
 Complexité : Activée
-Durée de vie maximale : 90 jours
+Durée de vie maximale : 0 (pas d'expiration)
 Durée de vie minimale : 1 jour
 Historique des mots de passe : 24
 ```
 
-**Stratégie affinée pour les admins (PSO)** (plus stricte) :
+Microsoft déconseille le changement périodique des mots de passe : il pousse à des mots de passe plus faibles et réutilisés. Mieux vaut des phrases longues, le MFA, et un changement immédiat en cas de compromission. Si une règle interne impose une expiration, gardez une durée longue.
+
+**Stratégie affinée pour les admins (PSO)** (plus stricte). Une PSO a ses propres paramètres de verrouillage : précisez-les, sinon les admins peuvent se retrouver sans verrouillage.
+
 ```powershell
 # Créer une PSO (Password Settings Object) pour les admins
 New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" `
@@ -132,6 +136,9 @@ New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" `
     -PasswordHistoryCount 24 `
     -MaxPasswordAge "60.00:00:00" `
     -ComplexityEnabled $true `
+    -LockoutThreshold 5 `
+    -LockoutDuration "0.00:30:00" `
+    -LockoutObservationWindow "0.00:30:00" `
     -ReversibleEncryptionEnabled $false
 
 # Appliquer au groupe Admins du domaine

@@ -2,7 +2,7 @@
 title: "Durcissement de Windows Server 2022 : checklist pratique"
 excerpt: "Guide de durcissement pas à pas pour Windows Server 2022 : désactivation des protocoles obsolètes, configuration des stratégies d'audit, pare-feu local et gestion des accès privilégiés."
 date: "2025-09-08"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
@@ -63,6 +63,18 @@ Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
 # Vérifier
 Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```
+
+### Signature SMB
+
+Windows Server 2022 n'impose pas la signature SMB par défaut. Elle empêche de relayer ou de modifier les échanges :
+
+```powershell
+# Exiger la signature, côté serveur et côté client
+Set-SmbServerConfiguration -RequireSecuritySignature $true -Force
+Set-SmbClientConfiguration -RequireSecuritySignature $true -Force
+```
+
+Testez d'abord avec les équipements anciens (NAS, imprimantes) qui utilisent des partages SMB.
 
 ### LLMNR et NetBIOS (utilisés dans les attaques MITM/relay)
 
@@ -194,6 +206,20 @@ Rename-LocalUser -SID $builtin.SID -NewName "srv-admin"
 Disable-LocalUser -SID $builtin.SID
 ```
 
+### Windows LAPS : un mot de passe administrateur local par serveur
+
+D'après la [documentation Microsoft](https://learn.microsoft.com/fr-fr/windows-server/identity/laps/laps-scenarios-windows-server-active-directory), Windows LAPS change régulièrement le mot de passe de l'administrateur local et l'enregistre dans Active Directory. Un mot de passe volé ne sert alors que sur une seule machine.
+
+```powershell
+# Une seule fois pour la forêt, sur un contrôleur de domaine à jour
+Update-LapsADSchema
+
+# Autoriser les serveurs de cette OU à enregistrer leur mot de passe
+Set-LapsADComputerSelfPermission -Identity "OU=Serveurs,DC=exemple,DC=local"
+```
+
+Activez ensuite la stratégie **Configuration ordinateur → Modèles d'administration → Système → LAPS**, avec Active Directory comme répertoire de sauvegarde.
+
 ### Désactiver le compte Invité local
 
 ```powershell
@@ -303,6 +329,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 **Protocoles :**
 - [ ] SMBv1 désactivé
+- [ ] Signature SMB exigée
 - [ ] LLMNR désactivé
 - [ ] NetBIOS sur TCP/IP désactivé
 - [ ] TLS 1.0 et 1.1 désactivés

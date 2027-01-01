@@ -27,6 +27,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **CV** : « Technicienne d'Assistance Informatique » partout ; 264 postes déployés « en autonomie sous la supervision de mon tuteur » dans les CV hybrides et Salesforce, comme dans le CV IT Ops (FR/EN/ES).
 - **Menu Projets** : lien vers la page Sécurité Salesforce (FR/EN/ES).
 - **iDEM Connect** : couverture de 91 %, comme dans le README du dépôt (FR/EN/ES).
+- **LD Digitales** : une quinzaine de projets en poste, dont deux importants, expliqués sur la fiche et dans les compteurs de l'accueil ; accroche Salesforce ouverte sur le résultat (FR/EN/ES).
+- **Articles** : corrections vérifiées dans les documentations officielles (sandboxes, flows, SOQL, Autopilot, pfSense, Active Directory) ; ajout de la signature SMB et de Windows LAPS au durcissement (FR/EN/ES).
+- **Setup & Outils et Certifications** : étiquettes traduites, « Voir le certificat » distingué de « Voir le diplôme », badges en WebP.
+- **Page Projets** : première image chargée sans attendre.
 - **Article Triggers** : test de volume à 201 enregistrements, pour couvrir un second lot (FR/EN/ES).
 - **Menu** : « Projets sécurité » au lieu de « Cluster Sécurité ».
 - **Dépôt allégé** : les 42 articles non publiés (126 fichiers) et l'ancien plan éditorial sont retirés ; leurs liens renvoient toujours vers le blog.

@@ -30,6 +30,13 @@ const details: ProjectDetails = {
           ]
         },
         {
+          "type": "text",
+          "title": "My projects on the job",
+          "paragraphs": [
+            "Over three years, I worked on about fifteen projects. The two largest are the ones described here. The others were shorter: building applications and a few Flow automations."
+          ]
+        },
+        {
           "type": "bullets",
           "title": "What I prepared",
           "items": [
@@ -127,6 +134,13 @@ const details: ProjectDetails = {
           ]
         },
         {
+          "type": "text",
+          "title": "Mes projets en poste",
+          "paragraphs": [
+            "En trois ans, j'ai travaillé sur une quinzaine de projets. Les deux plus importants sont ceux décrits ici. Les autres étaient plus courts : création d'applications et quelques automatisations par Flow."
+          ]
+        },
+        {
           "type": "bullets",
           "title": "Ce que j'ai préparé",
           "items": [
@@ -221,6 +235,13 @@ const details: ProjectDetails = {
           "paragraphs": [
             "Realicé este tipo de proyecto dos veces en LD Digitales: primero para un cliente y después para la propia empresa. En ambos casos, tareas hechas a mano llevaban varias horas, como introducir o importar datos y repartir los leads.",
             "El cliente, los datos, el código y las capturas son confidenciales. Por eso esta ficha describe mi trabajo sin entrar en detalles."
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Mis proyectos en el puesto",
+          "paragraphs": [
+            "En tres años trabajé en unos quince proyectos. Los dos más importantes son los que se describen aquí. Los demás fueron más cortos: creación de aplicaciones y algunas automatizaciones con Flow."
           ]
         },
         {

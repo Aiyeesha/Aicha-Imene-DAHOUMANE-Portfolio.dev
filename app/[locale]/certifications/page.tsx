@@ -100,6 +100,9 @@ async function StatusBadge({ status, locale }: StatusBadgeProps) {
   );
 }
 
+// Certificates, not diplomas: the link is worded accordingly.
+const CERTIFICATE_IDS = new Set(["sf-platform-foundations", "linguaskill-cambridge", "inside-lvmh"]);
+
 // ── Certification icon (logo when available, initials badge otherwise) ──────────
 
 function CertIcon({
@@ -164,6 +167,7 @@ export default async function CertificationsPage({ params }: PageProps) {
     backHome: t("backHome"),
     credentialLink: t("credentialLink"),
     diplomaLink: t("diplomaLink"),
+    certificateLink: t("certificateLink"),
     breadcrumbHome: t("breadcrumbHome"),
     breadcrumbCerts: tn("certifications"),
     intro: t("intro"),
@@ -191,7 +195,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/sf-platform-foundations-certificate.pdf",
       initials: "PF",
       color: "bg-sky-700",
-      logoUrl: "/certifications/sf-platform-foundations-badge.png",
+      logoUrl: "/certifications/sf-platform-foundations-badge.webp",
     },
     {
       id: "dev-concepteur-logiciel-openclassrooms",
@@ -215,7 +219,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/openclassrooms-dcl-diploma.pdf",
       initials: "DCL",
       color: "bg-indigo-700",
-      logoUrl: "/certifications/dev-concepteur-badge.png",
+      logoUrl: "/certifications/dev-concepteur-badge.webp",
     },
     {
       id: "tssr-greta-valdoise",
@@ -238,7 +242,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/tssr-greta-diploma.pdf",
       initials: "TSSR",
       color: "bg-blue-700",
-      logoUrl: "/certifications/systems-networks-badge.png",
+      logoUrl: "/certifications/systems-networks-badge.webp",
     },
     {
       id: "tai-greta-valdoise",
@@ -262,7 +266,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/tai-greta-diploma.pdf",
       initials: "TAI",
       color: "bg-itops-700",
-      logoUrl: "/certifications/tai-badge.png",
+      logoUrl: "/certifications/tai-badge.webp",
     },
     {
       id: "linguaskill-cambridge",
@@ -279,7 +283,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/Certification_LINGUASKILL_Page_1.webp",
       initials: "C1",
       color: "bg-rose-700",
-      logoUrl: "/certifications/linguaskill-badge.png",
+      logoUrl: "/certifications/linguaskill-badge.webp",
     },
     {
       id: "inside-lvmh",
@@ -300,7 +304,7 @@ export default async function CertificationsPage({ params }: PageProps) {
       diplomaUrl: "/certifications/inside-lvmh-certificate.pdf",
       initials: "LVMH",
       color: "bg-slate-800",
-      logoUrl: "/certifications/inside-lvmh-badge.png",
+      logoUrl: "/certifications/inside-lvmh-badge.webp",
     },
   ];
 
@@ -499,7 +503,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                       rel="noreferrer"
                       className="inline-block py-2 text-sm underline underline-offset-4 hover:opacity-80"
                     >
-                      {labels.diplomaLink}<span aria-hidden="true"> ↗</span>
+                      {CERTIFICATE_IDS.has(cert.id) ? labels.certificateLink : labels.diplomaLink}<span aria-hidden="true"> ↗</span>
                     </a>
                   )}
                   {cert.credentialUrl && (

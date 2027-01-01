@@ -2,7 +2,7 @@
 title: "Windows Server 2022 Security Hardening: A Practical Checklist"
 excerpt: "Step-by-step hardening guide for Windows Server 2022: from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management."
 date: "2025-09-08"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
@@ -63,6 +63,18 @@ Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
 # Verify
 Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```
+
+### SMB signing
+
+Windows Server 2022 doesn't require SMB signing by default. It prevents traffic from being relayed or altered:
+
+```powershell
+# Require signing, on the server and client side
+Set-SmbServerConfiguration -RequireSecuritySignature $true -Force
+Set-SmbClientConfiguration -RequireSecuritySignature $true -Force
+```
+
+Test first with older devices (NAS, printers) that use SMB shares.
 
 ### LLMNR and NetBIOS (used in MITM/relay attacks)
 
@@ -192,6 +204,20 @@ Rename-LocalUser -SID $builtin.SID -NewName "srv-admin"
 Disable-LocalUser -SID $builtin.SID
 ```
 
+### Windows LAPS: one local administrator password per server
+
+According to the [Microsoft documentation](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-windows-server-active-directory), Windows LAPS regularly changes the local administrator password and stores it in Active Directory. A stolen password then only works on one machine.
+
+```powershell
+# Once for the whole forest, on an up-to-date domain controller
+Update-LapsADSchema
+
+# Allow the servers of this OU to store their password
+Set-LapsADComputerSelfPermission -Identity "OU=Servers,DC=example,DC=local"
+```
+
+Then enable the policy **Computer Configuration → Administrative Templates → System → LAPS**, with Active Directory as the backup directory.
+
 ### Disable Local Guest Account
 
 ```powershell
@@ -301,6 +327,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 **Protocols:**
 - [ ] SMBv1 disabled
+- [ ] SMB signing required
 - [ ] LLMNR disabled
 - [ ] NetBIOS over TCP/IP disabled
 - [ ] TLS 1.0 and 1.1 disabled

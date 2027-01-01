@@ -2,6 +2,7 @@
 title: "Active Directory & GPO: Administration and Security Best Practices"
 excerpt: "A practical guide to structuring your AD OU hierarchy, designing GPOs that are maintainable and secure, and avoiding the most common administration mistakes."
 date: "2025-07-07"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Active Directory", "GPO", "Windows Server", "Security"]
 projects: ["it-ops-virtualization-lab"]
 ---
@@ -117,12 +118,15 @@ Computer Configuration → Windows Settings → Security Settings → Account Po
 
 Minimum password length: 12
 Password complexity: Enabled
-Maximum password age: 90 days
+Maximum password age: 0 (no expiry)
 Minimum password age: 1 day
 Enforce password history: 24 passwords
 ```
 
-**Fine-Grained Password Policy for Admins** (stricter):
+Microsoft advises against periodic password changes: they lead to weaker, reused passwords. Long passphrases, MFA and an immediate change after a compromise work better. If an internal rule requires expiry, keep a long period.
+
+**Fine-Grained Password Policy for Admins** (stricter). A PSO has its own lockout settings: set them, or admins may end up with no lockout.
+
 ```powershell
 # Create a PSO (Password Settings Object) for admins
 New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" `
@@ -131,6 +135,9 @@ New-ADFineGrainedPasswordPolicy -Name "PSO-Admins" `
     -PasswordHistoryCount 24 `
     -MaxPasswordAge "60.00:00:00" `
     -ComplexityEnabled $true `
+    -LockoutThreshold 5 `
+    -LockoutDuration "0.00:30:00" `
+    -LockoutObservationWindow "0.00:30:00" `
     -ReversibleEncryptionEnabled $false
 
 # Apply to the Domain Admins group

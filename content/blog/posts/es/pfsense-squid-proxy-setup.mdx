@@ -2,7 +2,7 @@
 title: "pfSense + Squid Proxy: acceso a internet seguro con filtrado de contenido"
 excerpt: "Cómo configurar pfSense como firewall perimetral con Squid como proxy transparente: incluyendo inspección HTTPS, ACL y filtrado de contenido con SquidGuard."
 date: "2025-08-04"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
@@ -221,7 +221,7 @@ Observa los cache hits: deberían aumentar con el tiempo a medida que los usuari
 ```
 Services → Squid Proxy Server → General → Logging
 Enable Access Logging: ✅
-Log File Rotate: 7 days
+Log File Rotate: 30 days
 ```
 
 Los logs se almacenan en `/var/squid/logs/access.log`.
@@ -246,7 +246,7 @@ Instala el paquete **Status Traffic Totals** para monitorizar el ancho de banda:
 System → Package Manager → Status Traffic Totals → Install
 ```
 
-Luego: **Status → Traffic Totals** muestra el uso de ancho de banda por IP.
+Luego: **Status → Traffic Totals** muestra el tráfico por interfaz (WAN, LAN…), no por dirección IP. Para el detalle por equipo, usa los logs de acceso de Squid, leídos con LightSquid.
 
 ### Alertas ante eventos de seguridad
 
@@ -254,11 +254,11 @@ Luego: **Status → Traffic Totals** muestra el uso de ancho de banda por IP.
 Status → System Logs → Firewall
 ```
 
-Configura alertas por correo para:
+Las notificaciones de pfSense (**System → Advanced → Notifications**) avisan de eventos del sistema, por ejemplo la caída de una puerta de enlace. Para vigilar los bloqueos del firewall, envía los logs a un servidor syslog, que los conserva y genera las alertas:
 ```
-System → Advanced → Notifications
-SMTP server: tu relay de correo
-Alert on firewall blocks: ✅
+Status → System Logs → Settings
+Send log messages to remote syslog server: ✅
+Remote Syslog Contents: Firewall Events
 ```
 
 ## Problemas comunes y soluciones
@@ -282,10 +282,7 @@ Services → Squid Proxy Server → SSL/MITM → Splice (bypass inspection) for:
 **Solución:** habilita SquidGuard en `Services → SquidGuard → General → Enable`. Aplica los ajustes. La lista negra debe estar descargada.
 
 **Problema:** alto consumo de CPU en pfSense
-**Solución:** reduce el alcance de la inspección SSL. Excluye las descargas de archivos grandes (extensiones `.iso`, `.exe`):
-```
-Services → Squid → General → Maximum Download Size: 100 MB
-```
+**Solución:** reduce el alcance de la inspección SSL. Añade a la lista de exclusión SSL los dominios de confianza que sirven archivos grandes, como las actualizaciones de Windows. No uses **Maximum Download Size** para eso: bloquea los archivos más grandes, no los excluye de la inspección.
 
 ## Checklist de hardening de seguridad
 
@@ -298,7 +295,7 @@ Services → Squid → General → Maximum Download Size: 100 MB
 - [ ] SSH deshabilitado en pfSense (o autenticación solo por clave)
 - [ ] pfBlockerNG instalado para bloqueo de anuncios/malware basado en DNS
 - [ ] Firewall con denegación por defecto en todas las interfaces
-- [ ] Actualizaciones automáticas programadas (System → Update → Auto Update)
+- [ ] Actualizaciones revisadas con regularidad e instaladas a mano, tras una copia de la configuración (System → Update)
 
 ## Conclusión
 

@@ -267,7 +267,7 @@ Verás un gráfico del consumo de governor limits a lo largo de la transacción:
 | SOQL grande sin LIMIT | Límite de 50.000 filas | Añadir WHERE, LIMIT, o usar agregación |
 | Recursión de trigger | Loop infinito | Guarda de recursión basada en los Id procesados |
 | Callout desde un trigger | Los callouts síncronos no están permitidos en triggers y fallan tras un DML no confirmado («uncommitted work pending») | @future(callout=true) o Queueable + AllowsCallouts |
-| Almacenar listas completas de SObject | Heap de 6MB | Usar sets/maps de IDs en su lugar |
+| Almacenar listas completas de SObject | Heap de 10 MB | Usar sets/maps de IDs en su lugar |
 
 ## Conclusión
 

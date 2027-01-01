@@ -16,7 +16,7 @@ export const certifications: Certification[] = [
     id: 'sf-platform-foundations',
     name: 'Salesforce Certified Platform Foundations',
     issuer: 'Salesforce',
-    badgeUrl: '/certifications/sf-platform-foundations-badge.png',
+    badgeUrl: '/certifications/sf-platform-foundations-badge.webp',
     credentialUrl: 'https://www.salesforce.com/trailblazer/aidahoumane',
     earnedDate: 'Dec 2026',
     description: 'Salesforce platform fundamentals: ecosystem, navigation, data model, reports and dashboards.',
@@ -26,7 +26,7 @@ export const certifications: Certification[] = [
     id: 'dev-concepteur-logiciel-openclassrooms',
     name: 'Développeur Concepteur Logiciel',
     issuer: 'OpenClassrooms',
-    badgeUrl: '/certifications/dev-concepteur-badge.png',
+    badgeUrl: '/certifications/dev-concepteur-badge.webp',
     earnedDate: 'Oct 2025',
     description: 'RNCP Level 6 professional title (Bac+3/4 equivalent) in software design and development. Salesforce specialization: Apex, Flows, data modeling, CI/CD with Salesforce CLI and GitHub Actions, LWC, security, and permission sets.',
     skills: ['Apex', 'Salesforce Flows', 'LWC', 'Data Modeling', 'CI/CD', 'GitHub Actions', 'Salesforce CLI', 'API Integration', 'Security & Permissions', 'Automated Testing']
@@ -35,7 +35,7 @@ export const certifications: Certification[] = [
     id: 'tssr-greta-valdoise',
     name: 'Higher Technician in Systems & Networks',
     issuer: 'GRETA du Val d\'Oise',
-    badgeUrl: '/certifications/systems-networks-badge.png',
+    badgeUrl: '/certifications/systems-networks-badge.webp',
     earnedDate: 'Jun 2023',
     description: 'RNCP Level 5 (Bac+2) in systems and network administration. Two one-month internships at MIDRANGE Group: deployment of 264 workstations (64 re-imaged with Sysprep, 200 via Windows Autopilot), VMware Workstation 17, Windows Server 2022, AD DS, DNS, DHCP, WDS, GPO, PXE, Acronis Cyber Protect Cloud, Datto RMM. pfSense/Squid practised in personal labs.',
     skills: ['Windows Server 2022', 'Active Directory', 'DNS', 'DHCP', 'WDS', 'GPO', 'PXE Deployment', 'VMware Workstation 17', 'pfSense', 'Squid Proxy', 'Acronis Cyber Protect', 'Datto RMM', 'Windows Autopilot', 'Sysprep', 'Blancco Secure Erase', 'Splashtop', 'Autotask', 'Webroot']
@@ -44,7 +44,7 @@ export const certifications: Certification[] = [
     id: 'tai-greta-valdoise',
     name: 'IT Support Technician',
     issuer: 'GRETA du Val d\'Oise — Lycée Louis Jouvet',
-    badgeUrl: '/certifications/tai-badge.png',
+    badgeUrl: '/certifications/tai-badge.webp',
     earnedDate: 'Jul 2022',
     description: 'RNCP Level 4 (Bac) in IT support and user assistance. Training at Lycée Louis Jouvet (Taverny). Covers Windows 10 installation, VirtualBox virtualization (training 2022), TP-Link network configuration, Active Directory roaming profiles, and hardware/software support.',
     skills: ['Windows 10', 'VirtualBox (formation 2022)', 'Active Directory', 'Roaming Profiles', 'WiFi Configuration', 'AOMEI Partition Assistant', 'Hardware Diagnosis', 'User Support', 'Messaging Configuration']
@@ -53,7 +53,7 @@ export const certifications: Certification[] = [
     id: 'linguaskill-cambridge',
     name: 'Linguaskill Business — C1 listening / B2 reading',
     issuer: 'Cambridge Assessment English',
-    badgeUrl: '/certifications/linguaskill-badge.png',
+    badgeUrl: '/certifications/linguaskill-badge.webp',
     credentialUrl: 'https://results.linguaskill.com',
     earnedDate: 'Apr 2021',
     description: 'Cambridge Business English certification. Score: 180+ (C1) in listening comprehension, 179 (B2) in reading comprehension. Issued via Astrolabe Formation PFD.',
@@ -63,7 +63,7 @@ export const certifications: Certification[] = [
     id: 'inside-lvmh',
     name: 'Inside LVMH Certificate — Creation & Branding, Retail & Client Experience',
     issuer: 'LVMH',
-    badgeUrl: '/certifications/inside-lvmh-badge.png',
+    badgeUrl: '/certifications/inside-lvmh-badge.webp',
     earnedDate: 'Dec 2026',
     description: "LVMH's online programme: the LVMH ecosystem, the fundamentals of the luxury industry and its key challenges, with a specialization in creation & branding, retail and client experience.",
     skills: ['Luxury Industry', 'LVMH Ecosystem', 'Creation & Branding', 'Retail', 'Client Experience']

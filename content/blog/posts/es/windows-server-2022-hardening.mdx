@@ -2,7 +2,7 @@
 title: "Hardening de seguridad de Windows Server 2022: una checklist práctica"
 excerpt: "Guía de hardening paso a paso para Windows Server 2022: desde deshabilitar protocolos obsoletos hasta configurar políticas de auditoría, firewall local y gestión de accesos privilegiados."
 date: "2025-09-08"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
@@ -63,6 +63,18 @@ Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
 # Verificar
 Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
 ```
+
+### Firma SMB
+
+Windows Server 2022 no exige la firma SMB por defecto. Impide retransmitir o modificar los intercambios:
+
+```powershell
+# Exigir la firma, del lado del servidor y del cliente
+Set-SmbServerConfiguration -RequireSecuritySignature $true -Force
+Set-SmbClientConfiguration -RequireSecuritySignature $true -Force
+```
+
+Prueba primero con los equipos antiguos (NAS, impresoras) que usan recursos compartidos SMB.
 
 ### LLMNR y NetBIOS (usados en ataques MITM/relay)
 
@@ -192,6 +204,20 @@ Rename-LocalUser -SID $builtin.SID -NewName "srv-admin"
 Disable-LocalUser -SID $builtin.SID
 ```
 
+### Windows LAPS: una contraseña de administrador local por servidor
+
+Según la [documentación de Microsoft](https://learn.microsoft.com/es-es/windows-server/identity/laps/laps-scenarios-windows-server-active-directory), Windows LAPS cambia con regularidad la contraseña del administrador local y la guarda en Active Directory. Una contraseña robada solo sirve entonces en una máquina.
+
+```powershell
+# Una sola vez para todo el bosque, en un controlador de dominio actualizado
+Update-LapsADSchema
+
+# Permitir que los servidores de esta OU guarden su contraseña
+Set-LapsADComputerSelfPermission -Identity "OU=Servidores,DC=ejemplo,DC=local"
+```
+
+Activa después la política **Computer Configuration → Administrative Templates → System → LAPS**, con Active Directory como directorio de copia.
+
 ### Deshabilitar la cuenta Guest local
 
 ```powershell
@@ -301,6 +327,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 **Protocolos:**
 - [ ] SMBv1 deshabilitado
+- [ ] Firma SMB exigida
 - [ ] LLMNR deshabilitado
 - [ ] NetBIOS sobre TCP/IP deshabilitado
 - [ ] TLS 1.0 y 1.1 deshabilitados

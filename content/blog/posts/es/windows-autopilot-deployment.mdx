@@ -2,7 +2,7 @@
 title: "Windows Autopilot: desplegar estaciones de trabajo a gran escala, paso a paso"
 excerpt: "Una guía para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune: desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
 date: "2025-06-02"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -147,10 +147,10 @@ Asigna todas las apps como **Required** al grupo All Devices (no Available).
 
 Cuando un usuario recibe su dispositivo y lo enciende:
 
-1. La máquina arranca en el **OOBE con la marca corporativa** (tu logo/nombre de empresa si está configurado)
-2. El usuario introduce su **correo corporativo**
-3. Microsoft Entra ID autentica → desafío MFA (si está configurado)
-4. El perfil de Autopilot se descarga automáticamente
+1. La máquina arranca en el **OOBE**, la pantalla de primera configuración de Windows
+2. El dispositivo se conecta a la red y **descarga su perfil de Autopilot**
+3. El usuario introduce su **correo corporativo** en la página con la marca de la empresa (si está configurada)
+4. Microsoft Entra ID autentica → desafío MFA (si está configurado)
 5. Intune comienza a inscribir el dispositivo
 6. Las apps y políticas se despliegan en segundo plano (10–30 min según el volumen de apps)
 7. El usuario llega al **escritorio de Windows**

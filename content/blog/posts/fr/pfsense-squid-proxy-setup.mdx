@@ -2,7 +2,7 @@
 title: "pfSense + Squid : accès internet sécurisé avec filtrage de contenu"
 excerpt: "Comment configurer pfSense comme pare-feu périmétrique avec Squid en proxy transparent : inspection HTTPS, ACL et filtrage SquidGuard."
 date: "2025-08-04"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"]
 projects: ["it-ops-network-security"]
 ---
@@ -221,7 +221,7 @@ Observez les hits de cache : ils augmentent au fil du temps à mesure que les ut
 ```
 Services → Serveur Proxy Squid → Général → Journalisation
 Activer les journaux d'accès : ✅
-Rotation des journaux : 7 jours
+Rotation des journaux : 30 jours
 ```
 
 Les journaux sont stockés dans `/var/squid/logs/access.log`.
@@ -246,7 +246,7 @@ Installez le paquet **Status Traffic Totals** pour superviser la bande passante 
 Système → Gestionnaire de paquets → Status Traffic Totals → Installer
 ```
 
-Ensuite : **État → Traffic Totals** affiche la consommation de bande passante par IP.
+Ensuite : **État → Traffic Totals** affiche le trafic par interface (WAN, LAN…), et non par adresse IP. Pour le détail par poste, utilisez les journaux d'accès de Squid, lus par LightSquid.
 
 ### Alertes sur les événements de sécurité
 
@@ -254,11 +254,11 @@ Ensuite : **État → Traffic Totals** affiche la consommation de bande passante
 État → Journaux système → Pare-feu
 ```
 
-Configurez des alertes email :
+Les notifications de pfSense (**Système → Avancé → Notifications**) signalent les événements du système, par exemple une passerelle qui tombe. Pour surveiller les blocages du pare-feu, envoyez les journaux vers un serveur syslog, qui les conserve et déclenche les alertes :
 ```
-Système → Avancé → Notifications
-Serveur SMTP : votre relais de messagerie
-Alerter sur les blocages pare-feu : ✅
+État → Journaux système → Paramètres
+Envoyer les messages à un serveur syslog distant : ✅
+Contenu : événements du pare-feu
 ```
 
 ## Problèmes courants et solutions
@@ -282,10 +282,7 @@ Services → Squid → SSL/MITM → Splice (contournement) pour :
 **Solution :** Activer SquidGuard dans `Services → SquidGuard → Général → Activer`. Appliquer les paramètres. La liste noire doit être téléchargée.
 
 **Problème :** CPU élevé sur pfSense
-**Solution :** Réduire le périmètre de l'inspection SSL. Contourner les téléchargements de gros fichiers (extensions `.iso`, `.exe`) :
-```
-Services → Squid → Général → Taille maximale de téléchargement : 100 Mo
-```
+**Solution :** Réduire le périmètre de l'inspection SSL. Ajouter à la liste de contournement SSL les domaines de confiance qui servent de gros fichiers, comme les mises à jour Windows. N'utilisez pas la **taille maximale de téléchargement** pour cela : elle bloque les fichiers plus gros, elle ne les exclut pas de l'inspection.
 
 ## Checklist de durcissement sécurité
 
@@ -298,7 +295,7 @@ Services → Squid → Général → Taille maximale de téléchargement : 100 M
 - [ ] SSH désactivé sur pfSense (ou authentification par clé uniquement)
 - [ ] pfBlockerNG installé pour le blocage DNS des pubs/malwares
 - [ ] Politique par défaut : bloquer tout en entrée sur toutes les interfaces
-- [ ] Mises à jour automatiques planifiées (Système → Mise à jour → Mise à jour automatique)
+- [ ] Mises à jour vérifiées régulièrement et installées à la main, après une sauvegarde de la configuration (Système → Mise à jour)
 
 ## Conclusion
 

@@ -2,7 +2,7 @@
 title: "Salesforce Sandbox Management: Types, Refresh Strategy, and Deployment Workflow"
 excerpt: "How to manage Salesforce sandboxes effectively: choosing the right sandbox type, refresh planning, data masking for compliance, and a clean deployment workflow from dev to production."
 date: "2025-12-08"
-updatedDate: "2026-09-26"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"]
 projects: ["cicd-pipeline-setup"]
 ---
@@ -207,8 +207,8 @@ jobs:
 
       - name: Authenticate to Integration sandbox
         run: |
-          echo "${{ secrets.INTEGRATION_SFDX_AUTH_URL }}" > auth.json
-          sf org login sfdx-url --sfdx-url-file auth.json --alias integration
+          echo "${{ secrets.INTEGRATION_SFDX_AUTH_URL }}" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias integration
 
       - name: Validate deployment
         run: |
