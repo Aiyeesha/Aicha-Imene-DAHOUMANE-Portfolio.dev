@@ -9,7 +9,7 @@
 // reason and the date, so the next person knows why it is forbidden.
 //
 // Scope: what the site publishes (UI messages, content, components, pages).
-// Drafts (content/blog/unpublished), editorial notes, the CHANGELOG and code
+// Drafts (content/blog/unpublished, if any), the template, the CHANGELOG and code
 // comments in .ts/.tsx files are left out on purpose: they may name a
 // retired item to document it, and are never shown to visitors.
 
@@ -49,10 +49,9 @@ export const RETIRED_TERMS: RetiredTerm[] = [
 /** Folders scanned, relative to the repository root. */
 export const RETIRED_SCAN_ROOTS = ["messages", "content", "components", "app"] as const;
 
-/** Paths skipped inside the scanned folders (drafts and editorial notes). */
+/** Paths skipped inside the scanned folders (drafts and template). */
 const EXCLUDED = [
   path.join("content", "blog", "unpublished"),
-  path.join("content", "blog", "EDITORIAL_PLAN.md"),
   path.join("content", "blog", "TEMPLATE.mdx"),
 ];
 
