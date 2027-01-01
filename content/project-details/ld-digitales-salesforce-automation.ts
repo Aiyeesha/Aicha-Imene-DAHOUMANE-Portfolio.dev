@@ -68,7 +68,8 @@ const details: ProjectDetails = {
             "Record sharing: default settings (OWD) defined per object",
             "Field-level security (FLS)",
             "Different profiles and Permission Sets depending on the users",
-            "Page layouts and display adapted to profiles and permissions"
+            "Page layouts and display adapted to profiles and permissions",
+            "Multi-factor authentication (MFA) for user login"
           ]
         },
         {
@@ -157,7 +158,8 @@ const details: ProjectDetails = {
             "Partage des enregistrements : réglages par défaut (OWD) définis par objet",
             "Droits sur les champs (FLS)",
             "Profils et Permission Sets différents selon les utilisateurs",
-            "Page layouts et affichage adaptés selon les profils et les permissions"
+            "Page layouts et affichage adaptés selon les profils et les permissions",
+            "Authentification multifacteur (MFA) pour la connexion des utilisateurs"
           ]
         },
         {
@@ -246,7 +248,8 @@ const details: ProjectDetails = {
             "Acceso a los registros: ajustes por defecto (OWD) definidos por objeto",
             "Derechos sobre los campos (FLS)",
             "Perfiles y Permission Sets distintos según los usuarios",
-            "Page layouts y visualización adaptados según los perfiles y los permisos"
+            "Page layouts y visualización adaptados según los perfiles y los permisos",
+            "Autenticación multifactor (MFA) para el inicio de sesión de los usuarios"
           ]
         },
         {
