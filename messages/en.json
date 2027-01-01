@@ -19,8 +19,8 @@
   "hero": {
     "title": "Salesforce & Infrastructure Developer",
     "subtitle": "Apex · LWC · Integrations · Systems",
-    "intro_salesforce": "Manual work cut from several hours to about 30 minutes: that is the result of my work at LD Digitales, over three years of Salesforce development (Apex, Flows, LWC, CI/CD). I am looking for a permanent role in Salesforce, systems and network administration or DevOps.",
-    "intro_itops": "Three years at LD Digitales: Salesforce development, along with internal IT, backups and CI/CD, after two internships where I deployed 264 Dell workstations. I am looking for a permanent role in systems and network administration, DevOps or Salesforce.",
+    "intro_salesforce": "Manual work cut from several hours to about 30 minutes: that is the result of my work at LD Digitales, over three years of Salesforce development (Apex, Flows, LWC, CI/CD).",
+    "intro_itops": "Three years at LD Digitales: Salesforce development, along with internal IT, backups and CI/CD, after two internships where I deployed 264 Dell workstations.",
     "avatar_alt": "Illustration of Aïcha Imène DAHOUMANE at her desk, surrounded by the Salesforce and Linux logos and the tools she uses",
     "title_salesforce": "Salesforce & Infrastructure Developer",
     "subtitle_salesforce": "From the CRM to the servers, networks and pipelines around it.",
