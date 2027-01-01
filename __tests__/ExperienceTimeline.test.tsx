@@ -81,6 +81,18 @@ describe("ExperienceTimeline", () => {
     }
   });
 
+  it.each(LOCALES)("parcours IT Ops : informatique interne en premier, mêmes postes et mêmes dates (%s)", (locale) => {
+    const now = new Date("2027-01-01T12:00:00+01:00");
+    const base = getExperienceItems(locale, now);
+    const itops = getExperienceItems(locale, now, "itops");
+    const facts = (items: typeof base) => items.map(({ company, contract, period, location, note }) => ({ company, contract, period, location, note }));
+    expect(facts(itops)).toEqual(facts(base));
+    expect(itops[0].highlights[0]).toMatch(/^(Informatique interne|Internal IT|Informática interna)/);
+    expect(itops[1].highlights[0]).toMatch(/CI\/CD/);
+    // Reordered only: nothing is lost in the apprenticeship.
+    expect([...itops[1].highlights].sort()).toEqual([...base[1].highlights].sort());
+  });
+
   it("conserve le lieu d'origine en anglais et en espagnol", () => {
     expect(getExperienceItems("en")[0].location).toBe("Remote");
     expect(getExperienceItems("es")[0].location).toBe("Remoto");

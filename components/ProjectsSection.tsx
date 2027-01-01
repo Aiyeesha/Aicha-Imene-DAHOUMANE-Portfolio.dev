@@ -110,12 +110,12 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
   );
 
   // Initial tab: a `?tab=…` deep link wins (e.g. /projects?tab=security);
-  // otherwise follow the global track instead of opening "All".
+  // otherwise "All" on /projects, as its title says ("All projects").
   const tabParam = includeFeatured ? searchParams.get("tab") : null;
   const initialTab: ActiveTab =
     tabParam === "security" || tabParam === "bridge" || tabParam === "salesforce" || tabParam === "itops"
       ? tabParam
-      : (track as ActiveTab);
+      : includeFeatured ? "all" : track;
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
 
   // Keep the tab in sync with the header track toggle on /projects, but only
@@ -389,12 +389,6 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
         </div>
       </div>
 
-      {/* ── Context note: why IT Ops has far more projects than Salesforce ──
-          Without it, the raw ratio contradicts the positioning. */}
-      <div className="mb-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/3 dark:bg-white/3 px-4 py-3 text-sm text-muted">
-        {t("ratioNote", { itops: trackCounts.itops, salesforce: trackCounts.salesforce })}
-      </div>
-
       {/* ── Full-text search ─────────────────────────────────────── */}
       <div className="mb-5">
         <label htmlFor="projects-search" className="sr-only">{t("search")}</label>
@@ -502,6 +496,8 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           </button>
         </div>
       )}
+      {/* Context note: why the Salesforce work at LD Digitales has one page only. */}
+      <p className="mt-8 text-sm text-muted">{t("ratioNote")}</p>
     </div>
   );
 }

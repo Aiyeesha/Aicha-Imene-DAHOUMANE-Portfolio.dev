@@ -11,6 +11,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **LD Digitales en première preuve** : profil hybride (nouveau premier cas), Sécurité Salesforce et « Me recruter » (FR/EN/ES).
+- **Accueil** : « Où mes deux mondes se rencontrent » tient en une phrase et un lien vers le profil hybride ; sur téléphone, l'accueil passe de 13,5 à 12 écrans (FR/EN/ES).
+- **Parcours IT Ops** : accroche, étiquettes, expérience et « Me recruter » reprennent les trois ans d'informatique interne, de sauvegardes et de CI/CD du CV IT Ops (FR/EN/ES).
+- **Page Projets** : ouverte sur « Tous » ; la note sur le travail confidentiel tient en une phrase, en bas de page.
+- **Blog** : temps de lecture plus réaliste (code compté à 120 mots par minute au lieu de 40).
+- **Linguaskill** : « C1 écoute / B2 lecture » dans le titre (FR/EN/ES).
+- **Menu** : la pastille de la page active ne déborde plus sur les liens voisins.
 - **Nova Manufacturing** : fiche supprimée, avec son schéma et la catégorie « étude de cas reconstituée », qu'elle était seule à utiliser (FR/EN/ES).
 - **Preuves croisées** : le pipeline CI/CD rejoint Legarant-AXG (badge « Pont Salesforce ⇄ Infra », onglet « Croisés », accueil et profil hybride) ; contrôle des doublons décrit comme sur la fiche Legarant (FR/EN/ES).
 - **Accueil** : expérience placée juste après l'introduction ; sur téléphone, expérience résumée avec « Voir la suite », trois projets et un lien vers le blog (18 écrans → 14).

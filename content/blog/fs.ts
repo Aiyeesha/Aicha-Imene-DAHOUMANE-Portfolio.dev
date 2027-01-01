@@ -43,7 +43,8 @@ function normalizeDate(raw: unknown): string | undefined {
 }
 
 /** Estimate reading time in minutes from raw MDX content.
- * Text prose: 200 wpm. Code blocks: 40 wpm (readers parse code more slowly).
+ * Text prose: 200 wpm. Code blocks: 120 wpm (read more slowly than prose, but
+ * mostly skimmed: at 40 wpm an 11-minute article was announced at 32).
  */
 function calcReadingTime(content: string): number {
   let codeWords = 0;
@@ -54,7 +55,7 @@ function calcReadingTime(content: string): number {
     return "";
   });
   const proseWords = noCode.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = proseWords / 200 + codeWords / 40;
+  const minutes = proseWords / 200 + codeWords / 120;
   return Math.max(1, Math.round(minutes));
 }
 

@@ -2,7 +2,7 @@
 // -----------------------------------------------------------------------------------
 // "Salesforce security" page. Four layers, each with the principle applied
 // and what was done, every point linked to the project that shows it, with
-// the project's nature (training, personal) stated next
+// the project's nature (work, training, personal) stated next
 // to it. Only claims found in the projects' published content belong here.
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";

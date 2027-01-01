@@ -27,7 +27,7 @@ function Separator() {
 }
 
 // Achievements always visible on phones.
-const MOBILE_HIGHLIGHTS = 3;
+const MOBILE_HIGHLIGHTS = 2;
 
 export default function ExperienceTimeline({ items, moreLabel }: { items: ExperienceItem[]; moreLabel?: string }) {
   return (

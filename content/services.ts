@@ -36,7 +36,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Tests unitaires & TestDataFactory"
         ],
         experience: "Développeuse Salesforce chez LD Digitales (alternance puis CDI, d'oct. 2023 à déc. 2026).",
-        proof: "Études de cas iDEM Connect et FASHA (projets du titre RNCP 6)."
+        proof: "Fiche LD Digitales (en poste) ; études de cas iDEM Connect et FASHA (projets du titre RNCP 6)."
       },
       {
         title: "Administration & automatisation",
@@ -49,7 +49,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Rapports & tableaux de bord"
         ],
         experience: "LD Digitales (alternance puis CDI) ; profil Trailhead Expeditioner.",
-        proof: "Études de cas Digit Learning et Tours For Life."
+        proof: "Fiche LD Digitales (en poste) ; études de cas Digit Learning et Tours For Life."
       },
       {
         title: "Intégrations & DevOps Salesforce",
@@ -62,7 +62,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Procédures de déploiement et de retour arrière"
         ],
         experience: "LD Digitales ; projet de diplôme Legarant-AXG ; projet personnel de pipeline CI/CD.",
-        proof: "Études de cas Legarant-AXG et Pipeline CI/CD."
+        proof: "Fiche LD Digitales (en poste) ; études de cas Legarant-AXG et Pipeline CI/CD."
       },
       {
         title: "Cadrage, documentation & accompagnement",
@@ -102,7 +102,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Ticketing Autotask & prise en main à distance",
           "Diagnostic & résolution d'incidents"
         ],
-        experience: "Deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023).",
+        experience: "LD Digitales, pendant 3 ans : comptes, postes, support, sauvegarde et restauration. Deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023) : supervision Datto RMM, Acronis et Autotask.",
         proof: "Étude de cas sur le suivi des sauvegardes Acronis."
       },
       {
@@ -115,7 +115,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Contrôles qualité en CI",
           "Git & gestion de versions"
         ],
-        experience: "Projets personnels, dont ce portfolio (Lighthouse, axe et CodeQL en intégration continue).",
+        experience: "LD Digitales : CI/CD avec GitHub Actions et Salesforce CLI, automatisation Apex et Flows. Projets personnels, dont ce portfolio (Lighthouse, axe et CodeQL en intégration continue).",
         proof: "Étude de cas Pipeline CI/CD ; colophon de ce site."
       }
     ]
@@ -134,7 +134,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Unit tests & TestDataFactory"
         ],
         experience: "Salesforce Developer at LD Digitales (work-study, then permanent, Oct 2023 to Dec 2026).",
-        proof: "iDEM Connect and FASHA case studies (RNCP Level 6 diploma projects)."
+        proof: "LD Digitales page (on the job); iDEM Connect and FASHA case studies (RNCP Level 6 diploma projects)."
       },
       {
         title: "Administration & automation",
@@ -147,7 +147,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Reports & dashboards"
         ],
         experience: "LD Digitales (work-study, then permanent); Trailhead Expeditioner profile.",
-        proof: "Digit Learning and Tours For Life case studies."
+        proof: "LD Digitales page (on the job); Digit Learning and Tours For Life case studies."
       },
       {
         title: "Salesforce integrations & DevOps",
@@ -160,7 +160,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Deployment and rollback procedures"
         ],
         experience: "LD Digitales; Legarant-AXG diploma project; personal CI/CD pipeline project.",
-        proof: "Legarant-AXG and CI/CD Pipeline case studies."
+        proof: "LD Digitales page (on the job); Legarant-AXG and CI/CD Pipeline case studies."
       },
       {
         title: "Scoping, documentation & user support",
@@ -200,7 +200,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Autotask ticketing & remote support",
           "Incident diagnosis & resolution"
         ],
-        experience: "Two one-month internships at MIDRANGE Group (between February and May 2023).",
+        experience: "LD Digitales, for 3 years: accounts, workstations, support, backup and restore. Two one-month internships at MIDRANGE Group (between February and May 2023): Datto RMM monitoring, Acronis and Autotask.",
         proof: "Acronis backup monitoring case study."
       },
       {
@@ -213,7 +213,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Quality checks in CI",
           "Git & version control"
         ],
-        experience: "Personal projects, including this portfolio (Lighthouse, axe and CodeQL in CI).",
+        experience: "LD Digitales: CI/CD with GitHub Actions and Salesforce CLI, Apex and Flow automation. Personal projects, including this portfolio (Lighthouse, axe and CodeQL in CI).",
         proof: "CI/CD Pipeline case study; this site's colophon."
       }
     ]
@@ -232,7 +232,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Pruebas unitarias y TestDataFactory"
         ],
         experience: "Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, de oct. 2023 a dic. 2026).",
-        proof: "Casos de estudio iDEM Connect y FASHA (proyectos del título RNCP nivel 6)."
+        proof: "Ficha LD Digitales (en el puesto); casos de estudio iDEM Connect y FASHA (proyectos del título RNCP nivel 6)."
       },
       {
         title: "Administración y automatización",
@@ -245,7 +245,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Informes y paneles"
         ],
         experience: "LD Digitales (formación dual y después contrato indefinido); perfil Trailhead Expeditioner.",
-        proof: "Casos de estudio Digit Learning y Tours For Life."
+        proof: "Ficha LD Digitales (en el puesto); casos de estudio Digit Learning y Tours For Life."
       },
       {
         title: "Integraciones y DevOps Salesforce",
@@ -258,7 +258,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Procedimientos de despliegue y de vuelta atrás"
         ],
         experience: "LD Digitales; proyecto de titulación Legarant-AXG; proyecto personal de pipeline CI/CD.",
-        proof: "Casos de estudio Legarant-AXG y Pipeline CI/CD."
+        proof: "Ficha LD Digitales (en el puesto); casos de estudio Legarant-AXG y Pipeline CI/CD."
       },
       {
         title: "Análisis, documentación y acompañamiento",
@@ -298,7 +298,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Ticketing Autotask y asistencia remota",
           "Diagnóstico y resolución de incidencias"
         ],
-        experience: "Dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023).",
+        experience: "LD Digitales, durante 3 años: cuentas, puestos, soporte, copia y restauración. Dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023): supervisión con Datto RMM, Acronis y Autotask.",
         proof: "Caso de estudio sobre el seguimiento de las copias de seguridad Acronis."
       },
       {
@@ -311,7 +311,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
           "Controles de calidad en CI",
           "Git y control de versiones"
         ],
-        experience: "Proyectos personales, incluido este portfolio (Lighthouse, axe y CodeQL en integración continua).",
+        experience: "LD Digitales: CI/CD con GitHub Actions y Salesforce CLI, automatización Apex y Flows. Proyectos personales, incluido este portfolio (Lighthouse, axe y CodeQL en integración continua).",
         proof: "Caso de estudio Pipeline CI/CD; colofón de este sitio."
       }
     ]
