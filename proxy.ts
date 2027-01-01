@@ -9,8 +9,8 @@
 //    with brute-force rate limiting.
 // 3. i18n routing with next-intl (/ → /en/, locale prefix).
 //
-// Edge runtime: Web APIs only (no Buffer, no Node.js); crypto.randomUUID()
-// and btoa() are available.
+// Runs on Node.js (the default for proxy.ts since Next.js 16). The code only
+// uses Web APIs (crypto.randomUUID(), btoa()), so it also runs on the edge.
 //
 // Note: reading the nonce through headers() makes every route dynamic
 // (Cache-Control: no-store, no ISR). This is deliberate: a unique nonce with
@@ -99,7 +99,6 @@ function buildCSPReportOnly(): string {
 
 // ── HTTP Basic auth for /admin ────────────────────────────────────────────────
 // Returns null when the credentials are valid, a NextResponse otherwise.
-// Edge runtime: atob(), not Buffer.from().
 async function adminAuth(request: NextRequest): Promise<NextResponse | null> {
   const expectedUser = process.env.ADMIN_USERNAME;
   const expectedPass = process.env.ADMIN_PASSWORD;

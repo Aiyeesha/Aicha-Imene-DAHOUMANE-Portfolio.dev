@@ -113,10 +113,10 @@ export const revalidate = 3600;
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  const now = new Date();
+  // Both tracks: the visitor can switch without a new request.
   const experienceItems = {
-    salesforce: getExperienceItems(locale, now),
-    itops: getExperienceItems(locale, now, "itops"),
+    salesforce: getExperienceItems(locale),
+    itops: getExperienceItems(locale, "itops"),
   };
   const featuredProjects = toFeaturedProjectCards(await getPublishedProjectsWithAssetsCached(locale));
 

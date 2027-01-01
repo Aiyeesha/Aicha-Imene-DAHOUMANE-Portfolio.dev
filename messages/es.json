@@ -177,7 +177,7 @@
       "startLabel": "Fecha de incorporación deseada",
       "startPlaceholder": "Seleccionar una fecha",
       "start": {
-        "asap": "Lo antes posible (a partir del 7 de diciembre de 2026)",
+        "asap": "Lo antes posible (disponible de inmediato)",
         "q1_2027": "Primer trimestre de 2027",
         "later": "Más adelante",
         "tbd": "Por definir"
@@ -299,9 +299,9 @@
   },
   "metadata": {
     "title": "Aïcha Imène DAHOUMANE — Salesforce e Infraestructura",
-    "description": "Desarrolladora Salesforce e Infraestructura en Île-de-France. Entrevistas desde ya, disponible a partir del 7 de diciembre de 2026, con contrato indefinido.",
+    "description": "Desarrolladora Salesforce e Infraestructura en Île-de-France. Disponible de inmediato, con contrato indefinido.",
     "titleItops": "Aïcha Imène DAHOUMANE — Admin. Sistemas y Redes · DevOps",
-    "descriptionItops": "Administradora de sistemas y redes orientada a DevOps en Île-de-France: infraestructura, automatización, CI/CD. Disponible a partir del 7 de diciembre de 2026."
+    "descriptionItops": "Administradora de sistemas y redes orientada a DevOps en Île-de-France: infraestructura, automatización, CI/CD. Disponible de inmediato."
   },
   "testimonials": {
     "kicker": "Testimonios",
@@ -391,7 +391,7 @@
     "rolesValueSalesforce": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
     "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce · Ciberseguridad (nivel principiante)",
     "availabilityLabel": "Disponibilidad",
-    "availabilityValue": "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya · Indefinido · Todos los sectores",
+    "availabilityValue": "Disponible de inmediato · Indefinido · Todos los sectores",
     "goalLabel": "Objetivo",
     "goalValue": "Seguir progresando en Salesforce, obtener mis certificaciones e incorporarme a un equipo donde Salesforce e infraestructura se cruzan.",
     "focusLabel": "Enfoque",
@@ -473,7 +473,7 @@
     "items": [
       {
         "q": "¿Cuál es tu disponibilidad?",
-        "a": "Estoy disponible para entrevistas desde ya, con incorporación a partir del 7 de diciembre de 2026. Dejo mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual y después contrato indefinido, desde octubre de 2023) en diciembre de 2026: mi preaviso está en curso."
+        "a": "Estoy disponible de inmediato, tanto para entrevistas como para incorporarme. Mi puesto de Desarrolladora Salesforce en LD Digitales (formación dual desde octubre de 2023 y después contrato indefinido) terminó en diciembre de 2026."
       },
       {
         "q": "¿Qué tipos de contrato buscas?",
@@ -511,10 +511,10 @@
     "metaDescription": "Compromiso WCAG 2.2 (nivel AA), limitaciones conocidas y contacto para reportar un problema de accesibilidad."
   },
   "availModal": {
-    "badge": "Entrevistas desde ya — Disponible a partir del 7 de diciembre de 2026",
+    "badge": "Disponible de inmediato",
     "title": "Mi disponibilidad",
     "delay": "Disponibilidad",
-    "delayValue": "Entrevistas desde ya · Disponible a partir del 7 de diciembre de 2026",
+    "delayValue": "Disponible de inmediato",
     "contracts": "Contratos",
     "contractValues": "Indefinido",
     "workMode": "Modalidades de trabajo",

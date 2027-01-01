@@ -439,7 +439,6 @@ Browser
 ├── content/
 │   ├── blog/
 │   │   ├── posts/{en,fr,es}/   # 13 MDX articles × 3 locales
-│   │   ├── registry.ts         # Article metadata registry
 │   │   ├── series.ts           # Article series definitions
 │   │   └── toc.ts              # Table of contents utilities
 │   ├── about.ts                # Static about content (FR / EN / ES)

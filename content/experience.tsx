@@ -6,8 +6,6 @@
 // and the "Contract · Period · Location" line; `note` is shown before the
 // achievements in muted italics.
 
-import { isContractEnded } from "@/lib/availability";
-
 export type Locale = "en" | "fr" | "es";
 
 export type ExperienceItem = {
@@ -22,18 +20,12 @@ export type ExperienceItem = {
   highlights: string[];
 };
 
-/**
- * `now` decides the wording of the current contract's note: "notice period
- * under way" until CONTRACT_END (lib/availability.ts, 1 January 2027), then
- * just the end date. `track` decides the role wording and the order of the
- * achievements.
- */
+/** `track` decides the role wording and the order of the achievements. */
 export function getExperienceItems(
   locale: Locale,
-  now: Date = new Date(),
   track: "salesforce" | "itops" = "salesforce",
 ): ExperienceItem[] {
-  const items = getBaseItems(locale, now);
+  const items = getBaseItems(locale);
   if (track === "salesforce") return items;
   const { role, permanent, apprenticeshipFirst } = ITOPS_VIEW[locale];
   return items.map((item, i) => {
@@ -90,8 +82,7 @@ const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprentice
   },
 };
 
-function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
-  const ended = isContractEnded(now);
+function getBaseItems(locale: Locale): ExperienceItem[] {
   if (locale === "fr") {
     return [
       {
@@ -101,7 +92,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
         contract: "CDI",
         period: "Oct. 2025 – Déc. 2026",
         location: "Télétravail",
-        note: `CDI proposé à l'issue de l'alternance, sans période d'essai. ${ended ? "Fin de contrat en décembre 2026." : "Préavis en cours, fin de contrat en décembre 2026."}`,
+        note: "CDI proposé à l'issue de l'alternance, sans période d'essai. Fin de contrat en décembre 2026.",
         highlights: [
           "Automatisation de traitements manuels sur deux projets : de plusieurs heures à environ 30 minutes.",
           "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, sécurité, intégrations et mise en production. 20+ classes Apex sur les trois ans.",
@@ -155,7 +146,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
         contract: "Contrato indefinido",
         period: "oct. 2025 – dic. 2026",
         location: "Remoto",
-        note: `Conversión directa desde el contrato de formación en alternancia, sin periodo de prueba. ${ended ? "Fin del contrato en diciembre de 2026." : "Preaviso en curso, fin del contrato en diciembre de 2026."}`,
+        note: "Conversión directa desde el contrato de formación en alternancia, sin periodo de prueba. Fin del contrato en diciembre de 2026.",
         highlights: [
           "Automatización de tareas manuales en dos proyectos: de varias horas a unos 30 minutos.",
           "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, seguridad, integraciones y puesta en producción. Más de 20 clases Apex en los tres años.",
@@ -209,7 +200,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
       contract: "Permanent",
       period: "Oct 2025 – Dec 2026",
       location: "Remote",
-      note: `Direct conversion from apprenticeship, with no probation period. ${ended ? "Contract ended in December 2026." : "Notice period under way, contract ends in December 2026."}`,
+      note: "Direct conversion from apprenticeship, with no probation period. Contract ended in December 2026.",
       highlights: [
         "Automated manual processing on two projects: from several hours down to about 30 minutes.",
         "In a two-person team: Apex, Flow and LWC development, administration, security, integrations and releases. 20+ Apex classes over the three years.",

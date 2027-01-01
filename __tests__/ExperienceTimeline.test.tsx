@@ -69,22 +69,17 @@ describe("ExperienceTimeline", () => {
     expect(note.parentElement?.firstElementChild).toBe(note);
   });
 
-  it("parle du préavis jusqu'à la bascule de disponibilité, puis seulement de la fin de contrat", () => {
-    const before = new Date("2026-12-31T12:00:00+01:00");
-    const after = new Date("2027-01-01T00:00:00+01:00");
-    for (const locale of ["fr", "en", "es"] as Locale[]) {
-      const noteBefore = getExperienceItems(locale, before)[0].note!;
-      const noteAfter = getExperienceItems(locale, after)[0].note!;
-      expect(noteBefore).toMatch(/Préavis|Notice period|Preaviso/);
-      expect(noteAfter).not.toMatch(/Préavis|Notice period|Preaviso|préavis|preaviso/);
-      expect(noteAfter).toMatch(/décembre 2026|December 2026|diciembre de 2026/);
+  it("donne la fin du contrat au passé, sans préavis", () => {
+    for (const locale of LOCALES) {
+      const note = getExperienceItems(locale)[0].note!;
+      expect(note).not.toMatch(/préavis|notice period|preaviso/i);
+      expect(note).toMatch(/décembre 2026|December 2026|diciembre de 2026/);
     }
   });
 
   it.each(LOCALES)("parcours IT Ops : informatique interne en premier, mêmes postes et mêmes dates (%s)", (locale) => {
-    const now = new Date("2027-01-01T12:00:00+01:00");
-    const base = getExperienceItems(locale, now);
-    const itops = getExperienceItems(locale, now, "itops");
+    const base = getExperienceItems(locale);
+    const itops = getExperienceItems(locale, "itops");
     const facts = (items: typeof base) => items.map(({ company, contract, period, location, note }) => ({ company, contract, period, location, note }));
     expect(facts(itops)).toEqual(facts(base));
     expect(itops[0].highlights[0]).toMatch(/^(Informatique interne|Internal IT|Informática interna)/);
