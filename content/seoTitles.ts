@@ -55,11 +55,6 @@ export const PROJECT_SEO_TITLES: Record<string, ShortTitles> = {
     fr: "Veille CVE — les vulnérabilités qui nous touchent vraiment",
     es: "Vigilancia de CVE — las vulnerabilidades que nos afectan",
   },
-  risque360: {
-    en: "risque360 — STRIDE, Vendor Risk & Incident Recalibration",
-    fr: "risque360 — STRIDE, risques fournisseurs et incidents",
-    es: "risque360 — STRIDE, riesgo de proveedores e incidentes",
-  },
   "ld-digitales-salesforce-automation": {
     en: "Salesforce Automation at LD Digitales",
     fr: "Automatisation Salesforce chez LD Digitales",
@@ -72,10 +67,6 @@ export const PROJECT_SEO_TITLES: Record<string, ShortTitles> = {
   },
   "it-ops-acronis-backup": {
     es: "Supervisión de copias en la nube con Acronis Cyber Backup",
-  },
-  "log-anomaly-detector": {
-    fr: "Log Anomaly Detector — analyse de logs d'authentification",
-    es: "Log Anomaly Detector — análisis de logs de autenticación",
   },
   "vulnerability-assessment-report": {
     en: "Vulnerability Assessment — from engagement letter to report",

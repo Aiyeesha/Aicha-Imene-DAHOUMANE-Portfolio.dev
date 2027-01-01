@@ -6,12 +6,6 @@ import type { ProjectDetails } from "@/content/projectDetails";
 
 const details: ProjectDetails = {
   "slug": "security-monitoring-dashboard",
-  "gallery": [
-    {
-      "alt": "Cover",
-      "src": "/projects/security-monitoring-dashboard/cover.webp"
-    }
-  ],
   "locales": {
     "en": {
       "title": "Security Monitoring Dashboard (FastAPI + React)",

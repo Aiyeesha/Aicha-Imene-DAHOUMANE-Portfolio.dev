@@ -671,7 +671,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 280,
-    "status": "published",
+    "status": "draft",
     "isSecurity": true
   },
   {
@@ -1183,7 +1183,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 261,
-    "status": "published",
+    "status": "draft",
     "isSecurity": true
   },
   {
@@ -1276,7 +1276,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 263,
-    "status": "published",
+    "status": "draft",
     "isSecurity": true
   },
   {
@@ -1393,7 +1393,7 @@ export const projects: Project[] = [
     ],
     "featured": false,
     "sortOrder": 300,
-    "status": "published",
+    "status": "draft",
     "isSecurity": true
   },
   {
