@@ -177,7 +177,7 @@
       "startLabel": "Desired start date",
       "startPlaceholder": "Select a date",
       "start": {
-        "asap": "As soon as possible (from 7 December 2026)",
+        "asap": "As soon as possible (available immediately)",
         "q1_2027": "Q1 2027",
         "later": "Later",
         "tbd": "To be defined"
@@ -299,9 +299,9 @@
   },
   "metadata": {
     "title": "Aïcha Imène DAHOUMANE — Salesforce & Infrastructure Developer",
-    "description": "Salesforce & Infrastructure Developer in Île-de-France. Interviews now, available from 7 December 2026 for a permanent role.",
+    "description": "Salesforce & Infrastructure Developer in Île-de-France. Available immediately for a permanent role.",
     "titleItops": "Aïcha Imène DAHOUMANE — Systems & Network Admin · DevOps",
-    "descriptionItops": "DevOps-oriented systems & network administrator in Île-de-France: infrastructure, automation, CI/CD. Available from 7 December 2026."
+    "descriptionItops": "DevOps-oriented systems & network administrator in Île-de-France: infrastructure, automation, CI/CD. Available immediately."
   },
   "testimonials": {
     "kicker": "Testimonials",
@@ -391,7 +391,7 @@
     "rolesValueSalesforce": "Salesforce Administrator, Developer or Consultant · DevOps-oriented Systems & Network Administrator · Cybersecurity (beginner level)",
     "rolesValueItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator, Developer or Consultant · Cybersecurity (beginner level)",
     "availabilityLabel": "Availability",
-    "availabilityValue": "Available from 7 December 2026 · Interviews now · Permanent · Any industry",
+    "availabilityValue": "Available immediately · Permanent · Any industry",
     "goalLabel": "Goal",
     "goalValue": "Keep improving on Salesforce, earn my certifications, and join a team where Salesforce and infrastructure meet.",
     "focusLabel": "Focus",
@@ -473,7 +473,7 @@
     "items": [
       {
         "q": "What's your availability?",
-        "a": "I'm available for interviews right away, with a start date from 7 December 2026. I leave my Salesforce Developer role at LD Digitales (apprenticeship, then permanent contract, since October 2023) in December 2026: my notice period is under way."
+        "a": "I'm available immediately, both for interviews and to start. My Salesforce Developer role at LD Digitales (apprenticeship from October 2023, then permanent contract) ended in December 2026."
       },
       {
         "q": "What contract types are you looking for?",
@@ -511,10 +511,10 @@
     "metaDescription": "WCAG 2.2 (Level AA) commitment, known limitations, and contact to report an accessibility issue."
   },
   "availModal": {
-    "badge": "Interviews now — Available from 7 December 2026",
+    "badge": "Available immediately",
     "title": "My availability",
     "delay": "Availability",
-    "delayValue": "Interviews now · Available from 7 December 2026",
+    "delayValue": "Available immediately",
     "contracts": "Contracts",
     "contractValues": "Permanent",
     "workMode": "Work modes",

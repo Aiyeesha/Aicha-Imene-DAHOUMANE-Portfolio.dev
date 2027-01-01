@@ -15,7 +15,6 @@ import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { LINKEDIN_PROFILE_URL } from "@/lib/social";
 import { HEADLINE } from "@/lib/identity";
-import { isAvailableNow } from "@/lib/availability";
 import { trailheadProfile } from "@/content/certifications";
 
 const CV_DIR = path.join(process.cwd(), "public", "cv");
@@ -216,8 +215,6 @@ describe("CV headline, availability and sectors", () => {
       for (const f of files) {
         const t = text(read(f));
         expect([f, t.includes(IMMEDIATE[locale])]).toEqual([f, true]);
-        // If the date moves back to the future, the CVs must change too.
-        expect([f, isAvailableNow()]).toEqual([f, true]);
         expect([f, /7 (décembre|December|de diciembre)/.test(t)]).toEqual([f, false]);
         expect([f, UPCOMING_ONLY[locale].test(t)]).toEqual([f, false]);
       }

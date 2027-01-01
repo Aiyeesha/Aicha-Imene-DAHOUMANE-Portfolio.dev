@@ -52,6 +52,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Pipeline CI/CD** : les 75 % de couverture sont présentés comme le minimum exigé par Salesforce, pas comme un résultat.
 - **Fiches projets** : valeurs ambiguës clarifiées (Cowrie, Acronis, capture Scapy), étiquette VPN retirée du lab pfSense, Hyper-V et VirtualBox cités dans le lab de virtualisation, limites de WireBrite reprises du dépôt, API Composite et sObject Collections distinguées dans Legarant-AXG (FR/EN/ES).
 - **Articles** : noms actuels de Microsoft (Entra ID, Intune) dans le guide Autopilot, liste de filtrage encore distribuée dans l'article pfSense, dépôts Git pris en charge par DevOps Center (FR/EN/ES).
+- **Disponibilité** : « Disponible immédiatement » est écrit directement dans les textes ; les règles de bascule de décembre 2026 sont retirées (FR/EN/ES).
+- **Ménage** : registre d'articles inutilisé et logo sans projet supprimés, commentaires de `proxy.ts` corrigés ; l'examen de janvier 2027 n'est plus daté au jour dans le code.
 - **Espagnol** : « reglas de colaboración », terme officiel de Salesforce, et mention Linguaskill dans les langues.
 - **Digit Learning et Tours For Life** : les fiches précisent que le projet a été réalisé dans une Dev Org, avec la documentation comme livrable, donc sans dépôt ; technologies de Digit Learning corrigées (Flows, et non Apex ou LWC) (FR/EN/ES).
 - **FASHA** : lien vers le bon dépôt (`Optimisez-un-backend-Apex`) ; fiche alignée sur le code corrigé.

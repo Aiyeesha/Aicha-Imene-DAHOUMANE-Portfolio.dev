@@ -7,7 +7,7 @@ import { SCHEDULED_EXAMS, examTargetLabel } from "@/content/certifications";
 
 import { certifications, upcomingCertifications } from "@/content/certifications";
 
-const admin = SCHEDULED_EXAMS.platformAdministrator; // 2027-01-13
+const admin = SCHEDULED_EXAMS.platformAdministrator;
 
 describe("Platform Foundations (earned December 2026)", () => {
   it("is listed as earned, no longer as upcoming", () => {
@@ -36,7 +36,7 @@ describe("Platform Administrator (January 2027)", () => {
 describe("no exact exam date is published", () => {
   it("labels never show the day of the exam", () => {
     for (const e of Object.values(SCHEDULED_EXAMS)) {
-      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b13\b/);
+      for (const label of [e.fr, e.en, e.es]) expect(label).not.toMatch(/\b\d{1,2} |\b\d{1,2},/);
     }
   });
 });
@@ -48,7 +48,7 @@ describe("reminder: record exam results", () => {
     deadline.setUTCDate(deadline.getUTCDate() + 8);
     // A warning, not a failure: a late result must not block security updates.
     if (Date.now() >= deadline.getTime()) {
-      const text = `${key}: the exam was over a week ago. Move it to \`certifications\` (or reschedule it) and update the FAQ and About page.`;
+      const text = `${key}: the exam month ended over a week ago. Move it to \`certifications\` (or reschedule it) and update the FAQ and About page.`;
       console.warn(text);
       // Shown as an annotation on the pull request in GitHub Actions.
       if (process.env.GITHUB_ACTIONS) process.stdout.write(`::warning title=Exam result to record::${text}\n`);

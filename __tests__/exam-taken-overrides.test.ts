@@ -5,7 +5,6 @@
 // messages and check that the calendar alone never triggers the switch.
 
 import { SCHEDULED_EXAMS, areScheduledExamsTaken } from "@/content/certifications";
-import { messagesForDate } from "@/lib/i18n/availableNowOverrides";
 import { EXAMS_TAKEN_OVERRIDES, examsTakenMessages, messagesForExams } from "@/lib/i18n/examTakenOverrides";
 import type { AvailabilityLocale } from "@/lib/availability";
 import fr from "@/messages/fr.json";
@@ -37,8 +36,9 @@ function strings(node: unknown, path = ""): Array<[string, string]> {
   return [];
 }
 
-// Long after the exam date (2027-01-13).
-const AFTER = new Date("2027-01-31T12:00:00Z");
+
+// Long after the exam month.
+const AFTER = new Date("2027-06-01T12:00:00+02:00");
 
 describe("exam switch", () => {
   afterEach(() => jest.useRealTimers());
@@ -63,7 +63,7 @@ describe("exam-taken message overrides", () => {
 
     it(`leave no "planned" exam wording in messages/${locale}.json afterwards`, () => {
       // Same order as i18n/request.ts: availability rewrites, then exams.
-      const rewritten = messagesForExams(locale, messagesForDate(locale, MESSAGES[locale], AFTER), true);
+      const rewritten = messagesForExams(locale, MESSAGES[locale], true);
       const leftovers = strings(rewritten).filter(([, text]) => PLANNED[locale].test(text));
       expect(leftovers).toEqual([]);
     });

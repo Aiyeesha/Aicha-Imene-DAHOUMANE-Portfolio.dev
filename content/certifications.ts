@@ -78,9 +78,9 @@ export const certifications: Certification[] = [
 // which fails a week after the date as a reminder to record the result (FAQ,
 // About page, this file) or the new date.
 export const SCHEDULED_EXAMS = {
-  // `iso` stays exact (it drives the reminder) but is never displayed:
-  // the site and the CVs only say "January 2027".
-  platformAdministrator: { iso: "2027-01-13", taken: false as boolean, fr: "en janvier 2027", en: "January 2027", es: "enero de 2027" },
+  // `iso` is the last day of the exam month, not the exam day: it only drives
+  // the reminder. The site and the CVs say "January 2027".
+  platformAdministrator: { iso: "2027-01-31", taken: false as boolean, fr: "en janvier 2027", en: "January 2027", es: "enero de 2027" },
 } as const;
 
 export type ScheduledExam = (typeof SCHEDULED_EXAMS)[keyof typeof SCHEDULED_EXAMS];

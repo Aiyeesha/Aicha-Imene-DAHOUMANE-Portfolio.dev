@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useTrack } from "@/app/[locale]/providers";
 import BookingLink from "@/components/BookingLink";
 import TrackAwareServices from "@/components/TrackAwareServicesLoader";
-import { availabilityLabels } from "@/lib/availability";
+import { availability } from "@/lib/availability";
 
 type AvailabilityStatus = "open" | "limited" | "unavailable";
 
@@ -14,10 +14,8 @@ const AVAILABILITY: { status: AvailabilityStatus } = {
   status: "open",
 };
 
-export default function WorkWithMeContent({ locale, availableNow, contractEnded }: { locale: string; availableNow: boolean; contractEnded: boolean }) {
-  // Phase computed by the server (page.tsx) so server and client render the
-  // same wording, even at the switch date.
-  const START = availabilityLabels(locale, availableNow);
+export default function WorkWithMeContent({ locale }: { locale: string }) {
+  const START = availability(locale);
   const { track } = useTrack();
   const lang: "fr" | "es" | "en" = locale === "fr" ? "fr" : locale === "es" ? "es" : "en";
   const startFrom = START.from;
@@ -54,18 +52,10 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
   const labels = {
     kicker:         tw("kicker"),
     h1:             tw("h1"),
-    // Past tense once the contract has ended (December 2026); the start date
-    // (startFrom) follows the availability separately.
-    subtitle:       contractEnded
-      ? pick({
+    subtitle:       pick({
           fr: `Après trois ans de développement Salesforce chez LD Digitales (alternance puis CDI, d'octobre 2023 à décembre 2026), je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
           es: `Tras tres años de desarrollo Salesforce en LD Digitales (formación dual y después contrato indefinido, de octubre de 2023 a diciembre de 2026), busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
           en: `After three years of Salesforce development at LD Digitales (work-study, then full-time, October 2023 to December 2026), I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
-        }, locale)
-      : pick({
-          fr: `Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026, je recherche mon prochain poste, disponible ${startFrom} : un rôle où Salesforce et l'infrastructure se croisent. Voici l'essentiel pour un recruteur, en une page.`,
-          es: `Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta diciembre de 2026, busco mi próximo puesto, disponible ${startFrom}: un rol donde Salesforce e infraestructura se cruzan. Aquí tienes lo esencial para un reclutador, en una página.`,
-          en: `A full-time Salesforce Developer at LD Digitales, working my notice until December 2026, I'm looking for my next role, available ${startFrom}: one where Salesforce and infrastructure meet. Here is everything a recruiter needs, on one page.`,
         }, locale),
 
     availTitle:     tw("availTitle"),

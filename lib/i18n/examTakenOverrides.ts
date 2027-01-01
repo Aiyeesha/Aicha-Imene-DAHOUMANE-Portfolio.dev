@@ -1,8 +1,8 @@
 // lib/i18n/examTakenOverrides.ts
 // Rewrites of messages/*.json applied once every booked Salesforce exam is
 // confirmed as taken (`taken: true` in SCHEDULED_EXAMS,
-// content/certifications.ts). Unlike the availability date, this never
-// follows the calendar: an exam can be postponed.
+// content/certifications.ts). This never follows the
+// calendar: an exam can be postponed.
 //
 // messages/*.json keep the "scheduled for January 2027" wording; once the
 // exam is confirmed, these rules turn it into "taken in January 2027, result
@@ -16,7 +16,7 @@
 // longer exists, or if a "planned" wording survives the rewrite.
 
 import { areScheduledExamsTaken } from "@/content/certifications";
-import { applyOverrides, type OverrideRule } from "@/lib/i18n/availableNowOverrides";
+import { applyOverrides, type OverrideRule } from "@/lib/i18n/applyOverrides";
 import type { AvailabilityLocale } from "@/lib/availability";
 
 export const EXAMS_TAKEN_OVERRIDES: Record<AvailabilityLocale, OverrideRule[]> = {

@@ -5,8 +5,7 @@
 // "Experience" timeline of the home page for the active track. Same jobs and
 // dates in both tracks; only the role wording and the order of the
 // achievements change (content/experience.tsx). The items come from the
-// server, so the contract wording (CONTRACT_END) never depends on the
-// visitor's clock.
+// server.
 
 import { useTrack, type Track } from "@/app/[locale]/providers";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
