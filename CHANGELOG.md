@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **CV** : lien vers le dépôt `legarant-axg` dans les versions Salesforce et hybrides (FR/EN/ES).
 - **Legarant-AXG** : lien vers le dépôt public `legarant-axg` et résultats de ses tests (15 tests Apex, 81 % de couverture) (FR/EN/ES).
 - **Legarant-AXG** : place réelle de l'API Apex REST et de Heroku Connect, contrôle des doublons, traitement des lots, champ `Active__c`, Developer Edition et Playground au lieu de « sandbox », 3 endpoints et 12 opérations, tests Apex ajoutés (FR/EN/ES, CV compris).
 - **LD Digitales** : fin de contrat affichée en décembre 2026 sur tout le site et les CV ; la page Services ne laisse plus croire à un poste en cours.
