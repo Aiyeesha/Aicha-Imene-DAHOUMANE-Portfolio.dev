@@ -48,6 +48,7 @@ const details: ProjectDetails = {
             "Flows and data model changes",
             "Web-to-Lead, with automatic lead assignment by geographic area and by product or need, using Flow or Apex depending on the project",
             "Automated customer follow-up: status update, review request, then a loyalty offer, discount or promotion",
+            "Automatic creation of tasks to call or email a customer, for example after a meeting",
             "Salesforce Classic components rebuilt as Lightning Web Components"
           ]
         },
@@ -135,6 +136,7 @@ const details: ProjectDetails = {
             "Flows et évolution du modèle de données",
             "Web-to-Lead, avec attribution automatique des leads selon la zone géographique et le produit ou le besoin, par Flow ou par Apex selon le projet",
             "Suivi client automatisé : mise à jour du statut, demande d'avis, puis proposition de fidélisation, de réduction ou de promotion",
+            "Création automatique de tâches pour rappeler un client ou lui écrire, par exemple après une réunion",
             "Composants Salesforce Classic refaits en Lightning Web Components"
           ]
         },
@@ -222,6 +224,7 @@ const details: ProjectDetails = {
             "Flows y evolución del modelo de datos",
             "Web-to-Lead, con asignación automática de los leads por zona geográfica y por producto o necesidad, mediante Flow o Apex según el proyecto",
             "Seguimiento automatizado de clientes: actualización del estado, solicitud de opinión y después propuesta de fidelización, descuento o promoción",
+            "Creación automática de tareas para llamar o escribir a un cliente, por ejemplo después de una reunión",
             "Componentes de Salesforce Classic rehechos en Lightning Web Components"
           ]
         },
