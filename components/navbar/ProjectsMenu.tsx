@@ -3,8 +3,8 @@
 // components/navbar/ProjectsMenu.tsx
 // ----------------------------------
 // "Projects" entry of the desktop nav: a button that opens a menu with the
-// featured projects of the active track, the security projects and the full
-// list (WAI-ARIA menu button pattern: ↓/↑ open and move, Home/End, Escape,
+// featured projects of the active track, the security projects, the
+// Salesforce security page and the full list (WAI-ARIA menu button pattern: ↓/↑ open and move, Home/End, Escape,
 // Tab).
 //
 // Two components: the button, always mounted, and the panel, mounted only
@@ -165,6 +165,15 @@ function ProjectsMenuPanel({
         onClick={onClose}
       >
         {t("nav.securityClusterLink", { count: securityClusterCount })}
+      </Link>
+      <Link
+        href={`/${locale}/salesforce-security`}
+        role="menuitem"
+        tabIndex={-1}
+        className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-amber-700 dark:text-amber-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        onClick={onClose}
+      >
+        {t("commandPalette.sfSecurity")}
       </Link>
       <div className="my-1 border-t border-black/10 dark:border-white/10" />
       <Link

@@ -1,6 +1,6 @@
 ---
 title: "Desarrollo backend Apex (iDEM Connect)"
-heroSubtitle: "Un backend Apex completo para el equipo de ventas de iDEM Connect: trigger + handlers, batch mensual, scheduler, 3 reglas de negocio, seguridad CRUD/FLS de extremo a extremo, 23 tests, 90% de cobertura a nivel de org."
+heroSubtitle: "Un backend Apex completo para el equipo de ventas de iDEM Connect: trigger + handlers, batch mensual, scheduler, 3 reglas de negocio, seguridad CRUD/FLS de extremo a extremo, 23 tests, 91% de cobertura a nivel de org."
 ---
 
 ## Contexto de negocio
@@ -58,7 +58,7 @@ Cada consulta usa el control adecuado a su caso:
 ## Tests, trazabilidad y despliegue
 
 - **23 tests unitarios** que cubren el caso nominal, los casos límite, los casos de error y el bulk de 250 cuentas, todos construidos con `TestDataFactory` (datos desacoplados reutilizados por las 5 clases de test).
-- **90% de cobertura a nivel de org**: `OrderTrigger`, `AppConfig` y `AccountReminderScheduler` están al 100%, `AccountReminderBatch` (desduplicación, reserva de propietario, inserción resiliente) al 86%.
+- **91% de cobertura a nivel de org**: `OrderTrigger`, `AppConfig` y `AccountReminderScheduler` están al 100%, `AccountReminderBatch` (desduplicación, reserva de propietario, inserción resiliente) al 86%.
 - **Matriz de trazabilidad requisitos → tests**: cada regla de negocio apunta a los métodos de test que la cubren.
 - **Despliegue** mediante Salesforce DX (`sf project deploy start`), metadatos versionados.
 
@@ -74,6 +74,6 @@ Cada consulta usa el control adecuado a su caso:
 |---|---|
 | Reglas de negocio implementadas | 3 / 3 |
 | Tests unitarios | 23, 100% de éxito |
-| Cobertura a nivel de org | 90% (3 clases al 100%) |
+| Cobertura a nivel de org | 91% (3 clases al 100%) |
 | Prueba de carga | 250 cuentas procesadas en una transacción |
 | Evaluación del título RNCP | 3/3 competencias validadas: con distinción, arquitectura considerada limpia y bien documentada |

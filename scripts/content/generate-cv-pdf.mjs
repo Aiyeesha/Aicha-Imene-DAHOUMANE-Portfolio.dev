@@ -111,7 +111,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-fr-hybrid-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-fr-hybrid-ats.pdf",
-    scale: 0.99,
+    scale: 0.98,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Développeuse Salesforce & Infrastructure — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",
@@ -159,7 +159,7 @@ const CV_FILES = [
   {
     html: "Aicha-Imene-DAHOUMANE-CV-es-hybrid-ats.html",
     pdf: "Aicha-Imene-DAHOUMANE-CV-es-hybrid-ats.pdf",
-    scale: 0.96,
+    scale: 0.95,
     margin: ATS_MARGIN,
     title: "Aïcha Imène DAHOUMANE — Desarrolladora Salesforce e Infraestructura — CV (ATS)",
     author: "Aïcha Imène DAHOUMANE",

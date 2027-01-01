@@ -6,7 +6,7 @@ export const aboutContent = {
     journey: {
       title: "Mon parcours",
       paragraphs: [
-        `J'ai obtenu mon titre TAI (Technicien d'Assistance Informatique, niveau 4 RNCP) au GRETA du Val d'Oise en juillet 2022, après une formation pratique au Lycée Louis Jouvet à Taverny. J'y ai acquis les bases du support utilisateur, de l'installation Windows, de la virtualisation avec VirtualBox (formation initiale 2022), de la configuration réseau et de la gestion Active Directory.`,
+        `J'ai obtenu mon titre TAI (Technicienne d'Assistance Informatique, niveau 4 RNCP) au GRETA du Val d'Oise en juillet 2022, après une formation pratique au Lycée Louis Jouvet à Taverny. J'y ai acquis les bases du support utilisateur, de l'installation Windows, de la virtualisation avec VirtualBox (formation initiale 2022), de la configuration réseau et de la gestion Active Directory.`,
 
         `D'octobre 2022 à juin 2023, j'ai suivi la formation TSSR (Technicienne Supérieure Systèmes & Réseaux, niveau 5 RNCP) au GRETA du Val d'Oise, complétée par deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023), séparés par six semaines de formation. J'y ai assuré en autonomie le support de proximité et à distance d'un parc de plus de 50 postes, déployé 264 postes Dell (64 Optiplex réimagés, 200 Optiplex et Latitude via Windows Autopilot), administré un environnement Windows Server 2022 (AD DS, DNS, DHCP, WDS, GPO, PXE), suivi les sauvegardes Acronis, et utilisé Datto RMM, Blancco, Autotask et Splashtop au quotidien. En dehors des formations et des stages, je pratique aussi Linux et Windows, côté serveur comme côté desktop, dans mes labs personnels ; j'y ai notamment mis en place un pare-feu pfSense avec proxy Squid.`,
 

@@ -1,6 +1,6 @@
 ---
 title: "Apex backend development (iDEM Connect)"
-heroSubtitle: "A full Apex backend for iDEM Connect's sales force: trigger + handlers, monthly batch, scheduler, 3 business rules, end-to-end CRUD/FLS security, 23 tests, 90% org-wide coverage."
+heroSubtitle: "A full Apex backend for iDEM Connect's sales force: trigger + handlers, monthly batch, scheduler, 3 business rules, end-to-end CRUD/FLS security, 23 tests, 91% org-wide coverage."
 ---
 
 ## Business context
@@ -58,7 +58,7 @@ Each query uses the check suited to its case:
 ## Tests, traceability & deployment
 
 - **23 unit tests** covering the nominal case, edge cases, error cases and the 250-account bulk, all built via `TestDataFactory` (decoupled data reused across the 5 test classes).
-- **90% org-wide coverage**: `OrderTrigger`, `AppConfig` and `AccountReminderScheduler` are at 100%, `AccountReminderBatch` (dedup, owner fallback, resilient insert) at 86%.
+- **91% org-wide coverage**: `OrderTrigger`, `AppConfig` and `AccountReminderScheduler` are at 100%, `AccountReminderBatch` (dedup, owner fallback, resilient insert) at 86%.
 - **Requirements-to-tests traceability matrix**: each business rule points to the test methods that cover it.
 - **Deployment** via Salesforce DX (`sf project deploy start`), versioned metadata.
 
@@ -74,6 +74,6 @@ Each query uses the check suited to its case:
 |---|---|
 | Business rules implemented | 3 / 3 |
 | Unit tests | 23, 100% pass rate |
-| Org-wide coverage | 90% (3 classes at 100%) |
+| Org-wide coverage | 91% (3 classes at 100%) |
 | Load test | 250 accounts processed in one transaction |
 | RNCP diploma evaluation | 3/3 competencies validated: distinction, architecture judged clean and well documented |

@@ -1,6 +1,6 @@
 ---
 title: "Développement backend Apex (iDEM Connect)"
-heroSubtitle: "Backend Apex complet pour la force de vente d'iDEM Connect : trigger + handlers, batch mensuel, scheduler, 3 règles métier, sécurité CRUD/FLS de bout en bout, 23 tests, 90 % de couverture org-wide."
+heroSubtitle: "Backend Apex complet pour la force de vente d'iDEM Connect : trigger + handlers, batch mensuel, scheduler, 3 règles métier, sécurité CRUD/FLS de bout en bout, 23 tests, 91 % de couverture org-wide."
 ---
 
 ## Le contexte métier
@@ -58,7 +58,7 @@ Chaque requête utilise le contrôle adapté à son cas :
 ## Tests, traçabilité & déploiement
 
 - **23 tests unitaires** couvrant le cas nominal, les cas limites, les cas d'erreur et le bulk 250 comptes, tous construits via `TestDataFactory` (données découplées, réutilisées par les 5 classes de test).
-- **90 % de couverture org-wide** : `OrderTrigger`, `AppConfig` et `AccountReminderScheduler` sont à 100 %, `AccountReminderBatch` (dé-duplication, repli propriétaire, insertion résiliente) à 86 %.
+- **91 % de couverture org-wide** : `OrderTrigger`, `AppConfig` et `AccountReminderScheduler` sont à 100 %, `AccountReminderBatch` (dé-duplication, repli propriétaire, insertion résiliente) à 86 %.
 - **Matrice de traçabilité exigences → tests** : chaque règle métier pointe vers les méthodes de test qui la couvrent.
 - **Déploiement** via Salesforce DX (`sf project deploy start`), métadonnées versionnées.
 
@@ -74,6 +74,6 @@ Chaque requête utilise le contrôle adapté à son cas :
 |---|---|
 | Règles métier implémentées | 3 / 3 |
 | Tests unitaires | 23, 100 % de réussite |
-| Couverture org-wide | 90 % (3 classes à 100 %) |
+| Couverture org-wide | 91 % (3 classes à 100 %) |
 | Test de charge | 250 comptes traités en une transaction |
 | Évaluation du titre RNCP | 3/3 compétences validées : mention Félicitations, architecture jugée propre et bien documentée |

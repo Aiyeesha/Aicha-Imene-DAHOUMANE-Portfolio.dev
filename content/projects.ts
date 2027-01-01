@@ -1548,7 +1548,7 @@ export const projects: Project[] = [
     "nature": "rncp",
     "period": { "fr": "remis en sept. 2025", "en": "submitted Sep 2025", "es": "entregado en sept. 2025" },
     "title": "Apex backend development (iDEM Connect)",
-    "excerpt": "Full Apex backend (trigger + handlers, batch, scheduler) for iDEM Connect: 3 business rules implemented, 23 tests at 100% pass rate, 90% org-wide coverage, structured technical documentation with a requirements-to-tests traceability matrix.",
+    "excerpt": "Full Apex backend (trigger + handlers, batch, scheduler) for iDEM Connect: 3 business rules implemented, 23 tests at 100% pass rate, 91% org-wide coverage, structured technical documentation with a requirements-to-tests traceability matrix.",
     "track": "salesforce",
     "categories": [
       "Salesforce",
@@ -1577,7 +1577,7 @@ export const projects: Project[] = [
     "highlights": [
       "3 business rules (RG-01/02/03) implemented via a strict trigger-handler pattern, zero logic in the trigger",
       "Batch + Scheduler for the monthly automatic re-engagement of dormant accounts, with configurable deduplication",
-      "23 unit tests, 100% pass rate, 90% org-wide coverage: per-class breakdown documented",
+      "23 unit tests, 100% pass rate, 91% org-wide coverage: per-class breakdown documented",
       "Security enforced throughout: WITH SECURITY_ENFORCED, stripInaccessible, explicit CRUD/FLS checks on WHERE filters, which that clause does not cover"
     ],
     "featured": true,
