@@ -243,8 +243,8 @@ export default async function CertificationsPage({ params }: PageProps) {
     {
       id: "tai-greta-valdoise",
       name: pick({
-        fr: "Technicien(ne) d'Assistance Informatique",
-        es: "Técnico/a de Asistencia Informática",
+        fr: "Technicienne d'Assistance Informatique",
+        es: "Técnica de Asistencia Informática",
         en: "IT Support Technician",
       }, locale),
       issuer: "GRETA du Val d'Oise — Lycée Louis Jouvet",

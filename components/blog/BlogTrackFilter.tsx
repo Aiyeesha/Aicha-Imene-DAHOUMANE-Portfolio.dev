@@ -36,6 +36,9 @@ function trackBorderStyle(track: "salesforce" | "itops" | null): React.CSSProper
   return undefined;
 }
 
+// Article highlighted at the top of the blog: a Salesforce topic, not the latest one.
+const FEATURED_SLUG = "apex-triggers-best-practices";
+
 type Props = {
   posts: PostCard[];
   locale: string;
@@ -66,12 +69,15 @@ export default function BlogTrackFilter({ posts, locale, selectedTag, totalPosts
     !selectedTag || p.tags.includes(selectedTag)
   );
 
-  const featuredPost = !selectedTag && currentPage === 1 ? filtered[0] ?? null : null;
-  const gridItems = featuredPost ? filtered.slice(1) : filtered;
+  const featuredPost =
+    !selectedTag && currentPage === 1
+      ? filtered.find((p) => p.slug === FEATURED_SLUG) ?? filtered[0] ?? null
+      : null;
+  const gridItems = featuredPost ? filtered.filter((p) => p !== featuredPost) : filtered;
 
   return (
     <>
-      {/* Featured post: first of the filtered list, on the untagged page */}
+      {/* Featured post (FEATURED_SLUG, else the latest), on the untagged page */}
       {featuredPost && (
         <Link
           href={`/${safeLocale}/blog/${safeSlug(featuredPost.slug)}`}

@@ -12,11 +12,15 @@ const details: ProjectDetails = {
       "src": "/projects/avenir-telecom-lightning-app/cover.webp"
     },
     {
-      "alt": "Screenshot 1",
+      "alt": "Product backlog in Notion: user stories by status, with priority, estimate and assignee",
+      "altFr": "Backlog produit dans Notion : user stories par statut, avec priorité, estimation et responsable",
+      "altEs": "Backlog de producto en Notion: user stories por estado, con prioridad, estimación y responsable",
       "src": "/projects/avenir-telecom-lightning-app/screenshot-1.webp"
     },
     {
-      "alt": "Screenshot 2",
+      "alt": "Backlog on a Trello board, with priorities and checklists",
+      "altFr": "Backlog sur un tableau Trello, avec priorités et listes de contrôle",
+      "altEs": "Backlog en un tablero de Trello, con prioridades y listas de control",
       "src": "/projects/avenir-telecom-lightning-app/screenshot-2.webp"
     }
   ],

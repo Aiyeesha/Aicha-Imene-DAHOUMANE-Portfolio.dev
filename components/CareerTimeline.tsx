@@ -44,8 +44,8 @@ const MILESTONES: Milestone[] = [
     type: "formation",
     title: {
       en: "IT Support Technician",
-      fr: "Technicien(ne) d'Assistance Informatique",
-      es: "Técnico/a de Asistencia Informática",
+      fr: "Technicienne d'Assistance Informatique",
+      es: "Técnica de Asistencia Informática",
     },
     org: "GRETA du Val d'Oise — Lycée Louis Jouvet",
     description: {
