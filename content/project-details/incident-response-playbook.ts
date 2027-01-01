@@ -13,15 +13,15 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Web interface: estimated severity S1 with its deciding criterion and the internal timelines for that level (French)",
-      "src": "/projects/incident-response-playbook/web-triage-fr.png"
+      "src": "/projects/incident-response-playbook/web-triage-fr.webp"
     },
     {
       "alt": "Web interface in dark theme: legal deadline countdowns sorted by urgency (English)",
-      "src": "/projects/incident-response-playbook/web-deadlines-en.png"
+      "src": "/projects/incident-response-playbook/web-deadlines-en.webp"
     },
     {
       "alt": "Repository README on GitHub with CI, Python, dependency, ATT&CK and licence badges",
-      "src": "/projects/incident-response-playbook/github-readme-en.png"
+      "src": "/projects/incident-response-playbook/github-readme-en.webp"
     },
     {
       "alt": "Ransomware playbook front matter rendered as a table on GitHub, with its MITRE ATT&CK techniques",
@@ -29,11 +29,11 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Triage and containment checklists of the ransomware playbook on GitHub",
-      "src": "/projects/incident-response-playbook/github-checklist-en.png"
+      "src": "/projects/incident-response-playbook/github-checklist-en.webp"
     },
     {
       "alt": "Release v1.0.0 on GitHub with the JSON exports attached",
-      "src": "/projects/incident-response-playbook/github-release-fr.png"
+      "src": "/projects/incident-response-playbook/github-release-fr.webp"
     }
   ],
   "locales": {

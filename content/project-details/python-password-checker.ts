@@ -13,11 +13,11 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Web interface — light theme (French)",
-      "src": "/projects/python-password-checker/web-light-fr.png"
+      "src": "/projects/python-password-checker/web-light-fr.webp"
     },
     {
       "alt": "Web interface — dark theme (English)",
-      "src": "/projects/python-password-checker/web-dark-en.png"
+      "src": "/projects/python-password-checker/web-dark-en.webp"
     }
   ],
   "locales": {

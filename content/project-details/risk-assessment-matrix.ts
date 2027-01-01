@@ -17,15 +17,15 @@ const details: ProjectDetails = {
     },
     {
       "alt": "Web interface in dark theme: a heat map cell selected and the filtered list of risks (English)",
-      "src": "/projects/risk-assessment-matrix/web-en-dark.png"
+      "src": "/projects/risk-assessment-matrix/web-en-dark.webp"
     },
     {
       "alt": "HTML report in French: summary and inherent and residual heat maps",
-      "src": "/projects/risk-assessment-matrix/report-fr.png"
+      "src": "/projects/risk-assessment-matrix/report-fr.webp"
     },
     {
       "alt": "HTML report in dark theme (English)",
-      "src": "/projects/risk-assessment-matrix/report-en-dark.png"
+      "src": "/projects/risk-assessment-matrix/report-en-dark.webp"
     }
   ],
   "locales": {

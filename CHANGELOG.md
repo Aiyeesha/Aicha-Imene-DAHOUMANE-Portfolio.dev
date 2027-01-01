@@ -11,6 +11,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Images** : les 21 images les plus lourdes allégées de moitié, sans perte visible (WebP pour les captures).
+- **README** : résumé bilingue en tête, avec les liens utiles.
 - **Stage MIDRANGE** : page Autopilot alignée sur le travail réel (préparation des postes, sans configuration d'Intune), page Acronis réécrite (suivi, part de l'équipe) et détails d'infrastructure du client retirés, captures comprises (FR/EN/ES).
 - **Projets archivés** : Datto RMM et Autotask quittent la galerie, captures retirées ; leurs liens renvoient vers la liste des projets.
 - **Guide Autopilot** : précise que les étapes Intune viennent de la documentation Microsoft (FR/EN/ES).

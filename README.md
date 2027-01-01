@@ -6,7 +6,22 @@
 [![Live](https://img.shields.io/badge/live-aicha--imene--dahoumane--portfolio.vercel.app-22d3ee?style=flat)](https://aicha-imene-dahoumane-portfolio.vercel.app/en)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**[Français](#français) · [English](#english) · [Architecture](#architecture)**
+## En bref · At a glance
+
+**FR** — Portfolio de Aïcha Imène DAHOUMANE, développeuse Salesforce et administratrice systèmes et réseaux. Le site est exploité comme un service en production : tests, sécurité, supervision et pages accessibles, en trois langues.
+
+**EN** — Portfolio of Aïcha Imène DAHOUMANE, Salesforce developer and systems & network administrator. The site is run like a production service: tests, security, monitoring and accessible pages, in three languages.
+
+| | Français | English |
+|---|---|---|
+| **Site** | [Accueil](https://aicha-imene-dahoumane-portfolio.vercel.app/fr) · [Projets](https://aicha-imene-dahoumane-portfolio.vercel.app/fr/projects) | [Home](https://aicha-imene-dahoumane-portfolio.vercel.app/en) · [Projects](https://aicha-imene-dahoumane-portfolio.vercel.app/en/projects) |
+| **Salesforce × Heroku** | [Étude de cas Legarant-AXG](https://aicha-imene-dahoumane-portfolio.vercel.app/fr/projects/legarant-axg-salesforce-deployment) · [code](https://github.com/Aiyeesha/legarant-axg) | [Legarant-AXG case study](https://aicha-imene-dahoumane-portfolio.vercel.app/en/projects/legarant-axg-salesforce-deployment) · [code](https://github.com/Aiyeesha/legarant-axg) |
+| **Technique** | Next.js 16, React 19, TypeScript, Tailwind CSS 4, MDX | Next.js 16, React 19, TypeScript, Tailwind CSS 4, MDX |
+| **Qualité** | Tests unitaires, E2E et d'accessibilité, Lighthouse, CodeQL et recherche de secrets à chaque pull request | Unit, E2E and accessibility tests, Lighthouse, CodeQL and secret scanning on every pull request |
+| **Exploitation** | [Page de statut](https://aicha-imene-dahoumane-portfolio.vercel.app/fr/status), contrôle quotidien, [procédure d'incident](docs/RUNBOOK.md) | [Status page](https://aicha-imene-dahoumane-portfolio.vercel.app/en/status), daily check, [incident runbook](docs/RUNBOOK.md) |
+| **Vie privée** | Ni mesure d'audience, ni script tiers | No analytics, no third-party script |
+
+**Aller plus loin · Read more :** [Français](#français) · [English](#english) · [Architecture](#architecture)
 
 ---
 
