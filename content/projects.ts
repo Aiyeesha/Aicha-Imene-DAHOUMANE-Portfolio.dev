@@ -1495,7 +1495,7 @@ export const projects: Project[] = [
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
       "Audit finding fixed: a student could only be linked to a single training, resolved with a Purchased Training junction object (master-detail)",
-      "Processing time measured in a Dev Org: mentor assignment + enrollment down from 30+ min to 5 min/student, catalog management from 30+ min to 15 min",
+      "Processing time estimated from the scenario's interviews: mentor assignment + enrollment down from 30+ min to 5 min/student, catalog management from 30+ min to 15 min",
       "3 reports delivered: available seats per training, students by status/mentor, prospect → active client conversion rate"
     ],
     "featured": false,

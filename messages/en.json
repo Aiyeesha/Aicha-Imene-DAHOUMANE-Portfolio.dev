@@ -19,7 +19,7 @@
   "hero": {
     "title": "Salesforce & Infrastructure Developer",
     "subtitle": "Apex · LWC · Integrations · Systems",
-    "intro_salesforce": "I have worked on Salesforce, on systems and networks, and on automated deployments. When a problem touches several of these areas, I can follow it with each team.",
+    "intro_salesforce": "Three years of Salesforce development in a company: 20+ Apex classes, 20+ Flows, LWC and CI/CD. I am looking for a permanent role in Salesforce, systems and network administration or DevOps.",
     "intro_itops": "I learned the job during two internships at an IT services company, where I deployed 264 Dell workstations. I apply the same habits to this site: automated tests, daily checks and incident procedures.",
     "avatar_alt": "Illustration of Aïcha Imène DAHOUMANE at her desk, surrounded by the Salesforce and Linux logos and the tools she uses",
     "title_salesforce": "Salesforce & Infrastructure Developer",
@@ -392,9 +392,9 @@
     "languagesLabel": "Languages",
     "languagesValue": "French (native), English (C1 listening, B2 reading, Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
     "rolesLabel": "Target roles",
-    "rolesValue": "Salesforce Administrator, Developer or Consultant · Also open to: DevOps-oriented Systems & Network Administrator",
-    "rolesValueSalesforce": "Salesforce Administrator, Developer or Consultant · Also open to: DevOps-oriented Systems & Network Administrator",
-    "rolesValueItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator, Developer or Consultant",
+    "rolesValue": "Salesforce Administrator, Developer or Consultant · DevOps-oriented Systems & Network Administrator · Cybersecurity (beginner level)",
+    "rolesValueSalesforce": "Salesforce Administrator, Developer or Consultant · DevOps-oriented Systems & Network Administrator · Cybersecurity (beginner level)",
+    "rolesValueItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator, Developer or Consultant · Cybersecurity (beginner level)",
     "availabilityLabel": "Availability",
     "availabilityValue": "Available from 7 December 2026 · Interviews now · Permanent · Any industry",
     "goalLabel": "Goal",
@@ -486,7 +486,7 @@
       },
       {
         "q": "Which roles are you targeting?",
-        "a": "I am looking for a Salesforce role first: Administrator, Developer or Consultant. I also consider DevOps-oriented Systems & Network Administrator roles (CI/CD, automation, scripting) that match my profile."
+        "a": "I am open to roles that match my hybrid profile: Salesforce Administrator, Developer or Consultant, DevOps-oriented Systems & Network Administrator (CI/CD, automation, scripting), or a role with some cybersecurity, where I am a beginner."
       },
       {
         "q": "Do you have a Salesforce certification?",
@@ -529,8 +529,8 @@
     "sector": "Industries",
     "sectorValues": "Any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate",
     "roles": "Target roles",
-    "rolesValuesSalesforce": "Salesforce Administrator, Developer or Consultant · Also open to: DevOps-oriented Systems & Network Administrator",
-    "rolesValuesItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator, Developer or Consultant",
+    "rolesValuesSalesforce": "Salesforce Administrator, Developer or Consultant · DevOps-oriented Systems & Network Administrator · Cybersecurity (beginner level)",
+    "rolesValuesItops": "DevOps-oriented Systems & Network Administrator · Salesforce Administrator, Developer or Consultant · Cybersecurity (beginner level)",
     "cta": "Get in touch →"
   },
   "hybrid": {
@@ -567,12 +567,12 @@
         "mine": "Each pull request is tested automatically against the org. Org access is stored in GitHub Secrets (SFDX Auth URL). After acceptance testing, the release is started by hand with Quick Deploy, and a rollback procedure is written down.",
         "proofs": [
           {
-            "label": "Personal project: Salesforce release procedure",
-            "href": "/projects/cicd-pipeline-setup"
-          },
-          {
             "label": "RNCP 6 training project: automatic Apex tests in Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
+          },
+          {
+            "label": "Personal project: Salesforce release procedure",
+            "href": "/projects/cicd-pipeline-setup"
           }
         ],
         "sectorLabel": "Where it matters",
@@ -676,7 +676,7 @@
     "eyebrow": "Salesforce × security",
     "h1": "Salesforce security: from the sharing model to Apex code",
     "lead": "Securing a Salesforce org happens at four levels, and a gap at any one of them cancels out the other three. For each, here is the principle I apply and the project where I applied it.",
-    "honesty": "This evidence comes from training projects (French RNCP Level 6 qualification), personal projects or a reconstructed case study: the nature of each is stated. My work at LD Digitales remains confidential.",
+    "honesty": "This evidence comes from training projects (RNCP Level 6 diploma) or personal projects: their nature is stated each time. My work at LD Digitales remains confidential.",
     "principleLabel": "The principle",
     "appliedLabel": "What I did",
     "layers": [
@@ -711,10 +711,10 @@
             "href": "/projects/ltp-apex-backend-prototype"
           },
           {
-            "text": "8 near-identical profiles consolidated into 5 Permission Set Groups, for a readable access audit.",
-            "proof": "Nova Manufacturing",
-            "nature": "Reconstructed case study",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "A dedicated integration user, with an explicit Permission Set listing access rights object by object.",
+            "proof": "Legarant-AXG",
+            "nature": "RNCP 6 capstone project",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
@@ -730,16 +730,16 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Legacy controllers in without sharing, with no permission tests at all: moved to explicit with sharing, stripInaccessible before any write, and a test that checks a user without edit access cannot change the field.",
-            "proof": "Nova Manufacturing",
-            "nature": "Reconstructed case study",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "The Apex tests run as this integration user: they check that its rights are sufficient, and that it is refused the deletion of an account.",
+            "proof": "Legarant-AXG",
+            "nature": "RNCP 6 capstone project",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
       {
         "title": "4. Integrations and deployments with no exposed secret",
-        "scope": "OAuth, Named Credentials, CI secrets",
+        "scope": "OAuth, CI secrets",
         "principle": "An integration only has the access it needs, and no credential lives in code, metadata or logs.",
         "items": [
           {
@@ -747,12 +747,6 @@
             "proof": "Legarant-AXG",
             "nature": "RNCP 6 capstone project",
             "href": "/projects/legarant-axg-salesforce-deployment"
-          },
-          {
-            "text": "Named Credentials instead of hard-coded REST endpoints whose credentials were visible in Custom Settings.",
-            "proof": "Nova Manufacturing",
-            "nature": "Reconstructed case study",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
           },
           {
             "text": "Deployment credentials in GitHub Secrets, protected branches: validation against the org must pass before any merge.",
@@ -834,7 +828,7 @@
   "workWithMePage": {
     "metaTitle": "Hire me — Aïcha Imène DAHOUMANE",
     "metaDescription": "Availability, contract types, target roles and how hiring works: everything you need to hire a Salesforce & IT Ops profile in Île-de-France.",
-    "domainsOpen": "My main search is Salesforce. A role that combines Salesforce and infrastructure also interests me.",
+    "domainsOpen": "I am open to all of these areas, and to roles that combine several of them.",
     "durationLabel": "Contract",
     "modeLabel": "Work mode and industries",
     "processTitle": "How hiring me works",

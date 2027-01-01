@@ -19,7 +19,7 @@
   "hero": {
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
-    "intro_salesforce": "J'ai travaillé sur Salesforce, sur des systèmes et réseaux, et sur des déploiements automatisés. Quand un problème touche plusieurs de ces domaines, je peux suivre le sujet avec chaque équipe.",
+    "intro_salesforce": "Trois ans de développement Salesforce en entreprise : 20+ classes Apex, 20+ Flows, LWC et CI/CD. Je cherche un CDI en Salesforce, administration systèmes et réseaux ou DevOps.",
     "intro_itops": "J'ai appris le terrain pendant deux stages en ESN, où j'ai déployé 264 postes Dell. J'applique les mêmes habitudes à ce site : tests automatiques, contrôles quotidiens et procédures d'incident.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
@@ -384,9 +384,9 @@
     "languagesLabel": "Langues",
     "languagesValue": "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture, Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
-    "rolesValue": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
+    "rolesValue": "Administratrice, développeuse ou consultante Salesforce · Administratrice systèmes & réseaux orientée DevOps · Cybersécurité (niveau débutant)",
+    "rolesValueSalesforce": "Administratrice, développeuse ou consultante Salesforce · Administratrice systèmes & réseaux orientée DevOps · Cybersécurité (niveau débutant)",
+    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce · Cybersécurité (niveau débutant)",
     "availabilityLabel": "Disponibilité",
     "availabilityValue": "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
     "goalLabel": "Objectif",
@@ -486,7 +486,7 @@
       },
       {
         "q": "Quels postes visez-vous ?",
-        "a": "Je cherche d'abord un poste Salesforce : administratrice, développeuse ou consultante. J'étudie aussi les postes d'administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting) qui me correspondent."
+        "a": "Je suis ouverte aux postes qui correspondent à mon profil hybride : administratrice, développeuse ou consultante Salesforce, administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting), ou un poste avec une part de cybersécurité, où je suis débutante."
       },
       {
         "q": "Avez-vous une certification Salesforce ?",
@@ -529,8 +529,8 @@
     "sector": "Secteurs d'activité",
     "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
     "roles": "Postes visés",
-    "rolesValuesSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
-    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
+    "rolesValuesSalesforce": "Administratrice, développeuse ou consultante Salesforce · Administratrice systèmes & réseaux orientée DevOps · Cybersécurité (niveau débutant)",
+    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce · Cybersécurité (niveau débutant)",
     "cta": "Prendre contact →"
   },
   "hybrid": {
@@ -567,12 +567,12 @@
         "mine": "Chaque Pull Request est testée automatiquement dans l'org. L'accès à l'org est stocké dans GitHub Secrets (SFDX Auth URL). Après la recette, la mise en production se lance à la main avec Quick Deploy, et une procédure de retour arrière est écrite.",
         "proofs": [
           {
-            "label": "Projet personnel : procédure de release Salesforce",
-            "href": "/projects/cicd-pipeline-setup"
-          },
-          {
             "label": "Projet de formation RNCP 6 : tests Apex automatiques de Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
+          },
+          {
+            "label": "Projet personnel : procédure de release Salesforce",
+            "href": "/projects/cicd-pipeline-setup"
           }
         ],
         "sectorLabel": "Où ça compte",
@@ -676,7 +676,7 @@
     "eyebrow": "Salesforce × sécurité",
     "h1": "Sécurité Salesforce : du modèle de partage au code Apex",
     "lead": "La sécurité d'une org Salesforce se joue à quatre niveaux, et une faille à l'un d'eux annule les trois autres. Pour chacun, voici le principe que j'applique et le projet où je l'ai mis en œuvre.",
-    "honesty": "Ces preuves sont des projets de formation (titre RNCP 6), des projets personnels ou une étude de cas reconstituée : leur nature est indiquée à chaque fois. Mon travail chez LD Digitales reste confidentiel.",
+    "honesty": "Ces preuves sont des projets de formation (titre RNCP 6) ou des projets personnels : leur nature est indiquée à chaque fois. Mon travail chez LD Digitales reste confidentiel.",
     "principleLabel": "Le principe",
     "appliedLabel": "Ce que j'ai fait",
     "layers": [
@@ -711,10 +711,10 @@
             "href": "/projects/ltp-apex-backend-prototype"
           },
           {
-            "text": "8 profils quasi identiques consolidés en 5 Permission Set Groups, pour un audit des accès lisible.",
-            "proof": "Nova Manufacturing",
-            "nature": "Étude de cas reconstituée",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "Un utilisateur d'intégration dédié, avec un Permission Set explicite qui liste les droits objet par objet.",
+            "proof": "Legarant-AXG",
+            "nature": "Projet fil rouge RNCP 6",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
@@ -730,16 +730,16 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Contrôleurs historiques en without sharing, sans aucun test de droits : passage en with sharing explicite, stripInaccessible avant toute écriture, et un test qui vérifie qu'un utilisateur sans droit d'édition ne peut pas modifier le champ.",
-            "proof": "Nova Manufacturing",
-            "nature": "Étude de cas reconstituée",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "Les tests Apex s'exécutent avec cet utilisateur d'intégration : ils vérifient que ses droits suffisent, et que la suppression d'un compte lui est refusée.",
+            "proof": "Legarant-AXG",
+            "nature": "Projet fil rouge RNCP 6",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
       {
         "title": "4. Des intégrations et des déploiements sans secret exposé",
-        "scope": "OAuth, Named Credentials, secrets de CI",
+        "scope": "OAuth, secrets de CI",
         "principle": "Une intégration n'a que les droits dont elle a besoin, et aucun identifiant ne vit dans le code, les métadonnées ou les journaux.",
         "items": [
           {
@@ -747,12 +747,6 @@
             "proof": "Legarant-AXG",
             "nature": "Projet fil rouge RNCP 6",
             "href": "/projects/legarant-axg-salesforce-deployment"
-          },
-          {
-            "text": "Named Credentials à la place d'endpoints REST codés en dur, dont les identifiants étaient visibles dans des Custom Settings.",
-            "proof": "Nova Manufacturing",
-            "nature": "Étude de cas reconstituée",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
           },
           {
             "text": "Identifiants de déploiement dans GitHub Secrets, branches protégées : la validation contre l'org doit passer avant toute fusion.",
@@ -834,7 +828,7 @@
   "workWithMePage": {
     "metaTitle": "Me recruter — Aïcha Imène DAHOUMANE",
     "metaDescription": "Disponibilité, contrats recherchés, postes visés et déroulé d'un recrutement : l'essentiel pour recruter un profil Salesforce & IT Ops en Île-de-France.",
-    "domainsOpen": "Ma recherche principale est Salesforce. Un poste qui mêle Salesforce et infrastructure m'intéresse aussi.",
+    "domainsOpen": "Je suis ouverte à tous ces domaines, et aux postes qui en mêlent plusieurs.",
     "durationLabel": "Contrat",
     "modeLabel": "Mode et secteurs",
     "processTitle": "Comment se passe un recrutement avec moi",

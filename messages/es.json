@@ -19,7 +19,7 @@
   "hero": {
     "title": "Desarrolladora Salesforce e Infraestructura",
     "subtitle": "Apex · LWC · Integraciones · Sistemas",
-    "intro_salesforce": "He trabajado en Salesforce, en sistemas y redes, y en despliegues automatizados. Cuando un problema toca varios de estos ámbitos, puedo seguirlo con cada equipo.",
+    "intro_salesforce": "Tres años de desarrollo Salesforce en empresa: más de 20 clases Apex, más de 20 Flows, LWC y CI/CD. Busco un contrato indefinido en Salesforce, administración de sistemas y redes o DevOps.",
     "intro_itops": "Aprendí el oficio en dos prácticas en una empresa de servicios informáticos, donde desplegué 264 equipos Dell. Aplico los mismos hábitos a este sitio: pruebas automáticas, controles diarios y procedimientos de incidentes.",
     "avatar_alt": "Ilustración de Aïcha Imène DAHOUMANE en su puesto de trabajo, rodeada de los logotipos de Salesforce, Linux y de las herramientas que utiliza",
     "title_salesforce": "Desarrolladora Salesforce e Infraestructura",
@@ -392,9 +392,9 @@
     "languagesLabel": "Idiomas",
     "languagesValue": "Francés (nativo), Inglés (C1 comprensión oral, B2 lectura, Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
     "rolesLabel": "Puestos objetivo",
-    "rolesValue": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValueSalesforce": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce",
+    "rolesValue": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValueSalesforce": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValueItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce · Ciberseguridad (nivel principiante)",
     "availabilityLabel": "Disponibilidad",
     "availabilityValue": "Disponible a partir del 7 de diciembre de 2026 · Entrevistas desde ya · Indefinido · Todos los sectores",
     "goalLabel": "Objetivo",
@@ -486,7 +486,7 @@
       },
       {
         "q": "¿A qué puestos aspiras?",
-        "a": "Busco ante todo un puesto Salesforce: administradora, desarrolladora o consultora. También valoro puestos de administradora de sistemas y redes orientada a DevOps (CI/CD, automatización, scripting) que encajen con mi perfil."
+        "a": "Estoy abierta a los puestos que encajen con mi perfil híbrido: administradora, desarrolladora o consultora Salesforce, administradora de sistemas y redes orientada a DevOps (CI/CD, automatización, scripting), o un puesto con una parte de ciberseguridad, donde soy principiante."
       },
       {
         "q": "¿Tienes alguna certificación Salesforce?",
@@ -529,8 +529,8 @@
     "sector": "Sectores de actividad",
     "sectorValues": "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH",
     "roles": "Puestos buscados",
-    "rolesValuesSalesforce": "Administradora, desarrolladora o consultora Salesforce · También: administradora de sistemas y redes orientada a DevOps",
-    "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce",
+    "rolesValuesSalesforce": "Administradora, desarrolladora o consultora Salesforce · Administradora de sistemas y redes orientada a DevOps · Ciberseguridad (nivel principiante)",
+    "rolesValuesItops": "Administradora de sistemas y redes orientada a DevOps · Administradora, desarrolladora o consultora Salesforce · Ciberseguridad (nivel principiante)",
     "cta": "Ponte en contacto →"
   },
   "hybrid": {
@@ -567,12 +567,12 @@
         "mine": "Cada pull request se prueba automáticamente en la org. El acceso a la org se guarda en GitHub Secrets (SFDX Auth URL). Tras las pruebas de aceptación, la puesta en producción se lanza a mano con Quick Deploy, y hay un procedimiento de vuelta atrás escrito.",
         "proofs": [
           {
-            "label": "Proyecto personal: procedimiento de release Salesforce",
-            "href": "/projects/cicd-pipeline-setup"
-          },
-          {
             "label": "Proyecto de formación RNCP 6: pruebas Apex automáticas de Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
+          },
+          {
+            "label": "Proyecto personal: procedimiento de release Salesforce",
+            "href": "/projects/cicd-pipeline-setup"
           }
         ],
         "sectorLabel": "Dónde importa",
@@ -676,7 +676,7 @@
     "eyebrow": "Salesforce × seguridad",
     "h1": "Seguridad Salesforce: del modelo de colaboración al código Apex",
     "lead": "La seguridad de una org Salesforce se juega en cuatro niveles, y un fallo en uno de ellos anula los otros tres. Para cada uno, este es el principio que aplico y el proyecto donde lo puse en práctica.",
-    "honesty": "Estas pruebas proceden de proyectos de formación (título francés RNCP nivel 6), proyectos personales o un caso de estudio reconstruido: se indica la naturaleza de cada uno. Mi trabajo en LD Digitales sigue siendo confidencial.",
+    "honesty": "Estas pruebas son proyectos de formación (título RNCP 6) o proyectos personales: su naturaleza se indica cada vez. Mi trabajo en LD Digitales sigue siendo confidencial.",
     "principleLabel": "El principio",
     "appliedLabel": "Lo que hice",
     "layers": [
@@ -711,10 +711,10 @@
             "href": "/projects/ltp-apex-backend-prototype"
           },
           {
-            "text": "8 perfiles casi idénticos consolidados en 5 Permission Set Groups, para una auditoría de accesos legible.",
-            "proof": "Nova Manufacturing",
-            "nature": "Caso de estudio reconstruido",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "Un usuario de integración dedicado, con un Permission Set explícito que enumera los derechos objeto por objeto.",
+            "proof": "Legarant-AXG",
+            "nature": "Proyecto integrador RNCP 6",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
@@ -730,16 +730,16 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Controladores heredados en without sharing, sin ninguna prueba de permisos: paso a with sharing explícito, stripInaccessible antes de cualquier escritura y una prueba que verifica que un usuario sin permiso de edición no puede modificar el campo.",
-            "proof": "Nova Manufacturing",
-            "nature": "Caso de estudio reconstruido",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
+            "text": "Las pruebas Apex se ejecutan con este usuario de integración: comprueban que sus derechos bastan y que se le deniega la eliminación de una cuenta.",
+            "proof": "Legarant-AXG",
+            "nature": "Proyecto integrador RNCP 6",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ]
       },
       {
         "title": "4. Integraciones y despliegues sin secretos expuestos",
-        "scope": "OAuth, Named Credentials, secretos de CI",
+        "scope": "OAuth, secretos de CI",
         "principle": "Una integración solo tiene los permisos que necesita, y ninguna credencial vive en el código, los metadatos o los registros.",
         "items": [
           {
@@ -747,12 +747,6 @@
             "proof": "Legarant-AXG",
             "nature": "Proyecto integrador RNCP 6",
             "href": "/projects/legarant-axg-salesforce-deployment"
-          },
-          {
-            "text": "Named Credentials en lugar de endpoints REST codificados de forma fija, cuyas credenciales eran visibles en Custom Settings.",
-            "proof": "Nova Manufacturing",
-            "nature": "Caso de estudio reconstruido",
-            "href": "/projects/nova-manufacturing-classic-to-lightning"
           },
           {
             "text": "Credenciales de despliegue en GitHub Secrets, ramas protegidas: la validación contra la org debe superarse antes de cualquier fusión.",
@@ -834,7 +828,7 @@
   "workWithMePage": {
     "metaTitle": "Contratarme — Aïcha Imène DAHOUMANE",
     "metaDescription": "Disponibilidad, contratos buscados, puestos y proceso de selección: lo esencial para contratar un perfil Salesforce & IT Ops en Île-de-France.",
-    "domainsOpen": "Mi búsqueda principal es Salesforce. También me interesa un puesto que combine Salesforce e infraestructura.",
+    "domainsOpen": "Estoy abierta a todos estos ámbitos y a los puestos que combinen varios.",
     "durationLabel": "Contrato",
     "modeLabel": "Modalidad y sectores",
     "processTitle": "Cómo es un proceso de selección conmigo",

@@ -128,6 +128,26 @@ const summaries: Record<string, Record<"fr" | "en" | "es", ProjectSummary>> = {
       limit: "Mostrada en una Dev Org; todavía nada impide la sobreventa de un autobús.",
     },
   },
+  "workstation-mass-deployment": {
+    fr: {
+      problem: "Un client doit remettre en service 64 PC reconditionnés et recevoir 200 PC neufs.",
+      role: "J'ai effacé et réimagé les 64 PC, puis préparé les 200 PC neufs pour Windows Autopilot.",
+      result: "264 postes Dell déployés, avec un certificat d'effacement pour chacun des 64 PC.",
+      limit: "Je n'ai pas configuré les profils Autopilot ; les postes en échec étaient traités au cas par cas.",
+    },
+    en: {
+      problem: "A client needs 64 refurbished PCs back in service and 200 new PCs delivered.",
+      role: "I wiped and re-imaged the 64 PCs, then prepared the 200 new PCs for Windows Autopilot.",
+      result: "264 Dell workstations deployed, with an erasure certificate for each of the 64 PCs.",
+      limit: "I did not configure the Autopilot profiles; failed devices were handled case by case.",
+    },
+    es: {
+      problem: "Un cliente debe volver a usar 64 PC reacondicionados y recibir 200 PC nuevos.",
+      role: "Borré y reinstalé los 64 PC y después preparé los 200 PC nuevos para Windows Autopilot.",
+      result: "264 equipos Dell desplegados, con un certificado de borrado para cada uno de los 64 PC.",
+      limit: "No configuré los perfiles de Autopilot; los equipos con fallos se trataban caso por caso.",
+    },
+  },
   "digit-learning-salesforce-update": {
     fr: {
       problem: "Dans l'application, un étudiant ne peut suivre qu'une seule formation.",

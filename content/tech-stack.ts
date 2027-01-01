@@ -80,7 +80,7 @@ const TECH_STACK: TechItem[] = [
     abbr: "LW",
     category: "salesforce",
     usage: "work",
-    proof: "/projects/nova-manufacturing-classic-to-lightning",
+    proof: "/projects/wirebright-visualforce-to-lightning",
     context: {
       en: "Reusable Lightning Web Components for custom UI.",
       fr: "Composants LWC réutilisables pour interfaces personnalisées.",
