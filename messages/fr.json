@@ -19,8 +19,8 @@
   "hero": {
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
-    "intro_salesforce": "Des traitements manuels de plusieurs heures ramenés à environ 30 minutes : c'est le résultat de mon travail chez LD Digitales, en trois ans de développement Salesforce (Apex, Flows, LWC, CI/CD). Je cherche un CDI en Salesforce, administration systèmes et réseaux ou DevOps.",
-    "intro_itops": "Trois ans chez LD Digitales : développement Salesforce, avec l'informatique interne, les sauvegardes et le CI/CD, après deux stages où j'ai déployé 264 postes Dell. Je cherche un CDI en administration systèmes et réseaux, DevOps ou Salesforce.",
+    "intro_salesforce": "Des traitements manuels de plusieurs heures ramenés à environ 30 minutes : c'est le résultat de mon travail chez LD Digitales, en trois ans de développement Salesforce (Apex, Flows, LWC, CI/CD).",
+    "intro_itops": "Trois ans chez LD Digitales : développement Salesforce, avec l'informatique interne, les sauvegardes et le CI/CD, après deux stages où j'ai déployé 264 postes Dell.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
     "subtitle_salesforce": "Du CRM aux serveurs, réseaux et pipelines qui l'entourent.",

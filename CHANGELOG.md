@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Accueil** : l'introduction va droit au résultat ; les postes visés restent dans « En bref » et « Me recruter » (FR/EN/ES).
 - **LD Digitales en première preuve** : profil hybride (nouveau premier cas), Sécurité Salesforce et « Me recruter » (FR/EN/ES).
 - **Accueil** : « Où mes deux mondes se rencontrent » tient en une phrase et un lien vers le profil hybride ; sur téléphone, l'accueil passe de 13,5 à 12 écrans (FR/EN/ES).
 - **Parcours IT Ops** : accroche, étiquettes, expérience et « Me recruter » reprennent les trois ans d'informatique interne, de sauvegardes et de CI/CD du CV IT Ops (FR/EN/ES).
