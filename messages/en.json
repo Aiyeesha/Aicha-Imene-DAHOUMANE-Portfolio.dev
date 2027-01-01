@@ -19,7 +19,7 @@
   "hero": {
     "title": "Salesforce & Infrastructure Developer",
     "subtitle": "Apex · LWC · Integrations · Systems",
-    "intro_salesforce": "Three years of Salesforce development in a company: 20+ Apex classes, 20+ Flows, LWC and CI/CD. I am looking for a permanent role in Salesforce, systems and network administration or DevOps.",
+    "intro_salesforce": "Manual work cut from several hours to about 30 minutes: that is the result of my work at LD Digitales, over three years of Salesforce development (Apex, Flows, LWC, CI/CD). I am looking for a permanent role in Salesforce, systems and network administration or DevOps.",
     "intro_itops": "Three years at LD Digitales: Salesforce development, along with internal IT, backups and CI/CD, after two internships where I deployed 264 Dell workstations. I am looking for a permanent role in systems and network administration, DevOps or Salesforce.",
     "avatar_alt": "Illustration of Aïcha Imène DAHOUMANE at her desk, surrounded by the Salesforce and Linux logos and the tools she uses",
     "title_salesforce": "Salesforce & Infrastructure Developer",
@@ -31,7 +31,7 @@
     "proof1_salesforce": "3 years of on-the-job experience",
     "proof2_salesforce": "Public Apex tests on GitHub",
     "proof3_salesforce": "Deployed via CI/CD",
-    "proof1_itops": "3 years of internal IT",
+    "proof1_itops": "Internal IT alongside Salesforce, 3 years",
     "proof2_itops": "264 workstations deployed",
     "proof3_itops": "CI/CD in a company",
     "availability": "Permanent",
@@ -314,7 +314,7 @@
     "apex": "Apex classes built",
     "flows": "Automation Flows",
     "workload": "Instead of several hours of manual work",
-    "projects": "Projects delivered in role (confidential)",
+    "projects": "Projects done on the job, two of them large (confidential)",
     "deployments": "Dell workstations deployed",
     "periodSalesforce": "LD Digitales, Oct 2023 to Dec 2026",
     "periodItops": "Two one-month internships at MIDRANGE Group, between February and May 2023",
@@ -808,7 +808,13 @@
     "intro": "My daily working environment: editor, Salesforce tools, IT Ops, and productivity. Inspired by",
     "visit": "Visit",
     "metaTitle": "Uses & Setup — Aïcha Imène DAHOUMANE",
-    "metaDescription": "My development environment, Salesforce & IT Ops tools, and the references I use daily."
+    "metaDescription": "My development environment, Salesforce & IT Ops tools, and the references I use daily.",
+    "badges": {
+      "free": "Free",
+      "openSource": "Open source",
+      "commercial": "Commercial",
+      "book": "Book"
+    }
   },
   "securityAck": {
     "title": "Security Acknowledgments",
@@ -954,6 +960,7 @@
     "backHome": "Back to home",
     "credentialLink": "View credential",
     "diplomaLink": "View diploma",
+    "certificateLink": "View certificate",
     "breadcrumbHome": "Home",
     "intro": "Earned RNCP degrees, active certifications, and certifications currently in preparation.",
     "breadcrumb": "Breadcrumb",

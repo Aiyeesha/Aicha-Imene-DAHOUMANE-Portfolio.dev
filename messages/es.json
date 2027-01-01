@@ -19,7 +19,7 @@
   "hero": {
     "title": "Desarrolladora Salesforce e Infraestructura",
     "subtitle": "Apex · LWC · Integraciones · Sistemas",
-    "intro_salesforce": "Tres años de desarrollo Salesforce en empresa: más de 20 clases Apex, más de 20 Flows, LWC y CI/CD. Busco un contrato indefinido en Salesforce, administración de sistemas y redes o DevOps.",
+    "intro_salesforce": "Tareas manuales de varias horas reducidas a unos 30 minutos: es el resultado de mi trabajo en LD Digitales, en tres años de desarrollo Salesforce (Apex, Flows, LWC, CI/CD). Busco un contrato indefinido en Salesforce, administración de sistemas y redes o DevOps.",
     "intro_itops": "Tres años en LD Digitales: desarrollo Salesforce, junto con la informática interna, las copias de seguridad y el CI/CD, tras dos prácticas en las que desplegué 264 equipos Dell. Busco un contrato indefinido en administración de sistemas y redes, DevOps o Salesforce.",
     "avatar_alt": "Ilustración de Aïcha Imène DAHOUMANE en su puesto de trabajo, rodeada de los logotipos de Salesforce, Linux y de las herramientas que utiliza",
     "title_salesforce": "Desarrolladora Salesforce e Infraestructura",
@@ -31,7 +31,7 @@
     "proof1_salesforce": "3 años de experiencia en el puesto",
     "proof2_salesforce": "Pruebas Apex públicas en GitHub",
     "proof3_salesforce": "Desplegado con CI/CD",
-    "proof1_itops": "3 años de informática interna",
+    "proof1_itops": "Informática interna como complemento, 3 años",
     "proof2_itops": "264 equipos desplegados",
     "proof3_itops": "CI/CD en empresa",
     "availability": "Indefinido",
@@ -314,7 +314,7 @@
     "apex": "Clases Apex desarrolladas",
     "flows": "Flows de automatización",
     "workload": "En lugar de varias horas de trabajo manual",
-    "projects": "Proyectos realizados en el puesto (confidenciales)",
+    "projects": "Proyectos realizados en el puesto, dos de ellos importantes (confidenciales)",
     "deployments": "Equipos Dell desplegados",
     "periodSalesforce": "LD Digitales, oct. 2023 a dic. 2026",
     "periodItops": "Dos prácticas de un mes en MIDRANGE Group, entre febrero y mayo de 2023",
@@ -808,7 +808,13 @@
     "intro": "Mi entorno de trabajo diario: editor, herramientas Salesforce, IT Ops y productividad. Inspirado en la convención",
     "visit": "Visitar",
     "metaTitle": "Configuración y herramientas — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Mi entorno de desarrollo, mis herramientas de Salesforce e IT Ops, y las referencias que uso a diario."
+    "metaDescription": "Mi entorno de desarrollo, mis herramientas de Salesforce e IT Ops, y las referencias que uso a diario.",
+    "badges": {
+      "free": "Gratuito",
+      "openSource": "Código abierto",
+      "commercial": "Comercial",
+      "book": "Libro"
+    }
   },
   "securityAck": {
     "title": "Agradecimientos de seguridad",
@@ -954,6 +960,7 @@
     "backHome": "Volver al inicio",
     "credentialLink": "Ver el justificante",
     "diplomaLink": "Ver el diploma",
+    "certificateLink": "Ver el certificado",
     "breadcrumbHome": "Inicio",
     "intro": "Diplomas RNCP obtenidos, certificaciones activas y certificaciones actualmente en preparación.",
     "breadcrumb": "Ruta de navegación",

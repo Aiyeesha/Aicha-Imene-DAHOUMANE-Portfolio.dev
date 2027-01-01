@@ -20,7 +20,7 @@
 #   Certification_LINGUASKILL_Page_1.png, inside-lvmh-certificate.pdf,
 #   sf-platform-foundations-certificate.pdf
 # Outputs: <name>.png / .webp / .pdf (image-only PDF, no text layer),
-#   Certification_LINGUASKILL_Page_1.png / .webp, and the *-badge.png
+#   Certification_LINGUASKILL_Page_1.png / .webp, and the *-badge.webp
 #   thumbnails shown on the Certifications page.
 #
 # Areas are given in pixels on a reference render (ref), then converted to
@@ -108,7 +108,8 @@ for badge, src in BADGES.items():
     im.thumbnail((1060, 780))
     canvas = Image.new("RGB", (1100, 820), "white")
     canvas.paste(im, ((1100 - im.width) // 2, (820 - im.height) // 2))
-    canvas.save(f"{OUT}/{badge}.png", optimize=True)
+    canvas.thumbnail((160, 160))  # shown at 40 px
+    canvas.save(f"{OUT}/{badge}.webp", quality=88)
 
 print("ok")
 

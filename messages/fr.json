@@ -19,7 +19,7 @@
   "hero": {
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
-    "intro_salesforce": "Trois ans de développement Salesforce en entreprise : 20+ classes Apex, 20+ Flows, LWC et CI/CD. Je cherche un CDI en Salesforce, administration systèmes et réseaux ou DevOps.",
+    "intro_salesforce": "Des traitements manuels de plusieurs heures ramenés à environ 30 minutes : c'est le résultat de mon travail chez LD Digitales, en trois ans de développement Salesforce (Apex, Flows, LWC, CI/CD). Je cherche un CDI en Salesforce, administration systèmes et réseaux ou DevOps.",
     "intro_itops": "Trois ans chez LD Digitales : développement Salesforce, avec l'informatique interne, les sauvegardes et le CI/CD, après deux stages où j'ai déployé 264 postes Dell. Je cherche un CDI en administration systèmes et réseaux, DevOps ou Salesforce.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
@@ -31,7 +31,7 @@
     "proof1_salesforce": "3 ans d'expérience en poste",
     "proof2_salesforce": "Tests Apex publics sur GitHub",
     "proof3_salesforce": "Déployé par CI/CD",
-    "proof1_itops": "3 ans d'informatique interne",
+    "proof1_itops": "Informatique interne en complément, 3 ans",
     "proof2_itops": "264 postes déployés",
     "proof3_itops": "CI/CD en entreprise",
     "availability": "CDI",
@@ -314,7 +314,7 @@
     "apex": "Classes Apex développées",
     "flows": "Flows d'automatisation",
     "workload": "Au lieu de plusieurs heures de traitement manuel",
-    "projects": "Projets réalisés en poste (confidentiels)",
+    "projects": "Projets réalisés en poste, dont deux importants (confidentiels)",
     "deployments": "Postes Dell déployés",
     "periodSalesforce": "LD Digitales, oct. 2023 à déc. 2026",
     "periodItops": "Deux stages d'un mois chez MIDRANGE Group, entre février et mai 2023",
@@ -808,7 +808,13 @@
     "intro": "Mon environnement de travail au quotidien : éditeur, outils Salesforce, IT Ops, et productivité. Inspiré de la convention",
     "visit": "Visiter",
     "metaTitle": "Setup & Outils — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Mon environnement de développement, mes outils Salesforce et IT Ops, et les références que j'utilise au quotidien."
+    "metaDescription": "Mon environnement de développement, mes outils Salesforce et IT Ops, et les références que j'utilise au quotidien.",
+    "badges": {
+      "free": "Gratuit",
+      "openSource": "Open source",
+      "commercial": "Commercial",
+      "book": "Livre"
+    }
   },
   "securityAck": {
     "title": "Remerciements sécurité",
@@ -954,6 +960,7 @@
     "backHome": "Retour à l'accueil",
     "credentialLink": "Voir le justificatif",
     "diplomaLink": "Voir le diplôme",
+    "certificateLink": "Voir le certificat",
     "breadcrumbHome": "Accueil",
     "intro": "Diplômes RNCP obtenus, certifications actives et certifications en cours de préparation.",
     "breadcrumb": "Fil d'Ariane",

@@ -20,7 +20,7 @@ import { projectCardImage } from "@/lib/data/projectAssets";
 // Image with fallback: gallery src → cover.webp → empty background. Gallery
 // entries stored in the database may point to renamed files. `src` is null
 // when the project has neither, and the placeholder is shown directly.
-function CoverImage({ src, fallback, alt }: { src: string | null; fallback?: string; alt: string }) {
+function CoverImage({ src, fallback, alt, eager = false }: { src: string | null; fallback?: string; alt: string; eager?: boolean }) {
   const [imgSrc, setImgSrc] = useState(src ?? "");
   const [failed, setFailed] = useState(src === null);
 
@@ -40,7 +40,9 @@ function CoverImage({ src, fallback, alt }: { src: string | null; fallback?: str
       fill
       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
       className="object-cover"
-      loading="lazy"
+      // First card: the largest element of the first screen, loaded at once.
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       unoptimized
       onError={() => {
         if (fallback && imgSrc !== fallback) {
@@ -222,7 +224,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
   const main = grouped ? filtered.filter(isMain) : filtered;
   const others = grouped ? filtered.filter((p) => !isMain(p)) : [];
 
-  const renderCard = (p: ProjectCard, idx: number) => (
+  const renderCard = (p: ProjectCard, idx: number, eager = false) => (
     <Reveal className="h-full" key={p.slug} delayMs={Math.min(280, idx * 60)}>
       <GlowCard className="card flex h-full flex-col overflow-hidden">
         {/* Cover image */}
@@ -231,6 +233,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
             src={projectCardImage(p.slug, p.gallery)?.src ?? null}
             fallback={projectCardImage(p.slug, p.gallery)?.fallback ?? undefined}
             alt={p.title}
+            eager={eager}
           />
           {/* Client logo, in a white tile over the cover; nothing if missing.
             Decorative (alt=""): the project title follows. */}
@@ -457,7 +460,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           minmax(auto, 1fr), and cards could not shrink below their content
           width, overflowing at 320px. */}
       {projects.length > 0 && (
-        <div className={GRID}>{main.map(renderCard)}</div>
+        <div className={GRID}>{main.map((p, i) => renderCard(p, i, i === 0))}</div>
       )}
       {/* Closed <details>: the other cards stay in the DOM but off the first view */}
       {others.length > 0 && (
@@ -465,7 +468,7 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           <summary className="tap-target inline-flex cursor-pointer items-center rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm font-medium hover:bg-black/10 dark:hover:bg-white/10 soft-ring">
             {t("moreProjects", { count: others.length })}
           </summary>
-          <div className={`mt-6 ${GRID}`}>{others.map(renderCard)}</div>
+          <div className={`mt-6 ${GRID}`}>{others.map((p, i) => renderCard(p, i))}</div>
         </details>
       )}
       {/* ── Empty state: no match for the search / filters ──────────── */}

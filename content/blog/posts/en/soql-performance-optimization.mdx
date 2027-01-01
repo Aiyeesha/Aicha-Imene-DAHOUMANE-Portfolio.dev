@@ -2,7 +2,7 @@
 title: "SOQL Performance Optimization: From Slow Queries to Sub-Second Results"
 excerpt: "Practical techniques to write faster SOQL queries in Salesforce: indexes, selective filters, query plans, and common anti-patterns to eliminate."
 date: "2025-05-05"
-updatedDate: "2026-11-04"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"]
 projects: ["fasha-apex-backend-optimization", "idemconnect-apex-backend"]
 ---
@@ -218,8 +218,9 @@ Negative conditions (`!=`, `NOT IN`, `NOT LIKE`) prevent index use and force ful
 // ❌ Can't use index
 WHERE StageName != 'Closed Won'
 
-// ✅ Reframe as positive conditions
+// ✅ Positive conditions, with an indexed field (StageName isn't one)
 WHERE StageName IN ('Prospecting', 'Qualification', 'Proposal')
+AND CreatedDate = LAST_N_DAYS:90
 ```
 
 ## 10. Request Custom Indexes for High-Volume Filters

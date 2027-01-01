@@ -2,7 +2,7 @@
 title: "Optimización de rendimiento SOQL: de consultas lentas a resultados en menos de un segundo"
 excerpt: "Técnicas prácticas para escribir consultas SOQL más rápidas en Salesforce: índices, filtros selectivos, planes de consulta y anti-patrones comunes a eliminar."
 date: "2025-05-05"
-updatedDate: "2026-11-04"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"]
 projects: ["fasha-apex-backend-optimization", "idemconnect-apex-backend"]
 ---
@@ -218,8 +218,9 @@ Las condiciones negativas (`!=`, `NOT IN`, `NOT LIKE`) impiden el uso de índice
 // ❌ No puede usar índice
 WHERE StageName != 'Closed Won'
 
-// ✅ Replantéalo como condiciones positivas
+// ✅ Condiciones positivas, con un campo indexado (StageName no lo está)
 WHERE StageName IN ('Prospecting', 'Qualification', 'Proposal')
+AND CreatedDate = LAST_N_DAYS:90
 ```
 
 ## 10. Solicita índices personalizados para filtros de alto volumen

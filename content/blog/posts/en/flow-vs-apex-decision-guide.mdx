@@ -2,7 +2,7 @@
 title: "Flow Builder vs Apex: When to Choose What?"
 excerpt: "Practical decision guide for choosing between Flow Builder and Apex for your Salesforce automation needs."
 date: "2026-02-10"
-updatedDate: "2026-09-26"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "Flow", "Apex", "Automation", "Architecture"]
 featured: false
 projects: ["tours-for-life-salesforce-solution", "digit-learning-salesforce-update"]
@@ -17,7 +17,7 @@ Salesforce recommends the **"Clicks, not Code"** philosophy: prefer declarative 
 **Why?**
 - ✅ Faster development
 - ✅ Easier maintenance (visual interface)
-- ✅ Fewer tests required (no 75% coverage)
+- ✅ Fewer tests required (75% coverage only applies when deploying active flows without screens to production)
 - ✅ Accessible to non-developer admins
 
 **But beware**: this principle has limits. Sometimes code is the best option.
@@ -31,7 +31,7 @@ Salesforce recommends the **"Clicks, not Code"** philosophy: prefer declarative 
 | **Critical performance** | ⚠️ Limited | ✅ Optimizable |
 | **Reusability** | ⚠️ Limited | ✅ Service layer |
 | **Maintenance** | ✅ Visual interface | ⚠️ Requires dev skills |
-| **Testing** | ✅ No coverage required | ❌ 75% minimum |
+| **Testing** | ✅ 75% of active flows without screens, only when deployed as active to production | ❌ 75% of the code, always |
 | **Debugging** | ⚠️ Debug Logs | ✅ Debug logs + IDE |
 | **Bulk operations** | ⚠️ Watch limits | ✅ Full control |
 | **External integrations** | ⚠️ HTTP Callout action for simple REST calls | ✅ Total control (authentication, transformation, retries) |

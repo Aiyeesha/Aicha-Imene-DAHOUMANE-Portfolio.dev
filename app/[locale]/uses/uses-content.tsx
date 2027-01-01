@@ -147,10 +147,17 @@ export default async function UsesContent({ locale }: { locale: string }) {
     backHome:   tc("backHome"),
   };
 
+  const badgeText: Record<string, string> = {
+    free:          t("badges.free"),
+    "open-source": t("badges.openSource"),
+    commercial:    t("badges.commercial"),
+    book:          t("badges.book"),
+  };
+
   function Badge({ label }: { label: string }) {
     return (
       <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${BADGE_CLASSES[label] ?? BADGE_CLASSES.paid}`}>
-        {label}
+        {badgeText[label] ?? label}
       </span>
     );
   }

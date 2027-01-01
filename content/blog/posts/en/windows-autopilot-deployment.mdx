@@ -2,7 +2,7 @@
 title: "Windows Autopilot: Deploying Workstations at Scale, Step by Step"
 excerpt: "A guide to deploying Dell workstations at scale using Windows Autopilot and Intune: from hardware hash collection to first user login."
 date: "2025-06-02"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -147,10 +147,10 @@ Assign all apps as **Required** to the All Devices group (not Available).
 
 When a user receives their device and powers on:
 
-1. Machine boots to **branded OOBE** (your company logo/name if configured)
-2. User enters **corporate email address**
-3. Microsoft Entra ID authenticates → MFA challenge (if configured)
-4. Autopilot profile downloads automatically
+1. Machine boots to **OOBE**, the first-time Windows setup screen
+2. The device connects to the network, then **downloads its Autopilot profile**
+3. User enters **corporate email address** on the company-branded page (if configured)
+4. Microsoft Entra ID authenticates → MFA challenge (if configured)
 5. Intune begins enrolling the device
 6. Apps and policies deploy in background (10–30 min depending on app volume)
 7. User reaches the **Windows desktop**

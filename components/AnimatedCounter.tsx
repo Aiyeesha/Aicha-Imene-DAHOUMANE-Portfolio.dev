@@ -16,6 +16,8 @@ import { useRevealOnScroll } from "@/components/useRevealOnScroll";
 type Props = {
   /** Target value */
   value: number;
+  /** Prefix shown before the number (e.g. "~") */
+  prefix?: string;
   /** Suffix shown after the number (e.g. "%", "+") */
   suffix?: string;
   className?: string;
@@ -24,7 +26,7 @@ type Props = {
 const DURATION_MS = 1200;
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export default function AnimatedCounter({ value, suffix = "", className = "" }: Props) {
+export default function AnimatedCounter({ value, prefix = "", suffix = "", className = "" }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const locale = useLocale();
   const intlLocale = locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-US";
@@ -57,12 +59,12 @@ export default function AnimatedCounter({ value, suffix = "", className = "" }: 
   // Screen readers get the final value through aria-label instead of "0" or
   // every intermediate number. role="img" is needed: aria-label is not
   // allowed on a generic <span> (ARIA 1.2).
-  const ariaLabel = `${value.toLocaleString(intlLocale)}${suffix}`;
+  const ariaLabel = `${prefix}${value.toLocaleString(intlLocale)}${suffix}`;
 
   return (
     <span ref={ref} className={className} role="img" aria-label={ariaLabel}>
       {/* Intermediate values are hidden from screen readers */}
-      <span aria-hidden="true">{shown.toLocaleString(intlLocale)}{suffix}</span>
+      <span aria-hidden="true">{prefix}{shown.toLocaleString(intlLocale)}{suffix}</span>
     </span>
   );
 }

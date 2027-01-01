@@ -2,7 +2,7 @@
 title: "Windows Autopilot : déployer des postes en masse, pas à pas"
 excerpt: "Guide pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune : de la collecte des hashs matériels au premier login utilisateur."
 date: "2025-06-02"
-updatedDate: "2026-12-31"
+updatedDate: "2027-01-01"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
@@ -147,10 +147,10 @@ Toutes les applications doivent être affectées comme **Requises** au groupe To
 
 Quand un utilisateur reçoit son appareil et le démarre :
 
-1. La machine démarre sur l'**OOBE personnalisée** (logo/nom de votre entreprise si configuré)
-2. L'utilisateur saisit son **adresse email professionnelle**
-3. Microsoft Entra ID authentifie l'utilisateur → défi MFA (si configuré)
-4. Le profil Autopilot se télécharge automatiquement
+1. La machine démarre sur l'**OOBE**, l'écran de première configuration de Windows
+2. L'appareil se connecte au réseau, puis **télécharge son profil Autopilot**
+3. L'utilisateur saisit son **adresse email professionnelle** sur la page aux couleurs de l'entreprise (si configurée)
+4. Microsoft Entra ID authentifie l'utilisateur → défi MFA (si configuré)
 5. Intune commence l'enrôlement de l'appareil
 6. Les applications et les stratégies se déploient en arrière-plan (10–30 min selon le volume)
 7. L'utilisateur atteint le **bureau Windows**

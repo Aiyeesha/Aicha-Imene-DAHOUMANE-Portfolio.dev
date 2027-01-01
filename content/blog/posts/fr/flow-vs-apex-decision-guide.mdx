@@ -2,7 +2,7 @@
 title: "Flow Builder vs Apex : Quand choisir quoi ?"
 excerpt: "Guide de décision pratique pour choisir entre Flow Builder et Apex selon vos besoins d'automatisation Salesforce."
 date: "2026-02-10"
-updatedDate: "2026-09-26"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "Flow", "Apex", "Automation", "Architecture"]
 featured: false
 projects: ["tours-for-life-salesforce-solution", "digit-learning-salesforce-update"]
@@ -17,7 +17,7 @@ Salesforce recommande la philosophie **"Clicks, not Code"** : privilégier les o
 **Pourquoi ?**
 - ✅ Développement plus rapide
 - ✅ Maintenance facilitée (interface visuelle)
-- ✅ Moins de tests requis (pas de 75% de couverture)
+- ✅ Moins de tests requis (75 % de couverture exigés seulement pour déployer en production des flows actifs sans écran)
 - ✅ Accessible aux admins non-développeurs
 
 **Mais attention** : ce principe a des limites. Parfois, le code est la meilleure option.
@@ -31,7 +31,7 @@ Salesforce recommande la philosophie **"Clicks, not Code"** : privilégier les o
 | **Performance critique** | ⚠️ Limité | ✅ Optimisable |
 | **Réutilisabilité** | ⚠️ Limitée | ✅ Service layer |
 | **Maintenance** | ✅ Interface visuelle | ⚠️ Compétences de développement requises |
-| **Tests** | ✅ Pas de couverture requise | ❌ 75% minimum |
+| **Tests** | ✅ 75 % des flows actifs sans écran, seulement s'ils sont déployés actifs en production | ❌ 75 % du code, toujours |
 | **Débogage** | ⚠️ Journaux de débogage | ✅ Journaux de débogage + IDE |
 | **Traitements en masse** | ⚠️ Attention aux limites | ✅ Contrôle total |
 | **Intégrations externes** | ⚠️ Action HTTP Callout pour les appels REST simples | ✅ Contrôle total (authentification, transformation, reprises) |

@@ -2,7 +2,7 @@
 title: "Gestion des sandboxes Salesforce : types, stratégie de rafraîchissement et workflow de déploiement"
 excerpt: "Comment gérer efficacement les sandboxes Salesforce : choisir le bon type, planifier les rafraîchissements, anonymiser les données pour la conformité et mettre en place un workflow de déploiement propre de dev à production."
 date: "2025-12-08"
-updatedDate: "2026-09-26"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"]
 projects: ["cicd-pipeline-setup"]
 ---
@@ -208,8 +208,8 @@ jobs:
 
       - name: Authentifier sur le sandbox Intégration
         run: |
-          echo "${{ secrets.INTEGRATION_SFDX_AUTH_URL }}" > auth.json
-          sf org login sfdx-url --sfdx-url-file auth.json --alias integration
+          echo "${{ secrets.INTEGRATION_SFDX_AUTH_URL }}" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias integration
 
       - name: Valider le déploiement
         run: |

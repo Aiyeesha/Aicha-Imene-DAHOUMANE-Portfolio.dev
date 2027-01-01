@@ -2,7 +2,7 @@
 title: "Flow Builder vs Apex: ¿cuándo elegir cada uno?"
 excerpt: "Guía práctica de decisión para elegir entre Flow Builder y Apex según las necesidades de automatización de tu Salesforce."
 date: "2026-02-10"
-updatedDate: "2026-09-26"
+updatedDate: "2027-01-01"
 tags: ["Salesforce", "Flow", "Apex", "Automation", "Architecture"]
 featured: false
 projects: ["tours-for-life-salesforce-solution", "digit-learning-salesforce-update"]
@@ -17,7 +17,7 @@ Salesforce recomienda la filosofía **"Clics, no código"**: preferir las herram
 **¿Por qué?**
 - ✅ Desarrollo más rápido
 - ✅ Mantenimiento más sencillo (interfaz visual)
-- ✅ Menos tests requeridos (sin cobertura del 75%)
+- ✅ Menos tests requeridos (el 75 % de cobertura solo se exige al desplegar en producción flows activos sin pantalla)
 - ✅ Accesible para administradores sin perfil de desarrollador
 
 **Pero cuidado**: este principio tiene límites. A veces el código es la mejor opción.
@@ -31,7 +31,7 @@ Salesforce recomienda la filosofía **"Clics, no código"**: preferir las herram
 | **Rendimiento crítico** | ⚠️ Limitado | ✅ Optimizable |
 | **Reutilización** | ⚠️ Limitada | ✅ Capa de servicio |
 | **Mantenimiento** | ✅ Interfaz visual | ⚠️ Requiere perfil técnico |
-| **Testing** | ✅ Sin cobertura requerida | ❌ 75% mínimo |
+| **Testing** | ✅ 75 % de los flows activos sin pantalla, solo si se despliegan activos en producción | ❌ 75 % del código, siempre |
 | **Depuración** | ⚠️ Debug Logs | ✅ Debug logs + IDE |
 | **Operaciones masivas** | ⚠️ Cuidado con los límites | ✅ Control total |
 | **Integraciones externas** | ⚠️ Acción HTTP Callout para llamadas REST simples | ✅ Control total (autenticación, transformación, reintentos) |
