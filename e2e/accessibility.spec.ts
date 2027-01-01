@@ -247,6 +247,27 @@ test.describe("WCAG 2.2 AA — Audit automatisé", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   });
 
+  // The switch is a client-side navigation: the server does not render <html>
+  // again, so page.goto() alone (test above) cannot catch a stale lang.
+  test("Le changement de langue met à jour <html lang>", async ({ page }) => {
+    const html = page.locator("html");
+    await page.goto("/fr/about");
+    await expect(html).toHaveAttribute("lang", "fr");
+    // Lost on a full reload: proves the switch stays client-side.
+    await page.evaluate(() => { document.documentElement.dataset.noReload = "1"; });
+
+    for (const locale of ["en", "es", "fr"]) {
+      await page.getByRole("link", { name: locale.toUpperCase(), exact: true }).first().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/about$`));
+      await expect(html).toHaveAttribute("lang", locale);
+    }
+    await expect(html).toHaveAttribute("data-no-reload", "1");
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/es\/about$/);
+    await expect(html).toHaveAttribute("lang", "es");
+  });
+
   test("Tous les champs du formulaire ont un label associé", async ({ page }) => {
     await page.goto("/en");
     await waitForReady(page);
