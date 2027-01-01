@@ -72,19 +72,19 @@ const summaries: Record<string, Record<"fr" | "en" | "es", ProjectSummary>> = {
     fr: {
       problem: "Une équipe commerciale a besoin de trois règles automatiques sur ses comptes et ses commandes.",
       role: "J'ai conçu et écrit le trigger, les handlers, le batch mensuel, les tests et la documentation.",
-      result: "3 règles sur 3 en place, 23 tests réussis, 90 % de couverture.",
+      result: "3 règles sur 3 en place, 23 tests réussis, 91 % de couverture.",
       limit: "Une commande qui passe directement de « Cancelled » à « Activated » échappe au contrôle.",
     },
     en: {
       problem: "A sales team needs three automatic rules on its accounts and orders.",
       role: "I designed and wrote the trigger, handlers, monthly batch, tests and documentation.",
-      result: "3 out of 3 rules in place, 23 passing tests, 90% coverage.",
+      result: "3 out of 3 rules in place, 23 passing tests, 91% coverage.",
       limit: "An order moving straight from \"Cancelled\" to \"Activated\" is not checked.",
     },
     es: {
       problem: "Un equipo comercial necesita tres reglas automáticas en sus cuentas y pedidos.",
       role: "Diseñé y escribí el trigger, los handlers, el batch mensual, las pruebas y la documentación.",
-      result: "3 reglas de 3 implementadas, 23 pruebas superadas, 90 % de cobertura.",
+      result: "3 reglas de 3 implementadas, 23 pruebas superadas, 91 % de cobertura.",
       limit: "Un pedido que pasa directamente de «Cancelled» a «Activated» escapa al control.",
     },
   },

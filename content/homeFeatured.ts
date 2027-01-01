@@ -39,9 +39,9 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
     {
       slug: "idemconnect-apex-backend",
       result: {
-        fr: "23 tests unitaires, 100 % de réussite, 90 % de couverture",
-        en: "23 unit tests, 100% passing, 90% coverage",
-        es: "23 pruebas unitarias, 100 % superadas, 90 % de cobertura",
+        fr: "23 tests unitaires, 100 % de réussite, 91 % de couverture",
+        en: "23 unit tests, 100% passing, 91% coverage",
+        es: "23 pruebas unitarias, 100 % superadas, 91 % de cobertura",
       },
     },
     {

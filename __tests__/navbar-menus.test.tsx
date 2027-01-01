@@ -57,6 +57,7 @@ describe("Menu Projets", () => {
     expect(items().map((el) => el.getAttribute("href"))).toEqual([
       ...Array.from({ length: 6 }, (_, i) => `/en/projects/ops-${i}`),
       "/en/projects?tab=security",
+      "/en/salesforce-security",
       "/en/projects",
     ]);
   });

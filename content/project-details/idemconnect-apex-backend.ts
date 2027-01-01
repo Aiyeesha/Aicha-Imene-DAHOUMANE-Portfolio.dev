@@ -51,15 +51,15 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Apex backend development (iDEM Connect)",
-      "heroSubtitle": "A full Apex backend for iDEM Connect's sales force: trigger + handlers, monthly batch, scheduler, 3 business rules, end-to-end CRUD/FLS security, 23 tests, 90% org-wide coverage."
+      "heroSubtitle": "A full Apex backend for iDEM Connect's sales force: trigger + handlers, monthly batch, scheduler, 3 business rules, end-to-end CRUD/FLS security, 23 tests, 91% org-wide coverage."
     },
     "fr": {
       "title": "Développement backend Apex (iDEM Connect)",
-      "heroSubtitle": "Backend Apex complet pour la force de vente d'iDEM Connect : trigger + handlers, batch mensuel, scheduler, 3 règles métier, sécurité CRUD/FLS de bout en bout, 23 tests, 90 % de couverture org-wide."
+      "heroSubtitle": "Backend Apex complet pour la force de vente d'iDEM Connect : trigger + handlers, batch mensuel, scheduler, 3 règles métier, sécurité CRUD/FLS de bout en bout, 23 tests, 91 % de couverture org-wide."
     },
     "es": {
       "title": "Desarrollo backend Apex (iDEM Connect)",
-      "heroSubtitle": "Un backend Apex completo para el equipo de ventas de iDEM Connect: trigger + handlers, batch mensual, scheduler, 3 reglas de negocio, seguridad CRUD/FLS de extremo a extremo, 23 tests, 90% de cobertura a nivel de org."
+      "heroSubtitle": "Un backend Apex completo para el equipo de ventas de iDEM Connect: trigger + handlers, batch mensual, scheduler, 3 reglas de negocio, seguridad CRUD/FLS de extremo a extremo, 23 tests, 91% de cobertura a nivel de org."
     }
   }
 };

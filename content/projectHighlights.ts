@@ -314,13 +314,13 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
     "fr": [
       "3 règles métier (RG-01/02/03) implémentées selon un pattern trigger-handler strict, sans aucune logique dans le trigger",
       "Batch et Scheduler pour la relance mensuelle automatique des comptes inactifs, avec déduplication paramétrable",
-      "23 tests unitaires, 100 % de réussite, 90 % de couverture globale, détail par classe documenté",
+      "23 tests unitaires, 100 % de réussite, 91 % de couverture globale, détail par classe documenté",
       "Sécurité appliquée partout : WITH SECURITY_ENFORCED, stripInaccessible et contrôles CRUD/FLS explicites sur les filtres WHERE, que cette clause ne couvre pas"
     ],
     "es": [
       "3 reglas de negocio (RG-01/02/03) implementadas con un patrón trigger-handler estricto, sin ninguna lógica en el trigger",
       "Batch y Scheduler para la reactivación mensual automática de cuentas inactivas, con deduplicación configurable",
-      "23 pruebas unitarias, 100 % superadas, 90 % de cobertura global, desglose por clase documentado",
+      "23 pruebas unitarias, 100 % superadas, 91 % de cobertura global, desglose por clase documentado",
       "Seguridad aplicada en todo el código: WITH SECURITY_ENFORCED, stripInaccessible y comprobaciones CRUD/FLS explícitas en los filtros WHERE, que esa cláusula no cubre"
     ]
   },

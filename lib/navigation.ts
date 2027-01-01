@@ -9,8 +9,9 @@
 //   order. "testimonials" shows only when testimonials are published.
 // - Primary call to action (PRIMARY_CTA_ID): the "Hire me" button, the same on
 //   desktop (header) and mobile (top of the drawer's buttons).
-// - Secondary pages (/uses, /salesforce-security, /colophon…) are left out of
-//   the menus on purpose: they are in the footer and the command palette.
+// - Secondary pages (/uses, /colophon…) are left out of the menus on purpose:
+//   they are in the footer and the command palette. /salesforce-security is
+//   also in the desktop "Projects" menu (components/navbar/ProjectsMenu.tsx).
 //
 // Kept honest by __tests__/navigation-consistency.test.ts.
 
