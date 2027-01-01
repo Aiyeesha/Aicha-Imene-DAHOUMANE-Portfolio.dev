@@ -31,12 +31,12 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Risk Assessment Matrix — methodical risk register",
-      "heroSubtitle": "A risk register that follows a written method — ISO/IEC 27005:2022 or EBIOS Risk Manager — and checks itself: scores, treatment, formal acceptance by the right authority and reviews, with reports, safe CSV import/export and a web interface",
+      "heroSubtitle": "A risk register that follows a written method (ISO/IEC 27005:2022 or EBIOS Risk Manager) and checks itself: scores, treatment, formal acceptance by the right authority and reviews, with reports, safe CSV import/export and a web interface",
       "sections": [
         {
           "type": "text",
           "title": "Context",
-          "body": "I rebuilt this project from scratch, replacing two older prototypes (an English risk matrix and its French rebuild). The aim: a risk register a small or mid-sized organisation can defend in front of management or an ISO/IEC 27001 auditor. The method — scales, grid, appetite, acceptance authorities — is written in a file and validated; every risk is then checked against it automatically. Atelier Lumen, the fictional company of my incident response tabletop exercise, provides the example registers."
+          "body": "I rebuilt this project from scratch, replacing two older prototypes (an English risk matrix and its French rebuild). The aim: a risk register a small or mid-sized organisation can defend in front of management or an ISO/IEC 27001 auditor. The method (scales, grid, appetite, acceptance authorities) is written in a file and validated; every risk is then checked against it automatically. Atelier Lumen, the fictional company of my incident response tabletop exercise, provides the example registers."
         },
         {
           "type": "bullets",
@@ -55,7 +55,7 @@ const details: ProjectDetails = {
           "items": [
             "A consistent method: monotonic grid, every level used, an acceptance authority for each level above the appetite, shorter reviews for more severe risks",
             "Residual risk never above inherent risk without a justification",
-            "Formal acceptance required when the residual risk stays above the appetite and nothing is under way to reduce it (ISO/IEC 27001, 6.1.3) — signed by the authority set by the method, for its maximum duration",
+            "Formal acceptance required when the residual risk stays above the appetite and nothing is under way to reduce it (ISO/IEC 27001, 6.1.3): signed by the authority set by the method, for its maximum duration",
             "Next review within the frequency of the residual level; chronological history",
             "Errors (invalid data) are kept apart from warnings (overdue measure or review, expired acceptance); --strict makes warnings blocking"
           ]
@@ -153,12 +153,12 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Matrice d'évaluation des risques — registre méthodique",
-      "heroSubtitle": "Un registre de risques qui suit une méthode écrite — ISO/IEC 27005:2022 ou EBIOS Risk Manager — et se vérifie lui-même : notes, traitement, acceptation formelle par la bonne autorité et revues, avec rapports, import/export CSV sûrs et interface web",
+      "heroSubtitle": "Un registre de risques qui suit une méthode écrite (ISO/IEC 27005:2022 ou EBIOS Risk Manager) et se vérifie lui-même : notes, traitement, acceptation formelle par la bonne autorité et revues, avec rapports, import/export CSV sûrs et interface web",
       "sections": [
         {
           "type": "text",
           "title": "Contexte",
-          "body": "J'ai reconstruit ce projet de zéro, en remplacement de deux anciens prototypes (une matrice de risques en anglais et sa reconstruction en français). L'objectif : un registre de risques qu'une PME ou une ETI peut défendre devant sa direction ou un auditeur ISO/IEC 27001. La méthode — échelles, grille, appétence, autorités d'acceptation — est écrite dans un fichier et vérifiée ; chaque risque est ensuite contrôlé automatiquement par rapport à elle. Atelier Lumen, l'entreprise fictive de mon exercice sur table de réponse aux incidents, fournit les registres d'exemple."
+          "body": "J'ai reconstruit ce projet de zéro, en remplacement de deux anciens prototypes (une matrice de risques en anglais et sa reconstruction en français). L'objectif : un registre de risques qu'une PME ou une ETI peut défendre devant sa direction ou un auditeur ISO/IEC 27001. La méthode (échelles, grille, appétence, autorités d'acceptation) est écrite dans un fichier et vérifiée ; chaque risque est ensuite contrôlé automatiquement par rapport à elle. Atelier Lumen, l'entreprise fictive de mon exercice sur table de réponse aux incidents, fournit les registres d'exemple."
         },
         {
           "type": "bullets",
@@ -177,7 +177,7 @@ const details: ProjectDetails = {
           "items": [
             "Une méthode cohérente : grille monotone, chaque niveau utilisé, une autorité d'acceptation pour chaque niveau au-dessus de l'appétence, revues plus fréquentes pour les risques plus graves",
             "Risque résiduel jamais supérieur à l'inhérent sans justification",
-            "Acceptation formelle exigée quand le risque résiduel reste au-dessus de l'appétence et que plus rien n'est en cours pour le réduire (ISO/IEC 27001, 6.1.3) — signée par l'autorité prévue par la méthode, pour sa durée maximale",
+            "Acceptation formelle exigée quand le risque résiduel reste au-dessus de l'appétence et que plus rien n'est en cours pour le réduire (ISO/IEC 27001, 6.1.3) : signée par l'autorité prévue par la méthode, pour sa durée maximale",
             "Prochaine revue dans la fréquence du niveau résiduel ; historique chronologique",
             "Erreurs (données invalides) distinctes des avertissements (mesure ou revue en retard, acceptation expirée) ; --strict rend les avertissements bloquants"
           ]
@@ -275,12 +275,12 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Matriz de evaluación de riesgos — registro metódico",
-      "heroSubtitle": "Un registro de riesgos que sigue un método escrito — ISO/IEC 27005:2022 o EBIOS Risk Manager — y se verifica a sí mismo: puntuaciones, tratamiento, aceptación formal por la autoridad correcta y revisiones, con informes, importación/exportación CSV segura e interfaz web",
+      "heroSubtitle": "Un registro de riesgos que sigue un método escrito (ISO/IEC 27005:2022 o EBIOS Risk Manager) y se verifica a sí mismo: puntuaciones, tratamiento, aceptación formal por la autoridad correcta y revisiones, con informes, importación/exportación CSV segura e interfaz web",
       "sections": [
         {
           "type": "text",
           "title": "Contexto",
-          "body": "Reconstruí este proyecto desde cero, en sustitución de dos prototipos anteriores (una matriz de riesgos en inglés y su reconstrucción en francés). El objetivo: un registro de riesgos que una pyme pueda defender ante su dirección o un auditor ISO/IEC 27001. El método — escalas, matriz, apetito, autoridades de aceptación — se escribe en un archivo y se valida; después, cada riesgo se comprueba automáticamente con él. Atelier Lumen, la empresa ficticia de mi ejercicio de simulación de respuesta a incidentes, aporta los registros de ejemplo."
+          "body": "Reconstruí este proyecto desde cero, en sustitución de dos prototipos anteriores (una matriz de riesgos en inglés y su reconstrucción en francés). El objetivo: un registro de riesgos que una pyme pueda defender ante su dirección o un auditor ISO/IEC 27001. El método (escalas, matriz, apetito, autoridades de aceptación) se escribe en un archivo y se valida; después, cada riesgo se comprueba automáticamente con él. Atelier Lumen, la empresa ficticia de mi ejercicio de simulación de respuesta a incidentes, aporta los registros de ejemplo."
         },
         {
           "type": "bullets",
@@ -299,7 +299,7 @@ const details: ProjectDetails = {
           "items": [
             "Un método coherente: matriz monótona, todos los niveles usados, una autoridad de aceptación para cada nivel por encima del apetito, revisiones más frecuentes para los riesgos más graves",
             "Riesgo residual nunca superior al inherente sin justificación",
-            "Aceptación formal obligatoria cuando el riesgo residual sigue por encima del apetito y ya nada está en curso para reducirlo (ISO/IEC 27001, 6.1.3) — firmada por la autoridad prevista en el método, por su duración máxima",
+            "Aceptación formal obligatoria cuando el riesgo residual sigue por encima del apetito y ya nada está en curso para reducirlo (ISO/IEC 27001, 6.1.3): firmada por la autoridad prevista en el método, por su duración máxima",
             "Próxima revisión dentro de la frecuencia del nivel residual; historial cronológico",
             "Errores (datos no válidos) separados de los avisos (medida o revisión atrasada, aceptación vencida); --strict hace que los avisos bloqueen"
           ]

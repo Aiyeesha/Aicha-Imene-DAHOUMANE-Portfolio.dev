@@ -6,7 +6,7 @@ tags: ["IT Ops", "Active Directory", "GPO", "Windows Server", "Security"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-A poorly designed Active Directory or a tangle of conflicting GPOs is one of the most painful technical debts an IT team can inherit. Here's how to design it right from the start — or clean up what you have.
+A poorly designed Active Directory or a tangle of conflicting GPOs is one of the most painful technical debts an IT team can inherit. Here's how to design it right from the start, or clean up what you have.
 
 ## OU Structure: The Foundation
 
@@ -25,7 +25,7 @@ domain.local
     └── Sales
 ```
 
-**Problem:** If Paris IT and Lyon IT need the same GPO, you apply it to both OUs — or use WMI filters. Duplication and drift.
+**Problem:** If Paris IT and Lyon IT need the same GPO, you apply it to both OUs, or use WMI filters. Duplication and drift.
 
 ### Recommended: Functional + Type Split
 
@@ -74,7 +74,7 @@ GPO: Users-Mapped-Drives-Sales
 
 ### 2. Computer vs. User Settings
 
-GPOs have two sides — Computer Configuration and User Configuration. Keep them separate:
+GPOs have two sides: Computer Configuration and User Configuration. Keep them separate:
 
 | Criterion | Computer Config GPO | User Config GPO |
 |--|---------------------|-----------------|
@@ -91,7 +91,7 @@ GPOs have two sides — Computer Configuration and User Configuration. Keep them
 
 By default, GPOs from parent OUs apply to child OUs. You can control this with:
 
-- **Block Inheritance** on an OU: child OU ignores parent GPOs. Use sparingly — creates confusion.
+- **Block Inheritance** on an OU: child OU ignores parent GPOs. Use sparingly: creates confusion.
 - **Enforced** on a GPO link: forces the GPO to apply even if child has Block Inheritance. Use for security-critical policies.
 - **Security Filtering**: by default, GPOs apply to "Authenticated Users". Replace with a specific group for targeted application, while keeping **Read** permission (without "Apply") for "Authenticated Users" or "Domain Computers": since update MS16-072, a user GPO is read with the computer account and no longer applies without it.
 
@@ -195,7 +195,7 @@ Computer Configuration → Administrative Templates → System → Removable Sto
 # without these two boxes, the action adds the groups but keeps the existing members
 ```
 
-This ensures only authorized AD groups are local admins — local accounts can't accumulate.
+This ensures only authorized AD groups are local admins: local accounts can't accumulate.
 
 ### Audit Policy
 
@@ -276,13 +276,13 @@ Get-ADComputer -Filter {LastLogonDate -lt $cutoff -and Enabled -eq $true} `
 
 **Security:**
 - [ ] Admin accounts are separate from daily-use accounts
-- [ ] LM/NTLM v1 disabled — NTLMv2 or Kerberos only
+- [ ] LM/NTLM v1 disabled: NTLMv2 or Kerberos only
 - [ ] USB restrictions in place for non-IT staff
 - [ ] Local admin group controlled by GPO (no individual exceptions)
 
 ## Conclusion
 
-Active Directory is the backbone of your Windows environment — its design impacts security, manageability, and scalability for years. Invest time in a clean OU structure, name your GPOs descriptively, and keep each GPO focused on a single concern. The few hours spent designing this properly will save hundreds of hours of troubleshooting later.
+In short: a simple OU structure, clearly named GPOs, and one purpose per GPO. You will save time every time you troubleshoot.
 
 ---
 

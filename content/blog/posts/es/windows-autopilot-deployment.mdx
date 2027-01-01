@@ -1,6 +1,6 @@
 ---
 title: "Windows Autopilot: desplegar estaciones de trabajo a gran escala, paso a paso"
-excerpt: "Una guía para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune — desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
+excerpt: "Una guía para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune: desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
 date: "2025-06-02"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
@@ -102,7 +102,7 @@ En el centro de administración de Intune:
 | Tipo de cuenta de usuario | Usuario estándar |
 | Idioma/región | Configurado por país |
 | Teclado | Omitir |
-| Aplicar plantilla de nombre de dispositivo | Sí — p. ej. `CORP-%RAND:5%` |
+| Aplicar plantilla de nombre de dispositivo | Sí: p. ej. `CORP-%RAND:5%` |
 
 **Asigna el perfil** a un grupo de dispositivos (estático o dinámico).
 
@@ -177,7 +177,7 @@ En el centro de administración de Intune → Devices → selecciona el disposit
 ### Problemas comunes y soluciones
 
 **Problema:** el dispositivo no aparece en Autopilot
-**Solución:** verifica que el hardware hash se importó correctamente. Revisa el formato del CSV — el número de serie debe coincidir exactamente.
+**Solución:** verifica que el hardware hash se importó correctamente. Revisa el formato del CSV: el número de serie debe coincidir exactamente.
 
 **Problema:** la Enrollment Status Page (ESP) se queda en "Identifying"
 **Solución:** verifica que el dispositivo puede alcanzar los endpoints de Autopilot. URLs requeridas:
@@ -209,9 +209,9 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Consejos para escalar (100+ dispositivos)
 
-- **Usa grupos de dispositivos dinámicos** en Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — solo incluye los dispositivos registrados en Autopilot. Una regla basada únicamente en el sistema Windows abarcaría también los demás equipos.
+- **Usa grupos de dispositivos dinámicos** en Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))`; solo incluye los dispositivos registrados en Autopilot. Una regla basada únicamente en el sistema Windows abarcaría también los demás equipos.
 - **Pre-provisioning (White Glove)**: IT ejecuta previamente la fase de aprovisionamiento del dispositivo antes de enviarlo al usuario. El primer login del usuario dura entonces solo unos minutos.
-- **Envío directo desde el fabricante**: solicita a Dell ProDeploy o HP Lifecycle Services que suban los hashes desde fábrica — te saltas por completo la recolección de hash.
+- **Envío directo desde el fabricante**: solicita a Dell ProDeploy o HP Lifecycle Services que suban los hashes desde fábrica; te saltas por completo la recolección de hash.
 - **Escalona los despliegues**: despliega entre 20 y 30 dispositivos por día durante el rollout inicial para detectar problemas antes de que afecten a cientos de usuarios.
 
 ## Checklist de despliegue

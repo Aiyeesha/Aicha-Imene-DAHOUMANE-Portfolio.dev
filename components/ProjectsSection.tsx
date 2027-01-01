@@ -61,6 +61,8 @@ import { getBadgeClass, tBadge, tCategory, tTag } from "@/i18n/projectTaxonomy";
 import { filtersFor, matchesFilter } from "@/lib/projectFilters";
 import type { ProjectCard } from "@/lib/data/projectCards";
 
+const GRID = "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3";
+
 type ProjectsSectionProps = {
   locale?: "en" | "fr" | "es";
   projects: ProjectCard[];
@@ -213,6 +215,111 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
     });
   }, [activeTab, track, active, q, projects, includeFeatured]);
 
+  // Featured and cross-domain projects come first; the others go under "Other
+  // projects and labs". A search or a theme filter shows every match directly.
+  const isMain = (p: ProjectCard) => p.featured || p.is_bridge;
+  const grouped = includeFeatured && active === "All" && q.trim() === "" && filtered.some(isMain);
+  const main = grouped ? filtered.filter(isMain) : filtered;
+  const others = grouped ? filtered.filter((p) => !isMain(p)) : [];
+
+  const renderCard = (p: ProjectCard, idx: number) => (
+    <Reveal className="h-full" key={p.slug} delayMs={Math.min(280, idx * 60)}>
+      <GlowCard className="card flex h-full flex-col overflow-hidden">
+        {/* Cover image */}
+        <div className="relative h-36 w-full bg-black/5 dark:bg-white/5">
+          <CoverImage
+            src={projectCardImage(p.slug, p.gallery)?.src ?? null}
+            fallback={projectCardImage(p.slug, p.gallery)?.fallback ?? undefined}
+            alt={p.title}
+          />
+          {/* Client logo, in a white tile over the cover; nothing if missing.
+            Decorative (alt=""): the project title follows. */}
+          <ProjectClientLogo slug={p.slug} alt="" size="tile" loading="lazy" />
+        </div>
+      {/* flex-1 + mt-auto on the CTAs: buttons aligned across a row of cards */}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Header: title, then the badge on its own line. Side by side, a long
+            badge ("Projet de formation — Titre RNCP 6") squeezed the title onto
+            3–4 lines. */}
+        <div className="flex flex-col items-start gap-2">
+          {/* h2: the cards sit directly under the /projects page's h1
+              (an h3 skipped a level, axe: heading-order). Same look. */}
+          <h2 className="min-w-0 text-lg font-semibold break-words">{p.title}</h2>
+          {p.badge ? (
+            <span className={getBadgeClass(p.badge.tone)}>{tBadge(p.badge.label, locale)}</span>
+          ) : null}
+        </div>
+
+        {/* Project period, when known */}
+        {p.nature?.period && (
+          <p className="mt-1 text-xs text-muted-2">{p.nature.period}</p>
+        )}
+
+
+        {(p.is_bridge || p.is_security) && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {p.is_bridge && (
+              <span className="badge badge-bridge inline-flex">{t("bridgeBadge")}</span>
+            )}
+            {p.is_security && (
+              // Salesforce projects show "Salesforce security" (sharing,
+              // FLS, Apex security), not "Cybersecurity", which is kept
+              // for the security track (SOC, vulnerability, GRC labs).
+              <span className="badge badge-security inline-flex">
+                {t(p.track === "salesforce" ? "securityBadgeSalesforce" : "securityBadge")}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Summary */}
+        <p className="mt-3 text-sm text-muted line-clamp-2">{p.summary}</p>
+
+        {/* Tech tags */}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {(p.tags ?? []).map((tag) => (
+            <span key={tag} className="chip">{tTag(tag, locale)}</span>
+          ))}
+        </div>
+
+        {/* Highlights (max 3) */}
+        {p.highlights && p.highlights.length > 0 && (
+          <ul className="mt-3 space-y-1 text-xs text-muted">
+            {p.highlights.slice(0, 3).map((h, i) => (
+              <li key={i} className="list-disc list-inside">{h}</li>
+            ))}
+          </ul>
+        )}
+
+        {/* CTAs. The data layer only returns published projects, so
+            every card has a detail page. */}
+        <div className="mt-auto pt-5 flex items-center gap-2 flex-wrap">
+          {p.status === "published" && (
+            <Link
+              href={`/${locale}/projects/${p.slug}`}
+              className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
+            >
+              {t("details")}
+            </Link>
+          )}
+          {p.repo_url ? (
+            <a
+              href={p.repo_url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10
+                bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-muted
+                hover:bg-black/10 dark:hover:bg-white/10 transition-colors soft-ring"
+            >
+              ↗ GitHub
+            </a>
+          ) : null}
+        </div>
+        </div>{/* /p-5 */}
+      </GlowCard>
+    </Reveal>
+  );
+
   return (
     <div>
       {/* ── Track tabs with counts (ARIA tabs) ───────────────────────
@@ -356,105 +463,16 @@ export default function ProjectsSection({ locale: localeProp, projects, includeF
           minmax(auto, 1fr), and cards could not shrink below their content
           width, overflowing at 320px. */}
       {projects.length > 0 && (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((p, idx) => (
-          <Reveal className="h-full" key={p.slug} delayMs={Math.min(280, idx * 60)}>
-            <GlowCard className="card flex h-full flex-col overflow-hidden">
-              {/* Cover image */}
-              <div className="relative h-36 w-full bg-black/5 dark:bg-white/5">
-                <CoverImage
-                  src={projectCardImage(p.slug, p.gallery)?.src ?? null}
-                  fallback={projectCardImage(p.slug, p.gallery)?.fallback ?? undefined}
-                  alt={p.title}
-                />
-                {/* Client logo, in a white tile over the cover; nothing if missing.
-                  Decorative (alt=""): the project title follows. */}
-                <ProjectClientLogo slug={p.slug} alt="" size="tile" loading="lazy" />
-              </div>
-            {/* flex-1 + mt-auto on the CTAs: buttons aligned across a row of cards */}
-            <div className="flex flex-1 flex-col p-5">
-              {/* Header: title, then the badge on its own line. Side by side, a long
-                  badge ("Projet de formation — Titre RNCP 6") squeezed the title onto
-                  3–4 lines. */}
-              <div className="flex flex-col items-start gap-2">
-                {/* h2: the cards sit directly under the /projects page's h1
-                    (an h3 skipped a level, axe: heading-order). Same look. */}
-                <h2 className="min-w-0 text-lg font-semibold break-words">{p.title}</h2>
-                {p.badge ? (
-                  <span className={getBadgeClass(p.badge.tone)}>{tBadge(p.badge.label, locale)}</span>
-                ) : null}
-              </div>
-
-              {/* Project period, when known */}
-              {p.nature?.period && (
-                <p className="mt-1 text-xs text-muted-2">{p.nature.period}</p>
-              )}
-
-
-              {(p.is_bridge || p.is_security) && (
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {p.is_bridge && (
-                    <span className="badge badge-bridge inline-flex">{t("bridgeBadge")}</span>
-                  )}
-                  {p.is_security && (
-                    // Salesforce projects show "Salesforce security" (sharing,
-                    // FLS, Apex security), not "Cybersecurity", which is kept
-                    // for the security track (SOC, vulnerability, GRC labs).
-                    <span className="badge badge-security inline-flex">
-                      {t(p.track === "salesforce" ? "securityBadgeSalesforce" : "securityBadge")}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {/* Summary */}
-              <p className="mt-3 text-sm text-muted line-clamp-2">{p.summary}</p>
-
-              {/* Tech tags */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {(p.tags ?? []).map((tag) => (
-                  <span key={tag} className="chip">{tTag(tag, locale)}</span>
-                ))}
-              </div>
-
-              {/* Highlights (max 3) */}
-              {p.highlights && p.highlights.length > 0 && (
-                <ul className="mt-3 space-y-1 text-xs text-muted">
-                  {p.highlights.slice(0, 3).map((h, i) => (
-                    <li key={i} className="list-disc list-inside">{h}</li>
-                  ))}
-                </ul>
-              )}
-
-              {/* CTAs. The data layer only returns published projects, so
-                  every card has a detail page. */}
-              <div className="mt-auto pt-5 flex items-center gap-2 flex-wrap">
-                {p.status === "published" && (
-                  <Link
-                    href={`/${locale}/projects/${p.slug}`}
-                    className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-black hover:opacity-90 soft-ring ${track === "salesforce" ? "bg-salesforce-500" : "bg-itops-500"}`}
-                  >
-                    {t("details")}
-                  </Link>
-                )}
-                {p.repo_url ? (
-                  <a
-                    href={p.repo_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/10
-                      bg-black/5 dark:bg-white/5 px-4 py-2 text-sm text-muted
-                      hover:bg-black/10 dark:hover:bg-white/10 transition-colors soft-ring"
-                  >
-                    ↗ GitHub
-                  </a>
-                ) : null}
-              </div>
-              </div>{/* /p-5 */}
-            </GlowCard>
-          </Reveal>
-        ))}
-      </div>
+        <div className={GRID}>{main.map(renderCard)}</div>
+      )}
+      {/* Closed <details>: the other cards stay in the DOM but off the first view */}
+      {others.length > 0 && (
+        <details className="mt-8">
+          <summary className="tap-target inline-flex cursor-pointer items-center rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm font-medium hover:bg-black/10 dark:hover:bg-white/10 soft-ring">
+            {t("moreProjects", { count: others.length })}
+          </summary>
+          <div className={`mt-6 ${GRID}`}>{others.map(renderCard)}</div>
+        </details>
       )}
       {/* ── Empty state: no match for the search / filters ──────────── */}
       {projects.length > 0 && filtered.length === 0 && (

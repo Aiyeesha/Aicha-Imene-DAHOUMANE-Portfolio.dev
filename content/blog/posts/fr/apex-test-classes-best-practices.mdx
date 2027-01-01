@@ -1,6 +1,6 @@
 ---
 title: "Classes de test Apex : couverture 85 %+ sans tricher"
-excerpt: "Écrivez des tests Apex qui détectent vraiment les bugs — TestDataFactory, tests asynchrones, mocks de callouts et anti-patterns à éviter."
+excerpt: "Écrivez des tests Apex qui détectent vraiment les bugs : TestDataFactory, tests asynchrones, mocks de callouts et anti-patterns à éviter."
 date: "2026-01-20"
 updatedDate: "2026-11-04"
 tags: ["Salesforce", "Apex", "Testing", "Best Practices"]
@@ -22,7 +22,7 @@ Salesforce exige 75 % de couverture pour déployer. Mais il y a une différence 
 
 ## Le pattern TestDataFactory
 
-Centralisez la création des données de test dans une classe utilitaire `TestDataFactory` plutôt que de la répéter dans chaque méthode — y compris pour les jeux propres à un test, comme les 201 enregistrements d'un test de masse :
+Centralisez la création des données de test dans une classe utilitaire `TestDataFactory` plutôt que de la répéter dans chaque méthode, y compris pour les jeux propres à un test, comme les 201 enregistrements d'un test de masse :
 
 ```apex
 @isTest
@@ -67,7 +67,7 @@ public class TestDataFactory {
 
 ---
 
-## @TestSetup — Initialisation partagée sans surcoût
+## @TestSetup : Initialisation partagée sans surcoût
 
 Utilisez `@TestSetup` pour créer les données une seule fois par classe au lieu de répéter le setup dans chaque méthode :
 
@@ -182,7 +182,7 @@ System.assertEquals('ESCALATED', ticket.Status__c,
     'Le ticket doit être escaladé quand le SLA est dépassé');
 ```
 
-Utilisez toujours le troisième paramètre (message) — il vous indique *ce qui* a échoué quand l'assertion plante.
+Utilisez toujours le troisième paramètre (message) : il vous indique *ce qui* a échoué quand l'assertion plante.
 
 Depuis Winter '23, la classe `Assert` (`Assert.areEqual`, `Assert.isTrue`, `Assert.fail`…) est l'API recommandée pour les nouveaux tests ; `System.assertEquals` reste valide, et l'ordre des paramètres (attendu, puis obtenu, puis message) est le même.
 

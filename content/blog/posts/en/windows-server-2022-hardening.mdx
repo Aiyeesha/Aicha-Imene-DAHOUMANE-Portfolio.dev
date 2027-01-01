@@ -1,18 +1,18 @@
 ---
 title: "Windows Server 2022 Security Hardening: A Practical Checklist"
-excerpt: "Step-by-step hardening guide for Windows Server 2022 — from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management."
+excerpt: "Step-by-step hardening guide for Windows Server 2022: from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management."
 date: "2025-09-08"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-A freshly installed Windows Server 2022 is not a secure server. Default settings prioritize compatibility over security. This guide walks through the essential hardening steps — applicable to most roles. One exception: local account management (section 4) does not apply to a domain controller, which has none.
+A freshly installed Windows Server 2022 is not a secure server. Default settings prioritize compatibility over security. This guide walks through the essential hardening steps: applicable to most roles. One exception: local account management (section 4) does not apply to a domain controller, which has none.
 
 ## Before You Start
 
 **Reference baselines:**
-- [Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319) — pre-built GPO templates
+- [Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319): pre-built GPO templates
 - CIS Benchmark for Windows Server 2022
 - ANSSI guide for Windows hardening
 
@@ -54,7 +54,7 @@ Set-Service -Name "Spooler" -StartupType Disabled
 
 ## 2. Disable Legacy Protocols and Cipher Suites
 
-### SMBv1 (EternalBlue vector — WannaCry, NotPetya)
+### SMBv1 (EternalBlue vector: WannaCry, NotPetya)
 
 ```powershell
 # Disable SMBv1 (should be off by default in Server 2022, verify)
@@ -110,7 +110,7 @@ GPO: Computer Configuration → Windows Settings → Security Settings → Local
 
 ## 3. Windows Firewall Configuration
 
-Enable the Windows Firewall even if you have a perimeter firewall — defense in depth.
+Enable the Windows Firewall even if you have a perimeter firewall: defense in depth.
 
 ```powershell
 # Enable all firewall profiles
@@ -333,7 +333,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 ## Conclusion
 
-Security hardening is not a one-time task — it's a baseline you apply at provisioning and maintain over time. Automate these steps with PowerShell DSC or Ansible to ensure every new server meets the baseline. Combine with regular vulnerability scans (Nessus, OpenVAS) to catch drift over time.
+Apply these settings at installation, then check them regularly. PowerShell DSC or Ansible save you from doing it by hand on every server.
 
 ---
 

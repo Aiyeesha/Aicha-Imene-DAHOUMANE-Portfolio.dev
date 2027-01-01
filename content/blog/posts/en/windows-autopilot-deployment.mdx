@@ -1,6 +1,6 @@
 ---
 title: "Windows Autopilot: Deploying Workstations at Scale, Step by Step"
-excerpt: "A guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login."
+excerpt: "A guide to deploying Dell workstations at scale using Windows Autopilot and Intune: from hardware hash collection to first user login."
 date: "2025-06-02"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
@@ -102,7 +102,7 @@ In the Intune admin center:
 | User account type | Standard User |
 | Language/region | Configured by country |
 | Keyboard | Skip |
-| Apply device name template | Yes — e.g. `CORP-%RAND:5%` |
+| Apply device name template | Yes: e.g. `CORP-%RAND:5%` |
 
 **Assign the profile** to a device group (static or dynamic).
 
@@ -177,7 +177,7 @@ In the Intune admin center → Devices → select device → **Sync** → verify
 ### Common issues and fixes
 
 **Issue:** Device not found in Autopilot
-**Fix:** Verify hardware hash was successfully imported. Check CSV format — serial number must match exactly.
+**Fix:** Verify hardware hash was successfully imported. Check CSV format: serial number must match exactly.
 
 **Issue:** Enrollment Status Page (ESP) stuck at "Identifying"
 **Fix:** Check if the device can reach Autopilot endpoints. Required URLs:
@@ -209,9 +209,9 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Scaling Tips (100+ Devices)
 
-- **Use Dynamic Device Groups** in Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))` — only includes devices registered in Autopilot. A rule based on the Windows OS alone would also catch every other workstation.
+- **Use Dynamic Device Groups** in Microsoft Entra ID: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))`; only includes devices registered in Autopilot. A rule based on the Windows OS alone would also catch every other workstation.
 - **Pre-provision (White Glove)**: IT pre-runs the device provisioning phase before shipping to user. First user login is then just a few minutes.
-- **Ship direct from manufacturer**: Request Dell ProDeploy or HP Lifecycle Services to upload hashes at the factory — skip hash collection entirely.
+- **Ship direct from manufacturer**: Request Dell ProDeploy or HP Lifecycle Services to upload hashes at the factory; skip hash collection entirely.
 - **Stagger deployments**: Deploy 20–30 devices per day during initial rollout to catch issues before they affect hundreds of users.
 
 ## Deployment Checklist

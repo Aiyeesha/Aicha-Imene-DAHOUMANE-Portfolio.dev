@@ -38,7 +38,7 @@ const details: ProjectDetails = {
           "title": "Context",
           "paragraphs": [
             "This project complements the honeypot lab with the 'compromised password' angle: how a password is actually stored, why it cannot be 'decrypted', and how industry-standard tools (John the Ripper, Hashcat) automate testing thousands of candidates per second.",
-            "Everything ran on the lab's attacker machine (Kali Linux), with no network or external target — only hashes generated locally for the demonstration."
+            "Everything ran on the lab's attacker machine (Kali Linux), with no network or external target: only hashes generated locally for the demonstration."
           ]
         },
         {

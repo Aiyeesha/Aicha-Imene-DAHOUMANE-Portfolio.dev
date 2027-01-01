@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "SOQL Performance Optimization: From Slow Queries to Sub-Second Results",
     excerpt:
-      "Practical techniques to write faster SOQL queries in Salesforce — indexes, selective filters, query plans, and common anti-patterns to eliminate.",
+      "Practical techniques to write faster SOQL queries in Salesforce: indexes, selective filters, query plans, and common anti-patterns to eliminate.",
     date: "2025-05-05",
     tags: ["Salesforce", "SOQL", "Performance", "Database", "Best Practices"],
   },
@@ -33,7 +33,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Optimisation des performances SOQL : des requêtes lentes aux résultats en moins d’une seconde",
     excerpt:
-      "Techniques concrètes pour écrire des requêtes SOQL plus rapides dans Salesforce — index, filtres sélectifs, Query Plan et anti-patterns à éliminer.",
+      "Techniques concrètes pour écrire des requêtes SOQL plus rapides dans Salesforce : index, filtres sélectifs, Query Plan et anti-patterns à éliminer.",
     date: "2025-05-05",
     tags: ["Salesforce", "SOQL", "Performance", "Base de données", "Bonnes pratiques"],
   },
@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Windows Autopilot: Mass Deployment of 200 Workstations, Step by Step",
     excerpt:
-      "A field-tested guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login.",
+      "A guide to deploying Dell workstations at scale using Windows Autopilot and Intune: from hardware hash collection to first user login.",
     date: "2025-06-02",
     tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Runbook"],
   },
@@ -53,7 +53,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Windows Autopilot : déploiement en masse de 200 postes, pas à pas",
     excerpt:
-      "Guide éprouvé sur le terrain pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune — de la collecte des hashs matériels au premier login utilisateur.",
+      "Guide pour déployer des postes Dell à grande échelle avec Windows Autopilot et Intune : de la collecte des hashs matériels au premier login utilisateur.",
     date: "2025-06-02",
     tags: ["IT Ops", "Windows Autopilot", "Intune", "Déploiement", "Runbook"],
   },
@@ -84,7 +84,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "pfSense + Squid Proxy: Secure Internet Access with Content Filtering",
     excerpt:
-      "How to set up pfSense as a perimeter firewall with Squid as a transparent proxy — including HTTPS inspection, ACLs, and SquidGuard content filtering.",
+      "How to set up pfSense as a perimeter firewall with Squid as a transparent proxy, including HTTPS inspection, ACLs, and SquidGuard content filtering.",
     date: "2025-08-04",
     tags: ["IT Ops", "pfSense", "Network", "Security", "Firewall", "Proxy"],
   },
@@ -93,7 +93,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "pfSense + Squid : accès internet sécurisé avec filtrage de contenu",
     excerpt:
-      "Comment configurer pfSense comme pare-feu périmétrique avec Squid en proxy transparent — inspection HTTPS, ACL et filtrage SquidGuard.",
+      "Comment configurer pfSense comme pare-feu périmétrique avec Squid en proxy transparent : inspection HTTPS, ACL et filtrage SquidGuard.",
     date: "2025-08-04",
     tags: ["IT Ops", "pfSense", "Réseau", "Sécurité", "Pare-feu", "Proxy"],
   },
@@ -104,7 +104,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Windows Server 2022 Security Hardening: A Practical Checklist",
     excerpt:
-      "Step-by-step hardening guide for Windows Server 2022 — from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management.",
+      "Step-by-step hardening guide for Windows Server 2022: from disabling legacy protocols to configuring audit policies, local firewall, and privileged access management.",
     date: "2025-09-08",
     tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"],
   },
@@ -113,7 +113,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Durcissement de Windows Server 2022 : checklist pratique",
     excerpt:
-      "Guide de durcissement pas à pas pour Windows Server 2022 — désactivation des protocoles obsolètes, configuration des stratégies d’audit, pare-feu local et gestion des accès privilégiés.",
+      "Guide de durcissement pas à pas pour Windows Server 2022 : désactivation des protocoles obsolètes, configuration des stratégies d’audit, pare-feu local et gestion des accès privilégiés.",
     date: "2025-09-08",
     tags: ["IT Ops", "Windows Server", "Sécurité", "Durcissement", "Runbook"],
   },
@@ -124,7 +124,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Salesforce Governor Limits: Understanding, Monitoring, and Avoiding Them",
     excerpt:
-      "A practical guide to Salesforce governor limits — the most critical ones, how to monitor your consumption, and patterns to stay well within bounds.",
+      "A practical guide to Salesforce governor limits: the most critical ones, how to monitor your consumption, and patterns to stay well within bounds.",
     date: "2025-11-03",
     tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"],
   },
@@ -133,7 +133,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Governor Limits Salesforce : comprendre, surveiller et les éviter",
     excerpt:
-      "Guide pratique sur les governor limits Salesforce — les plus critiques, comment surveiller votre consommation et les patterns pour rester bien en dessous des seuils.",
+      "Guide pratique sur les governor limits Salesforce : les plus critiques, comment surveiller votre consommation et les patterns pour rester bien en dessous des seuils.",
     date: "2025-11-03",
     tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Bonnes pratiques"],
   },
@@ -144,7 +144,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Salesforce Sandbox Management: Types, Refresh Strategy, and Deployment Workflow",
     excerpt:
-      "How to manage Salesforce sandboxes effectively — choosing the right sandbox type, refresh planning, data masking for compliance, and a clean deployment workflow from dev to production.",
+      "How to manage Salesforce sandboxes effectively: choosing the right sandbox type, refresh planning, data masking for compliance, and a clean deployment workflow from dev to production.",
     date: "2025-12-08",
     tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Deployment"],
   },
@@ -153,7 +153,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Gestion des sandboxes Salesforce : types, stratégie de rafraîchissement et workflow de déploiement",
     excerpt:
-      "Comment gérer efficacement les sandboxes Salesforce — choisir le bon type, planifier les rafraîchissements, anonymiser les données pour la conformité et mettre en place un workflow de déploiement propre.",
+      "Comment gérer efficacement les sandboxes Salesforce : choisir le bon type, planifier les rafraîchissements, anonymiser les données pour la conformité et mettre en place un workflow de déploiement propre.",
     date: "2025-12-08",
     tags: ["Salesforce", "Sandbox", "DevOps", "CI/CD", "Déploiement"],
   },
@@ -204,7 +204,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Apex Integration Patterns: REST, Callouts, and Named Credentials",
     excerpt:
-      "Build reliable Salesforce integrations — REST callouts with Named Credentials, handling async limits, retry logic with Platform Events, and external service mocking.",
+      "Build reliable Salesforce integrations: REST callouts with Named Credentials, handling async limits, retry logic with Platform Events, and external service mocking.",
     date: "2026-02-17",
     tags: ["Salesforce", "Apex", "Integration", "API"],
   },
@@ -213,7 +213,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Patterns d'intégration Apex : REST, callouts et Named Credentials",
     excerpt:
-      "Construisez des intégrations Salesforce fiables — callouts REST avec Named Credentials, gestion des limites async, logique de retry avec Platform Events et mock des services externes.",
+      "Construisez des intégrations Salesforce fiables : callouts REST avec Named Credentials, gestion des limites async, logique de retry avec Platform Events et mock des services externes.",
     date: "2026-02-17",
     tags: ["Salesforce", "Apex", "Integration", "API"],
   },
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Apex Test Classes: 85%+ Coverage Without Cheating",
     excerpt:
-      "Write meaningful Apex tests that actually catch bugs — TestDataFactory, async testing, callout mocks, and the anti-patterns that inflate coverage without value.",
+      "Write meaningful Apex tests that actually catch bugs: TestDataFactory, async testing, callout mocks, and the anti-patterns that inflate coverage without value.",
     date: "2026-01-20",
     tags: ["Salesforce", "Apex", "Testing", "Best Practices"],
   },
@@ -231,7 +231,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Classes de test Apex : couverture 85 %+ sans tricher",
     excerpt:
-      "Écrivez des tests Apex qui détectent vraiment les bugs — TestDataFactory, tests asynchrones, mocks de callouts et anti-patterns à éviter.",
+      "Écrivez des tests Apex qui détectent vraiment les bugs : TestDataFactory, tests asynchrones, mocks de callouts et anti-patterns à éviter.",
     date: "2026-01-20",
     tags: ["Salesforce", "Apex", "Testing", "Best Practices"],
   },
@@ -240,7 +240,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "en",
     title: "Salesforce Deployment: Change Sets vs CLI vs DevOps Center",
     excerpt:
-      "Compare the three main Salesforce deployment methods — when to use Change Sets, Salesforce CLI (SFDX), or DevOps Center for your project.",
+      "Compare the three main Salesforce deployment methods: when to use Change Sets, Salesforce CLI (SFDX), or DevOps Center for your project.",
     date: "2025-12-16",
     tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"],
   },
@@ -249,7 +249,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     locale: "fr",
     title: "Déploiement Salesforce : Change Sets vs CLI vs DevOps Center",
     excerpt:
-      "Comparez les trois méthodes de déploiement Salesforce — quand utiliser les Change Sets, Salesforce CLI (SFDX) ou DevOps Center selon votre projet.",
+      "Comparez les trois méthodes de déploiement Salesforce : quand utiliser les Change Sets, Salesforce CLI (SFDX) ou DevOps Center selon votre projet.",
     date: "2025-12-16",
     tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"],
   },];

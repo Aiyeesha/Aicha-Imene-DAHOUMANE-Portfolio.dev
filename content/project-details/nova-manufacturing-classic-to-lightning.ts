@@ -18,7 +18,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Classic to Lightning migration and Apex security hardening for an international industrial equipment manufacturer.",
       "sections": [
         {
-          "body": "Reconstructed case study: the scenario, company and figures are fictional. It describes neither a client engagement nor my job.\n\nNova Manufacturing is an international manufacturer of industrial equipment (~150 sales reps spread across 3 sites/hubs in Europe). Its Salesforce CRM, still mostly running on Classic, had accumulated several generations of development: Visualforce pages, JavaScript buttons, Process Builder, heavily customized profiles, and REST integrations with third-party systems (ERP, billing). With Classic being progressively deprecated, the scenario is the modernization of the application — with an explicit mandate: don't just migrate the interface, harden the security of the legacy Apex code along the way, some of which had never been audited since its initial release.",
+          "body": "Reconstructed case study: the scenario, company and figures are fictional. It describes neither a client engagement nor my job.\n\nNova Manufacturing is an international manufacturer of industrial equipment (~150 sales reps spread across 3 sites/hubs in Europe). Its Salesforce CRM, still mostly running on Classic, had accumulated several generations of development: Visualforce pages, JavaScript buttons, Process Builder, heavily customized profiles, and REST integrations with third-party systems (ERP, billing). With Classic being progressively deprecated, the scenario is the modernization of the application, with an explicit mandate: don't just migrate the interface, harden the security of the legacy Apex code along the way, some of which had never been audited since its initial release.",
           "type": "text",
           "title": "Context"
         },
@@ -48,7 +48,7 @@ const details: ProjectDetails = {
           "items": [
             "ContractService.updateStatus(): before the rebuild, it wrote directly to Contract with no checks, and the class ran without sharing by default from an old Visualforce controller. After: Security.stripInaccessible(AccessType.UPDATABLE, records) before every DML, explicit with sharing on the class",
             "Dedicated unit test simulating a user without edit rights on Contract.Statut__c to verify that stripInaccessible() removes the field and its value does not change",
-            "Audit of the 4 legacy controllers: no CRUD/FLS rights test existed before this project — systematic addition of explicit checks wherever queries weren't eligible for WITH SECURITY_ENFORCED. Security designed in from the start on the 4 new controllers built for the project",
+            "Audit of the 4 legacy controllers: no CRUD/FLS rights test existed before this project, systematic addition of explicit checks wherever queries weren't eligible for WITH SECURITY_ENFORCED. Security designed in from the start on the 4 new controllers built for the project",
             "Profile-to-permission-set mapping matrix validated with business managers before cutover, to avoid any silent regression on access rights"
           ],
           "title": "Security & Best Practices"
@@ -69,7 +69,7 @@ const details: ProjectDetails = {
             "Lightning Web Components, Apex, SOQL",
             "Flow (Record-Triggered, before-save/after-save)",
             "Permission Set Groups, Named Credentials",
-            "Salesforce Security Model — CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
+            "Salesforce Security Model: CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
           ],
           "title": "Stack & Technologies"
         },
@@ -104,7 +104,7 @@ const details: ProjectDetails = {
           "items": [
             "Progressive, component-by-component migration rather than a big bang: slower, but allows a targeted rollback if a migrated component reveals an unanticipated production issue",
             "Simple Visualforce pages with no real migration upside left as-is: Lightning Experience supports them natively, migrating the entire scope would have been cost with no measurable user benefit",
-            "Named Credentials deployed only on the REST integrations flagged as priority during the audit — secondary integrations remain on the old mechanism, migration documented as a next step"
+            "Named Credentials deployed only on the REST integrations flagged as priority during the audit: secondary integrations remain on the old mechanism, migration documented as a next step"
           ],
           "title": "Known Limitations & Decisions"
         }
@@ -115,7 +115,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Migration Classic → Lightning et durcissement sécurité Apex pour un fabricant industriel international.",
       "sections": [
         {
-          "body": "Étude de cas reconstituée : le scénario, l'entreprise et les chiffres sont fictifs. Elle ne décrit ni une mission client ni mon poste.\n\nNova Manufacturing est un fabricant international d'équipements industriels (~150 commerciaux répartis sur 3 sites/pôles en Europe). Son CRM Salesforce, encore majoritairement sous Classic, accumulait plusieurs générations de développements : pages Visualforce, boutons JavaScript, Process Builder, profils très personnalisés, intégrations REST vers des systèmes tiers (ERP, facturation). Avec la dépréciation progressive de Classic, le scénario porte sur la modernisation de l'application — avec un mandat explicite : ne pas se contenter de migrer l'interface, mais durcir la sécurité des développements Apex historiques au passage, dont plusieurs n'avaient jamais été audités depuis leur mise en production initiale.",
+          "body": "Étude de cas reconstituée : le scénario, l'entreprise et les chiffres sont fictifs. Elle ne décrit ni une mission client ni mon poste.\n\nNova Manufacturing est un fabricant international d'équipements industriels (~150 commerciaux répartis sur 3 sites/pôles en Europe). Son CRM Salesforce, encore majoritairement sous Classic, accumulait plusieurs générations de développements : pages Visualforce, boutons JavaScript, Process Builder, profils très personnalisés, intégrations REST vers des systèmes tiers (ERP, facturation). Avec la dépréciation progressive de Classic, le scénario porte sur la modernisation de l'application, avec un mandat explicite : ne pas se contenter de migrer l'interface, mais durcir la sécurité des développements Apex historiques au passage, dont plusieurs n'avaient jamais été audités depuis leur mise en production initiale.",
           "type": "text",
           "title": "Contexte"
         },
@@ -145,7 +145,7 @@ const details: ProjectDetails = {
           "items": [
             "ContractService.updateStatus() : avant refonte, écriture directe sur Contract sans vérification et classe en without sharing par défaut d'un ancien contrôleur Visualforce. Après refonte : Security.stripInaccessible(AccessType.UPDATABLE, records) avant tout DML, with sharing explicite sur la classe",
             "Test unitaire dédié simulant un utilisateur sans droit d'édition sur Contract.Statut__c pour vérifier que stripInaccessible() retire le champ et que sa valeur ne change pas",
-            "Audit des 4 contrôleurs historiques : aucun test de droits CRUD/FLS n'existait avant ce projet — ajout systématique de vérifications explicites là où les requêtes ne sont pas éligibles à WITH SECURITY_ENFORCED. Sécurité intégrée dès la conception sur les 4 nouveaux contrôleurs créés pour le projet",
+            "Audit des 4 contrôleurs historiques : aucun test de droits CRUD/FLS n'existait avant ce projet, ajout systématique de vérifications explicites là où les requêtes ne sont pas éligibles à WITH SECURITY_ENFORCED. Sécurité intégrée dès la conception sur les 4 nouveaux contrôleurs créés pour le projet",
             "Matrice de comparaison profils → permission sets validée avec les managers métier avant bascule, pour éviter toute régression silencieuse sur les droits d'accès"
           ],
           "title": "Sécurité & bonnes pratiques"
@@ -166,7 +166,7 @@ const details: ProjectDetails = {
             "Lightning Web Components, Apex, SOQL",
             "Flow (Record-Triggered, before-save/after-save)",
             "Permission Set Groups, Named Credentials",
-            "Salesforce Security Model — CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
+            "Salesforce Security Model : CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
           ],
           "title": "Stack et outils"
         },
@@ -201,7 +201,7 @@ const details: ProjectDetails = {
           "items": [
             "Migration progressive composant par composant plutôt qu'un big-bang : plus lent, mais permet un rollback ciblé si un composant migré révèle un problème non anticipé en production",
             "Pages Visualforce simples (sans réelle valeur ajoutée à migrer) laissées telles quelles : Lightning Experience les supporte nativement, migrer l'ensemble du périmètre n'aurait été qu'un coût sans bénéfice utilisateur mesurable",
-            "Named Credentials déployés uniquement sur les intégrations REST identifiées comme prioritaires lors de l'audit — les intégrations secondaires restent sur l'ancien mécanisme, migration documentée comme prochaine étape"
+            "Named Credentials déployés uniquement sur les intégrations REST identifiées comme prioritaires lors de l'audit : les intégrations secondaires restent sur l'ancien mécanisme, migration documentée comme prochaine étape"
           ],
           "title": "Limites connues & décisions"
         }
@@ -212,7 +212,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Migración de Classic a Lightning y refuerzo de seguridad Apex para un fabricante internacional de equipos industriales.",
       "sections": [
         {
-          "body": "Caso de estudio reconstruido: el escenario, la empresa y las cifras son ficticios. No describe ni un encargo de cliente ni mi puesto.\n\nNova Manufacturing es un fabricante internacional de equipos industriales (~150 comerciales repartidos en 3 sedes/polos en Europa). Su CRM Salesforce, todavía mayoritariamente en Classic, acumulaba varias generaciones de desarrollos: páginas Visualforce, botones JavaScript, Process Builder, perfiles muy personalizados, integraciones REST con sistemas externos (ERP, facturación). Con la progresiva desaparición de Classic, el escenario plantea la modernización de la aplicación — con un mandato explícito: no limitarse a migrar la interfaz, sino reforzar también la seguridad de los desarrollos Apex heredados, varios de los cuales nunca habían sido auditados desde su puesta en producción inicial.",
+          "body": "Caso de estudio reconstruido: el escenario, la empresa y las cifras son ficticios. No describe ni un encargo de cliente ni mi puesto.\n\nNova Manufacturing es un fabricante internacional de equipos industriales (~150 comerciales repartidos en 3 sedes/polos en Europa). Su CRM Salesforce, todavía mayoritariamente en Classic, acumulaba varias generaciones de desarrollos: páginas Visualforce, botones JavaScript, Process Builder, perfiles muy personalizados, integraciones REST con sistemas externos (ERP, facturación). Con la progresiva desaparición de Classic, el escenario plantea la modernización de la aplicación, con un mandato explícito: no limitarse a migrar la interfaz, sino reforzar también la seguridad de los desarrollos Apex heredados, varios de los cuales nunca habían sido auditados desde su puesta en producción inicial.",
           "type": "text",
           "title": "Contexto"
         },
@@ -242,7 +242,7 @@ const details: ProjectDetails = {
           "items": [
             "ContractService.updateStatus(): antes de la reconstrucción, escribía directamente en Contract sin verificación, y la clase se ejecutaba en without sharing por defecto de un antiguo controlador Visualforce. Después: Security.stripInaccessible(AccessType.UPDATABLE, records) antes de cada DML, with sharing explícito en la clase",
             "Prueba unitaria dedicada que simula un usuario sin permiso de edición sobre Contract.Statut__c para verificar que stripInaccessible() retira el campo y que su valor no cambia",
-            "Auditoría de los 4 controladores heredados: no existía ninguna prueba de permisos CRUD/FLS antes de este proyecto — se añadieron verificaciones explícitas allí donde las consultas no eran elegibles para WITH SECURITY_ENFORCED. Seguridad integrada desde el diseño en los 4 controladores nuevos creados para el proyecto",
+            "Auditoría de los 4 controladores heredados: no existía ninguna prueba de permisos CRUD/FLS antes de este proyecto, se añadieron verificaciones explícitas allí donde las consultas no eran elegibles para WITH SECURITY_ENFORCED. Seguridad integrada desde el diseño en los 4 controladores nuevos creados para el proyecto",
             "Matriz de comparación perfiles → permission sets validada con los responsables de negocio antes del cambio, para evitar cualquier regresión silenciosa en los derechos de acceso"
           ],
           "title": "Seguridad y buenas prácticas"
@@ -263,7 +263,7 @@ const details: ProjectDetails = {
             "Lightning Web Components, Apex, SOQL",
             "Flow (Record-Triggered, before-save/after-save)",
             "Permission Set Groups, Named Credentials",
-            "Modelo de seguridad de Salesforce — CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
+            "Modelo de seguridad de Salesforce: CRUD/FLS, WITH SECURITY_ENFORCED, stripInaccessible()"
           ],
           "title": "Stack y tecnologías"
         },
@@ -298,7 +298,7 @@ const details: ProjectDetails = {
           "items": [
             "Migración progresiva componente por componente en lugar de un big bang: más lenta, pero permite un rollback específico si un componente migrado revela un problema no anticipado en producción",
             "Páginas Visualforce simples sin valor añadido real de migrar se dejaron tal cual: Lightning Experience las soporta de forma nativa, migrar todo el alcance solo habría supuesto coste sin beneficio medible para el usuario",
-            "Named Credentials desplegadas únicamente en las integraciones REST identificadas como prioritarias durante la auditoría — las integraciones secundarias siguen con el mecanismo antiguo, migración documentada como siguiente paso"
+            "Named Credentials desplegadas únicamente en las integraciones REST identificadas como prioritarias durante la auditoría: las integraciones secundarias siguen con el mecanismo antiguo, migración documentada como siguiente paso"
           ],
           "title": "Limitaciones conocidas y decisiones"
         }

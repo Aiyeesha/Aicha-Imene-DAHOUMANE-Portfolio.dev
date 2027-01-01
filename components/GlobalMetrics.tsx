@@ -4,8 +4,8 @@
 // -----------------
 // Animated counter strip, with 4 metrics per track. Counters animate from 0
 // on scroll (AnimatedCounter), or show the final value with reduced motion.
-// IT Ops figures come from the two MIDRANGE Group internships (the RMM and
-// ticketing pages are archived): edit the arrays below to change them.
+// IT Ops figures come from the two MIDRANGE Group internships and only cover
+// her own work, not the team's or the tools' totals.
 
 import AnimatedCounter from "@/components/AnimatedCounter";
 import Reveal from "@/components/Reveal";
@@ -17,17 +17,17 @@ import { useTrack } from "@/app/[locale]/providers";
 // suffix   : shown after the number ("+", "%", …)
 // labelKey : translation key in messages/{locale}.json#metrics
 const SALESFORCE_METRICS = [
-  { value: 20, suffix: "+", labelKey: "metrics.apex"      },
-  { value: 20, suffix: "+", labelKey: "metrics.flows"     },
   { value: 30, suffix: " min", labelKey: "metrics.workload"  },
   { value: 10, suffix: "+", labelKey: "metrics.projects"  },
+  { value: 20, suffix: "+", labelKey: "metrics.flows"     },
+  { value: 20, suffix: "+", labelKey: "metrics.apex"      },
 ] as const;
 
 const ITOPS_METRICS = [
-  { value: 550, suffix: "+", labelKey: "metrics.rmm"         },
-  { value: 316, suffix: "",  labelKey: "metrics.tickets"     },
-  { value: 85,  suffix: "",  labelKey: "metrics.alerts"      },
   { value: 264, suffix: "",  labelKey: "metrics.deployments" },
+  { value: 200, suffix: "",  labelKey: "metrics.autopilot"   },
+  { value: 64,  suffix: "",  labelKey: "metrics.reimaged"    },
+  { value: 50,  suffix: "+", labelKey: "metrics.support"     },
 ] as const;
 
 export default function GlobalMetrics() {

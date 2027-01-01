@@ -78,12 +78,12 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
 
     lookingTitle:   tw("lookingTitle"),
     domainsLabel:   tw("domainsLabel"),
-    // Two target roles: DevOps is the orientation of the systems & network
+    // Salesforce is the main search, IT Ops comes second. DevOps is the orientation of the systems & network
     // role, not a separate engineer title.
     domains:        pick({
-      fr: ["Administratrice & Développeuse Salesforce", "Administratrice systèmes & réseaux orientée DevOps"],
-      es: ["Administradora & Desarrolladora Salesforce", "Administradora de sistemas y redes orientada a DevOps"],
-      en: ["Salesforce Administrator & Developer", "DevOps-oriented Systems & Network Administrator"],
+      fr: ["Administratrice, développeuse ou consultante Salesforce", "En complément : administratrice systèmes & réseaux orientée DevOps"],
+      es: ["Administradora, desarrolladora o consultora Salesforce", "También: administradora de sistemas y redes orientada a DevOps"],
+      en: ["Salesforce Administrator, Developer or Consultant", "Also open to: DevOps-oriented Systems & Network Administrator"],
     }, locale),
     domainsOpen:    tw("domainsOpen"),
     durationLabel:  tw("durationLabel"),
@@ -94,9 +94,9 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
     }, locale),
     modeLabel:      tw("modeLabel"),
     modes:          pick({
-      fr: ["Hybride · Sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH"],
-      es: ["Híbrido · Presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH"],
-      en: ["Hybrid · On-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate"],
+      fr: ["De préférence hybride ou sur site · Télétravail complet possible", "Paris / Île-de-France", "Mobilité et relocalisation (France et international)", "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH"],
+      es: ["Preferiblemente híbrido o presencial · 100 % en remoto posible", "París / Île-de-France", "Movilidad y reubicación (Francia e internacional)", "Todos los sectores · estudios de caso en lujo y seguros (proyectos de formación) · certificado Inside LVMH"],
+      en: ["Preferably hybrid or on-site · Fully remote possible", "Paris / Île-de-France", "Mobility and relocation (France and abroad)", "Any industry · case studies in luxury and insurance (training projects) · Inside LVMH Certificate"],
     }, locale),
 
     processTitle:   tw("processTitle"),
@@ -104,7 +104,7 @@ export default function WorkWithMeContent({ locale, availableNow, contractEnded 
       fr: [
           { n: "01", title: "Premier contact",      desc: "Par email, LinkedIn ou le formulaire recruteur. Je réponds sous 48 h, avec mon CV adapté au poste.",                        badge: "48 h" },
           { n: "02", title: "Entretiens",           desc: "Échange RH, entretien technique (Apex, SOQL, Flow, ou mise en situation systèmes et réseaux), rencontre de l'équipe.",       badge: "Dès maintenant" },
-          { n: "03", title: "Prise de poste",       desc: `Arrivée ${START.from}, diplômes consultables sur la page Certifications.`,                                            badge: START.badge },
+          { n: "03", title: "Prise de poste",       desc: `Disponible ${START.from}. Diplômes consultables sur la page Certifications.`,                                            badge: START.badge },
         ],
       es: [
           { n: "01", title: "Primer contacto",      desc: "Por email, LinkedIn o el formulario para reclutadores. Respondo en 48 h, con mi CV adaptado al puesto.",                     badge: "48 h" },

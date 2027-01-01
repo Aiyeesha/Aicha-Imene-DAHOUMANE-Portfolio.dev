@@ -50,7 +50,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "A pfSense 2.6.0 gateway added to the Windows Server 2022 lab: Squid transparent proxy, SquidGuard filtering and LightSquid reports to secure the LAN's internet access.",
       "sections": [
         {
-          "body": "Building on the virtualized lab (AD DS / DNS / DHCP / WDS on Windows Server 2022), I added a pfSense 2.6.0 firewall VM as the network gateway. Goal: secure outbound internet access for all LAN machines (192.168.100.0/24), filter web traffic through a Squid transparent proxy, and enforce access policies — replicating real-world enterprise perimeter security.",
+          "body": "Building on the virtualized lab (AD DS / DNS / DHCP / WDS on Windows Server 2022), I added a pfSense 2.6.0 firewall VM as the network gateway. Goal: secure outbound internet access for all LAN machines (192.168.100.0/24), filter web traffic through a Squid transparent proxy, and enforce access policies, replicating real-world enterprise perimeter security.",
           "type": "text",
           "title": "Context"
         },
@@ -63,10 +63,10 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Hypervisor: VMware Workstation Pro 17",
-            "pfSense 2.6.0 VM: FreeBSD 12 64-bit, 10 GB HDD, 2 GB RAM — LAN/WAN gateway",
-            "WAN (em0): Bridged to host 4G USB dongle — DHCP — 192.168.1.110/24",
-            "LAN (em1): VMnet8 (NAT) — 192.168.100.220/24 (pfSense gateway)",
-            "DCAD22: 192.168.100.250 — AD DS, DNS, DHCP, WDS",
+            "pfSense 2.6.0 VM: FreeBSD 12 64-bit, 10 GB HDD, 2 GB RAM, LAN/WAN gateway",
+            "WAN (em0): Bridged to host 4G USB dongle (DHCP) 192.168.1.110/24",
+            "LAN (em1): VMnet8 (NAT), 192.168.100.220/24 (pfSense gateway)",
+            "DCAD22: 192.168.100.250, AD DS, DNS, DHCP, WDS",
             "Server: 192.168.100.130 | Clients: 192.168.100.21/22"
           ],
           "title": "Lab Architecture"
@@ -75,7 +75,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "IP aliases: SRV group (servers) and Client group (workstations) for targeted rules",
-            "LAN rules: DNS (UDP 53) and ICMP allowed from SRV — REFUS SRV VERS INTERNET rule placed above allow-all",
+            "LAN rules: DNS (UDP 53) and ICMP allowed from SRV, REFUS SRV VERS INTERNET rule placed above allow-all",
             "Squid transparent proxy on LAN interface (port 3128) with SSL inspection enabled",
             "Internal CA Pfsense-CA (RSA 2048, SHA-256, 10 years) for SSL bump on outbound HTTPS",
             "SquidGuard: URL category filtering with blacklists",
@@ -86,12 +86,12 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "pfSense 2.6.0 — Firewall, NAT, routing (FreeBSD-based)",
-            "Squid — Transparent proxy with SSL inspection (port 3128)",
-            "SquidGuard — URL category filtering (blacklists)",
-            "LightSquid — Per-user web usage reporting dashboard",
-            "VMware Workstation Pro 17 — Type 2 hypervisor",
-            "PKI / pfSense CA Manager — Internal certificate authority for HTTPS inspection"
+            "pfSense 2.6.0: Firewall, NAT, routing (FreeBSD-based)",
+            "Squid: Transparent proxy with SSL inspection (port 3128)",
+            "SquidGuard: URL category filtering (blacklists)",
+            "LightSquid: Per-user web usage reporting dashboard",
+            "VMware Workstation Pro 17: Type 2 hypervisor",
+            "PKI / pfSense CA Manager: Internal certificate authority for HTTPS inspection"
           ],
           "title": "Stack & Technologies"
         },
@@ -104,7 +104,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Aliases & firewall rules",
-              "description": "SRV (servers) and Client (workstations) IP aliases created. LAN rules: DNS + ICMP allowed from SRV, then REFUS SRV VERS INTERNET placed above allow-all — servers blocked except DNS/ICMP."
+              "description": "SRV (servers) and Client (workstations) IP aliases created. LAN rules: DNS + ICMP allowed from SRV, then REFUS SRV VERS INTERNET placed above allow-all, servers blocked except DNS/ICMP."
             },
             {
               "label": "Squid proxy & SquidGuard",
@@ -112,7 +112,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Certificate authority",
-              "description": "Pfsense-CA generated (RSA 2048, SHA-256, 10 years, C=FR). Used by Squid to re-sign intercepted HTTPS connections — must be imported as a trusted CA on all client machines."
+              "description": "Pfsense-CA generated (RSA 2048, SHA-256, 10 years, C=FR). Used by Squid to re-sign intercepted HTTPS connections: must be imported as a trusted CA on all client machines."
             }
           ],
           "title": "Setup Phases"
@@ -160,7 +160,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Passerelle pfSense 2.6.0 ajoutée au lab Windows Server 2022 : proxy transparent Squid, filtrage SquidGuard et rapports LightSquid pour sécuriser les accès Internet du LAN.",
       "sections": [
         {
-          "body": "En prolongement du lab virtualisé (AD DS / DNS / DHCP / WDS sur Windows Server 2022), j'ai ajouté une VM pfSense 2.6.0 pour jouer le rôle de passerelle réseau. Objectif : sécuriser les accès Internet sortants de toutes les machines du LAN privé (192.168.100.0/24), filtrer le trafic web via un proxy transparent Squid et appliquer des politiques d'accès — reproduisant la sécurité périmétrique d'une infrastructure d'entreprise réelle.",
+          "body": "En prolongement du lab virtualisé (AD DS / DNS / DHCP / WDS sur Windows Server 2022), j'ai ajouté une VM pfSense 2.6.0 pour jouer le rôle de passerelle réseau. Objectif : sécuriser les accès Internet sortants de toutes les machines du LAN privé (192.168.100.0/24), filtrer le trafic web via un proxy transparent Squid et appliquer des politiques d'accès, reproduisant la sécurité périmétrique d'une infrastructure d'entreprise réelle.",
           "type": "text",
           "title": "Contexte"
         },
@@ -173,10 +173,10 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Hyperviseur : VMware Workstation Pro 17",
-            "VM pfSense 2.6.0 : FreeBSD 12 64-bit, 10 Go HDD, 2 Go RAM — passerelle LAN/WAN",
-            "WAN (em0) : Bridge sur clé 4G USB de l'hôte — DHCP — 192.168.1.110/24",
-            "LAN (em1) : VMnet8 (NAT) — 192.168.100.220/24 (passerelle pfSense)",
-            "DCAD22 : 192.168.100.250 — AD DS, DNS, DHCP, WDS",
+            "VM pfSense 2.6.0 : FreeBSD 12 64-bit, 10 Go HDD, 2 Go RAM, passerelle LAN/WAN",
+            "WAN (em0) : Bridge sur clé 4G USB de l'hôte (DHCP) 192.168.1.110/24",
+            "LAN (em1) : VMnet8 (NAT), 192.168.100.220/24 (passerelle pfSense)",
+            "DCAD22 : 192.168.100.250, AD DS, DNS, DHCP, WDS",
             "Serveur : 192.168.100.130 | Clients : 192.168.100.21/22"
           ],
           "title": "Architecture du lab"
@@ -185,7 +185,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Alias IP : groupe SRV (serveurs) et groupe Client (postes) pour règles ciblées",
-            "Règles LAN : DNS (UDP 53) et ICMP autorisés depuis SRV — règle REFUS SRV VERS INTERNET au-dessus du allow-all",
+            "Règles LAN : DNS (UDP 53) et ICMP autorisés depuis SRV, règle REFUS SRV VERS INTERNET au-dessus du allow-all",
             "Proxy Squid transparent sur l'interface LAN (port 3128) avec inspection SSL activée",
             "CA interne Pfsense-CA (RSA 2048, SHA-256, 10 ans) pour SSL bump sur HTTPS sortant",
             "SquidGuard : filtrage par catégories d'URL avec listes noires",
@@ -196,12 +196,12 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "pfSense 2.6.0 — Firewall, NAT, routage (basé FreeBSD)",
-            "Squid — Proxy transparent avec inspection SSL (port 3128)",
-            "SquidGuard — Filtrage par catégories d'URL (listes noires)",
-            "LightSquid — Tableau de bord de reporting web par utilisateur",
-            "VMware Workstation Pro 17 — Hyperviseur de type 2",
-            "PKI / CA Manager pfSense — Autorité de certification interne pour HTTPS"
+            "pfSense 2.6.0 : Firewall, NAT, routage (basé FreeBSD)",
+            "Squid : Proxy transparent avec inspection SSL (port 3128)",
+            "SquidGuard : Filtrage par catégories d'URL (listes noires)",
+            "LightSquid : Tableau de bord de reporting web par utilisateur",
+            "VMware Workstation Pro 17 : Hyperviseur de type 2",
+            "PKI / CA Manager pfSense : Autorité de certification interne pour HTTPS"
           ],
           "title": "Stack et outils"
         },
@@ -214,7 +214,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Alias & règles pare-feu",
-              "description": "Alias SRV (serveurs) et Client (postes) créés. Règles LAN : DNS + ICMP autorisés depuis SRV, puis REFUS SRV VERS INTERNET placé avant le allow-all — serveurs bloqués sauf DNS/ICMP."
+              "description": "Alias SRV (serveurs) et Client (postes) créés. Règles LAN : DNS + ICMP autorisés depuis SRV, puis REFUS SRV VERS INTERNET placé avant le allow-all, serveurs bloqués sauf DNS/ICMP."
             },
             {
               "label": "Proxy Squid & SquidGuard",
@@ -222,7 +222,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Autorité de certification",
-              "description": "CA Pfsense-CA générée (RSA 2048, SHA-256, 10 ans, C=FR). Utilisée par Squid pour re-signer les connexions HTTPS interceptées — doit être importée comme CA de confiance sur les postes clients."
+              "description": "CA Pfsense-CA générée (RSA 2048, SHA-256, 10 ans, C=FR). Utilisée par Squid pour re-signer les connexions HTTPS interceptées : doit être importée comme CA de confiance sur les postes clients."
             }
           ],
           "title": "Phases de mise en place"
@@ -270,7 +270,7 @@ const details: ProjectDetails = {
       "heroSubtitle": "Pasarela pfSense 2.6.0 añadida al laboratorio Windows Server 2022: proxy transparente Squid, filtrado SquidGuard e informes LightSquid para asegurar el acceso a Internet de la LAN.",
       "sections": [
         {
-          "body": "En continuidad con el laboratorio virtualizado (AD DS / DNS / DHCP / WDS en Windows Server 2022), añadí una VM pfSense 2.6.0 como firewall para actuar de pasarela de red. Objetivo: asegurar el acceso saliente a Internet de todas las máquinas de la LAN privada (192.168.100.0/24), filtrar el tráfico web mediante un proxy transparente Squid y aplicar políticas de acceso — reproduciendo la seguridad perimetral de una infraestructura empresarial real.",
+          "body": "En continuidad con el laboratorio virtualizado (AD DS / DNS / DHCP / WDS en Windows Server 2022), añadí una VM pfSense 2.6.0 como firewall para actuar de pasarela de red. Objetivo: asegurar el acceso saliente a Internet de todas las máquinas de la LAN privada (192.168.100.0/24), filtrar el tráfico web mediante un proxy transparente Squid y aplicar políticas de acceso, reproduciendo la seguridad perimetral de una infraestructura empresarial real.",
           "type": "text",
           "title": "Contexto"
         },
@@ -283,10 +283,10 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Hipervisor: VMware Workstation Pro 17",
-            "VM pfSense 2.6.0: FreeBSD 12 de 64 bits, 10 GB de disco, 2 GB de RAM — pasarela LAN/WAN",
-            "WAN (em0): en modo puente sobre el módem 4G del host — DHCP — 192.168.1.110/24",
-            "LAN (em1): VMnet8 (NAT) — 192.168.100.220/24 (pasarela pfSense)",
-            "DCAD22: 192.168.100.250 — AD DS, DNS, DHCP, WDS",
+            "VM pfSense 2.6.0: FreeBSD 12 de 64 bits, 10 GB de disco, 2 GB de RAM, pasarela LAN/WAN",
+            "WAN (em0): en modo puente sobre el módem 4G del host (DHCP) 192.168.1.110/24",
+            "LAN (em1): VMnet8 (NAT), 192.168.100.220/24 (pasarela pfSense)",
+            "DCAD22: 192.168.100.250, AD DS, DNS, DHCP, WDS",
             "Servidor: 192.168.100.130 | Clientes: 192.168.100.21/22"
           ],
           "title": "Arquitectura del laboratorio"
@@ -295,7 +295,7 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Alias IP: grupo SRV (servidores) y grupo Client (puestos) para reglas específicas",
-            "Reglas LAN: DNS (UDP 53) e ICMP permitidos desde SRV — regla REFUS SRV VERS INTERNET colocada por encima del allow-all",
+            "Reglas LAN: DNS (UDP 53) e ICMP permitidos desde SRV, regla REFUS SRV VERS INTERNET colocada por encima del allow-all",
             "Proxy transparente Squid en la interfaz LAN (puerto 3128) con inspección SSL activada",
             "CA interna Pfsense-CA (RSA 2048, SHA-256, 10 años) para SSL bump en el tráfico HTTPS saliente",
             "SquidGuard: filtrado por categorías de URL con listas negras",
@@ -306,12 +306,12 @@ const details: ProjectDetails = {
         {
           "type": "bullets",
           "items": [
-            "pfSense 2.6.0 — Firewall, NAT, enrutamiento (basado en FreeBSD)",
-            "Squid — Proxy transparente con inspección SSL (puerto 3128)",
-            "SquidGuard — Filtrado por categorías de URL (listas negras)",
-            "LightSquid — Panel de informes de uso web por usuario",
-            "VMware Workstation Pro 17 — Hipervisor de tipo 2",
-            "PKI / pfSense CA Manager — Autoridad de certificación interna para inspección HTTPS"
+            "pfSense 2.6.0: Firewall, NAT, enrutamiento (basado en FreeBSD)",
+            "Squid: Proxy transparente con inspección SSL (puerto 3128)",
+            "SquidGuard: Filtrado por categorías de URL (listas negras)",
+            "LightSquid: Panel de informes de uso web por usuario",
+            "VMware Workstation Pro 17: Hipervisor de tipo 2",
+            "PKI / pfSense CA Manager: Autoridad de certificación interna para inspección HTTPS"
           ],
           "title": "Stack y tecnologías"
         },
@@ -324,7 +324,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Alias y reglas de firewall",
-              "description": "Alias SRV (servidores) y Client (puestos) creados. Reglas LAN: DNS + ICMP permitidos desde SRV, luego REFUS SRV VERS INTERNET colocada antes del allow-all — servidores bloqueados salvo DNS/ICMP."
+              "description": "Alias SRV (servidores) y Client (puestos) creados. Reglas LAN: DNS + ICMP permitidos desde SRV, luego REFUS SRV VERS INTERNET colocada antes del allow-all, servidores bloqueados salvo DNS/ICMP."
             },
             {
               "label": "Proxy Squid y SquidGuard",
@@ -332,7 +332,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Autoridad de certificación",
-              "description": "CA Pfsense-CA generada (RSA 2048, SHA-256, 10 años, C=FR). Utilizada por Squid para volver a firmar las conexiones HTTPS interceptadas — debe importarse como CA de confianza en todos los equipos cliente."
+              "description": "CA Pfsense-CA generada (RSA 2048, SHA-256, 10 años, C=FR). Utilizada por Squid para volver a firmar las conexiones HTTPS interceptadas: debe importarse como CA de confianza en todos los equipos cliente."
             }
           ],
           "title": "Fases de configuración"

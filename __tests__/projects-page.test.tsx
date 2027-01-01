@@ -36,10 +36,13 @@ const setup = () =>
 const cards = (root: ParentNode) => root.querySelectorAll("h2").length;
 
 describe("Page Projets : tous les projets", () => {
-  it("affiche directement tous les projets du parcours", () => {
+  it("met en avant les projets choisis et replie les autres", () => {
     mockTab = "tab=itops";
     const { container } = setup();
-    expect(container.querySelector("details")).toBeNull();
+    const itops = published.filter((p) => p.track === "itops");
+    const others = container.querySelector("details")!;
+    expect(others.open).toBe(false);
+    expect(cards(others)).toBe(itops.filter((p) => !p.featured && !p.is_bridge).length);
     expect(cards(container)).toBe(published.filter((p) => p.track === "itops").length);
   });
 

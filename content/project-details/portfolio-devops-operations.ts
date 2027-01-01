@@ -45,7 +45,7 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "This portfolio, run like a production service",
-      "heroSubtitle": "CI with security gates, a strict per-request CSP, daily monitoring, drift detection and an incident runbook — on the site you are reading",
+      "heroSubtitle": "CI with security gates, a strict per-request CSP, daily monitoring, drift detection and an incident runbook, on the site you are reading",
       "sections": [
         {
           "type": "text",
@@ -119,7 +119,7 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Ce portfolio, exploité comme un service en production",
-      "heroSubtitle": "CI avec contrôles de sécurité, CSP stricte à chaque requête, supervision quotidienne, détection de dérive et procédure d'incident — sur le site que vous lisez",
+      "heroSubtitle": "CI avec contrôles de sécurité, CSP stricte à chaque requête, supervision quotidienne, détection de dérive et procédure d'incident, sur le site que vous lisez",
       "sections": [
         {
           "type": "text",
@@ -193,7 +193,7 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Este portfolio, operado como un servicio en producción",
-      "heroSubtitle": "CI con controles de seguridad, CSP estricta en cada petición, supervisión diaria, detección de desvíos y procedimiento de incidentes — en el sitio que estás leyendo",
+      "heroSubtitle": "CI con controles de seguridad, CSP estricta en cada petición, supervisión diaria, detección de desvíos y procedimiento de incidentes, en el sitio que estás leyendo",
       "sections": [
         {
           "type": "text",

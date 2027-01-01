@@ -1,6 +1,6 @@
 ---
 title: "Patterns d'intégration Apex : REST, callouts et Named Credentials"
-excerpt: "Construisez des intégrations Salesforce fiables — callouts REST avec Named Credentials, gestion des limites async, logique de retry avec Queueable, Platform Events et mock des services externes."
+excerpt: "Construisez des intégrations Salesforce fiables : callouts REST avec Named Credentials, gestion des limites async, logique de retry avec Queueable, Platform Events et mock des services externes."
 date: "2026-02-17"
 updatedDate: "2026-09-26"
 tags: ["Salesforce", "Apex", "Integration", "API"]
@@ -20,7 +20,7 @@ Intégrer Salesforce avec des systèmes externes va au-delà d'un simple appel H
 
 ---
 
-## Named Credentials — Ne jamais coder les endpoints en dur
+## Named Credentials : Ne jamais coder les endpoints en dur
 
 Les Named Credentials stockent les URLs d'endpoints et les détails d'authentification de manière sécurisée, en dehors de votre code. Ils survivent aux rafraîchissements de sandbox et aux migrations d'org sans modification du code.
 
@@ -28,11 +28,11 @@ Les Named Credentials stockent les URLs d'endpoints et les détails d'authentifi
 Setup → Security → Named Credentials → External Credentials → Nouveau
 ```
 
-Configuration en deux objets — le modèle recommandé par Salesforce depuis Winter '23, les Named Credentials « héritées » étant dépréciées :
+Configuration en deux objets : le modèle recommandé par Salesforce depuis Winter '23, les Named Credentials « héritées » étant dépréciées :
 
 1. **External Credential** `Stripe`
    - Protocole d'authentification : Custom
-   - Principal : `StripePrincipal` (Named Principal), avec un paramètre d'authentification `ApiKey` dont la valeur — la clé secrète Stripe — est saisie uniquement dans Setup, jamais dans le code ni dans le dépôt
+   - Principal : `StripePrincipal` (Named Principal), avec un paramètre d'authentification `ApiKey` dont la valeur (la clé secrète Stripe) est saisie uniquement dans Setup, jamais dans le code ni dans le dépôt
    - En-tête personnalisé : `Authorization` = `{!'Bearer ' & $Credential.Stripe.ApiKey}`
 2. **Named Credential** `Stripe_API`
    - URL : `https://api.stripe.com`
@@ -253,10 +253,10 @@ static void testCreateCustomerError() {
 
 ## Pièges courants
 
-- **Callouts dans les triggers** : les triggers synchrones ne peuvent pas faire de callouts — utilisez `@future(callout=true)` ou un Queueable avec `Database.AllowsCallouts` (un trigger de Platform Event ne peut pas non plus faire de callout)
-- **Secrets dans le code** : ne stockez jamais les clés API dans les classes Apex ou Custom Metadata — utilisez les Named Credentials
-- **Pas de timeout défini** : le timeout par défaut est 10s — définissez-le toujours explicitement avec `req.setTimeout(5000)` pour les chemins critiques
-- **DML avant callout** : Apex bloque les callouts après un DML dans la même transaction — restructurez ou passez en async
+- **Callouts dans les triggers** : les triggers synchrones ne peuvent pas faire de callouts ; utilisez `@future(callout=true)` ou un Queueable avec `Database.AllowsCallouts` (un trigger de Platform Event ne peut pas non plus faire de callout)
+- **Secrets dans le code** : ne stockez jamais les clés API dans les classes Apex ou Custom Metadata ; utilisez les Named Credentials
+- **Pas de timeout défini** : le timeout par défaut est 10s ; définissez-le toujours explicitement avec `req.setTimeout(5000)` pour les chemins critiques
+- **DML avant callout** : Apex bloque les callouts après un DML dans la même transaction ; restructurez ou passez en async
 
 ---
 

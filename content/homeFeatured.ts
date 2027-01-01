@@ -71,11 +71,11 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
       },
     },
     {
-      slug: "homelab-cowrie-honeypot",
+      slug: "it-ops-virtualization-lab",
       result: {
-        fr: "Attaque par force brute simulée : 17 commandes de l'attaquant capturées et analysées",
-        en: "Simulated brute-force attack: 17 attacker commands captured and analysed",
-        es: "Ataque de fuerza bruta simulado: 17 comandos del atacante capturados y analizados",
+        fr: "4 machines virtuelles, Windows Server 2022 : AD DS, DNS, DHCP, GPO et installation des postes par PXE",
+        en: "4 virtual machines, Windows Server 2022: AD DS, DNS, DHCP, GPO and PXE workstation installs",
+        es: "4 máquinas virtuales, Windows Server 2022: AD DS, DNS, DHCP, GPO e instalación de equipos por PXE",
       },
     },
     {

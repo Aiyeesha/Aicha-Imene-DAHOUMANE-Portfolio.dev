@@ -1,18 +1,18 @@
 ---
 title: "Hardening de seguridad de Windows Server 2022: una checklist práctica"
-excerpt: "Guía de hardening paso a paso para Windows Server 2022 — desde deshabilitar protocolos obsoletos hasta configurar políticas de auditoría, firewall local y gestión de accesos privilegiados."
+excerpt: "Guía de hardening paso a paso para Windows Server 2022: desde deshabilitar protocolos obsoletos hasta configurar políticas de auditoría, firewall local y gestión de accesos privilegiados."
 date: "2025-09-08"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Server", "Security", "Hardening", "Runbook"]
 projects: ["it-ops-virtualization-lab"]
 ---
 
-Un Windows Server 2022 recién instalado no es un servidor seguro. La configuración por defecto prioriza la compatibilidad por encima de la seguridad. Esta guía recorre los pasos de hardening esenciales — aplicables a la mayoría de los roles. Una excepción: la gestión de cuentas locales (sección 4) no se aplica a un controlador de dominio, que no las tiene.
+Un Windows Server 2022 recién instalado no es un servidor seguro. La configuración por defecto prioriza la compatibilidad por encima de la seguridad. Esta guía recorre los pasos de hardening esenciales: aplicables a la mayoría de los roles. Una excepción: la gestión de cuentas locales (sección 4) no se aplica a un controlador de dominio, que no las tiene.
 
 ## Antes de empezar
 
 **Baselines de referencia:**
-- [Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319) — plantillas de GPO preconstruidas
+- [Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319): plantillas de GPO preconstruidas
 - CIS Benchmark para Windows Server 2022
 - Guía ANSSI para hardening de Windows
 
@@ -54,7 +54,7 @@ Set-Service -Name "Spooler" -StartupType Disabled
 
 ## 2. Deshabilitar protocolos y suites de cifrado obsoletos
 
-### SMBv1 (vector de EternalBlue — WannaCry, NotPetya)
+### SMBv1 (vector de EternalBlue: WannaCry, NotPetya)
 
 ```powershell
 # Deshabilitar SMBv1 (debería estar apagado por defecto en Server 2022, verificar)
@@ -110,7 +110,7 @@ GPO: Computer Configuration → Windows Settings → Security Settings → Local
 
 ## 3. Configuración del Windows Firewall
 
-Habilita el Windows Firewall incluso si tienes un firewall perimetral — defensa en profundidad.
+Habilita el Windows Firewall incluso si tienes un firewall perimetral: defensa en profundidad.
 
 ```powershell
 # Habilitar todos los perfiles de firewall
@@ -333,7 +333,7 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\W
 
 ## Conclusión
 
-El hardening de seguridad no es una tarea puntual — es una baseline que aplicas en el aprovisionamiento y mantienes en el tiempo. Automatiza estos pasos con PowerShell DSC o Ansible para asegurar que cada nuevo servidor cumple la baseline. Combínalo con escaneos de vulnerabilidades regulares (Nessus, OpenVAS) para detectar desviaciones con el tiempo.
+Aplica estos ajustes desde la instalación y revísalos con regularidad. PowerShell DSC o Ansible evitan repetirlo a mano en cada servidor.
 
 ---
 

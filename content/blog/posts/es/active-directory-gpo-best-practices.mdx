@@ -195,7 +195,7 @@ Computer Configuration → Administrative Templates → System → Removable Sto
 # sin estas dos casillas, la acción añade los grupos pero conserva a los miembros existentes
 ```
 
-Esto garantiza que solo los grupos de AD autorizados sean administradores locales — las cuentas locales no pueden acumularse.
+Esto garantiza que solo los grupos de AD autorizados sean administradores locales: las cuentas locales no pueden acumularse.
 
 ### Política de auditoría
 
@@ -276,13 +276,13 @@ Get-ADComputer -Filter {LastLogonDate -lt $cutoff -and Enabled -eq $true} `
 
 **Seguridad:**
 - [ ] Las cuentas de administrador están separadas de las cuentas de uso diario
-- [ ] LM/NTLM v1 deshabilitados — solo NTLMv2 o Kerberos
+- [ ] LM/NTLM v1 deshabilitados: solo NTLMv2 o Kerberos
 - [ ] Restricciones USB implementadas para el personal que no es de IT
 - [ ] El grupo de administradores locales está controlado por GPO (sin excepciones individuales)
 
 ## Conclusión
 
-Active Directory es la columna vertebral de tu entorno Windows — su diseño impacta la seguridad, la mantenibilidad y la escalabilidad durante años. Invierte tiempo en una estructura de OU limpia, nombra tus GPOs de forma descriptiva y mantén cada GPO centrada en una sola responsabilidad. Las pocas horas dedicadas a diseñarlo correctamente ahorrarán cientos de horas de resolución de problemas más adelante.
+En resumen: una estructura de OU sencilla, GPO con nombres claros y un solo objetivo por GPO. Ahorrarás tiempo en cada incidencia.
 
 ---
 

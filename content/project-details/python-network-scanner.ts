@@ -23,12 +23,12 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Port Scanner — async TCP scanner & detection lab",
-      "heroSubtitle": "Zero-dependency asyncio port scanner, secure by default, that explains the risk of every open service — and the Blue Team side: how to detect that very scan with Wireshark, Suricata and Sigma",
+      "heroSubtitle": "Zero-dependency asyncio port scanner, secure by default, that explains the risk of every open service, and the Blue Team side: how to detect that very scan with Wireshark, Suricata and Sigma",
       "sections": [
         {
           "type": "text",
           "title": "Context",
-          "body": "I rebuilt this project from scratch with a defender's mindset. A port scanner is usually shown from the attacker's side; I wanted the opposite: a tool that is safe to run on a home or company network, tells you why an open port matters and what to do about it, and then teaches how a SOC detects the scan it just performed (MITRE ATT&CK T1046 — Network Service Discovery)."
+          "body": "I rebuilt this project from scratch with a defender's mindset. A port scanner is usually shown from the attacker's side; I wanted the opposite: a tool that is safe to run on a home or company network, tells you why an open port matters and what to do about it, and then teaches how a SOC detects the scan it just performed (MITRE ATT&CK T1046, Network Service Discovery)."
         },
         {
           "type": "bullets",
@@ -61,7 +61,7 @@ const details: ProjectDetails = {
             "Lab captures of a real scan, normal traffic and a very busy legitimate client",
             "Step-by-step Wireshark and tshark guide: the filters that reveal a scan",
             "Two Suricata rules (SYN burst, RST burst) and a Sigma value_count correlation (distinct ports per source)",
-            "A CI job replays the captures through Suricata and checks the expected alerts — including no alert on normal traffic and a documented false positive"
+            "A CI job replays the captures through Suricata and checks the expected alerts, including no alert on normal traffic and a documented false positive"
           ]
         },
         {
@@ -128,12 +128,12 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Port Scanner — scanner TCP asynchrone et labo de détection",
-      "heroSubtitle": "Scanner de ports asyncio sans dépendance, sécurisé par défaut, qui explique le risque de chaque service ouvert — et le versant Blue Team : comment détecter ce même scan avec Wireshark, Suricata et Sigma",
+      "heroSubtitle": "Scanner de ports asyncio sans dépendance, sécurisé par défaut, qui explique le risque de chaque service ouvert, et le versant Blue Team : comment détecter ce même scan avec Wireshark, Suricata et Sigma",
       "sections": [
         {
           "type": "text",
           "title": "Contexte",
-          "body": "J'ai reconstruit ce projet de zéro avec un regard de défenseuse. Un scanner de ports se présente d'habitude du côté de l'attaquant ; je voulais l'inverse : un outil sans danger sur un réseau domestique ou d'entreprise, qui explique pourquoi un port ouvert compte et ce qu'il faut faire, puis qui montre comment un SOC détecte le scan qu'il vient d'effectuer (MITRE ATT&CK T1046 — Network Service Discovery)."
+          "body": "J'ai reconstruit ce projet de zéro avec un regard de défenseuse. Un scanner de ports se présente d'habitude du côté de l'attaquant ; je voulais l'inverse : un outil sans danger sur un réseau domestique ou d'entreprise, qui explique pourquoi un port ouvert compte et ce qu'il faut faire, puis qui montre comment un SOC détecte le scan qu'il vient d'effectuer (MITRE ATT&CK T1046, Network Service Discovery)."
         },
         {
           "type": "bullets",
@@ -166,7 +166,7 @@ const details: ProjectDetails = {
             "Captures de laboratoire d'un vrai scan, de trafic normal et d'un client légitime très actif",
             "Guide Wireshark et tshark pas à pas : les filtres qui révèlent un scan",
             "Deux règles Suricata (rafale de SYN, rafale de RST) et une corrélation Sigma value_count (ports distincts par source)",
-            "Un job de CI rejoue les captures dans Suricata et vérifie les alertes attendues — y compris l'absence d'alerte sur le trafic normal et un faux positif documenté"
+            "Un job de CI rejoue les captures dans Suricata et vérifie les alertes attendues, y compris l'absence d'alerte sur le trafic normal et un faux positif documenté"
           ]
         },
         {
@@ -233,12 +233,12 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Port Scanner — escáner TCP asíncrono y laboratorio de detección",
-      "heroSubtitle": "Escáner de puertos asyncio sin dependencias, seguro por defecto, que explica el riesgo de cada servicio abierto — y la parte Blue Team: cómo detectar ese mismo escaneo con Wireshark, Suricata y Sigma",
+      "heroSubtitle": "Escáner de puertos asyncio sin dependencias, seguro por defecto, que explica el riesgo de cada servicio abierto, y la parte Blue Team: cómo detectar ese mismo escaneo con Wireshark, Suricata y Sigma",
       "sections": [
         {
           "type": "text",
           "title": "Contexto",
-          "body": "Reconstruí este proyecto desde cero con mentalidad defensiva. Un escáner de puertos suele presentarse desde el lado del atacante; yo quería lo contrario: una herramienta segura en una red doméstica o empresarial, que explique por qué importa un puerto abierto y qué hacer al respecto, y que luego enseñe cómo un SOC detecta el escaneo que acaba de realizar (MITRE ATT&CK T1046 — Network Service Discovery)."
+          "body": "Reconstruí este proyecto desde cero con mentalidad defensiva. Un escáner de puertos suele presentarse desde el lado del atacante; yo quería lo contrario: una herramienta segura en una red doméstica o empresarial, que explique por qué importa un puerto abierto y qué hacer al respecto, y que luego enseñe cómo un SOC detecta el escaneo que acaba de realizar (MITRE ATT&CK T1046, Network Service Discovery)."
         },
         {
           "type": "bullets",
@@ -271,7 +271,7 @@ const details: ProjectDetails = {
             "Capturas de laboratorio de un escaneo real, de tráfico normal y de un cliente legítimo muy activo",
             "Guía paso a paso de Wireshark y tshark: los filtros que revelan un escaneo",
             "Dos reglas Suricata (ráfaga de SYN, ráfaga de RST) y una correlación Sigma value_count (puertos distintos por origen)",
-            "Un job de CI reproduce las capturas en Suricata y verifica las alertas esperadas — incluida la ausencia de alertas en tráfico normal y un falso positivo documentado"
+            "Un job de CI reproduce las capturas en Suricata y verifica las alertas esperadas, incluida la ausencia de alertas en tráfico normal y un falso positivo documentado"
           ]
         },
         {

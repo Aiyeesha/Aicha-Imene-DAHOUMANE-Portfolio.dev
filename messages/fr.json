@@ -19,24 +19,21 @@
   "hero": {
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
-    "intro_salesforce": "Un incident traverse rarement une seule couche : une intégration qui casse, un serveur mal configuré, un déploiement sans filet. J'ai pratiqué les trois — Salesforce, systèmes et réseaux, CI/CD — et c'est ce qui me permet de faire le lien entre les équipes qui les portent.",
-    "intro_itops": "En exploitation, un incident se joue rarement sur une seule machine : un poste mal déployé, une sauvegarde qui échoue, un déploiement sans retour arrière. J'ai appris le terrain en ESN — 264 postes Dell déployés, triage quotidien de la supervision de plus de 550 appareils — et j'applique la même rigueur à mes propres services : CI, supervision quotidienne, procédures d'incident.",
+    "intro_salesforce": "J'ai travaillé sur Salesforce, sur des systèmes et réseaux, et sur des déploiements automatisés. Quand un problème touche plusieurs de ces domaines, je peux suivre le sujet avec chaque équipe.",
+    "intro_itops": "J'ai appris le terrain pendant deux stages en ESN, où j'ai déployé 264 postes Dell. J'applique les mêmes habitudes à ce site : tests automatiques, contrôles quotidiens et procédures d'incident.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
     "subtitle_salesforce": "Du CRM aux serveurs, réseaux et pipelines qui l'entourent.",
     "title_itops": "Administratrice Systèmes & Réseaux · orientée DevOps",
-    "subtitle_itops": "Des postes et serveurs aux réseaux et aux pipelines — jusqu'aux intégrations Salesforce.",
-    "value_salesforce": "Apex · Flows · LWC · CI/CD — pensé pour durer.",
-    "value_itops": "Infrastructure · Automatisation · CI/CD — conçu pour évoluer.",
-    "proof1_salesforce": "Fiable en production",
-    "proof2_salesforce": "Testé & documenté",
+    "subtitle_itops": "Postes, serveurs, réseaux, pipelines et intégrations Salesforce.",
+    "value_salesforce": "Apex · Flows · LWC · CI/CD",
+    "value_itops": "Infrastructure · Automatisation · CI/CD",
+    "proof1_salesforce": "3 ans d'expérience en poste",
+    "proof2_salesforce": "Tests Apex publics sur GitHub",
     "proof3_salesforce": "Déployé par CI/CD",
-    "proof1_itops": "Automatisé",
-    "proof2_itops": "Résilient par conception",
-    "proof3_itops": "Priorité à l'exploitation",
-    "proof1": "Fiable en production",
-    "proof2": "Scalable",
-    "proof3": "Documenté & maintenable",
+    "proof1_itops": "264 postes déployés",
+    "proof2_itops": "Deux stages en infogérance",
+    "proof3_itops": "CI/CD et supervision sur ce site",
     "availability": "CDI",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 · Trailhead Expeditioner",
     "credentialsSummaryItops": "TSSR (RNCP 5) · RNCP 6",
@@ -71,7 +68,7 @@
     "highlightsTitle": "Points clés",
     "emptyFeatured": "Aucun projet à la une configuré pour ce parcours.",
     "emptyState": "Aucun projet disponible pour l'instant.",
-    "emptyStateSubtitle": "Le contenu est en cours de préparation — revenez bientôt.",
+    "emptyStateSubtitle": "Le contenu est en cours de préparation. Revenez bientôt.",
     "noMatch": "Aucun projet ne correspond à votre recherche ou vos filtres.",
     "resetFilters": "Réinitialiser les filtres",
     "bridgeBadge": "Pont Salesforce ⇄ Infra",
@@ -81,7 +78,8 @@
     "tabAll": "Tous",
     "tabBridge": "Croisés",
     "tabSecurity": "Sécurité",
-    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont donc des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet et sa période."
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel et ne peut pas être publié : les projets Salesforce présentés ici sont donc des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
+    "moreProjects": "Autres projets et labs ({count})"
   },
   "sections": {
     "testimonials_title": "Témoignages",
@@ -93,18 +91,18 @@
     "roles_title": "Rôles",
     "certifications_title": "Certifications",
     "services_title": "Ce que j'apporte à une équipe",
-    "services_subtitle": "Mes domaines d'intervention au quotidien, selon le profil affiché (Salesforce ou IT Ops).",
+    "services_subtitle": "Ce sur quoi je travaille, selon le profil affiché (Salesforce ou IT Ops).",
     "projects_title": "Projets",
-    "projects_subtitle": "Implémentations Salesforce, automatisation IT Ops et projets web — filtrés par parcours.",
+    "projects_subtitle": "Implémentations Salesforce, automatisation IT Ops et projets web, filtrés par parcours.",
     "contact_title": "Contact",
-    "contact_subtitle": "Je préfère être contactée par email — le formulaire ci-dessous est aussi disponible (anti-spam activé).",
+    "contact_subtitle": "Écrivez-moi de préférence par e-mail, ou avec le formulaire ci-dessous.",
     "blog_title": "Blog / Tutoriels",
     "blog_subtitle": "Guides concrets, applicables immédiatement.",
     "profile_title": "Profil",
     "profile_subtitle": "Des systèmes & réseaux au développement Salesforce",
     "bridge_title": "Où mes deux mondes se rencontrent",
     "bridge_points": [
-      "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku synchronisée par Heroku Connect — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, jusqu'au runbook de déploiement.",
+      "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku synchronisée par Heroku Connect, avec une API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, jusqu'au runbook de déploiement.",
       "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : la vérification de l'e-mail et la règle de doublons Salesforce arrêtent les doublons, et l'environnement de staging existait avant la première ligne d'Apex.",
       "Pipeline CI/CD Salesforce (projet personnel) : j'ai conçu une procédure de release avec Git, GitHub Actions et Salesforce CLI. Le dépôt d'origine n'a pas été conservé ; legarant-axg en montre un exemple public, avec des tests Apex automatiques."
     ],
@@ -252,8 +250,8 @@
     "author": "À propos de l'auteure",
     "authorRoleSalesforce": "Développeuse Salesforce & Infrastructure",
     "authorRoleItops": "Administratrice Systèmes & Réseaux · orientée DevOps",
-    "authorBioSalesforce": "Développeuse Salesforce avec un background en infrastructures IT — je construis des solutions fiables et maintenables avec Apex, Flows, LWC et CI/CD.",
-    "authorBioItops": "Administratrice systèmes & réseaux orientée DevOps — monitoring, automatisation, sécurisation et infrastructure résiliente.",
+    "authorBioSalesforce": "Développeuse Salesforce, avec une formation en systèmes et réseaux. J'écris sur Apex, les Flows, LWC et le CI/CD.",
+    "authorBioItops": "Administratrice systèmes et réseaux orientée DevOps. J'écris sur Windows Server, la supervision, l'automatisation et la sécurité.",
     "authorProfileLink": "Voir le profil complet →",
     "related": "Articles connexes",
     "share": "Partager",
@@ -276,7 +274,7 @@
     },
     "kicker": "Thèmes",
     "title": "Tous les tags",
-    "subtitle": "Choisis un tag pour filtrer la liste des articles.",
+    "subtitle": "Choisissez un tag pour filtrer la liste des articles.",
     "back": "Retour"
   },
   "a11y": {
@@ -322,17 +320,17 @@
     "flows": "Flows d'automatisation",
     "workload": "Au lieu de plusieurs heures de traitement manuel",
     "projects": "Projets réalisés en poste (confidentiels)",
-    "rmm": "Équipements supervisés à distance (Datto RMM)",
-    "tickets": "Tickets suivis par l'équipe (Autotask)",
-    "alerts": "Alertes de sauvegarde suivies",
-    "deployments": "Postes déployés",
-    "periodSalesforce": "LD Digitales — oct. 2023 à déc. 2026",
-    "periodItops": "Deux stages d'un mois chez MIDRANGE Group — entre février et mai 2023"
+    "deployments": "Postes Dell déployés",
+    "periodSalesforce": "LD Digitales, oct. 2023 à déc. 2026",
+    "periodItops": "Deux stages d'un mois chez MIDRANGE Group, entre février et mai 2023",
+    "autopilot": "Dont via Windows Autopilot",
+    "reimaged": "Dont réimagés (Sysprep, WDS/PXE)",
+    "support": "Postes dans le parc pris en support"
   },
   "services": {
     "discuss": "En parler pour un poste",
     "maturityTitle": "Maturité d'exploitation",
-    "maturityBody": "Ce portfolio est lui-même exploité comme un produit en production, pas juste montré : /status expose l'état réel de ses services (site, cache, formulaire de contact, intégrité du contenu), relevé chaque jour, avec latence et disponibilité sur 30 jours — pas une page statique. Le colophon détaille comment il est construit et sécurisé : CSP à nonce, en-têtes de sécurité, limites de débit, audits Lighthouse et axe en intégration continue, dépendances surveillées.",
+    "maturityBody": "Je suis ce site comme un service en production. La page /status montre chaque jour l'état du site, du cache, du formulaire de contact et du contenu, avec 30 jours d'historique. Le colophon explique comment il est construit et sécurisé : CSP à nonce, en-têtes de sécurité, limites de débit, tests Lighthouse et axe automatiques, dépendances surveillées.",
     "maturityBodySalesforce": "La même discipline s'applique à mes livraisons Salesforce : pipeline CI/CD avec validations Apex automatiques et déploiements traçables staging → production (voir le projet Legarant-AXG, qui relie Salesforce et l'infrastructure). Ce portfolio en est la preuve à l'échelle : /status expose la santé réelle de ses services, relevée chaque jour, et le colophon détaille ses choix de sécurité et son intégration continue.",
     "maturityStatusCta": "Voir le statut du site",
     "maturityChangelogCta": "Voir comment ce site est construit",
@@ -345,15 +343,15 @@
       },
       {
         "label": "Assurance & Finance",
-        "note": "Fusion-acquisition d'assureurs (Legarant-AXG) — réconcilier deux portefeuilles clients où un doublon est un dossier orphelin et un risque de non-conformité."
+        "note": "Projet de formation Legarant-AXG : reprise des clients d'un assureur racheté, sans créer de doublons."
       },
       {
         "label": "Télécom",
-        "note": "Application Lightning pour les équipes commerciales (Avenir Télécom) — Quick Actions, Aura, modèle de partage."
+        "note": "Projet de formation Avenir Télécom : 20 user stories chiffrées, cahier de tests et référentiel Apex pour une application commerciale Lightning."
       },
       {
         "label": "Formation & EdTech",
-        "note": "Refonte d'un modèle de données de suivi apprenants (Digit Learning) — objets, automatisations, imports de masse."
+        "note": "Refonte d'un modèle de données de suivi apprenants (Digit Learning) : objets, automatisations, imports de masse."
       }
     ],
     "sectorsCta": "Voir les études de cas",
@@ -376,35 +374,35 @@
   "profile": {
     "kicker": "Profil",
     "title": "Des systèmes & réseaux au développement Salesforce",
-    "p1": "Développeuse Salesforce avec 3 ans d'expérience en entreprise et un solide background en infrastructures IT — des fondations qui font la différence sur des projets complexes.",
-    "p2": "J'ai commencé ma carrière côté infrastructure — deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023) en tant que stagiaire administratrice systèmes et réseaux : support de plus de 50 postes, déploiement de 264 postes Dell (dont 200 via Windows Autopilot), administration Windows Server 2022 (AD DS, DNS, DHCP, GPO), Acronis, Datto RMM. Cette expérience de terrain m'a appris comment les systèmes se comportent dans la réalité et pourquoi des fondations robustes sont essentielles.",
+    "p1": "Développeuse Salesforce, 3 ans d'expérience en entreprise, avec une formation en systèmes et réseaux.",
+    "p2": "J'ai commencé par l'infrastructure, avec deux stages d'un mois chez MIDRANGE Group entre février et mai 2023 : support de plus de 50 postes, déploiement de 264 postes Dell (dont 200 via Windows Autopilot), Windows Server 2022 (AD DS, DNS, DHCP, GPO), Acronis et Datto RMM.",
     "p3": "D'oct. 2023 à sept. 2025, j'ai travaillé comme développeuse Salesforce chez LD Digitales (remote) tout en obtenant le titre Développeur Concepteur Logiciel (niveau 6 RNCP) chez OpenClassrooms. J'ai construit et maintenu des classes Apex, créé 20+ Flows, conçu des LWC réutilisables et mis en place des pipelines CI/CD avec Salesforce CLI.",
-    "p4": "Je donne le meilleur de moi-même dans des environnements où l'autonomie, la transparence et l'apprentissage continu sont valorisés. Mon objectif est de contribuer à des projets Salesforce et IT Ops ambitieux — en France ou à l'international, en équipe distribuée.",
+    "p4": "Je cherche une équipe où je peux être autonome, poser des questions et continuer à apprendre, en France ou à l'international.",
     "atAGlanceTitle": "En bref",
     "basedInLabel": "Basée à",
-    "basedInValue": "Val-d'Oise (95), Île-de-France — ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
+    "basedInValue": "Val-d'Oise (95), Île-de-France, ouverte à la mobilité et à la relocalisation, en France comme à l'international · De préférence hybride ou sur site · Télétravail complet possible",
     "languagesLabel": "Langues",
-    "languagesValue": "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
+    "languagesValue": "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture, Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
     "rolesLabel": "Postes visés",
-    "rolesValue": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice & Développeuse Salesforce",
+    "rolesValue": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValueSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValueItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
     "availabilityLabel": "Disponibilité",
     "availabilityValue": "Disponible à partir du 7 décembre 2026 · Entretiens dès maintenant · CDI · Tous secteurs",
     "goalLabel": "Objectif",
-    "goalValue": "Approfondir mon expertise Salesforce, préparer mes certifications et rejoindre une équipe où Salesforce et l'infrastructure se croisent.",
+    "goalValue": "Progresser sur Salesforce, passer mes certifications et rejoindre une équipe où Salesforce et l'infrastructure se croisent.",
     "focusLabel": "Focus",
     "focusValueSalesforce": "Apex · Flows · CI/CD · Qualité · Documentation",
     "focusValueItOps": "Supervision · Runbooks · Automatisation · Sauvegardes",
     "readMore": "Lire la suite",
-    "p1_salesforce": "Développeuse & administratrice Salesforce : je conçois des solutions fiables, sécurisées et maintenables, avec une attention forte à l'expérience utilisateur et à la qualité de livraison.",
+    "p1_salesforce": "J'administre et je développe sur Salesforce depuis 3 ans.",
     "p2_salesforce": "Je travaille sur Apex, Flows, modèles de données, sécurité (permission sets, sharing), et sur des pipelines CI/CD (Salesforce CLI, GitHub Actions) pour livrer proprement en production.",
-    "p3_salesforce": "Mon background systèmes & DevOps me permet d'aborder Salesforce avec une logique d'exploitation : observabilité, gestion des risques, documentation et automatisation — pour des solutions qui tiennent dans la durée.",
-    "p4_salesforce": "En CDI chez LD Digitales d'octobre 2025 à décembre 2026, après deux ans d'alternance dans la même entreprise : 3 ans d'expérience Salesforce en production. Le projet Legarant-AXG (Heroku Connect, gestion d'environnements, mise en prod tracée) reste la preuve la plus directe de ce croisement Salesforce/infra : pas une couche applicative posée sur une infra que quelqu'un d'autre gère, mais la même personne des deux côtés. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel », spécialisation Salesforce (OpenClassrooms, 2025), et un profil Trailhead actif (rang Expeditioner, 96 badges) — la certification Salesforce Platform Foundations est obtenue (décembre 2026) et l'examen Platform Administrator est programmé en janvier 2027, suivi de Platform App Builder et Platform Developer en 2027.",
+    "p3_salesforce": "Ma formation en systèmes et réseaux m'a donné de bonnes habitudes : suivre ce qui tourne en production, prévoir les risques et documenter.",
+    "p4_salesforce": "J'étais en CDI chez LD Digitales d'octobre 2025 à décembre 2026, après deux ans d'alternance dans la même entreprise. Dans le projet de formation Legarant-AXG, j'ai écrit la partie Salesforce et l'application Heroku. J'ai le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel », spécialisation Salesforce (OpenClassrooms, 2025), et 96 badges Trailhead (rang Expeditioner). J'ai obtenu la certification Platform Foundations en décembre 2026. L'examen Platform Administrator est programmé en janvier 2027, suivi de Platform App Builder et Platform Developer en 2027.",
     "p1_itops": "IT Ops & DevOps : lors de mes deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023), j'ai supervisé à distance plus de 550 équipements via Datto RMM, participé au triage et au suivi des tickets Autotask de l'équipe (316 tickets, dont une partie résolue par moi-même à distance) et déployé 264 postes Dell (64 réimagés depuis une image Sysprep après effacement certifié NIST 800-88, 200 via Windows Autopilot).",
-    "p2_itops": "En formation TAI puis TSSR (Greta du Val-d'Oise), j'ai installé et administré des environnements Windows Server — AD DS, DNS, DHCP, GPO, virtualisation — en documentant chaque procédure sous forme de runbook. En dehors des formations et des stages, je pratique aussi Linux et Windows, serveur et desktop, dans mes labs personnels : filtrage pfSense/Squid, virtualisation avec Proxmox, automatisation avec Ansible et Jenkins.",
+    "p2_itops": "En formation TAI puis TSSR (Greta du Val-d'Oise), j'ai installé et administré des environnements Windows Server (AD DS, DNS, DHCP, GPO, virtualisation) en documentant chaque procédure sous forme de runbook. En dehors des formations et des stages, je pratique aussi Linux et Windows, serveur et desktop, dans mes labs personnels : filtrage pfSense/Squid, virtualisation avec Proxmox, automatisation avec Ansible et Jenkins.",
     "p3_itops": "Je garde une attention particulière à la continuité de service : suivi quotidien des sauvegardes de 105 postes pendant les stages.",
-    "p4_itops": "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026 — les compétences IT Ops & DevOps, acquises en formation, en stages chez MIDRANGE Group et dans mes labs personnels, restent pleinement mobilisables sur un poste hybride. Le projet Legarant-AXG (couche Apex REST ET application Heroku associée, runbook de déploiement inclus) montre que ce croisement n'est pas qu'une ligne de CV : la même personne conçoit l'intégration Salesforce et exploite l'infrastructure qui la fait tourner. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
+    "p4_itops": "J'ai appris l'IT Ops en formation, pendant mes stages chez MIDRANGE Group et dans mes labs personnels. J'ai ensuite travaillé 3 ans comme développeuse Salesforce chez LD Digitales, jusqu'en décembre 2026. Dans le projet de formation Legarant-AXG, j'ai écrit les API Apex REST, l'application Heroku et le runbook de déploiement. J'ai le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
   },
   "mdx": {
     "copy": "Copier",
@@ -420,7 +418,7 @@
     "techStackTitle": "Stack technique",
     "techStackSubtitle": "Survolez chaque badge pour voir où je l'ai utilisé et dans quel contexte ; un badge cliquable mène à un projet qui le montre en pratique.",
     "careerGlanceTitle": "Parcours en un coup d'œil",
-    "careerGlanceSubtitle": "Formation → Stage → Alternance → CDI — une montée en compétences continue.",
+    "careerGlanceSubtitle": "Formation, stages, alternance puis CDI.",
     "journeyTitle": "Parcours",
     "valuesTitle": "Valeurs",
     "passionsTitle": "En dehors du travail",
@@ -488,7 +486,7 @@
       },
       {
         "q": "Quels postes visez-vous ?",
-        "a": "Deux postes, clairement définis : développeuse ou administratrice Salesforce, et administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting). Mon profil hybride prend toute sa valeur là où ces domaines se croisent — intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner."
+        "a": "Je cherche d'abord un poste Salesforce : administratrice, développeuse ou consultante. J'étudie aussi les postes d'administratrice systèmes & réseaux orientée DevOps (CI/CD, automatisation, scripting) qui me correspondent."
       },
       {
         "q": "Avez-vous une certification Salesforce ?",
@@ -511,9 +509,9 @@
     "limitsTitle": "Limites connues",
     "limitsBody": "Certains contenus tiers (lecteurs de PDF, widgets externes) peuvent ne pas être entièrement accessibles. Si vous utilisez un lecteur d'écran (NVDA, VoiceOver, JAWS) et rencontrez une difficulté spécifique, vos retours me sont précieux.",
     "helpTitle": "Un problème d'accessibilité ?",
-    "helpBody": "Si vous rencontrez un obstacle lors de la navigation sur ce site — élément non accessible au clavier, image sans alternative, contraste insuffisant, ou toute autre difficulté — merci de me le signaler en précisant l'URL de la page concernée et la nature du problème, via le <form>formulaire de contact</form>. Statut : conformité partielle, auto-évaluée (pas d'audit RGAA complet). Si vous n'obtenez pas de réponse satisfaisante, vous pouvez saisir le Défenseur des droits (defenseurdesdroits.fr).",
+    "helpBody": "Si vous rencontrez un obstacle lors de la navigation sur ce site (élément non accessible au clavier, image sans alternative, contraste insuffisant, ou toute autre difficulté), merci de me le signaler en précisant l'URL de la page concernée et la nature du problème, via le <form>formulaire de contact</form>. Statut : conformité partielle, auto-évaluée (pas d'audit RGAA complet). Si vous n'obtenez pas de réponse satisfaisante, vous pouvez saisir le Défenseur des droits (defenseurdesdroits.fr).",
     "helpEmail": "Vous pouvez aussi m'écrire à <mail>{email}</mail>.",
-    "lastAudit": "Dernière vérification : 31 décembre 2026 — Outils : axe-core (CI automatisé et palette de commandes), vérification manuelle de la navigation au clavier.",
+    "lastAudit": "Dernière vérification : 31 décembre 2026. Outils : axe-core (CI automatisé et palette de commandes), vérification manuelle de la navigation au clavier.",
     "metaTitle": "Accessibilité — Aïcha Imène DAHOUMANE",
     "metaDescription": "Engagement WCAG 2.2 (niveau AA), limites connues et contact pour signaler un problème d'accessibilité."
   },
@@ -525,14 +523,14 @@
     "contracts": "Contrats",
     "contractValues": "CDI",
     "workMode": "Modes de travail",
-    "workModeValues": "Hybride · Sur site · Télétravail complet possible",
+    "workModeValues": "De préférence hybride ou sur site · Télétravail complet possible",
     "locationMobility": "Localisation et mobilité",
     "locationMobilityValues": "Basée dans le Val-d'Oise (95), Île-de-France · Ouverte à la mobilité et à la relocalisation, en France comme à l'international",
     "sector": "Secteurs d'activité",
     "sectorValues": "Tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
     "roles": "Postes visés",
-    "rolesValuesSalesforce": "Administratrice & Développeuse Salesforce · Administratrice systèmes & réseaux orientée DevOps",
-    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice & Développeuse Salesforce",
+    "rolesValuesSalesforce": "Administratrice, développeuse ou consultante Salesforce · En complément : administratrice systèmes & réseaux orientée DevOps",
+    "rolesValuesItops": "Administratrice systèmes & réseaux orientée DevOps · Administratrice, développeuse ou consultante Salesforce",
     "cta": "Prendre contact →"
   },
   "hybrid": {
@@ -541,24 +539,24 @@
     "breadcrumbHome": "Accueil",
     "breadcrumbCurrent": "Profil hybride",
     "h1": "Là où Salesforce et l'infrastructure ne font qu'un",
-    "lead": "Je travaille à la fois côté Salesforce et côté infrastructure. Sur un même projet, je peux prendre ensemble les décisions des deux côtés, et je parle le langage des spécialistes de chaque domaine : les échanges entre équipes sont plus courts et plus clairs. Les preuves citées ci-dessous sont des projets de formation et des projets personnels ; chaque page indique sa nature et sa période.",
+    "lead": "Je travaille à la fois côté Salesforce et côté infrastructure. Sur un même projet, je peux prendre ensemble les décisions des deux côtés, et je parle le langage des spécialistes de chaque domaine : les échanges entre équipes sont plus courts et plus clairs. Les preuves citées ci-dessous sont des projets de formation et des projets personnels ; chaque page indique sa nature, et sa période quand elle est connue.",
     "scenariosTitle": "Trois cas où la combinaison change le résultat",
     "scenarios": [
       {
         "title": "Reprise de données Heroku ↔ Salesforce, avec une app mobile terrain",
-        "problem": "Projet de formation (RNCP 6) — un assureur fictif rachète un concurrent : les données du CRM racheté doivent remonter dans Salesforce (sens unique), et les assureurs de terrain ont besoin d'une application mobile qui lit et écrit dans la même org.",
+        "problem": "Projet de formation (RNCP 6) : un assureur fictif rachète un concurrent. Les données du CRM racheté doivent remonter dans Salesforce (sens unique), et les assureurs de terrain ont besoin d'une application mobile qui lit et écrit dans la même org.",
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "La couche Apex REST et l'infrastructure Heroku dépendent l'une de l'autre : format des échanges, limites d'API, environnements, ordre de mise en production. Chaque choix d'un côté doit être vérifié de l'autre.",
         "mineTitle": "Ce que je livre",
         "mine": "Les deux : les endpoints Apex REST, l'application Node.js/PostgreSQL synchronisée par Heroku Connect, configuré objet par objet, deux environnements isolés reliés par une pipeline, jusqu'au runbook de déploiement. L'environnement de staging existait avant que la première ligne d'Apex ne soit écrite — pas après.",
         "proofs": [
           {
-            "label": "Projet fil rouge RNCP 6 — Déploiement Legarant-AXG",
+            "label": "Projet fil rouge RNCP 6 : Déploiement Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ],
         "sectorLabel": "Où ça compte",
-        "sector": "Assurance et finance : réconcilier deux portefeuilles clients où un doublon n'est pas une gêne mais un dossier orphelin et un risque de non-conformité."
+        "sector": "Assurance et finance : réunir deux portefeuilles clients sans créer de doublons."
       },
       {
         "title": "Discipline DevOps appliquée aux releases Salesforce",
@@ -566,19 +564,19 @@
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "Le déploiement de métadonnées Salesforce a ses propres règles : pas d'annulation native, ordre de dépendance entre composants, tests Apex obligatoires en production. Un pipeline DevOps doit les intégrer dès sa conception, et la procédure de retour arrière doit être écrite à l'avance.",
         "mineTitle": "Ce que je livre",
-        "mine": "Des pratiques DevOps appliquées à la livraison Salesforce — validation automatisée de chaque Pull Request contre l'org, identifiants de l'org stockés dans GitHub Secrets (SFDX Auth URL), mise en production par Quick Deploy déclenchée manuellement après la recette, procédure de rollback documentée — appliquée à la façon dont les releases Salesforce sont livrées, pas seulement à la façon dont elles sont codées.",
+        "mine": "Chaque Pull Request est testée automatiquement dans l'org. L'accès à l'org est stocké dans GitHub Secrets (SFDX Auth URL). Après la recette, la mise en production se lance à la main avec Quick Deploy, et une procédure de retour arrière est écrite.",
         "proofs": [
           {
-            "label": "Projet personnel — procédure de release Salesforce",
+            "label": "Projet personnel : procédure de release Salesforce",
             "href": "/projects/cicd-pipeline-setup"
           },
           {
-            "label": "Projet de formation RNCP 6 — tests Apex automatiques de Legarant-AXG",
+            "label": "Projet de formation RNCP 6 : tests Apex automatiques de Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ],
         "sectorLabel": "Où ça compte",
-        "sector": "Tout secteur régulé — santé, énergie, finance : chaque changement en production doit être traçable et réversible, pas seulement fonctionnel."
+        "sector": "Santé, énergie, finance : des secteurs où chaque changement en production doit pouvoir être retracé et annulé."
       },
       {
         "title": "Contrôle d'accès d'une intégration, conçu côté Salesforce",
@@ -586,23 +584,23 @@
         "soloTitle": "Ce qui demande de la coordination",
         "solo": "La protection repose sur deux niveaux : l'authentification côté serveur, puis les droits réels côté Salesforce (Permission Set, CRUD/FLS, règles de partage). Les deux doivent être définis ensemble pour que l'accès soit limité au strict nécessaire.",
         "mineTitle": "Ce que je livre",
-        "mine": "Je conçois les droits de l'intégration côté Salesforce — utilisateur d'intégration dédié, Permission Set explicite, classes with sharing et Security.stripInaccessible avant chaque création ou mise à jour — en même temps que l'authentification côté serveur (OAuth Client Credentials en production). Les accès sont définis avant la mise en production.",
+        "mine": "Je conçois les droits de l'intégration côté Salesforce : utilisateur d'intégration dédié, Permission Set explicite, classes with sharing et Security.stripInaccessible avant chaque création ou mise à jour, en même temps que l'authentification côté serveur (OAuth Client Credentials en production). Les accès sont définis avant la mise en production.",
         "proofs": [
           {
-            "label": "Projet de formation RNCP 6 — Intégration Legarant-AXG",
+            "label": "Projet de formation RNCP 6 : Intégration Legarant-AXG",
             "href": "/projects/legarant-axg-salesforce-deployment"
           },
           {
-            "label": "Projet de formation RNCP 6 — Contrôles CRUD/FLS d'iDEM Connect",
+            "label": "Projet de formation RNCP 6 : Contrôles CRUD/FLS d'iDEM Connect",
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "label": "Projet personnel — Matrice de risques ISO 27005 / EBIOS RM",
+            "label": "Projet personnel : Matrice de risques ISO 27005 / EBIOS RM",
             "href": "/projects/risk-assessment-matrix"
           }
         ],
         "sectorLabel": "Où ça compte",
-        "sector": "Santé et luxe : les intégrations qui font transiter de la donnée patient ou de la provenance produit — là où un accès mal cadré n'est pas un détail technique mais une atteinte à la confiance."
+        "sector": "Santé et luxe : des intégrations qui transportent des données de patients ou la provenance des produits."
       }
     ],
     "eliminatesTitle": "Ce que la combinaison apporte",
@@ -612,7 +610,7 @@
       "Un délai plus court entre « l'API est auditée » et « le contrôle est en place » : les deux peuvent se faire dans le même sprint."
     ],
     "ctaTitle": "Un poste transverse à pourvoir ?",
-    "ctaText": "Si le poste touche à la fois Salesforce et l'infrastructure — intégration, migration, mise en production tracée, automatisation des déploiements — c'est exactement le terrain où mon profil fait gagner du temps à une équipe.",
+    "ctaText": "Votre poste touche à la fois Salesforce et l'infrastructure ? Parlons-en.",
     "ctaContact": "Présenter un poste",
     "ctaCv": "Télécharger le CV hybride (PDF)",
     "sfSecurityLink": "Le volet sécurité en détail : partage, FLS, Apex, intégrations →",
@@ -784,7 +782,7 @@
   },
   "uses": {
     "title": "Setup & Outils",
-    "intro": "Mon environnement de travail au quotidien — éditeur, outils Salesforce, IT Ops, et productivité. Inspiré de la convention",
+    "intro": "Mon environnement de travail au quotidien : éditeur, outils Salesforce, IT Ops, et productivité. Inspiré de la convention",
     "visit": "Visiter",
     "metaTitle": "Setup & Outils — Aïcha Imène DAHOUMANE",
     "metaDescription": "Mon environnement de développement, mes outils Salesforce et IT Ops, et les références que j'utilise au quotidien."
@@ -800,7 +798,7 @@
     "metaTitle": "Projets — Aïcha Imène DAHOUMANE",
     "metaDescription": "Galerie complète des projets Salesforce et IT Ops : automatisations, déploiements, migrations, sécurité et plus.",
     "title": "Tous les projets",
-    "subtitle": "Galerie complète — Salesforce et IT Ops.",
+    "subtitle": "Tous mes projets Salesforce et IT Ops.",
     "indexTitle": "Index des projets ({count})",
     "empty": "Aucun projet disponible pour l'instant."
   },
@@ -830,13 +828,13 @@
     "expiredTitle": "Lien expiré",
     "expiredBody": "Ce lien d'invitation a expiré ou a déjà été utilisé. Contactez Aïcha pour en recevoir un nouveau.",
     "title": "Partagez votre témoignage",
-    "intro": "Votre retour aide d'autres professionnels à comprendre comment je travaille. Merci d'avoir pris le temps de répondre — votre témoignage sera relu avant publication.",
+    "intro": "Votre retour aide d'autres professionnels à comprendre comment je travaille. Merci d'avoir pris le temps de répondre. Votre témoignage sera relu avant publication.",
     "privacy": "Vos informations ne sont utilisées qu'aux fins du témoignage sur ce portfolio. Elles ne seront jamais revendues ni partagées avec des tiers."
   },
   "workWithMePage": {
     "metaTitle": "Me recruter — Aïcha Imène DAHOUMANE",
     "metaDescription": "Disponibilité, contrats recherchés, postes visés et déroulé d'un recrutement : l'essentiel pour recruter un profil Salesforce & IT Ops en Île-de-France.",
-    "domainsOpen": "Mon profil hybride prend toute sa valeur là où ces domaines se croisent : intégrations Salesforce, mises en production automatisées et infrastructure qui les fait tourner.",
+    "domainsOpen": "Ma recherche principale est Salesforce. Un poste qui mêle Salesforce et infrastructure m'intéresse aussi.",
     "durationLabel": "Contrat",
     "modeLabel": "Mode et secteurs",
     "processTitle": "Comment se passe un recrutement avec moi",
@@ -847,11 +845,11 @@
     "availOpen": "Disponible",
     "availLimited": "Disponibilité limitée",
     "availNo": "Non disponible",
-    "availContracts": "CDI — tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
-    "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · Hybride · Sur site · Télétravail complet possible",
+    "availContracts": "CDI, tous secteurs · études de cas en luxe et assurance (projets de formation) · certificat Inside LVMH",
+    "availMode": "Val-d'Oise (95), Île-de-France · ouverte à la mobilité et à la relocalisation, en France comme à l'international · De préférence hybride ou sur site · Télétravail complet possible",
     "lookingTitle": "Ce que je recherche",
     "domainsLabel": "Postes visés",
-    "ctaSubtitle": "Présentez-moi le poste en quelques lignes — je réponds sous 48 h.",
+    "ctaSubtitle": "Présentez-moi le poste en quelques lignes. Je réponds sous 48 h.",
     "ctaContact": "Présenter un poste",
     "ctaCall": "Planifier un échange",
     "ctaCv": "Télécharger le CV hybride",
@@ -871,7 +869,7 @@
     "youMightLike": "Vous aimerez peut-être"
   },
   "projectPage": {
-    "localeFallback": "Cette étude de cas n'est pas encore disponible en français — version {language} affichée.",
+    "localeFallback": "Cette étude de cas n'est pas encore disponible en français. Vous voyez la version {language}.",
     "backToProjects": "Retour aux projets",
     "coverAlt": "image de couverture",
     "bridge": "Pont Salesforce ⇄ Infra",
@@ -884,27 +882,34 @@
     "techStack": "Technologies",
     "viewSource": "Voir le code",
     "liveDemo": "Voir le projet",
-    "allProjects": "Tous les projets"
+    "allProjects": "Tous les projets",
+    "summaryTitle": "En bref",
+    "summaryProblem": "Problème",
+    "summaryRole": "Mon rôle",
+    "summaryResult": "Résultat",
+    "summaryLimit": "Limite",
+    "summaryCode": "Code",
+    "summaryNoCode": "Pas de dépôt : projet réalisé dans une Dev Org, le livrable était la documentation."
   },
   "colophonPage": {
     "metaTitle": "Colophon — Comment ce site est construit",
     "metaDescription": "Stack technique complète, décisions d'architecture, stratégie de cache et pratiques de sécurité de ce portfolio Next.js.",
     "breadcrumbHome": "Accueil",
     "backHome": "Retour à l'accueil",
-    "subtitle": "Comment ce site est construit — stack, architecture, cache et sécurité.",
+    "subtitle": "Comment ce site est construit : stack, architecture, cache et sécurité.",
     "stackTitle": "Stack technique",
     "archTitle": "Décisions d'architecture",
     "cacheTitle": "Stratégie de cache",
     "secTitle": "Sécurité",
     "openSourceTitle": "Code source",
-    "sourceNote": "Le dépôt de ce site est public — architecture, CI/CD, tests et sécurité consultables directement sur GitHub.",
+    "sourceNote": "Le dépôt de ce site est public : architecture, CI/CD, tests et sécurité consultables directement sur GitHub.",
     "learnMore": "Voir le dépôt GitHub",
     "viewLive": "Voir le site en ligne",
     "breadcrumb": "Fil d'Ariane",
     "title": "Colophon"
   },
   "certificationsPage": {
-    "rangerProgress": "Progression vers Ranger — {badges}/100 badges",
+    "rangerProgress": "Progression vers Ranger : {badges}/100 badges",
     "metaTitle": "Certifications & Diplômes — Aïcha Imène DAHOUMANE",
     "metaDescription": "Salesforce Platform Foundations, diplômes RNCP 4/5/6 et Trailhead Expeditioner. Examen Platform Administrator programmé en janvier 2027.",
     "statusEarned": "✓ Obtenu",
@@ -920,7 +925,7 @@
     "trailheadPoints": "points",
     "trailheadTrails": "parcours",
     "trailheadProfile": "Voir le profil Trailhead",
-    "trailheadHint": "Classement Trailhead : Expeditioner — vérifiable en ligne · 4 badges pour atteindre Ranger",
+    "trailheadHint": "Classement Trailhead : Expeditioner, vérifiable en ligne · 4 badges pour atteindre Ranger",
     "activelyPreparing": "Préparation active",
     "backHome": "Retour à l'accueil",
     "credentialLink": "Voir le justificatif",

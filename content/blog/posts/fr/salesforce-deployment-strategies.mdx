@@ -1,6 +1,6 @@
 ---
 title: "Déploiement Salesforce : Change Sets vs CLI vs DevOps Center"
-excerpt: "Comparez les trois méthodes de déploiement Salesforce — quand utiliser les Change Sets, Salesforce CLI (SFDX) ou DevOps Center selon votre projet."
+excerpt: "Comparez les trois méthodes de déploiement Salesforce : quand utiliser les Change Sets, Salesforce CLI (SFDX) ou DevOps Center selon votre projet."
 date: "2025-12-16"
 updatedDate: "2026-12-31"
 tags: ["Salesforce", "DevOps", "CI/CD", "Deployment"]
@@ -8,7 +8,7 @@ featured: false
 projects: ["cicd-pipeline-setup", "legarant-axg-salesforce-deployment"]
 ---
 
-Déployer en production est l'un des moments les plus risqués dans tout projet Salesforce. Choisir le mauvais outil — ou utiliser le bon outil incorrectement — mène à des métadonnées manquantes, des dépendances cassées et des rollbacks d'urgence. Voici une comparaison pratique des trois options principales.
+Déployer en production est l'un des moments les plus risqués dans tout projet Salesforce. Choisir le mauvais outil (ou utiliser le bon outil incorrectement) mène à des métadonnées manquantes, des dépendances cassées et des rollbacks d'urgence. Voici une comparaison pratique des trois options principales.
 
 ---
 
@@ -22,7 +22,7 @@ Déployer en production est l'un des moments les plus risqués dans tout projet 
 
 ---
 
-## Change Sets — Simple mais limité
+## Change Sets : Simple mais limité
 
 Les Change Sets fonctionnent entièrement au clic : vous ajoutez les composants dans l'org source, vous chargez le change set, puis vous le déployez depuis l'org cible. Aucun terminal requis.
 
@@ -32,10 +32,10 @@ Les Change Sets fonctionnent entièrement au clic : vous ajoutez les composants 
 - Hotfix d'urgence ponctuel
 
 **Limites strictes à connaître :**
-- Aucun mécanisme de rollback — vous devez annuler les changements manuellement
-- Aucune vue des différences — vous ne savez pas ce qui change par rapport à la cible
+- Aucun mécanisme de rollback : vous devez annuler les changements manuellement
+- Aucune vue des différences : vous ne savez pas ce qui change par rapport à la cible
 - Impossible de déployer des changements destructifs (suppression de champs/objets)
-- Aucune automatisation — chaque déploiement est manuel
+- Aucune automatisation : chaque déploiement est manuel
 - Aucune gestion de version (pas de Git)
 - Dépendances non résolues automatiquement → erreurs de déploiement fréquentes
 
@@ -48,7 +48,7 @@ Les Change Sets fonctionnent entièrement au clic : vous ajoutez les composants 
 
 ---
 
-## Salesforce CLI (SFDX) — Le standard des développeurs
+## Salesforce CLI (SFDX) : Le standard des développeurs
 
 SFDX traite les métadonnées de votre org comme du code source stocké dans un dépôt Git. Vous déployez avec la commande `sf` (CLI v2).
 
@@ -119,7 +119,7 @@ sf project deploy start \
 
 ---
 
-## DevOps Center — Des pipelines d'équipe sans code
+## DevOps Center : Des pipelines d'équipe sans code
 
 DevOps Center est l'outil de pipeline intégré à Salesforce (disponible depuis Winter '23). Il crée un pipeline adossé à Git avec des environnements (Dev → QA → UAT → Production) et assure le suivi des work items.
 
@@ -182,7 +182,7 @@ jobs:
 
 ## Pièges courants
 
-- **Dépendances manquantes** : lancez toujours `sf project deploy validate` avant de pousser en production — cela détecte les références manquantes
+- **Dépendances manquantes** : lancez toujours `sf project deploy validate` avant de pousser en production ; cela détecte les références manquantes
 - **Conflits de profils** : les profils sont notoirement difficiles à fusionner ; utilisez plutôt des Permission Sets et excluez les profils des déploiements quand c'est possible
 - **Déployer trop de choses** : limitez vos déploiements aux seuls composants modifiés avec `--manifest package.xml`, et non à tout `force-app/`
 - **Aucun plan de rollback** : documentez un script de rollback avant chaque déploiement en production. Salesforce ne propose pas de rollback en un clic

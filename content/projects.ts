@@ -61,7 +61,7 @@ export const projects: Project[] = [
       "Windows Update"
     ],
     "highlights": [
-      "RAM: 16 GB → 32 GB (2 × 16 GB DDR4) — no reinstall required",
+      "RAM: 16 GB → 32 GB (2 × 16 GB DDR4), no reinstall required",
       "Storage: 500 GB HDD → 2 TB Samsung SSD",
       "Acronis clone: original system preserved on new SSD, zero data loss",
       "Component compatibility verified before purchase",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
       "Bug fixed via Map.merge() aggregation inside a TreeMap, which solves both counting and alphabetical sorting in a single structure",
-      "Refactored into 4 classes + 2 interfaces (ISymptomReader/ISymptomWriter) — reading, counting and writing separated",
+      "Refactored into 4 classes + 2 interfaces (ISymptomReader/ISymptomWriter): reading, counting and writing separated",
       "Full Javadoc + public GitHub repository (fork of the OpenClassrooms template)"
     ],
     "featured": false,
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     "slug": "homelab-cowrie-honeypot",
     "nature": "personal",
     "title": "SSH/Telnet Honeypot with Cowrie",
-    "excerpt": "Deployed a Cowrie honeypot on an isolated VMware lab to capture, log, and analyze an SSH brute-force attack — including a full rebuild of the attacker machine after a real incident.",
+    "excerpt": "Deployed a Cowrie honeypot on an isolated VMware lab to capture, log, and analyze an SSH brute-force attack: including a full rebuild of the attacker machine after a real incident.",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
       "17 attacker commands captured and parsed with jq",
       "Attacker VM fully rebuilt after a lab lockout incident"
     ],
-    "featured": true,
+    "featured": false,
     "sortOrder": 22,
     "status": "published",
     "isSecurity": true
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     "slug": "homelab-network-sniffing",
     "nature": "personal",
     "title": "Network Sniffing: tcpdump, Wireshark & Scapy",
-    "excerpt": "Captured and analyzed network traffic on an isolated lab to demonstrate why unencrypted protocols (HTTP, FTP) expose data in plaintext — including a custom Python sniffer built with Scapy.",
+    "excerpt": "Captured and analyzed network traffic on an isolated lab to demonstrate why unencrypted protocols (HTTP, FTP) expose data in plaintext: including a custom Python sniffer built with Scapy.",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -266,10 +266,10 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "Resized partition E: (50 GB → 47.71 GB) on a virtual disk using AOMEI Partition Assistant",
-      "Created a full disk image backup with AOMEI Backupper Standard — operation completed successfully",
+      "Created a full disk image backup with AOMEI Backupper Standard: operation completed successfully",
       "Installed the Windows Server Backup feature via Server Manager on Windows Server 2012",
       "Configured a scheduled daily VSS backup (14:00) to a dedicated virtual disk (22.67 GB transferred)",
-      "Supervised training exercise — Greta du Val d'Oise, Lycée Louis Jouvet (Taverny)"
+      "Supervised training exercise: Greta du Val d'Oise, Lycée Louis Jouvet (Taverny)"
     ],
     "featured": false,
     "sortOrder": 80,
@@ -307,7 +307,7 @@ export const projects: Project[] = [
       "Configured NTFS Full Control permissions for profile folder ownership",
       "Set user profile path in AD Users & Computers: \\\\DC1\\Profil itinérants\\%username%",
       "Verified roaming profile creation: technicien.tai.V6 folder appeared in share after first client login",
-      "Domain: ebtai.fr — supervised training exercise"
+      "Domain: ebtai.fr, supervised training exercise"
     ],
     "featured": false,
     "sortOrder": 110,
@@ -352,7 +352,7 @@ export const projects: Project[] = [
       "Applied GPOs, roaming profiles, and a mapped shared drive (\\\\DCAD22\\Partage)",
       "Joined a Windows 10 client to the domain with admin-controlled WDS approval"
     ],
-    "featured": false,
+    "featured": true,
     "sortOrder": 50,
     "status": "published"
   },
@@ -483,8 +483,9 @@ export const projects: Project[] = [
   {
     "slug": "python-network-scanner",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Port Scanner — Async TCP Scanner & Detection Lab",
-    "excerpt": "Zero-dependency asyncio TCP port scanner, secure by default (private networks only), that rates every open service by risk with a defensive recommendation — plus a hardened local web UI and a Blue Team detection kit (Wireshark, Suricata, Sigma) replayed in CI.",
+    "excerpt": "Zero-dependency asyncio TCP port scanner, secure by default (private networks only), that rates every open service by risk with a defensive recommendation: plus a hardened local web UI and a Blue Team detection kit (Wireshark, Suricata, Sigma) replayed in CI.",
     "track": "itops",
     "categories": [
       "Security",
@@ -531,8 +532,9 @@ export const projects: Project[] = [
   {
     "slug": "python-password-checker",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Password Checker — Strength & Breach Analyzer",
-    "excerpt": "Zero-dependency Python CLI and bilingual web app estimating a password's effective entropy (common words, leet speak, keyboard walks, sequences) and checking breaches via the Pwned Passwords k-anonymity API — only 5 hash characters ever leave the device.",
+    "excerpt": "Zero-dependency Python CLI and bilingual web app estimating a password's effective entropy (common words, leet speak, keyboard walks, sequences) and checking breaches via the Pwned Passwords k-anonymity API: only 5 hash characters ever leave the device.",
     "track": "itops",
     "categories": [
       "Security",
@@ -578,8 +580,9 @@ export const projects: Project[] = [
   {
     "slug": "risk-assessment-matrix",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Risk Assessment Matrix — ISO 27005 & EBIOS RM Risk Register",
-    "excerpt": "A methodical risk register for small and mid-sized organisations, aligned with ISO/IEC 27005:2022 and EBIOS Risk Manager: a configurable, CI-checked method (5×5 and EBIOS RM 4×4 presets), inherent and residual risk, formal acceptance by the right authority, reviews — with self-contained HTML reports, safe CSV import/export and a web interface.",
+    "excerpt": "A methodical risk register for small and mid-sized organisations, aligned with ISO/IEC 27005:2022 and EBIOS Risk Manager: a configurable, CI-checked method (5×5 and EBIOS RM 4×4 presets), inherent and residual risk, formal acceptance by the right authority, reviews, with self-contained HTML reports, safe CSV import/export and a web interface.",
     "track": "itops",
     "categories": [
       "Risk Management",
@@ -627,7 +630,7 @@ export const projects: Project[] = [
     "slug": "security-monitoring-dashboard",
     "nature": "personal",
     "title": "Security Monitoring Dashboard (FastAPI + React)",
-    "excerpt": "Full-stack security monitoring dashboard built with FastAPI and React/TypeScript. Streams security events in real time via WebSocket, classifies alerts by severity, and tracks MTTR — now with SQLite persistence, API-key-protected ingestion, and a Pytest test suite.",
+    "excerpt": "Full-stack security monitoring dashboard built with FastAPI and React/TypeScript. Streams security events in real time via WebSocket, classifies alerts by severity, and tracks MTTR: now with SQLite persistence, API-key-protected ingestion, and a Pytest test suite.",
     "track": "itops",
     "categories": [
       "Security",
@@ -661,7 +664,7 @@ export const projects: Project[] = [
       "Alert severity classification: Critical / High / Medium / Low / Info",
       "SQLite persistence + API-key-protected ingestion (added in a backend restructure)",
       "Pytest suite covering events and metrics endpoints",
-      "Dark-theme responsive UI — one-command Docker Compose deployment"
+      "Dark-theme responsive UI: one-command Docker Compose deployment"
     ],
     "featured": false,
     "sortOrder": 280,
@@ -801,7 +804,7 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "I triaged incoming tickets in Autotask (phone / email / Datto RMM agent)",
-      "I diagnosed issues remotely via Datto RMM — no on-site intervention needed",
+      "I diagnosed issues remotely via Datto RMM: no on-site intervention needed",
       "I resolved a Webroot false positive by URL suppression from the management console",
       "I restored client access without reinstalling or reconfiguring Webroot",
       "I documented every resolution in an Autotask time entry for billing and audit trail"
@@ -892,7 +895,7 @@ export const projects: Project[] = [
     "slug": "nextjs-admin-dashboard",
     "nature": "personal",
     "title": "Admin Dashboard — Next.js 16 + Supabase",
-    "excerpt": "Secure admin dashboard protected by HTTP Basic Auth, powered by a Supabase service_role client. Visualize projects, contact messages, certifications and testimonials — no extra dependencies.",
+    "excerpt": "Secure admin dashboard protected by HTTP Basic Auth, powered by a Supabase service_role client. Visualize projects, contact messages, certifications and testimonials: no extra dependencies.",
     "track": "itops",
     "categories": [
       "Web",
@@ -920,11 +923,11 @@ export const projects: Project[] = [
       "Edge Runtime"
     ],
     "highlights": [
-      "HTTP Basic Auth on Edge runtime (atob — no Buffer needed)",
+      "HTTP Basic Auth on Edge runtime (atob: no Buffer needed)",
       "Supabase service_role bypasses RLS to read private contact messages",
-      "100% Server Components — zero client JavaScript",
+      "100% Server Components: zero client JavaScript",
       "No extra npm packages: proxy.ts + env vars is all it takes",
-      "robots: index: false — never indexed by search engines"
+      "robots: index: false, never indexed by search engines"
     ],
     "featured": false,
     "sortOrder": 60,
@@ -963,9 +966,9 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "Auto-generates a phase-grouped response checklist from a real incident-response playbook",
-      "New Postgres tables with RLS deny-all — service_role access only, same pattern as the rest of /admin",
+      "New Postgres tables with RLS deny-all: service_role access only, same pattern as the rest of /admin",
       "Server Actions re-check Basic Auth server-side, in addition to the existing middleware guard",
-      "Pure progress/grouping functions kept free of server-only imports — unit-tested without mocks",
+      "Pure progress/grouping functions kept free of server-only imports: unit-tested without mocks",
       "Covers all 6 incident types from the companion playbook repo: malware, ransomware, data breach, phishing, unauthorized access, DoS/DDoS"
     ],
     "featured": false,
@@ -976,7 +979,7 @@ export const projects: Project[] = [
     "slug": "it-ops-wifi-config",
     "nature": "greta_tai",
     "title": "Wi-Fi Access Point Configuration (TP-Link)",
-    "excerpt": "End-to-end TP-Link AP setup: WAN/LAN addressing, integrated DHCP server, SSID + WPA2-PSK security hardening — validated with a test device obtaining DHCP and reaching internet.",
+    "excerpt": "End-to-end TP-Link AP setup: WAN/LAN addressing, integrated DHCP server, SSID + WPA2-PSK security hardening, validated with a test device obtaining DHCP and reaching internet.",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -1026,7 +1029,7 @@ export const projects: Project[] = [
       "Selected and compared components (case, motherboard, CPU, RAM, storage, PSU) for multiple units",
       "Compiled a structured procurement quote in Excel with part references, unit prices, and totals",
       "Presented the quote to the trainer for review and validation",
-      "Group exercise (team of 4) — Greta du Val d'Oise, supervised by the trainer"
+      "Group exercise (team of 4): Greta du Val d'Oise, supervised by the trainer"
     ],
     "featured": false,
     "sortOrder": 120,
@@ -1036,7 +1039,7 @@ export const projects: Project[] = [
     "slug": "it-ops-email-config",
     "nature": "greta_tai",
     "title": "Configuring Outlook 2016 Email Account",
-    "excerpt": "Day-1 user onboarding scenario: Outlook 2016 account auto-configured via Exchange ActiveSync (t•••7@outlook.fr), bidirectional test email validated — inbox ready in under 5 minutes.",
+    "excerpt": "Day-1 user onboarding scenario: Outlook 2016 account auto-configured via Exchange ActiveSync (t•••7@outlook.fr), bidirectional test email validated, inbox ready in under 5 minutes.",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -1055,7 +1058,7 @@ export const projects: Project[] = [
       "Launched Outlook, navigated to File → Account Settings → New to add a new email account",
       "Configured automatic account setup: name, email address (t•••7@outlook.fr), and password",
       "Verified successful configuration and received a test email from t•••12@outlook.fr",
-      "Supervised by the trainer — Greta du Val d'Oise"
+      "Supervised by the trainer: Greta du Val d'Oise"
     ],
     "featured": false,
     "sortOrder": 130,
@@ -1089,8 +1092,9 @@ export const projects: Project[] = [
   {
     "slug": "vulnerability-assessment-report",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Vulnerability Assessment Report — scoped audit, CVSS 4.0 & CISA KEV",
-    "excerpt": "An end-to-end vulnerability assessment toolkit: a written, authorised scope checked before anything runs, Nmap/OpenVAS/Nuclei import, rate-limited non-intrusive checks with an audit log, CVSS 4.0 scoring, prioritisation with CISA's KEV catalogue, and a self-contained report — plus a web interface to explore the remediation plan.",
+    "excerpt": "An end-to-end vulnerability assessment toolkit: a written, authorised scope checked before anything runs, Nmap/OpenVAS/Nuclei import, rate-limited non-intrusive checks with an audit log, CVSS 4.0 scoring, prioritisation with CISA's KEV catalogue, and a self-contained report, plus a web interface to explore the remediation plan.",
     "track": "itops",
     "categories": [
       "Vulnerability Management",
@@ -1169,7 +1173,7 @@ export const projects: Project[] = [
     "highlights": [
       "Enforced lifecycle: new → triaged → investigating → contained → resolved → closed, illegal transitions rejected with HTTP 409",
       "Per-severity SLA clock: critical 4h, high 24h, medium 72h, low 7 days",
-      "Full audit trail — every status change, comment, and assignment timestamped",
+      "Full audit trail: every status change, comment, and assignment timestamped",
       "15 automated tests, including pure unit tests of the state machine with zero database dependency",
       "Verified live: an illegal new→resolved transition correctly rejected with a 409 and the allowed-states list"
     ],
@@ -1181,8 +1185,9 @@ export const projects: Project[] = [
   {
     "slug": "cve-watchlist",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "CVE Watchlist — daily vulnerability watch with NVD, CISA KEV & EPSS",
-    "excerpt": "A vulnerability watch for an inventory of products: precise CPE matching against the NVD, prioritisation driven by known exploitation (CISA KEV) and exploitation probability (FIRST EPSS) before CVSS severity, documented risk decisions, day-to-day change tracking — and a GitHub Action that runs the real watch every day and publishes it to a web interface.",
+    "excerpt": "A vulnerability watch for an inventory of products: precise CPE matching against the NVD, prioritisation driven by known exploitation (CISA KEV) and exploitation probability (FIRST EPSS) before CVSS severity, documented risk decisions, day-to-day change tracking, and a GitHub Action that runs the real watch every day and publishes it to a web interface.",
     "track": "itops",
     "categories": [
       "Vulnerability Management",
@@ -1230,7 +1235,7 @@ export const projects: Project[] = [
     "slug": "log-anomaly-detector",
     "nature": "personal",
     "title": "Log Anomaly Detector — Rule-Based Auth Log Analysis",
-    "excerpt": "Rule-based detection engine for authentication logs, surfacing brute-force attempts, impossible-travel logins, credential-stuffing bursts, and off-hours access — each rule a pure, unit-tested function with zero I/O.",
+    "excerpt": "Rule-based detection engine for authentication logs, surfacing brute-force attempts, impossible-travel logins, credential-stuffing bursts, and off-hours access: each rule a pure, unit-tested function with zero I/O.",
     "track": "itops",
     "categories": [
       "Security",
@@ -1259,9 +1264,9 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "Four independent detection rules: brute force, impossible travel, credential stuffing, off-hours access",
-      "Anomaly deduplication — a rule will not re-fire for the same subject within its own time window",
-      "Deterministic demo scenario reproducibly triggers all four rules — verified live, including dedup on replay",
-      "20 automated tests, all 4 rules unit-tested via plain event dicts — zero database or clock dependency",
+      "Anomaly deduplication: a rule will not re-fire for the same subject within its own time window",
+      "Deterministic demo scenario reproducibly triggers all four rules: verified live, including dedup on replay",
+      "20 automated tests, all 4 rules unit-tested via plain event dicts: zero database or clock dependency",
       "Generates alerts by reasoning over sequences of events, instead of just displaying pre-existing ones"
     ],
     "featured": false,
@@ -1296,8 +1301,9 @@ export const projects: Project[] = [
   {
     "slug": "incident-response-playbook",
     "nature": "personal",
+    "period": { "fr": "nov. 2026", "en": "Nov 2026", "es": "nov. 2026" },
     "title": "Incident Response Playbook — Bilingual SOC Procedures & Checks",
-    "excerpt": "Seven step-by-step incident response playbooks (ransomware, data breach, phishing, compromised account…) in French and English, aligned with NIST SP 800-61r3, MITRE ATT&CK and EU/French legal deadlines — validated in CI by a zero-dependency Python tool, with a web interface for triage, legal deadline countdowns and checklists.",
+    "excerpt": "Seven step-by-step incident response playbooks (ransomware, data breach, phishing, compromised account…) in French and English, aligned with NIST SP 800-61r3, MITRE ATT&CK and EU/French legal deadlines: validated in CI by a zero-dependency Python tool, with a web interface for triage, legal deadline countdowns and checklists.",
     "track": "itops",
     "categories": [
       "Incident Response",
@@ -1333,7 +1339,7 @@ export const projects: Project[] = [
     "updatedAt": "2026-11-08",
     "highlights": [
       "7 playbooks in 8 numbered phases, 219 checklist actions per language (FR/EN)",
-      "Every MITRE ATT&CK technique checked against the official 20.1 data — revoked ones rejected",
+      "Every MITRE ATT&CK technique checked against the official 20.1 data: revoked ones rejected",
       "GDPR, NIS 2 and police-report (cyber insurance) deadlines built into the procedures",
       "Web interface: severity triage, legal deadline countdowns, timestamped checklist, Markdown report"
     ],
@@ -1346,7 +1352,7 @@ export const projects: Project[] = [
     "slug": "risque360",
     "nature": "personal",
     "title": "risque360 — STRIDE Threat Modeling, Vendor Risk & Incident Recalibration",
-    "excerpt": "Unified risk register combining three sources under one Likelihood × Impact scoring engine: STRIDE threat modeling per application component, vendor/third-party risk scored by a transparent heuristic, and an incident log that suggests a probability recalibration over a rolling 12-month window — never applied without an explicit click.",
+    "excerpt": "Unified risk register combining three sources under one Likelihood × Impact scoring engine: STRIDE threat modeling per application component, vendor/third-party risk scored by a transparent heuristic, and an incident log that suggests a probability recalibration over a rolling 12-month window, never applied without an explicit click.",
     "track": "itops",
     "categories": [
       "Security",
@@ -1375,7 +1381,7 @@ export const projects: Project[] = [
     "highlights": [
       "STRIDE threat modeling: turn an application component + threat category into a scored, trackable risk",
       "Vendor/third-party risk scored by a transparent heuristic (access level + questionnaire status + known incidents), always editable afterward",
-      "Incident log recalibrates probability over a rolling 12-month window (3-5 incidents: +1, 6+: +2) — proposed, never auto-applied",
+      "Incident log recalibrates probability over a rolling 12-month window (3-5 incidents: +1, 6+: +2), proposed, never auto-applied",
       "Python CLI mirrors the recalibration logic exactly (--recalibrer), plus HTML report generation",
       "6 pytest tests, including one verifying the recalibration preview never mutates the risk it evaluates"
     ],
@@ -1411,6 +1417,7 @@ export const projects: Project[] = [
   {
     "slug": "avenir-telecom-lightning-app",
     "nature": "rncp",
+    "period": { "fr": "remis en mars 2025", "en": "submitted Mar 2025", "es": "entregado en mar. 2025" },
     "title": "Lightning app delivery & backlog (Avenir Télécom)",
     "excerpt": "Scrum product backlog (20 user stories) and test plan for Avenir Télécom's field Lightning app, with real-time DeviQo integration and Dev Org hardening, then a Kanban evolutions backlog after an audit and a 3-month pilot.",
     "track": "salesforce",
@@ -1451,6 +1458,7 @@ export const projects: Project[] = [
   {
     "slug": "digit-learning-salesforce-update",
     "nature": "rncp",
+    "period": { "fr": "remis en déc. 2023", "en": "submitted Dec 2023", "es": "entregado en dic. 2023" },
     "title": "Salesforce application update (Digit Learning)",
     "excerpt": "Internal quality audit and Salesforce modernization for Digit Learning: a new Purchased Training junction object to lift the \"one student = one training\" limitation, automated enrollment and mentor assignment, and 3 new management reports.",
     "track": "salesforce",
@@ -1480,7 +1488,7 @@ export const projects: Project[] = [
     ],
     "updatedAt": "2025-02-04T00:00:00+00:00",
     "highlights": [
-      "Audit finding fixed: a student could only be linked to a single training — resolved with a Purchased Training junction object (master-detail)",
+      "Audit finding fixed: a student could only be linked to a single training, resolved with a Purchased Training junction object (master-detail)",
       "Processing time measured in a Dev Org: mentor assignment + enrollment down from 30+ min to 5 min/student, catalog management from 30+ min to 15 min",
       "3 reports delivered: available seats per training, students by status/mentor, prospect → active client conversion rate"
     ],
@@ -1491,6 +1499,7 @@ export const projects: Project[] = [
   {
     "slug": "tours-for-life-salesforce-solution",
     "nature": "rncp",
+    "period": { "fr": "remis en févr. 2024", "en": "submitted Feb 2024", "es": "entregado en feb. 2024" },
     "title": "Salesforce solution design (Tours For Life)",
     "excerpt": "Salesforce Sales Cloud solution design for Tours for Life: Person Accounts for the Prospect → Traveler conversion, separate Trip / Purchased Trip / Bus Fleet objects, Flow automations (seat decrement, confirmation email) and a North/South role-based security model.",
     "track": "salesforce",
@@ -1531,6 +1540,7 @@ export const projects: Project[] = [
   {
     "slug": "idemconnect-apex-backend",
     "nature": "rncp",
+    "period": { "fr": "remis en sept. 2025", "en": "submitted Sep 2025", "es": "entregado en sept. 2025" },
     "title": "Apex backend development (iDEM Connect)",
     "excerpt": "Full Apex backend (trigger + handlers, batch, scheduler) for iDEM Connect: 3 business rules implemented, 23 tests at 100% pass rate, 90% org-wide coverage, structured technical documentation with a requirements-to-tests traceability matrix.",
     "track": "salesforce",
@@ -1561,7 +1571,7 @@ export const projects: Project[] = [
     "highlights": [
       "3 business rules (RG-01/02/03) implemented via a strict trigger-handler pattern, zero logic in the trigger",
       "Batch + Scheduler for the monthly automatic re-engagement of dormant accounts, with configurable deduplication",
-      "23 unit tests, 100% pass rate, 90% org-wide coverage — per-class breakdown documented",
+      "23 unit tests, 100% pass rate, 90% org-wide coverage: per-class breakdown documented",
       "Security enforced throughout: WITH SECURITY_ENFORCED, stripInaccessible, explicit CRUD/FLS checks on WHERE filters, which that clause does not cover"
     ],
     "featured": true,
@@ -1572,6 +1582,7 @@ export const projects: Project[] = [
   {
     "slug": "wirebright-visualforce-to-lightning",
     "nature": "rncp",
+    "period": { "fr": "remis en nov. 2024", "en": "submitted Nov 2024", "es": "entregado en nov. 2024" },
     "title": "Visualforce to Lightning migration (WireBrite)",
     "excerpt": "Technical specifications and Classic-to-Lightning migration prototype for EG Manufacture: converting a Visualforce page into a Lightning Web Component and a JavaScript button into an Aura Quick Action, with detailed cost estimates and risk management.",
     "track": "salesforce",
@@ -1654,8 +1665,9 @@ export const projects: Project[] = [
   {
     "slug": "fasha-apex-backend-optimization",
     "nature": "rncp",
+    "period": { "fr": "remis en juin 2025", "en": "submitted Jun 2025", "es": "entregado en jun. 2025" },
     "title": "Apex backend optimization (FASHA)",
-    "excerpt": "Audited and fixed a buggy Apex backend for FASHA: a trigger that broke past 100 orders per account, an amount calculation that was silently wrong on bulk import, code with no reliable tests — full refactor into a bulk-safe handler pattern, >85% coverage.",
+    "excerpt": "Audited and fixed a buggy Apex backend for FASHA: a trigger that broke past 100 orders per account, an amount calculation that was silently wrong on bulk import, code with no reliable tests, full refactor into a bulk-safe handler pattern, >85% coverage.",
     "track": "salesforce",
     "categories": [
       "Salesforce",
@@ -1694,6 +1706,7 @@ export const projects: Project[] = [
   {
     "slug": "legarant-axg-salesforce-deployment",
     "nature": "rncp_capstone",
+    "period": { "fr": "remis en sept. 2025", "en": "submitted Sep 2025", "es": "entregado en sept. 2025" },
     "title": "Salesforce deployment with Heroku (Legarant‑AXG)",
     "excerpt": "Deployment strategy and documentation: environments, release process, API tests, and a traceable staging-to-production promotion procedure.",
     "track": "salesforce",

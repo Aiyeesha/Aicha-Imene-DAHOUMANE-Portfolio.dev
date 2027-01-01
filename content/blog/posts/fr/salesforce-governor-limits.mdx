@@ -1,17 +1,17 @@
 ---
 title: "Governor Limits Salesforce : comprendre, surveiller et les éviter"
-excerpt: "Guide pratique sur les governor limits Salesforce — les plus critiques, comment surveiller votre consommation et les patterns pour rester bien en dessous des seuils."
+excerpt: "Guide pratique sur les governor limits Salesforce : les plus critiques, comment surveiller votre consommation et les patterns pour rester bien en dessous des seuils."
 date: "2025-11-03"
 updatedDate: "2026-12-31"
 tags: ["Salesforce", "Apex", "Performance", "Governor Limits", "Best Practices"]
 projects: ["fasha-apex-backend-optimization"]
 ---
 
-Les governor limits sont les règles que Salesforce impose pour garantir qu'aucun org ne monopolise les ressources partagées de la plateforme. Les comprendre est essentiel — les dépasser en production génère des exceptions, des automatisations cassées et des utilisateurs mécontents.
+Les governor limits sont les règles que Salesforce impose pour garantir qu'aucun org ne monopolise les ressources partagées de la plateforme. Les comprendre est essentiel : les dépasser en production génère des exceptions, des automatisations cassées et des utilisateurs mécontents.
 
 ## Pourquoi les governor limits existent
 
-Salesforce est une plateforme multi-tenant. Votre org partage les ressources de calcul, de base de données et d'API avec des milliers d'autres. Les governor limits empêchent qu'un seul org consomme une part disproportionnée des ressources. Ce ne sont pas des bugs — c'est l'architecture.
+Salesforce est une plateforme multi-tenant. Votre org partage les ressources de calcul, de base de données et d'API avec des milliers d'autres. Les governor limits empêchent qu'un seul org consomme une part disproportionnée des ressources. Ce ne sont pas des bugs : c'est l'architecture.
 
 ## Les limites qui posent vraiment problème
 
@@ -184,7 +184,7 @@ public void execute(Database.BatchableContext bc, List<Account> scope) {
 
 ## Queueable Apex : mieux que `@future`
 
-Les jobs Queueable sont le remplacement moderne de `@future` — ils supportent le chaînage et les paramètres typés :
+Les jobs Queueable sont le remplacement moderne de `@future` : ils supportent le chaînage et les paramètres typés :
 
 ```apex
 public with sharing class SyncQueueable implements Queueable, Database.AllowsCallouts {
@@ -216,11 +216,11 @@ System.enqueueJob(new SyncQueueable(accountIds));
 
 ### LimitException en production
 
-1. **Vérifier les debug logs** — identifier quelle ligne a levé l'exception
-2. **Trouver la cause racine** — souvent un trigger appelant une méthode qui fait du SOQL/DML en boucle
-3. **Vérifier la récursion** — le trigger s'appelle-t-il lui-même ? Utiliser une garde de récursion fondée sur les Id déjà traités (un simple booléen ignore les lots suivants de 200 enregistrements)
-4. **Refactoriser** — appliquer les patterns de bulkification
-5. **Considérer l'asynchrone** — déplacer le traitement lourd vers Batch ou Queueable
+1. **Vérifier les debug logs** : identifier quelle ligne a levé l'exception
+2. **Trouver la cause racine**, souvent un trigger appelant une méthode qui fait du SOQL/DML en boucle
+3. **Vérifier la récursion** : le trigger s'appelle-t-il lui-même ? Utiliser une garde de récursion fondée sur les Id déjà traités (un simple booléen ignore les lots suivants de 200 enregistrements)
+4. **Refactoriser** : appliquer les patterns de bulkification
+5. **Considérer l'asynchrone** : déplacer le traitement lourd vers Batch ou Queueable
 
 ### Scénario courant : Trigger + Flow déclenché par enregistrement
 
@@ -256,7 +256,7 @@ if (toProcess.isEmpty()) return;
 
 Dans la Developer Console → **Logs** → ouvrez un debug log → cliquez sur l'onglet **Execution Overview**.
 
-Vous verrez un graphique de la consommation des governor limits tout au long de la transaction — utile pour identifier la méthode qui consomme le plus de requêtes SOQL ou de heap.
+Vous verrez un graphique de la consommation des governor limits tout au long de la transaction : utile pour identifier la méthode qui consomme le plus de requêtes SOQL ou de heap.
 
 ## Tableau récapitulatif : anti-patterns → solutions
 
@@ -271,7 +271,7 @@ Vous verrez un graphique de la consommation des governor limits tout au long de 
 
 ## Conclusion
 
-Les governor limits vous forcent à écrire un meilleur code — bulkifié, efficace et conscient de la consommation de ressources. Les patterns présentés ici (requêtes en masse, DML unique, callouts asynchrones, SOQL agrégé) ne sont pas des contournements — ce sont les fondations du développement Salesforce professionnel. Appliquez-les systématiquement et vous verrez rarement une `LimitException` en dehors des tests.
+À retenir : regroupez vos requêtes et vos DML, passez les callouts en asynchrone et utilisez les agrégats SOQL.
 
 ---
 

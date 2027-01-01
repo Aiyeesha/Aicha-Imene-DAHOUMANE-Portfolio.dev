@@ -1,6 +1,6 @@
 ---
 title: "Apex Test Classes: 85%+ Coverage Without Cheating"
-excerpt: "Write meaningful Apex tests that actually catch bugs — TestDataFactory, async testing, callout mocks, and the anti-patterns that inflate coverage without value."
+excerpt: "Write meaningful Apex tests that actually catch bugs: TestDataFactory, async testing, callout mocks, and the anti-patterns that inflate coverage without value."
 date: "2026-01-20"
 updatedDate: "2026-11-04"
 tags: ["Salesforce", "Apex", "Testing", "Best Practices"]
@@ -22,7 +22,7 @@ Salesforce requires 75% code coverage to deploy. But there's a difference betwee
 
 ## The TestDataFactory Pattern
 
-Centralise test data creation in a `TestDataFactory` utility class instead of repeating it in every method — including data sets specific to one test, such as the 201 records of a bulk test:
+Centralise test data creation in a `TestDataFactory` utility class instead of repeating it in every method, including data sets specific to one test, such as the 201 records of a bulk test:
 
 ```apex
 @isTest
@@ -67,7 +67,7 @@ public class TestDataFactory {
 
 ---
 
-## @TestSetup — Shared Setup Without Overhead
+## @TestSetup: Shared Setup Without Overhead
 
 Use `@TestSetup` to create data once per class instead of repeating setup in every method:
 
@@ -184,7 +184,7 @@ System.assert(result.contains(expectedId),
     'Result set must include the account we just created');
 ```
 
-Always use the third parameter (message) — it tells you *what* failed when the assertion breaks.
+Always use the third parameter (message): it tells you *what* failed when the assertion breaks.
 
 Since Winter '23, the `Assert` class (`Assert.areEqual`, `Assert.isTrue`, `Assert.fail`…) is the recommended API for new tests; `System.assertEquals` still works, with the same parameter order (expected, actual, message).
 
@@ -194,7 +194,7 @@ Since Winter '23, the `Assert` class (`Assert.areEqual`, `Assert.isTrue`, `Asser
 
 - **`SeeAllData=true`**: Exposes your tests to real org data, making them environment-dependent and unreliable. Avoid it by default, and keep it for the rare cases where the data you need can't be created in a test. You don't need it for the standard price book: `Test.getStandardPricebookId()` works without it.
 - **Inserting in every test method**: Duplicates code and slows runs (each test method gets its own limits, but rebuilds all its data). Use `@TestSetup` or `TestDataFactory`.
-- **Testing only the happy path**: Write at least one negative test — what happens with null input, missing fields, or invalid data?
+- **Testing only the happy path**: Write at least one negative test; what happens with null input, missing fields, or invalid data?
 - **Ignoring bulk tests**: Add a test with 201 records to verify your code is properly bulkified. A trigger receives records in batches of 200: the 201st reveals a bug that only affects the following batches.
 
 ```apex

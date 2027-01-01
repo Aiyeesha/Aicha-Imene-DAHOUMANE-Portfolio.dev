@@ -39,19 +39,19 @@ const details: ProjectDetails = {
   "locales": {
     "en": {
       "title": "Incident Response Playbook — bilingual SOC procedures",
-      "heroSubtitle": "Seven incident response playbooks a team can follow under pressure, in French and English — with legal deadlines, evidence handling and MITRE ATT&CK mapping, all checked automatically in CI",
+      "heroSubtitle": "Seven incident response playbooks a team can follow under pressure, in French and English, with legal deadlines, evidence handling and MITRE ATT&CK mapping, all checked automatically in CI",
       "sections": [
         {
           "type": "text",
           "title": "Context",
-          "body": "I rebuilt this project from scratch by merging my two older repositories (one English, one French) into a single bilingual reference. The aim is practical: when an incident starts, a SOC analyst or an IT admin in a small or mid-sized company should know who does what, in which order, which evidence to keep and which deadlines apply — without having to interpret a framework. The procedures follow NIST SP 800-61 Rev. 3 (April 2025, aligned with CSF 2.0) and map every attacker behaviour to MITRE ATT&CK."
+          "body": "I rebuilt this project from scratch by merging my two older repositories (one English, one French) into a single bilingual reference. The aim is practical: when an incident starts, a SOC analyst or an IT admin in a small or mid-sized company should know who does what, in which order, which evidence to keep and which deadlines apply, without having to interpret a framework. The procedures follow NIST SP 800-61 Rev. 3 (April 2025, aligned with CSF 2.0) and map every attacker behaviour to MITRE ATT&CK."
         },
         {
           "type": "bullets",
           "title": "What the repository contains",
           "items": [
             "7 playbooks: malware, ransomware, data breach, phishing, unauthorised access, denial of service, and compromised account with payment fraud",
-            "The same 8 numbered phases in each: detection, triage, containment, evidence, eradication, recovery, obligations and communication, closure — with checklist actions",
+            "The same 8 numbered phases in each: detection, triage, containment, evidence, eradication, recovery, obligations and communication, closure, with checklist actions",
             "6 reference documents: severity levels S1–S4 and timelines, escalation, RACI matrix, regulatory context, evidence preservation, and a ransomware tabletop exercise",
             "4 templates: incident report, blameless post-mortem, crisis communication (staff, customers, GDPR article 34, press) and evidence log with chain of custody",
             "Everything in French and English, with the same metadata in both languages"
@@ -62,7 +62,7 @@ const details: ProjectDetails = {
           "title": "Legal and evidence choices",
           "items": [
             "GDPR articles 33 and 34: notification to the CNIL within 72 hours and information of the people affected when the risk is high",
-            "NIS 2 article 23: early warning within 24 hours, notification within 72 hours, final report within one month — the French transposition flagged as still in progress",
+            "NIS 2 article 23: early warning within 24 hours, notification within 72 hours, final report within one month, the French transposition flagged as still in progress",
             "French Insurance Code article L. 12-10-1: police complaint within 72 hours to be compensated for a cyberattack",
             "Evidence collected in order of volatility (RFC 3227), SHA-256 hashes and a chain of custody; machines isolated, never switched off",
             "Public contacts verified on official sources: 17Cyber, Cybermalveillance.gouv.fr, CERT-FR, CNIL, Signal Spam and 33700"
@@ -75,7 +75,7 @@ const details: ProjectDetails = {
             "Every document starts with a structured front matter (strict YAML subset) rendered as a table on GitHub",
             "playbook-check verifies required fields, FR/EN parity of severities and techniques, the 8-phase structure with actions to tick, and every internal link",
             "Each MITRE ATT&CK technique is checked against the official 20.1 data bundled with the tool: unknown or revoked techniques are rejected with their replacement, and each one must be explained in the text",
-            "playbook-export turns the documentation into JSON — checklists, severity grid and legal deadlines read from the Markdown tables — and refuses to export anything if a single problem remains"
+            "playbook-export turns the documentation into JSON (checklists, severity grid and legal deadlines read from the Markdown tables) and refuses to export anything if a single problem remains"
           ]
         },
         {
@@ -162,19 +162,19 @@ const details: ProjectDetails = {
     },
     "fr": {
       "title": "Playbook de réponse aux incidents — procédures SOC bilingues",
-      "heroSubtitle": "Sept playbooks de réponse aux incidents qu'une équipe peut suivre sous pression, en français et en anglais — avec délais légaux, gestion des preuves et correspondance MITRE ATT&CK, le tout vérifié automatiquement en CI",
+      "heroSubtitle": "Sept playbooks de réponse aux incidents qu'une équipe peut suivre sous pression, en français et en anglais, avec délais légaux, gestion des preuves et correspondance MITRE ATT&CK, le tout vérifié automatiquement en CI",
       "sections": [
         {
           "type": "text",
           "title": "Contexte",
-          "body": "J'ai reconstruit ce projet de zéro en fusionnant mes deux anciens dépôts (l'un en anglais, l'autre en français) en une seule référence bilingue. L'objectif est concret : quand un incident commence, un analyste SOC ou un administrateur IT de PME ou d'ETI doit savoir qui fait quoi, dans quel ordre, quelles preuves conserver et quels délais s'appliquent — sans avoir à interpréter un référentiel. Les procédures suivent le NIST SP 800-61 Rev. 3 (avril 2025, aligné sur le CSF 2.0) et rattachent chaque comportement d'attaquant à MITRE ATT&CK."
+          "body": "J'ai reconstruit ce projet de zéro en fusionnant mes deux anciens dépôts (l'un en anglais, l'autre en français) en une seule référence bilingue. L'objectif est concret : quand un incident commence, un analyste SOC ou un administrateur IT de PME ou d'ETI doit savoir qui fait quoi, dans quel ordre, quelles preuves conserver et quels délais s'appliquent, sans avoir à interpréter un référentiel. Les procédures suivent le NIST SP 800-61 Rev. 3 (avril 2025, aligné sur le CSF 2.0) et rattachent chaque comportement d'attaquant à MITRE ATT&CK."
         },
         {
           "type": "bullets",
           "title": "Ce que contient le dépôt",
           "items": [
             "7 playbooks : logiciel malveillant, rançongiciel, fuite de données, hameçonnage, accès non autorisé, déni de service, compte compromis et fraude au virement",
-            "Les mêmes 8 phases numérotées dans chacun : détection, triage, confinement, preuves, éradication, restauration, obligations et communication, clôture — avec des actions à cocher",
+            "Les mêmes 8 phases numérotées dans chacun : détection, triage, confinement, preuves, éradication, restauration, obligations et communication, clôture, avec des actions à cocher",
             "6 documents de référence : niveaux de gravité S1–S4 et délais, escalade, matrice RACI, cadre réglementaire, préservation des preuves et exercice sur table de rançongiciel",
             "4 modèles : rapport d'incident, post-mortem sans recherche de coupable, communication de crise (salariés, clients, article 34 du RGPD, presse) et registre de preuves avec chaîne de custody",
             "Tout en français et en anglais, avec les mêmes métadonnées dans les deux langues"
@@ -185,7 +185,7 @@ const details: ProjectDetails = {
           "title": "Choix juridiques et preuves",
           "items": [
             "RGPD, articles 33 et 34 : notification à la CNIL sous 72 heures et information des personnes concernées en cas de risque élevé",
-            "NIS 2, article 23 : alerte précoce sous 24 heures, notification sous 72 heures, rapport final sous un mois — transposition française signalée comme en cours",
+            "NIS 2, article 23 : alerte précoce sous 24 heures, notification sous 72 heures, rapport final sous un mois, transposition française signalée comme en cours",
             "Code des assurances, article L. 12-10-1 : plainte sous 72 heures pour être indemnisé d'une cyberattaque",
             "Preuves collectées par ordre de volatilité (RFC 3227), empreintes SHA-256 et chaîne de custody ; machines isolées, jamais éteintes",
             "Contacts publics vérifiés sur les sources officielles : 17Cyber, Cybermalveillance.gouv.fr, CERT-FR, CNIL, Signal Spam et 33700"
@@ -198,7 +198,7 @@ const details: ProjectDetails = {
             "Chaque document commence par une fiche structurée (sous-ensemble strict de YAML), affichée sous forme de tableau sur GitHub",
             "playbook-check vérifie les champs obligatoires, la parité FR/EN des gravités et des techniques, la structure en 8 phases avec actions à cocher et chaque lien interne",
             "Chaque technique MITRE ATT&CK est contrôlée sur les données officielles 20.1 embarquées dans l'outil : les techniques inconnues ou révoquées sont refusées avec leur remplaçante, et chacune doit être expliquée dans le texte",
-            "playbook-export transforme la documentation en JSON — actions à cocher, grille de gravité et délais légaux lus dans les tableaux Markdown — et refuse tout export tant qu'il reste un seul problème"
+            "playbook-export transforme la documentation en JSON (actions à cocher, grille de gravité et délais légaux lus dans les tableaux Markdown) et refuse tout export tant qu'il reste un seul problème"
           ]
         },
         {
@@ -285,7 +285,7 @@ const details: ProjectDetails = {
     },
     "es": {
       "title": "Incident Response Playbook — procedimientos SOC bilingües",
-      "heroSubtitle": "Siete playbooks de respuesta a incidentes que un equipo puede seguir bajo presión, en francés e inglés — con plazos legales, gestión de evidencias y correspondencia con MITRE ATT&CK, todo verificado automáticamente en la CI",
+      "heroSubtitle": "Siete playbooks de respuesta a incidentes que un equipo puede seguir bajo presión, en francés e inglés, con plazos legales, gestión de evidencias y correspondencia con MITRE ATT&CK, todo verificado automáticamente en la CI",
       "sections": [
         {
           "type": "text",
@@ -297,7 +297,7 @@ const details: ProjectDetails = {
           "title": "Qué contiene el repositorio",
           "items": [
             "7 playbooks: malware, ransomware, fuga de datos, phishing, acceso no autorizado, denegación de servicio y cuenta comprometida con fraude en transferencias",
-            "Las mismas 8 fases numeradas en cada uno: detección, triaje, contención, evidencias, erradicación, recuperación, obligaciones y comunicación, cierre — con acciones verificables",
+            "Las mismas 8 fases numeradas en cada uno: detección, triaje, contención, evidencias, erradicación, recuperación, obligaciones y comunicación, cierre, con acciones verificables",
             "6 documentos de referencia: niveles de gravedad S1–S4 y plazos, escalado, matriz RACI, marco normativo, preservación de evidencias y un ejercicio de mesa sobre ransomware",
             "4 plantillas: informe de incidente, post-mortem sin culpables, comunicación de crisis (empleados, clientes, artículo 34 del RGPD, prensa) y registro de evidencias con cadena de custodia",
             "Todo en francés e inglés, con los mismos metadatos en ambos idiomas"
@@ -308,7 +308,7 @@ const details: ProjectDetails = {
           "title": "Decisiones legales y de evidencias",
           "items": [
             "RGPD, artículos 33 y 34: notificación a la autoridad de control (la CNIL en Francia) en 72 horas e información a las personas afectadas si el riesgo es alto",
-            "NIS 2, artículo 23: alerta temprana en 24 horas, notificación en 72 horas, informe final en un mes — la transposición francesa señalada como en curso",
+            "NIS 2, artículo 23: alerta temprana en 24 horas, notificación en 72 horas, informe final en un mes, la transposición francesa señalada como en curso",
             "Código de Seguros francés, artículo L. 12-10-1: denuncia en 72 horas para ser indemnizado por un ciberataque",
             "Evidencias recogidas por orden de volatilidad (RFC 3227), huellas SHA-256 y cadena de custodia; equipos aislados, nunca apagados",
             "Contactos públicos franceses verificados en fuentes oficiales: 17Cyber, Cybermalveillance.gouv.fr, CERT-FR, CNIL, Signal Spam y 33700"
@@ -321,7 +321,7 @@ const details: ProjectDetails = {
             "Cada documento empieza con una ficha estructurada (subconjunto estricto de YAML) que GitHub muestra como tabla",
             "playbook-check verifica los campos obligatorios, la paridad FR/EN de gravedades y técnicas, la estructura en 8 fases con acciones verificables y cada enlace interno",
             "Cada técnica MITRE ATT&CK se contrasta con los datos oficiales 20.1 incluidos en la herramienta: las técnicas desconocidas o revocadas se rechazan indicando su sustituta, y cada una debe explicarse en el texto",
-            "playbook-export convierte la documentación en JSON — acciones, escala de gravedad y plazos legales leídos en las tablas Markdown — y se niega a exportar mientras quede un solo problema"
+            "playbook-export convierte la documentación en JSON (acciones, escala de gravedad y plazos legales leídos en las tablas Markdown) y se niega a exportar mientras quede un solo problema"
           ]
         },
         {

@@ -15,6 +15,7 @@ import { getBadgeClass, tBadge } from "@/i18n/projectTaxonomy";
 import { resolveProjectMdxLocale } from "@/lib/data/projectMdx";
 import { pageTitle, clampDescription } from "@/lib/seo";
 import { seoTitle } from "@/content/seoTitles";
+import { getProjectSummary } from "@/content/projectSummaries";
 
 // Revalidate project pages every 5 minutes
 export const revalidate = 300;
@@ -318,6 +319,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const sections    = (project.sections ?? []) as ProjectSection[];
   const heroSubtitle = project.hero_subtitle ?? project.summary ?? null;
   const gallery     = project.gallery ?? [];
+  const summary     = getProjectSummary(slug, locale);
 
   // Deep case studies are authored as MDX (content/projects/<slug>/<locale>.mdx).
   // When present, the MDX body replaces the structured `sections[]` render below.
@@ -456,6 +458,40 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
           {/* ── LEFT: SECTIONS (2/3) ─────────────────────────────────────── */}
           <div className="lg:col-span-2 space-y-5">
+
+            {/* Five-line summary, before the long case study */}
+            {summary && (
+              <section aria-labelledby="project-summary" className="card p-6 md:p-7">
+                <h2 id="project-summary" className="text-base font-semibold text-strong tracking-tight">
+                  {t("summaryTitle")}
+                </h2>
+                <dl className="mt-4 space-y-3 text-sm leading-relaxed">
+                  {([
+                    ["summaryProblem", summary.problem],
+                    ["summaryRole", summary.role],
+                    ["summaryResult", summary.result],
+                    ["summaryLimit", summary.limit],
+                  ] as const).map(([key, text]) => (
+                    <div key={key} className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+                      <dt className="font-medium text-strong">{t(key)}</dt>
+                      <dd className="text-muted">{text}</dd>
+                    </div>
+                  ))}
+                  <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+                    <dt className="font-medium text-strong">{t("summaryCode")}</dt>
+                    <dd className="text-muted">
+                      {repoHref ? (
+                        <a href={repoHref} target="_blank" rel="noreferrer" className="tap-target underline underline-offset-2 soft-ring rounded-sm">
+                          {repoHref.replace("https://github.com/", "")}
+                        </a>
+                      ) : (
+                        t("summaryNoCode")
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            )}
 
             {MdxBody ? (
               <div className="mdx space-y-5 text-slate-700 dark:text-white/80">

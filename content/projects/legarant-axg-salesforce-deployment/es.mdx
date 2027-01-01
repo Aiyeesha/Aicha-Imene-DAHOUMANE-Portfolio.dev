@@ -1,17 +1,17 @@
 ---
 title: "Despliegue de Salesforce con Heroku (Legarant-AXG)"
-heroSubtitle: "Integrar AXG en el CRM Salesforce de Legarant y entregar la capa de integración de una aplicación móvil — API REST Apex, sincronización con Heroku Connect, puesta en producción trazable."
+heroSubtitle: "Integrar AXG en el CRM Salesforce de Legarant y entregar la capa de integración de una aplicación móvil: API REST Apex, sincronización con Heroku Connect, puesta en producción trazable."
 ---
 
 ## Contexto de negocio
 
-LEGARANT es una compañía de seguros de vida francesa fundada en 1980 en Nantes, que gestiona más de 1,2 millones de particulares en Salesforce. Para acelerar su implantación en Alemania, adquirió AXG — un actor local que ya gestionaba más de 50.000 clientes en un CRM interno propietario.
+LEGARANT es una compañía de seguros de vida francesa fundada en 1980 en Nantes, que gestiona más de 1,2 millones de particulares en Salesforce. Para acelerar su implantación en Alemania, adquirió AXG, un actor local que ya gestionaba más de 50.000 clientes en un CRM interno propietario.
 
 La decisión estructurante se tomó antes de empezar el proyecto: **Salesforce sigue siendo el único sistema de referencia.** Sin convivencia de dos CRM, sin federación. Los datos de AXG debían fluir hacia Salesforce en un solo sentido (Alemania → Francia), las APIs de integración debían estar documentadas y ser verificables por un tercero, y los agentes de seguros de campo necesitaban una aplicación móvil que lee y escribe sobre la misma base.
 
 Tres requisitos de negocio enmarcaron el diseño, por delante de cualquier consideración técnica:
 
-- **Ningún cliente duplicado.** Un contacto de AXG ya presente del lado de Legarant no debe recrearse nunca — en una cartera de seguros de vida, un duplicado significa un expediente huérfano y un riesgo de incumplimiento.
+- **Ningún cliente duplicado.** Un contacto de AXG ya presente del lado de Legarant no debe recrearse nunca: en una cartera de seguros de vida, un duplicado significa un expediente huérfano y un riesgo de incumplimiento.
 - **Sin eliminación física.** El sector de seguros exige una conservación prolongada de los datos. Un "DELETE" funcional debe traducirse en una desactivación, nunca en un `DELETE` SQL.
 - **Un flujo intra-UE trazable.** Los datos de contacto alemanes entran en un org gestionado para Francia: el flujo debe permanecer documentado y el acceso restringido por rol de aplicación, no por un atajo.
 
@@ -20,8 +20,8 @@ Tres requisitos de negocio enmarcaron el diseño, por delante de cualquier consi
 | Restricción | Origen | Consecuencia de diseño |
 |---|---|---|
 | Salesforce = único sistema de referencia | Decisión de Legarant | La lógica de identidad (unicidad, desduplicación) debe vivir **dentro** de Salesforce, no en la capa de sincronización |
-| Sincronización unidireccional AXG → Salesforce | Alcance del proyecto | Sin resolución de conflictos que programar — pero el sentido debe garantizarlo la arquitectura, no una convención |
-| Conservación reglamentaria de datos | Sector de seguros | `DELETE` = poner `Active__c` en `false`; endpoint dedicado, nunca una eliminación de fila |
+| Sincronización unidireccional AXG → Salesforce | Alcance del proyecto | Sin resolución de conflictos que programar, pero el sentido debe garantizarlo la arquitectura, no una convención |
+| Conservación reglamentaria de datos | Sector de seguros | `DELETE` sobre un contacto = `Active__c` en `false`; sobre un contrato = estado `Cancelled`. El usuario de integración no tiene derecho a eliminar una cuenta (respuesta 403) |
 | APIs verificables por un evaluador externo | Marco del título RNCP | Colección Postman completa, ejecutable de extremo a extremo sin reintroducir credenciales |
 | Presupuesto cloud limitado | Comparativa Azure / Heroku | Se elige Heroku Connect: sincronización nativa con Salesforce, sin ETL propio que programar y operar |
 | App móvil que lee/escribe en Salesforce | Necesidad de los agentes de campo | Conector bidireccional Heroku ↔ Salesforce + una base Postgres por entorno |
@@ -30,21 +30,21 @@ Tres requisitos de negocio enmarcaron el diseño, por delante de cualquier consi
 
 Coexisten dos rutas de datos, mantenidas deliberadamente separadas.
 
-**Ruta 1 — migración AXG → Salesforce (unidireccional).**
+**Ruta 1: migración AXG → Salesforce (unidireccional).**
 
 ```
 Datos de AXG (Alemania)
    │  HTTPS + token OAuth
    ▼
 Controlador Apex REST personalizado (@RestResource)
-   │  verificación previa de email · upsert sobre External ID
+   │  búsqueda por External ID o email antes de cualquier creación
    ▼
 Org Salesforce de Francia
    ├─ Trigger Apex: relleno automático del External ID al crear
    └─ Matching Rule + Duplicate Rule (email, nombre, apellido) en modo Alerta
 ```
 
-**Ruta 2 — app móvil ↔ Salesforce (bidireccional).**
+**Ruta 2: app móvil ↔ Salesforce (bidireccional).**
 
 ```
 App móvil de agentes
@@ -65,38 +65,38 @@ La capa Apex se despliega mediante **Salesforce DX** (metadatos versionados, sin
 | Decisión | Alternativas descartadas | Por qué esta elección |
 |---|---|---|
 | **Heroku Connect** para la sincronización | ETL propio; Azure Data Factory | Azure no entraba en el presupuesto; un ETL propio es una capa más que programar, probar y operar para una necesidad que Heroku Connect cubre de forma nativa |
-| **External ID + Trigger Apex** para la unicidad | Desduplicación del lado de Heroku Connect / Postgres | La fuente de verdad de la identidad permanece en Salesforce — el montaje sobrevive a un futuro reemplazo de la capa de sincronización |
+| **External ID + Trigger Apex** para la unicidad | Desduplicación del lado de Heroku Connect / Postgres | La fuente de verdad de la identidad permanece en Salesforce: el montaje sobrevive a un futuro reemplazo de la capa de sincronización |
 | **Flujo OAuth por entorno**: Client Credentials en producción, Username-Password reservado a las pruebas | Un único flujo Username-Password en todas partes (más rápido de conectar) | La producción no depende de **ninguna contraseña almacenada**; solo `client_id`/`client_secret` como variables de configuración |
 | **Duplicate Rule en modo Alerta**, no bloqueo estricto | Bloqueo duro al crear | El contacto puede existir legítimamente ya del lado de AXG: se señala, decide el usuario de negocio |
-| **`DELETE` = desactivación** (`Active__c = false`) | Eliminación física del registro | Regla de conservación del sector de seguros — una restricción reglamentaria, no una preferencia técnica |
+| **`DELETE` = desactivación** (`Active__c = false`) | Eliminación física del registro | Regla de conservación del sector de seguros |
 | **API REST Composite** para escrituras por lotes | Llamadas unitarias en bucle | Hasta 25 subsolicitudes por llamada con Composite, o 200 registros con sObject Collections: menor consumo de límites de API. Con `allOrNone: false`, cada registro se procesa por separado: un error no bloquea los demás |
 
 ## Seguridad por diseño
 
-La seguridad no se añadió al final — está en las decisiones de arquitectura anteriores. En concreto:
+Además de las decisiones de arquitectura anteriores:
 
 - **Ningún secreto en el código.** Las credenciales OAuth son variables de configuración de Heroku, nunca commiteadas.
 - **Un usuario de integración dedicado**, con un Permission Set explícito (`INTG_API_Policies_CRUD`) que enumera los derechos RW/RO objeto por objeto. Ningún acceso a la API pasa por un perfil genérico.
-- **Endpoints Apex REST solo por HTTPS**, accesibles únicamente con un token Salesforce válido y el Permission Set adecuado — sin acceso anónimo.
+- **Endpoints Apex REST solo por HTTPS**, accesibles únicamente con un token Salesforce válido y el Permission Set adecuado: sin acceso anónimo.
 - **Client Credentials Flow en producción** (servidor-a-servidor): sin credenciales de usuario del lado de Heroku. El Username-Password Flow existe solo para pruebas manuales con Postman y nunca se expone en producción.
-- **Límites de API monitorizados de forma continua** mediante la cabecera `Sforce-Limit-Info` leída en cada respuesta HTTP — la saturación se ve venir, no se descubre con un 403.
+- **Consumo de API visible en las pruebas**: un script de Postman muestra la cabecera `Sforce-Limit-Info` de la respuesta. No hay supervisión automática en producción.
 - **Flujo de datos documentado**: contactos de AXG (Alemania) → org de Francia, flujo intra-UE, acceso acotado por permission sets.
 
 ## Despliegue y operación
 
-El entregable no es solo código: es un **documento de despliegue** que enumera los componentes entregados, las acciones manuales y el orden de instalación. Una entrega real a operaciones no se hace leyendo un diff de Git.
+El entregable incluye un **documento de despliegue** que enumera los componentes entregados, las acciones manuales y el orden de instalación.
 
 - **Puerta de validación**: la colección Postman completa (GET / POST / PATCH + auth + desduplicación + upsert por lotes) debe pasar al 100 % en la Developer Edition antes de cualquier promoción. Ese es el go/no-go.
 - **Promoción**: staging → producción mediante el pipeline de Heroku. Nunca un despliegue manual en producción.
-- **Rollback**: del lado de Heroku, volver a la release anterior mediante el pipeline; del lado de Salesforce, redespliegue con SFDX del paquete de metadatos de la versión anterior. Los metadatos de Salesforce no tienen deshacer nativo — el procedimiento está escrito, no improvisado.
-- **Observabilidad**: Papertrail centraliza los logs de aplicación de **ambos** entornos en tiempo real. Un incidente de sincronización se lee en un único flujo, no rebuscando en dos dynos separados.
+- **Rollback**: del lado de Heroku, volver a la release anterior mediante el pipeline; del lado de Salesforce, redespliegue con SFDX del paquete de metadatos de la versión anterior. Los metadatos de Salesforce no tienen deshacer nativo: por eso el procedimiento está escrito.
+- **Observabilidad**: Papertrail agrupa los logs de aplicación de **ambos** entornos en tiempo real, en un único flujo.
 
 ## Limitaciones asumidas
 
-Un proyecto honesto nombra lo que no hace:
+Lo que el proyecto no hace:
 
-- **Sin resolución de conflictos.** Aceptable aquí: la migración AXG → Salesforce es unidireccional, no hay escritura concurrente que arbitrar (la ruta móvil pasa por Heroku Connect). No es una carencia — es una consecuencia del alcance.
-- **Sin retry/backoff documentado** en las llamadas de Heroku Connect. A escala real, haría falta una cola o un mecanismo de reintento — fuera del alcance del demostrador, pero identificado.
+- **Sin resolución de conflictos.** Aceptable aquí: la migración AXG → Salesforce es unidireccional, no hay escritura concurrente que arbitrar (la ruta móvil pasa por Heroku Connect).
+- **Sin retry/backoff documentado** en las llamadas de Heroku Connect. A escala real, haría falta una cola o un mecanismo de reintento (fuera del alcance aquí).
 - **Heroku Connect en Demo Edition**: suficiente para demostrar el montaje, no dimensionado para un volumen de producción real.
 
 ## Resultados
@@ -104,11 +104,11 @@ Un proyecto honesto nombra lo que no hace:
 | Indicador | Valor |
 |---|---|
 | Endpoints Apex REST entregados | 3 (cuentas, contactos, contratos), es decir, 12 operaciones: POST, GET, PATCH y DELETE para cada uno |
-| Pruebas unitarias Apex | 15 de 15 superadas, 81 % de cobertura |
+| Pruebas unitarias Apex | 16 de 16 superadas, 81 % de cobertura |
 | Suite de pruebas Postman | 17 pruebas sobre la API REST estándar de Salesforce, 100 % superadas |
 | Tiempo de ejecución / respuesta media | 5,7 s para toda la suite Postman (scripts de prueba incluidos) · 232 ms de respuesta media por petición |
 | Sincronización Heroku ↔ Salesforce | Bidireccional, operativa |
-| Evaluación del título RNCP | 2/2 competencias validadas — con distinción, arquitectura considerada limpia y bien documentada |
+| Evaluación del título RNCP | 2/2 competencias validadas: con distinción, arquitectura considerada limpia y bien documentada |
 
 El código es público: [legarant-axg](https://github.com/Aiyeesha/legarant-axg). Es una versión ordenada después de la defensa, en la que las pruebas de Node.js se ejecutan en cada pull request y las de Apex cuando cambia el código Salesforce.
 
@@ -116,8 +116,6 @@ El código es público: [legarant-axg](https://github.com/Aiyeesha/legarant-axg)
 
 Es lo que distingue este proyecto de un entregable Salesforce clásico. Construí **la capa Apex REST Y la aplicación Heroku**. Una primera versión de la aplicación llamaba a mi endpoint Apex REST de registro; la versión final pasa por Heroku Connect, y los endpoints Apex REST sirven para la migración de AXG. El conjunto abarca: API Express + PostgreSQL, dos entornos aislados en un pipeline de Heroku, Heroku Connect configurado objeto por objeto, hasta el runbook de despliegue.
 
-Un perfil solo de Salesforce se habría detenido en la capa Apex y habría delegado la infraestructura de Heroku a otra persona — con el riesgo clásico de decisiones tomadas sin conocer las restricciones del otro lado. Un perfil solo de infraestructura habría podido desplegar la app de Heroku, pero no diseñar el Trigger Apex que rellena el External ID, ni lo que frena los duplicados: la verificación del email y la regla de duplicados de Salesforce, que rechazó dos contactos procedentes de Heroku durante las pruebas. Entregar ambos juntos eliminó el habitual ida y vuelta entre el equipo de Salesforce y el equipo de DevOps: el entorno de staging existía **antes** de que se escribiera la primera línea de Apex.
+Un perfil solo de Salesforce se habría detenido en la capa Apex y habría delegado la infraestructura de Heroku a otra persona, con el riesgo clásico de decisiones tomadas sin conocer las restricciones del otro lado. Un perfil solo de infraestructura habría podido desplegar la app de Heroku, pero no diseñar el Trigger Apex que rellena el External ID, ni lo que frena los duplicados: la verificación del email y la regla de duplicados de Salesforce, que rechazó dos contactos procedentes de Heroku durante las pruebas. Entregar ambos juntos eliminó el habitual ida y vuelta entre el equipo de Salesforce y el equipo de DevOps: el entorno de staging existía **antes** de que se escribiera la primera línea de Apex.
 
-**Próximo paso ya definido**: migrar el flujo de prueba (PoC) a OAuth 2.0 JWT Bearer Flow (certificado en lugar de contraseña) para alinear todos los entornos en un flujo servidor-a-servidor. Ese es el punto de partida exacto de un proyecto de cruce más profundo — sincronización en tiempo real Heroku ↔ Salesforce vía Platform Events.
-
-> Proyecto integrador del título RNCP nivel 6 "Développeur Concepteur Logiciel" (OpenClassrooms): contexto, conjunto de datos y restricciones impuestos, entregable defendido ante un jurado. Se amplía aquí con la capa de arquitectura, seguridad y operación esperada en un contexto profesional — más allá del alcance estricto del ejercicio.
+**Próximo paso ya definido**: migrar el flujo de prueba (PoC) a OAuth 2.0 JWT Bearer Flow (certificado en lugar de contraseña) para alinear todos los entornos en un flujo servidor-a-servidor. Ese es el punto de partida exacto de un proyecto de cruce más profundo: sincronización en tiempo real Heroku ↔ Salesforce vía Platform Events.

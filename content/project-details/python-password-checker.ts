@@ -48,7 +48,7 @@ const details: ProjectDetails = {
             "The password is never displayed, logged or stored; tests assert it never appears in any output",
             "No --password option: it would leak into shell history and process arguments",
             "Web: strict Content Security Policy allowing a single destination (api.pwnedpasswords.com), no analytics, no third-party scripts or fonts, no cookies sent",
-            "Breach check on click only — checking on every keystroke would send the prefix of every partial password",
+            "Breach check on click only: checking on every keystroke would send the prefix of every partial password",
             "Repository hardening: protected main branch (PR + green CI required), secret scanning with push protection, Dependabot, private vulnerability reporting, Gitleaks scan of the full history"
           ]
         },
@@ -90,7 +90,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Pattern detection",
-              "description": "Common words, keyboard walks, sequences and repetitions are located — by type and position only, never by text."
+              "description": "Common words, keyboard walks, sequences and repetitions are located, by type and position only, never by text."
             },
             {
               "label": "Effective entropy",
@@ -187,7 +187,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Détection des motifs",
-              "description": "Mots courants, suites de touches, suites logiques et répétitions sont repérés — par type et position uniquement, jamais par leur texte."
+              "description": "Mots courants, suites de touches, suites logiques et répétitions sont repérés, par type et position uniquement, jamais par leur texte."
             },
             {
               "label": "Entropie effective",
@@ -284,7 +284,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Detección de patrones",
-              "description": "Palabras comunes, secuencias de teclado, secuencias lógicas y repeticiones se localizan — solo por tipo y posición, nunca por su texto."
+              "description": "Palabras comunes, secuencias de teclado, secuencias lógicas y repeticiones se localizan: solo por tipo y posición, nunca por su texto."
             },
             {
               "label": "Entropía efectiva",
