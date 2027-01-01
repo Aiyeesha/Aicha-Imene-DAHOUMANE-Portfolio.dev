@@ -78,7 +78,7 @@
     "tabAll": "All",
     "tabBridge": "Cross-domain",
     "tabSecurity": "Security",
-    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My Salesforce work in my role is confidential and can't be published: the Salesforce projects shown here are therefore training projects, one personal project and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type, and its period when known.",
+    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My on-the-job Salesforce work is confidential: one page describes it, without code or screenshots. The other Salesforce projects are training projects, one personal project and one reconstructed case study. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type, and its period when known.",
     "moreProjects": "Other projects and labs ({count})"
   },
   "sections": {

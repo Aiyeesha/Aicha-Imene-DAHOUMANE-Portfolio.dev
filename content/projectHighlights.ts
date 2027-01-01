@@ -440,6 +440,18 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "Gestión de secretos y procedimiento de vuelta atrás"
     ]
   },
+  "ld-digitales-salesforce-automation": {
+    "fr": [
+      "Plusieurs heures de traitement manuel ramenées à environ 30 minutes, sur deux projets",
+      "Apex, Flows, LWC, API REST, web services et Heroku",
+      "Droits d'accès : OWD, FLS, profils, Permission Sets et utilisateur d'intégration"
+    ],
+    "es": [
+      "Varias horas de trabajo manual reducidas a unos 30 minutos, en dos proyectos",
+      "Apex, Flows, LWC, API REST, web services y Heroku",
+      "Derechos de acceso: OWD, FLS, perfiles, Permission Sets y usuario de integración"
+    ]
+  },
   "nova-manufacturing-classic-to-lightning": {
     "fr": [
       "Sécurité durcie sur 4 classes Apex existantes et sécurité dès la conception sur 4 nouvelles classes : with sharing et stripInaccessible() systématiques sur les 8",

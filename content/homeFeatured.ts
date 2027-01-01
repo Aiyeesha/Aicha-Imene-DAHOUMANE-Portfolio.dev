@@ -19,7 +19,15 @@ export type HomeFeaturedEntry = {
 
 export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
   salesforce: [
-    // Salesforce ⇄ infrastructure bridge project: first.
+    // Real work first, then the Salesforce ⇄ infrastructure bridge project.
+    {
+      slug: "ld-digitales-salesforce-automation",
+      result: {
+        fr: "De plusieurs heures de travail manuel à environ 30 minutes, sur deux projets",
+        en: "From several hours of manual work to about 30 minutes, on two projects",
+        es: "De varias horas de trabajo manual a unos 30 minutos, en dos proyectos",
+      },
+    },
     {
       slug: "legarant-axg-salesforce-deployment",
       result: {
@@ -34,14 +42,6 @@ export const HOME_FEATURED: Record<HomeTrack, HomeFeaturedEntry[]> = {
         fr: "23 tests unitaires, 100 % de réussite, 90 % de couverture",
         en: "23 unit tests, 100% passing, 90% coverage",
         es: "23 pruebas unitarias, 100 % superadas, 90 % de cobertura",
-      },
-    },
-    {
-      slug: "ltp-apex-backend-prototype",
-      result: {
-        fr: "Conçu pour 500 000 lignes/heure (Bulk API v2), stratégie d'import de 2,1 M de comptes",
-        en: "Designed for 500,000 rows/hour (Bulk API v2), import strategy for 2.1M accounts",
-        es: "Diseñado para 500 000 filas/hora (Bulk API v2), estrategia de importación de 2,1 M de cuentas",
       },
     },
     {

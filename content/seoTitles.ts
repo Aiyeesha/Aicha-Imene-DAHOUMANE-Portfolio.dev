@@ -60,6 +60,11 @@ export const PROJECT_SEO_TITLES: Record<string, ShortTitles> = {
     fr: "risque360 — STRIDE, risques fournisseurs et incidents",
     es: "risque360 — STRIDE, riesgo de proveedores e incidentes",
   },
+  "ld-digitales-salesforce-automation": {
+    en: "Salesforce Automation at LD Digitales",
+    fr: "Automatisation Salesforce chez LD Digitales",
+    es: "Automatización Salesforce en LD Digitales",
+  },
   "nova-manufacturing-classic-to-lightning": {
     en: "Classic to Lightning Migration (Nova Manufacturing)",
     fr: "Migration Classic vers Lightning (Nova Manufacturing)",

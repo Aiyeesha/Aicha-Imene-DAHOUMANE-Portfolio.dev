@@ -477,8 +477,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                       <dd className="text-muted">{text}</dd>
                     </div>
                   ))}
-                  {/* An internship deployment has no code to show */}
-                  {nature?.nature !== "internship" && <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+                  {/* Internship and confidential work have no code to show */}
+                  {nature?.nature !== "internship" && nature?.nature !== "work" && <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
                     <dt className="font-medium text-strong">{t("summaryCode")}</dt>
                     <dd className="text-muted">
                       {repoHref ? (
