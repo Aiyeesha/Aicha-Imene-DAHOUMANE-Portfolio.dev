@@ -575,6 +575,9 @@ html.dark .mdx strong { color: rgba(255,255,255,0.92); }
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
+  /* Project pages set overflow-wrap: anywhere on the article. Inside a table it
+     shrinks columns to one letter: keep words whole and let the wrapper scroll. */
+  overflow-wrap: normal;
 }
 .mdx thead th {
   text-align: left;
@@ -586,6 +589,10 @@ html.dark .mdx strong { color: rgba(255,255,255,0.92); }
   border-bottom: 1px solid rgba(0,0,0,0.08);
   vertical-align: top;
   line-height: 1.55;
+}
+/* Readable text columns on phones; the first one may hold a short label. */
+@media (max-width: 639px) {
+  .mdx :is(th, td):not(:first-child) { min-width: 9.5rem; }
 }
 .mdx tbody tr:last-child td { border-bottom: none; }
 html.dark .mdx thead th { border-bottom-color: rgba(255,255,255,0.16); }

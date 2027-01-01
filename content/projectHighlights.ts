@@ -289,12 +289,12 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   "digit-learning-salesforce-update": {
     "fr": [
       "Constat d'audit corrigé : un étudiant ne pouvait être lié qu'à une seule formation, résolu par un objet de jonction Formation Achetée (master-detail)",
-      "Temps de traitement mesuré en Dev Org : affectation du mentor et inscription de plus de 30 min à 5 min par étudiant, gestion du catalogue de plus de 30 min à 15 min",
+      "Temps de traitement estimé d'après les entretiens du scénario : affectation du mentor et inscription de plus de 30 min à 5 min par étudiant, gestion du catalogue de plus de 30 min à 15 min",
       "3 rapports livrés : places disponibles par formation, étudiants par statut et par mentor, taux de conversion prospect → client actif"
     ],
     "es": [
       "Hallazgo de auditoría corregido: un estudiante solo podía vincularse a una formación, resuelto con un objeto de unión Formación Comprada (master-detail)",
-      "Tiempo de tratamiento medido en Dev Org: asignación de mentor e inscripción de más de 30 min a 5 min por estudiante, gestión del catálogo de más de 30 min a 15 min",
+      "Tiempo de tratamiento estimado según las entrevistas del escenario: asignación de mentor e inscripción de más de 30 min a 5 min por estudiante, gestión del catálogo de más de 30 min a 15 min",
       "3 informes entregados: plazas disponibles por formación, estudiantes por estado y por mentor, tasa de conversión de prospecto a cliente activo"
     ]
   },
