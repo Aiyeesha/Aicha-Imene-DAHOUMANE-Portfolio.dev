@@ -228,10 +228,10 @@ private class AccountTriggerHandler_Test {
     }
     
     @isTest
-    static void testBulkInsert_200Records() {
-        // Prueba con 200 registros para verificar la bulkification
+    static void testBulkInsert_201Records() {
+        // 201 registros: el último llega en un segundo lote, lo que 200 no probaría
         List<Account> accounts = new List<Account>();
-        for (Integer i = 0; i < 200; i++) {
+        for (Integer i = 0; i < 201; i++) {
             accounts.add(new Account(Name = 'Bulk Test ' + i));
         }
         
@@ -239,8 +239,8 @@ private class AccountTriggerHandler_Test {
         insert accounts;
         Test.stopTest();
         
-        System.assertEquals(200, [SELECT COUNT() FROM Account], 
-            'All 200 accounts should be inserted');
+        System.assertEquals(201, [SELECT COUNT() FROM Account], 
+            'All 201 accounts should be inserted');
     }
 }
 ```
@@ -335,7 +335,7 @@ public static void handle() {
 - [ ] Protección contra la recursión
 - [ ] Gestión explícita de errores
 - [ ] Pruebas unitarias con más del 85% de cobertura
-- [ ] Pruebas en volumen (200+ registros)
+- [ ] Pruebas en volumen (201 registros o más)
 - [ ] Métodos públicos documentados
 - [ ] Operaciones críticas registradas (logging)
 

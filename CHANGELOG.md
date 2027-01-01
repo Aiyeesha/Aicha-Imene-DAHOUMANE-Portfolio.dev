@@ -11,6 +11,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Pipeline CI/CD** : lien vers `legarant-axg`, présenté comme l'exemple public d'un autre projet (FR/EN/ES).
+- **Tours For Life** : précaution ajoutée sur le décompte des places lors d'une modification (FR/EN/ES).
+- **Article Triggers** : test de volume à 201 enregistrements, pour couvrir un second lot (FR/EN/ES).
+- **Menu** : « Projets sécurité » au lieu de « Cluster Sécurité ».
 - **Images** : les 21 images les plus lourdes allégées de moitié, sans perte visible (WebP pour les captures).
 - **README** : résumé bilingue en tête, avec les liens utiles.
 - **Stage MIDRANGE** : page Autopilot alignée sur le travail réel (préparation des postes, sans configuration d'Intune), page Acronis réécrite (suivi, part de l'équipe) et détails d'infrastructure du client retirés, captures comprises (FR/EN/ES).
