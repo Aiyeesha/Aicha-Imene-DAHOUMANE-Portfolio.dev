@@ -4,10 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type Rect = { left: number; width: number };
 
-function clamp(n: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, n));
-}
-
 /**
  * NavbarPill
  * ----------
@@ -69,8 +65,9 @@ export default function NavbarPill({
     <div
       className={`nav-pill ${track === "itops" ? "nav-pill-itops" : ""} pointer-events-none absolute top-1/2 -translate-y-1/2 h-9 transition-all duration-300 ease-out`}
       style={{
-        left: `${clamp(rect.left - 8, 0, 10_000)}px`,
-        width: `${clamp(rect.width + 16, 44, 10_000)}px`
+        // Exactly the link's box: any wider and it covers the neighbours.
+        left: `${Math.max(rect.left, 0)}px`,
+        width: `${rect.width}px`
       }}
       aria-hidden="true"
     />

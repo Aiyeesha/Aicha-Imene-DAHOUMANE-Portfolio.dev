@@ -25,9 +25,72 @@ export type ExperienceItem = {
 /**
  * `now` decides the wording of the current contract's note: "notice period
  * under way" until CONTRACT_END (lib/availability.ts, 1 January 2027), then
- * just the end date.
+ * just the end date. `track` decides the role wording and the order of the
+ * achievements.
  */
-export function getExperienceItems(locale: Locale, now: Date = new Date()): ExperienceItem[] {
+export function getExperienceItems(
+  locale: Locale,
+  now: Date = new Date(),
+  track: "salesforce" | "itops" = "salesforce",
+): ExperienceItem[] {
+  const items = getBaseItems(locale, now);
+  if (track === "salesforce") return items;
+  const { role, permanent, apprenticeshipFirst } = ITOPS_VIEW[locale];
+  return items.map((item, i) => {
+    // 0: permanent contract, 1: apprenticeship, 2: internships (unchanged).
+    if (i === 0) return { ...item, role, highlights: permanent };
+    if (i === 1) {
+      const first = item.highlights.filter((h) => h.startsWith(apprenticeshipFirst));
+      return { ...item, role, highlights: [...first, ...item.highlights.filter((h) => !first.includes(h))] };
+    }
+    return item;
+  });
+}
+
+/**
+ * IT Ops view of the LD Digitales experience: same wording and same order as
+ * the IT Ops CVs (public/cv/*-itops*.html), internal IT first.
+ */
+const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprenticeshipFirst: string }> = {
+  fr: {
+    role: "Développeuse Salesforce, DevOps et informatique interne",
+    permanent: [
+      "Informatique interne : comptes et accès Google Workspace et Microsoft 365 ; installation, configuration et dépannage des postes ; support direct aux utilisateurs.",
+      "Sauvegarde et restauration des postes, des fichiers cloud, des sites, des outils et des données Salesforce.",
+      "Sécurité des accès : MFA et politiques de connexion, Connected Apps (OAuth), Named Credentials, contrôles Health Check et Setup Audit Trail.",
+      "CI/CD avec GitHub Actions et Salesforce CLI ; automatisation Apex et Flows : de plusieurs heures de travail manuel à environ 30 minutes, sur deux projets.",
+      "Rédaction de procédures techniques et contribution à la base de connaissances interne ; suivi des tâches dans Jira (Kanban).",
+      "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, intégrations et mise en production. 20+ classes Apex sur les trois ans.",
+    ],
+    apprenticeshipFirst: "Mise en place de pratiques CI/CD",
+  },
+  en: {
+    role: "Salesforce Developer, DevOps and internal IT",
+    permanent: [
+      "Internal IT: Google Workspace and Microsoft 365 accounts and access; workstation installation, configuration and troubleshooting; direct user support.",
+      "Backup and restore of workstations, cloud files, websites, tools and Salesforce data.",
+      "Access security: MFA and login policies, Connected Apps (OAuth), Named Credentials, Health Check and Setup Audit Trail reviews.",
+      "CI/CD with GitHub Actions and Salesforce CLI; Apex and Flow automation: from several hours of manual work down to about 30 minutes, on two projects.",
+      "Technical procedures and contribution to the internal knowledge base; task tracking in Jira (Kanban).",
+      "In a two-person team: Apex, Flow and LWC development, administration, integrations and releases. 20+ Apex classes over the three years.",
+    ],
+    apprenticeshipFirst: "Implemented CI/CD practices",
+  },
+  es: {
+    role: "Desarrolladora Salesforce, DevOps e informática interna",
+    permanent: [
+      "Informática interna: cuentas y accesos de Google Workspace y Microsoft 365; instalación, configuración y resolución de incidencias de puestos; soporte directo a usuarios.",
+      "Copia y restauración de puestos, archivos en la nube, sitios, herramientas y datos Salesforce.",
+      "Seguridad de accesos: MFA y políticas de inicio de sesión, Connected Apps (OAuth), Named Credentials, controles Health Check y Setup Audit Trail.",
+      "CI/CD con GitHub Actions y Salesforce CLI; automatización Apex y Flows: de varias horas de trabajo manual a unos 30 minutos, en dos proyectos.",
+      "Redacción de procedimientos técnicos y contribución a la base de conocimiento interna; seguimiento de tareas en Jira (Kanban).",
+      "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, integraciones y puesta en producción. Más de 20 clases Apex en los tres años.",
+    ],
+    apprenticeshipFirst: "Implementación de prácticas CI/CD",
+  },
+};
+
+function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
   const ended = isContractEnded(now);
   if (locale === "fr") {
     return [

@@ -20,7 +20,7 @@
     "title": "Salesforce & Infrastructure Developer",
     "subtitle": "Apex · LWC · Integrations · Systems",
     "intro_salesforce": "Three years of Salesforce development in a company: 20+ Apex classes, 20+ Flows, LWC and CI/CD. I am looking for a permanent role in Salesforce, systems and network administration or DevOps.",
-    "intro_itops": "I learned the job during two internships at an IT services company, where I deployed 264 Dell workstations. I apply the same habits to this site: automated tests, daily checks and incident procedures.",
+    "intro_itops": "Three years of internal IT and CI/CD at LD Digitales, alongside Salesforce development, after two internships where I deployed 264 Dell workstations. I am looking for a permanent role in systems and network administration, DevOps or Salesforce.",
     "avatar_alt": "Illustration of Aïcha Imène DAHOUMANE at her desk, surrounded by the Salesforce and Linux logos and the tools she uses",
     "title_salesforce": "Salesforce & Infrastructure Developer",
     "subtitle_salesforce": "From the CRM to the servers, networks and pipelines around it.",
@@ -31,9 +31,9 @@
     "proof1_salesforce": "3 years of on-the-job experience",
     "proof2_salesforce": "Public Apex tests on GitHub",
     "proof3_salesforce": "Deployed via CI/CD",
-    "proof1_itops": "264 workstations deployed",
-    "proof2_itops": "Two internships at an MSP",
-    "proof3_itops": "CI/CD and monitoring on this site",
+    "proof1_itops": "3 years of internal IT",
+    "proof2_itops": "264 workstations deployed",
+    "proof3_itops": "CI/CD in a company",
     "availability": "Permanent",
     "credentialsSummary": "Salesforce Platform Foundations · RNCP 6 (EQF 6) · Trailhead Expeditioner",
     "credentialsSummaryItops": "TSSR (RNCP 5 / EQF 5) · RNCP 6 (EQF 6)",
@@ -78,7 +78,7 @@
     "tabAll": "All",
     "tabBridge": "Cross-domain",
     "tabSecurity": "Security",
-    "ratioNote": "Why {itops} IT Ops projects for {salesforce} Salesforce projects? My on-the-job Salesforce work is confidential: one page describes it, without code or screenshots. The other Salesforce projects are training projects and one personal project. The IT Ops projects, mostly personal, don't carry that constraint. Each page states the project's type, and its period when known.",
+    "ratioNote": "My on-the-job Salesforce work is confidential: one page describes it, without code or screenshots.",
     "moreProjects": "Other projects and labs ({count})"
   },
   "sections": {
@@ -101,13 +101,8 @@
     "profile_title": "Profile",
     "profile_subtitle": "From systems & networks to Salesforce development",
     "bridge_title": "Where my two worlds meet",
-    "bridge_points": [
-      "Legarant-AXG (my RNCP Level 6 capstone): I wrote the Apex REST endpoints on the Salesforce side and built the Heroku application synced through Heroku Connect, with a Node.js/PostgreSQL API, two isolated environments connected by a Heroku pipeline, down to the deployment runbook.",
-      "Owning both sides removes the back-and-forth between Salesforce and DevOps teams: the email check and the Salesforce duplicate rule stop duplicates, and the staging environment existed before the first line of Apex.",
-      "Salesforce CI/CD pipeline (personal project): I designed a release procedure with Git, GitHub Actions and Salesforce CLI. The original repository was not kept; legarant-axg is a public example, with automatic Apex tests."
-    ],
-    "bridge_cta": "See the Legarant-AXG case study",
-    "bridge_cta_cicd": "See the CI/CD pipeline",
+    "bridge_text": "At LD Digitales, I connected Salesforce to Heroku and other tools through APIs. In Legarant-AXG, my RNCP Level 6 capstone, I wrote both sides: the Apex REST APIs and the Heroku application.",
+    "bridge_cta": "See the hybrid profile",
     "skills_itopsAlso": "Also: 3 years of Salesforce development in production (Apex, Flows, LWC, CI/CD) at LD Digitales.",
     "skills_itopsAlsoLink": "See the hybrid profile"
   },
@@ -382,7 +377,7 @@
     "p2_salesforce": "I work with Apex, Flows, data models, security (permission sets, sharing), and CI/CD pipelines (Salesforce CLI, GitHub Actions) to ship cleanly to production.",
     "p3_salesforce": "My systems and network training gave me good habits: watching what runs in production, planning for risks and documenting.",
     "p4_salesforce": "I was on a permanent contract at LD Digitales from October 2025 to December 2026, after two years of work-study at the same company. In the Legarant-AXG training project, I wrote the Salesforce part and the Heroku application. I hold the RNCP Level 6 diploma 'Développeur Concepteur Logiciel', Salesforce track (OpenClassrooms, 2025), and 96 Trailhead badges (Expeditioner rank). I earned the Platform Foundations certification in December 2026. The Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
-    "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
+    "p1_itops": "For 3 years at LD Digitales, alongside Salesforce development, I looked after internal IT, backups, access security and CI/CD. IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
     "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments (AD DS, DNS, DHCP, GPO, virtualization) documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs: pfSense/Squid filtering, virtualization with Proxmox, automation with Ansible and Jenkins.",
     "p3_itops": "I pay close attention to service continuity: daily backup monitoring for 105 devices during the internships.",
     "p4_itops": "I learned IT Ops in training, during my internships at MIDRANGE Group and in my personal labs. I then worked for 3 years as a Salesforce Developer at LD Digitales, until December 2026. In the Legarant-AXG training project, I wrote the Apex REST APIs, the Heroku application and the deployment runbook. I hold the RNCP Level 6 diploma 'Développeur Concepteur Logiciel' (OpenClassrooms, 2025).",
@@ -535,13 +530,29 @@
   },
   "hybrid": {
     "metaTitle": "Hybrid Salesforce × IT Ops profile — Aïcha Imène DAHOUMANE",
-    "metaDescription": "Three cases where Salesforce and infrastructure must combine: Heroku↔Salesforce data migration, DevOps for Apex releases, access control for an integration.",
+    "metaDescription": "Four cases where Salesforce and infrastructure must combine: Heroku↔Salesforce data migration, DevOps for Apex releases, access control for an integration.",
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Hybrid profile",
     "h1": "Where Salesforce and infrastructure work as one",
-    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The evidence cited below comes from training and personal projects; each page states its type, and its period when known.",
-    "scenariosTitle": "Three cases where the combination changes the outcome",
+    "lead": "I work on both the Salesforce side and the infrastructure side. On the same project, I can make the decisions for both together, and I speak the language of the specialists in each field: exchanges between teams are shorter and clearer. The first case comes from my job at LD Digitales; the others are training and personal projects. Each page states its type, and its period when known.",
+    "scenariosTitle": "Four cases where the combination changes the outcome",
     "scenarios": [
+      {
+        "title": "On the job: Salesforce connected to Heroku and other tools",
+        "problem": "At LD Digitales, first for a client, then for the company itself: data entry, data import and lead distribution were done by hand and took several hours.",
+        "soloTitle": "What takes coordination",
+        "solo": "Data comes from other tools, enters Salesforce, then feeds an application. The exchanges, the access rights and the automations depend on one another.",
+        "mineTitle": "What I delivered",
+        "mine": "REST API and web services, a link between Salesforce and Heroku, an integration user with its own rights, record sharing (OWD), field-level security (FLS) and MFA. Result: about 30 minutes of manual work instead of several hours. The code and data remain confidential.",
+        "proofs": [
+          {
+            "label": "On the job, LD Digitales: Salesforce automation and integration",
+            "href": "/projects/ld-digitales-salesforce-automation"
+          }
+        ],
+        "sectorLabel": "Where it matters",
+        "sector": "Any company whose CRM exchanges data with other applications."
+      },
       {
         "title": "Heroku ↔ Salesforce data migration, with a field mobile app",
         "problem": "Training project (RNCP 6): a fictional insurer acquires a competitor. The acquired CRM's data has to flow into Salesforce (one-way), and field agents need a mobile app that reads and writes against the same org.",
@@ -676,7 +687,7 @@
     "eyebrow": "Salesforce × security",
     "h1": "Salesforce security: from the sharing model to Apex code",
     "lead": "Securing a Salesforce org happens at four levels, and a gap at any one of them cancels out the other three. For each, here is the principle I apply and the project where I applied it.",
-    "honesty": "This evidence comes from training projects (RNCP Level 6 diploma) or personal projects: their nature is stated each time. My work at LD Digitales remains confidential.",
+    "honesty": "The first pieces of evidence come from my job at LD Digitales: the work is described, but the code and screenshots remain confidential. The others are training projects (RNCP Level 6 diploma) or personal projects. Their nature is stated each time.",
     "principleLabel": "The principle",
     "appliedLabel": "What I did",
     "layers": [
@@ -685,6 +696,12 @@
         "scope": "OWD, role hierarchy, sharing rules",
         "principle": "I start from the most restrictive setting (private OWD) and open access through roles and sharing rules, never the other way round: access that is too broad at the start goes unnoticed later.",
         "items": [
+          {
+            "text": "Default sharing settings (OWD) defined object by object, on two projects carried out on the job.",
+            "proof": "LD Digitales",
+            "nature": "On the job, confidential code",
+            "href": "/projects/ld-digitales-salesforce-automation"
+          },
           {
             "text": "North/South roles, sharing rules and OWD chosen object by object: private, public read/write, controlled by parent.",
             "proof": "Tours For Life",
@@ -704,6 +721,12 @@
         "scope": "CRUD, field-level security (FLS), Permission Set Groups",
         "principle": "The profile grants the minimum; permissions come from permission sets grouped by job. A sensitive field is hidden or read-only, not just removed from the page layout.",
         "items": [
+          {
+            "text": "Field-level security (FLS), with different profiles and Permission Sets depending on the users, and pages adapted to their rights.",
+            "proof": "LD Digitales",
+            "nature": "On the job, confidential code",
+            "href": "/projects/ld-digitales-salesforce-automation"
+          },
           {
             "text": "Targeted FLS: the zone field is read-only, financial fields are hidden.",
             "proof": "LTP",
@@ -739,9 +762,15 @@
       },
       {
         "title": "4. Integrations and deployments with no exposed secret",
-        "scope": "OAuth, CI secrets",
+        "scope": "OAuth, MFA, CI secrets",
         "principle": "An integration only has the access it needs, and no credential lives in code, metadata or logs.",
         "items": [
+          {
+            "text": "Dedicated integration user, with its own rights, and multi-factor authentication (MFA): configuration and user support.",
+            "proof": "LD Digitales",
+            "nature": "On the job, confidential code",
+            "href": "/projects/ld-digitales-salesforce-automation"
+          },
           {
             "text": "Narrow-scope OAuth tokens, no secret in the code, data flows kept within the EU (GDPR).",
             "proof": "Legarant-AXG",

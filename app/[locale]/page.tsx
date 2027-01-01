@@ -7,7 +7,7 @@ import { rssAlternates } from "@/lib/seo";
 import dynamic from "next/dynamic";
 import TrackAwareHero from "./track-aware-hero";
 import Reveal from "@/components/Reveal";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import TrackAwareExperience from "@/components/TrackAwareExperience";
 import SkeletonCard from "@/components/SkeletonCard";
 // Above the fold: loaded immediately
 import TrackAwareSkills from "@/components/TrackAwareSkills";
@@ -113,7 +113,11 @@ export const revalidate = 3600;
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  const experienceItems = getExperienceItems(locale);
+  const now = new Date();
+  const experienceItems = {
+    salesforce: getExperienceItems(locale, now),
+    itops: getExperienceItems(locale, now, "itops"),
+  };
   const featuredProjects = toFeaturedProjectCards(await getPublishedProjectsWithAssetsCached(locale));
 
 
@@ -139,14 +143,14 @@ export default async function Home({ params }: Props) {
       {/* EXPERIENCE: right below the hero, so a recruiter sees the current job
           history before the projects. On phones each role shows its first
           lines, the rest opens with a native <details> (no JavaScript). */}
-      <section id="experience" className="py-14">
+      <section id="experience" className="py-10 sm:py-14">
         <Reveal>
           <h2 className="text-3xl font-semibold">{t("sections.experience_title")}</h2>
         </Reveal>
         {/* Always expanded from the sm breakpoint up. */}
         <div className="mt-8">
           <Reveal delayMs={110}>
-            <ExperienceTimeline items={experienceItems} moreLabel={t("sections.experience_more")} />
+            <TrackAwareExperience items={experienceItems} moreLabel={t("sections.experience_more")} />
           </Reveal>
         </div>
 
@@ -163,7 +167,7 @@ export default async function Home({ params }: Props) {
 
       {/* PROJECTS: evidence, after the experience. Three cards on phones, four
           from the sm breakpoint up. section-stripe (alternate background). */}
-      <section id="projects" className="section-stripe py-14">
+      <section id="projects" className="section-stripe py-10 sm:py-14">
         <div>
           <Reveal>
             <h2 className="text-xl font-semibold">{t("projects.featured")}</h2>
@@ -183,46 +187,31 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      {/* SALESFORCE ⇄ INFRA BRIDGE: the most direct evidence of the hybrid
-          profile, placed early: Legarant-AXG, then the CI/CD pipeline (both
-          isBridge in content/projects.ts). Cyan→violet gradient as in
-          .badge-bridge. One more piece of evidence is withdrawn until its
-          project is finished; see lib/retiredTerms.ts. */}
-      <section id="bridge" className="py-14">
+      {/* SALESFORCE ⇄ INFRA BRIDGE: the point of the hybrid profile in one
+          sentence, work first, with a link to /hybride for the evidence.
+          Cyan→violet gradient as in .badge-bridge. */}
+      <section id="bridge" className="py-10 sm:py-14">
         <Reveal>
           <div
             className="rounded-2xl border-transparent bg-linear-to-r from-salesforce-500/10 to-itops-500/10 dark:from-salesforce-400/10 dark:to-itops-400/10 p-6 md:p-8"
             style={{ borderImage: "linear-gradient(to right, rgb(34 211 238 / 0.4), rgb(167 139 250 / 0.4)) 1", borderWidth: "1px", borderStyle: "solid" }}
           >
             <h2 className="text-2xl font-semibold">{t("sections.bridge_title")}</h2>
-            {/* Three bullets, readable in a few seconds. */}
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted leading-[1.8] marker:text-salesforce-500 dark:marker:text-salesforce-400">
-              {(t.raw("sections.bridge_points") as string[]).map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={`/${locale}/projects/legarant-axg-salesforce-deployment`}
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
-              >
-                {t("sections.bridge_cta")}
-                <span aria-hidden="true"> →</span>
-              </Link>
-              <Link
-                href={`/${locale}/projects/cicd-pipeline-setup`}
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
-              >
-                {t("sections.bridge_cta_cicd")}
-                <span aria-hidden="true"> →</span>
-              </Link>
-            </div>
+            {/* One sentence: the details are on /hybride. */}
+            <p className="mt-3 text-muted leading-relaxed">{t("sections.bridge_text")}</p>
+            <Link
+              href={`/${locale}/hybride`}
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
+            >
+              {t("sections.bridge_cta")}
+              <span aria-hidden="true"> →</span>
+            </Link>
           </div>
         </Reveal>
       </section>
 
       {/* SKILLS — section-stripe */}
-      <section id="skills" className="section-stripe py-14">
+      <section id="skills" className="section-stripe py-10 sm:py-14">
         <Reveal>
           <h2 className="text-3xl font-semibold">{t("sections.skills_title")}</h2>
         </Reveal>
@@ -236,7 +225,7 @@ export default async function Home({ params }: Props) {
       {/* TESTIMONIALS / COMPANY LOGOS — default background.
           showTestimonials (env flag + at least one real entry) shows real
           testimonials; otherwise the "They trusted me" logo strip. */}
-      <section id={showTestimonials ? "testimonials" : "trusted-by"} className="py-14">
+      <section id={showTestimonials ? "testimonials" : "trusted-by"} className="py-10 sm:py-14">
         {showTestimonials ? (
           <>
             <Reveal>
@@ -259,7 +248,7 @@ export default async function Home({ params }: Props) {
       </section>
 
       {/* BLOG — section-stripe */}
-      <section id="blog" className="section-stripe py-14">
+      <section id="blog" className="section-stripe py-10 sm:py-14">
         <Reveal>
           <h2 className="text-3xl font-semibold">{t("sections.blog_title")}</h2>
         </Reveal>
@@ -274,7 +263,7 @@ export default async function Home({ params }: Props) {
       </section>
 
       {/* CONTACT — default background */}
-      <section id="contact" className="py-14">
+      <section id="contact" className="py-10 sm:py-14">
         <Reveal>
           <h2 className="text-3xl font-semibold">{t("sections.contact_title")}</h2>
         </Reveal>

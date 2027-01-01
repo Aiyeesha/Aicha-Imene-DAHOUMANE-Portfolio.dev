@@ -266,7 +266,7 @@ export default async function CertificationsPage({ params }: PageProps) {
     },
     {
       id: "linguaskill-cambridge",
-      name: "Linguaskill Business — C1",
+      name: pick({ fr: "Linguaskill Business — C1 écoute / B2 lecture", es: "Linguaskill Business — C1 comprensión oral / B2 lectura", en: "Linguaskill Business — C1 listening / B2 reading" }, locale),
       issuer: "Cambridge Assessment English",
       earnedDate: pick({ fr: "Avr. 2021", es: "Abr. 2021", en: "Apr 2021" }, locale),
       level: pick({ fr: "Score 180+ (C1) écoute · 179 (B2) lecture", es: "Puntuación 180+ (C1) comprensión oral · 179 (B2) comprensión lectora", en: "Score 180+ (C1) listening · 179 (B2) reading" }, locale),
