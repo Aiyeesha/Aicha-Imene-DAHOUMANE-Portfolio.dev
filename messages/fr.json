@@ -20,7 +20,7 @@
     "title": "Développeuse Salesforce & Infrastructure",
     "subtitle": "Apex · LWC · Intégrations · Sysadmin",
     "intro_salesforce": "Trois ans de développement Salesforce en entreprise : 20+ classes Apex, 20+ Flows, LWC et CI/CD. Je cherche un CDI en Salesforce, administration systèmes et réseaux ou DevOps.",
-    "intro_itops": "Trois ans d'informatique interne et de CI/CD chez LD Digitales, en plus du développement Salesforce, après deux stages où j'ai déployé 264 postes Dell. Je cherche un CDI en administration systèmes et réseaux, DevOps ou Salesforce.",
+    "intro_itops": "Trois ans chez LD Digitales : développement Salesforce, avec l'informatique interne, les sauvegardes et le CI/CD, après deux stages où j'ai déployé 264 postes Dell. Je cherche un CDI en administration systèmes et réseaux, DevOps ou Salesforce.",
     "avatar_alt": "Illustration d'Aïcha Imène DAHOUMANE à son poste de travail, entourée des logos Salesforce, Linux et des outils qu'elle utilise",
     "title_salesforce": "Développeuse Salesforce & Infrastructure",
     "subtitle_salesforce": "Du CRM aux serveurs, réseaux et pipelines qui l'entourent.",
@@ -397,7 +397,7 @@
     "p1_itops": "Pendant 3 ans chez LD Digitales, en plus du développement Salesforce, je me suis occupée de l'informatique interne, des sauvegardes, de la sécurité des accès et du CI/CD. IT Ops & DevOps : lors de mes deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023), j'ai supervisé à distance plus de 550 équipements via Datto RMM, participé au triage et au suivi des tickets Autotask de l'équipe (316 tickets, dont une partie résolue par moi-même à distance) et déployé 264 postes Dell (64 réimagés depuis une image Sysprep après effacement certifié NIST 800-88, 200 via Windows Autopilot).",
     "p2_itops": "En formation TAI puis TSSR (Greta du Val-d'Oise), j'ai installé et administré des environnements Windows Server (AD DS, DNS, DHCP, GPO, virtualisation) en documentant chaque procédure sous forme de runbook. En dehors des formations et des stages, je pratique aussi Linux et Windows, serveur et desktop, dans mes labs personnels : filtrage pfSense/Squid, virtualisation avec Proxmox, automatisation avec Ansible et Jenkins.",
     "p3_itops": "Je garde une attention particulière à la continuité de service : suivi quotidien des sauvegardes de 105 postes pendant les stages.",
-    "p4_itops": "J'ai appris l'IT Ops en formation, pendant mes stages chez MIDRANGE Group et dans mes labs personnels. J'ai ensuite travaillé 3 ans comme développeuse Salesforce chez LD Digitales, jusqu'en décembre 2026. Dans le projet de formation Legarant-AXG, j'ai écrit les API Apex REST, l'application Heroku et le runbook de déploiement. J'ai le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
+    "p4_itops": "J'ai appris l'IT Ops en formation et pendant mes stages chez MIDRANGE Group. Chez LD Digitales, d'octobre 2023 à décembre 2026, mon poste était principalement Salesforce, avec aussi des tâches IT Ops, en alternance comme en CDI : informatique interne, sauvegardes et support. Dans le projet de formation Legarant-AXG, j'ai écrit les API Apex REST, l'application Heroku et le runbook de déploiement. J'ai le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
   },
   "mdx": {
     "copy": "Copier",

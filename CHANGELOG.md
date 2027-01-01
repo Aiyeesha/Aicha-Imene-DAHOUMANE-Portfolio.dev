@@ -14,6 +14,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **LD Digitales en première preuve** : profil hybride (nouveau premier cas), Sécurité Salesforce et « Me recruter » (FR/EN/ES).
 - **Accueil** : « Où mes deux mondes se rencontrent » tient en une phrase et un lien vers le profil hybride ; sur téléphone, l'accueil passe de 13,5 à 12 écrans (FR/EN/ES).
 - **Parcours IT Ops** : accroche, étiquettes, expérience et « Me recruter » reprennent les trois ans d'informatique interne, de sauvegardes et de CI/CD du CV IT Ops (FR/EN/ES).
+- **Parcours IT Ops, cohérence** : poste LD Digitales présenté comme principalement Salesforce, avec l'informatique interne, les sauvegardes et le support en alternance comme en CDI ; ligne ajoutée à l'alternance et section « Informatique interne » sur la fiche LD Digitales (FR/EN/ES).
 - **Page Projets** : ouverte sur « Tous » ; la note sur le travail confidentiel tient en une phrase, en bas de page.
 - **Blog** : temps de lecture plus réaliste (code compté à 120 mots par minute au lieu de 40).
 - **Linguaskill** : « C1 écoute / B2 lecture » dans le titre (FR/EN/ES).

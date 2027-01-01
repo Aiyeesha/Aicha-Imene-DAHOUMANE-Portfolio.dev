@@ -40,7 +40,7 @@ export function getExperienceItems(
     // 0: permanent contract, 1: apprenticeship, 2: internships (unchanged).
     if (i === 0) return { ...item, role, highlights: permanent };
     if (i === 1) {
-      const first = item.highlights.filter((h) => h.startsWith(apprenticeshipFirst));
+      const first = apprenticeshipFirst.flatMap((start) => item.highlights.filter((h) => h.startsWith(start)));
       return { ...item, role, highlights: [...first, ...item.highlights.filter((h) => !first.includes(h))] };
     }
     return item;
@@ -51,7 +51,7 @@ export function getExperienceItems(
  * IT Ops view of the LD Digitales experience: same wording and same order as
  * the IT Ops CVs (public/cv/*-itops*.html), internal IT first.
  */
-const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprenticeshipFirst: string }> = {
+const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprenticeshipFirst: string[] }> = {
   fr: {
     role: "Développeuse Salesforce, DevOps et informatique interne",
     permanent: [
@@ -62,7 +62,7 @@ const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprentice
       "Rédaction de procédures techniques et contribution à la base de connaissances interne ; suivi des tâches dans Jira (Kanban).",
       "Au sein d'une équipe de deux personnes : développement Apex, Flows et LWC, administration, intégrations et mise en production. 20+ classes Apex sur les trois ans.",
     ],
-    apprenticeshipFirst: "Mise en place de pratiques CI/CD",
+    apprenticeshipFirst: ["Informatique interne", "Mise en place de pratiques CI/CD"],
   },
   en: {
     role: "Salesforce Developer, DevOps and internal IT",
@@ -74,7 +74,7 @@ const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprentice
       "Technical procedures and contribution to the internal knowledge base; task tracking in Jira (Kanban).",
       "In a two-person team: Apex, Flow and LWC development, administration, integrations and releases. 20+ Apex classes over the three years.",
     ],
-    apprenticeshipFirst: "Implemented CI/CD practices",
+    apprenticeshipFirst: ["Internal IT", "Implemented CI/CD practices"],
   },
   es: {
     role: "Desarrolladora Salesforce, DevOps e informática interna",
@@ -86,7 +86,7 @@ const ITOPS_VIEW: Record<Locale, { role: string; permanent: string[]; apprentice
       "Redacción de procedimientos técnicos y contribución a la base de conocimiento interna; seguimiento de tareas en Jira (Kanban).",
       "En un equipo de dos personas: desarrollo Apex, Flows y LWC, administración, integraciones y puesta en producción. Más de 20 clases Apex en los tres años.",
     ],
-    apprenticeshipFirst: "Implementación de prácticas CI/CD",
+    apprenticeshipFirst: ["Informática interna", "Implementación de prácticas CI/CD"],
   },
 };
 
@@ -125,6 +125,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
           "Conception de composants réutilisables via Lightning App Builder et Lightning Web Components.",
           "Mise en place de pratiques CI/CD avec Salesforce CLI et Git, rationalisant les déploiements entre sandboxes.",
           "Support migrations de données (CSV / assistants d’import), avec contrôle qualité et intégrité des données.",
+          "Informatique interne, en plus du développement Salesforce : postes, comptes, support aux utilisateurs, sauvegarde et restauration.",
           "Java, JavaScript, PostgreSQL, MySQL et Heroku : pratiqués en entreprise, dans mes projets OpenClassrooms et dans mes labs personnels.",
         ],
       },
@@ -178,6 +179,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
           "Diseño de componentes reutilizables con Lightning App Builder y Lightning Web Components.",
           "Implementación de prácticas CI/CD con Salesforce CLI y Git, agilizando los despliegues entre sandboxes.",
           "Soporte en migraciones de datos (CSV / asistentes de importación), con control de calidad e integridad de los datos.",
+          "Informática interna, además del desarrollo Salesforce: puestos, cuentas, soporte a usuarios, copia y restauración.",
           "Java, JavaScript, PostgreSQL, MySQL y Heroku: practicados en la empresa, en mis proyectos de OpenClassrooms y en mis laboratorios personales.",
         ],
       },
@@ -231,6 +233,7 @@ function getBaseItems(locale: Locale, now: Date): ExperienceItem[] {
         "Delivered reusable UI components with Lightning App Builder and Lightning Web Components.",
         "Implemented CI/CD practices with Salesforce CLI and Git to streamline deployments across sandboxes.",
         "Supported data migrations (CSV/import tools) with strong focus on quality and integrity.",
+        "Internal IT, alongside Salesforce development: workstations, accounts, user support, backup and restore.",
         "Java, JavaScript, PostgreSQL, MySQL and Heroku: used at work, in my OpenClassrooms projects and in my personal labs.",
       ],
     },

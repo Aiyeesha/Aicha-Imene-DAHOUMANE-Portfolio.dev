@@ -80,6 +80,13 @@ const details: ProjectDetails = {
           ]
         },
         {
+          "type": "text",
+          "title": "Internal IT",
+          "paragraphs": [
+            "Alongside Salesforce, during the apprenticeship and then the permanent contract: Google Workspace and Microsoft 365 accounts and access, workstation installation and troubleshooting, user support, backup and restore of workstations, files and Salesforce data."
+          ]
+        },
+        {
           "type": "resources",
           "title": "Comparable projects to look at",
           "items": [
@@ -170,6 +177,13 @@ const details: ProjectDetails = {
           ]
         },
         {
+          "type": "text",
+          "title": "Informatique interne",
+          "paragraphs": [
+            "En parallèle de Salesforce, pendant l'alternance puis le CDI : comptes et accès Google Workspace et Microsoft 365, installation et dépannage des postes, support aux utilisateurs, sauvegarde et restauration des postes, des fichiers et des données Salesforce."
+          ]
+        },
+        {
           "type": "resources",
           "title": "Projets comparables à consulter",
           "items": [
@@ -257,6 +271,13 @@ const details: ProjectDetails = {
           "title": "Resultado",
           "paragraphs": [
             "Unos 30 minutos de trabajo manual en lugar de varias horas, en ambos proyectos."
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Informática interna",
+          "paragraphs": [
+            "En paralelo a Salesforce, durante la alternancia y después con contrato indefinido: cuentas y accesos de Google Workspace y Microsoft 365, instalación y resolución de incidencias de puestos, soporte a usuarios, copia y restauración de puestos, archivos y datos Salesforce."
           ]
         },
         {
