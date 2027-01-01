@@ -452,18 +452,6 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
       "Derechos de acceso: OWD, FLS, perfiles, Permission Sets y usuario de integración"
     ]
   },
-  "nova-manufacturing-classic-to-lightning": {
-    "fr": [
-      "Sécurité durcie sur 4 classes Apex existantes et sécurité dès la conception sur 4 nouvelles classes : with sharing et stripInaccessible() systématiques sur les 8",
-      "8 profils quasi identiques consolidés en 5 Permission Set Groups",
-      "Migration complète Visualforce / boutons JavaScript / Process Builder vers LWC et Flow, testée en masse sur plus de 200 enregistrements"
-    ],
-    "es": [
-      "Seguridad reforzada en 4 clases Apex existentes y seguridad desde el diseño en 4 clases nuevas: with sharing y stripInaccessible() sistemáticos en las 8",
-      "8 perfiles casi idénticos consolidados en 5 Permission Set Groups",
-      "Migración completa de Visualforce, botones JavaScript y Process Builder a LWC y Flow, probada en masa con más de 200 registros"
-    ]
-  },
   "python-password-checker": {
     "fr": [
       "Entropie effective : mots courants, leet speak, suites de touches, suites logiques",

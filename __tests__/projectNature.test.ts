@@ -27,7 +27,6 @@ describe("nature des projets", () => {
   it("date le stage Midrange et n'invente pas de période pour un projet personnel", () => {
     expect(resolveNature("internship", "fr")?.period).toBe("Période des stages : févr. – mai 2023");
     expect(resolveNature("personal", "fr")?.period).toBeNull();
-    expect(resolveNature("reconstructed", "en")?.period).toBeNull();
   });
 
   it("présente la période héritée comme celle de la formation, pas du projet", () => {

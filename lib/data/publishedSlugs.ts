@@ -29,7 +29,6 @@ export const PUBLISHED_PROJECT_SLUGS: readonly string[] = [
   "legarant-axg-salesforce-deployment",
   "log-anomaly-detector",
   "ltp-apex-backend-prototype",
-  "nova-manufacturing-classic-to-lightning",
   "portfolio-devops-operations",
   "python-network-scanner",
   "python-password-checker",

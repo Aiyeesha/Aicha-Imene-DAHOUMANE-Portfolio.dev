@@ -65,11 +65,6 @@ export const PROJECT_SEO_TITLES: Record<string, ShortTitles> = {
     fr: "Automatisation Salesforce chez LD Digitales",
     es: "Automatización Salesforce en LD Digitales",
   },
-  "nova-manufacturing-classic-to-lightning": {
-    en: "Classic to Lightning Migration (Nova Manufacturing)",
-    fr: "Migration Classic vers Lightning (Nova Manufacturing)",
-    es: "Migración de Classic a Lightning (Nova Manufacturing)",
-  },
   "it-ops-acronis-backup": {
     es: "Supervisión de copias en la nube con Acronis Cyber Backup",
   },

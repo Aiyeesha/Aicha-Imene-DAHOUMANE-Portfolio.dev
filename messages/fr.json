@@ -78,7 +78,7 @@
     "tabAll": "Tous",
     "tabBridge": "Croisés",
     "tabSecurity": "Sécurité",
-    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel : une fiche le décrit, sans code ni capture. Les autres projets Salesforce sont des projets de formation, un projet personnel et une étude de cas reconstituée. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
+    "ratioNote": "Pourquoi {itops} projets IT Ops pour {salesforce} projets Salesforce ? Mon travail Salesforce en poste est confidentiel : une fiche le décrit, sans code ni capture. Les autres projets Salesforce sont des projets de formation et un projet personnel. Les projets IT Ops, surtout personnels, n'ont pas cette contrainte. Chaque page indique la nature du projet, et sa période quand elle est connue.",
     "moreProjects": "Autres projets et labs ({count})"
   },
   "sections": {

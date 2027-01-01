@@ -11,6 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Nova Manufacturing** : fiche supprimée, avec son schéma et la catégorie « étude de cas reconstituée », qu'elle était seule à utiliser (FR/EN/ES).
 - **Preuves croisées** : le pipeline CI/CD rejoint Legarant-AXG (badge « Pont Salesforce ⇄ Infra », onglet « Croisés », accueil et profil hybride) ; contrôle des doublons décrit comme sur la fiche Legarant (FR/EN/ES).
 - **Accueil** : expérience placée juste après l'introduction ; sur téléphone, expérience résumée avec « Voir la suite », trois projets et un lien vers le blog (18 écrans → 14).
 - **Pipeline CI/CD** : lien vers `legarant-axg`, présenté comme l'exemple public d'un autre projet (FR/EN/ES).

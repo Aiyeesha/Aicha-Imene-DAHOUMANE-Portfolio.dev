@@ -434,8 +434,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </p>
           )}
           {/* ── PROJECT NATURE ────────────────────────────────────────────────
-              One line saying whether this is a training, internship, personal
-              or reconstructed project, with its period when known
+              One line saying whether this is a training, internship or
+              personal project, with its period when known
               (lib/projectNature.ts). */}
           {nature && (
             <aside
