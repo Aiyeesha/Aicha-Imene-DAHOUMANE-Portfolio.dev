@@ -746,7 +746,6 @@ export const projects: Project[] = [
       "IT Ops",
       "Windows",
       "Deployment",
-      "Intune",
       "Security"
     ],
     "badge": {
@@ -755,7 +754,6 @@ export const projects: Project[] = [
     },
     "techStack": [
       "Windows Autopilot",
-      "Microsoft Intune",
       "Dell ImageAssist",
       "Blancco",
       "Sysprep",
@@ -765,9 +763,9 @@ export const projects: Project[] = [
     ],
     "highlights": [
       "I wiped 64 Dell Optiplex units with Blancco (NIST 800-88 erasure) and imaged them from a Sysprep golden image (WDS/PXE or WinPE USB key)",
-      "I enrolled 200 new Dell devices (Optiplex and Latitude) through Windows Autopilot and Intune, capturing hardware hashes with Dell ImageAssist",
+      "I prepared 200 new Dell devices (Optiplex and Latitude) with Windows Autopilot before handover, collecting hardware hashes with Dell ImageAssist and PowerShell",
       "I generated a Blancco compliance certificate for every wiped device",
-      "I configured Intune deployment profiles, BitLocker, Defender, and update rings"
+      "I applied BitLocker and Defender by following the company's internal documentation"
     ],
     "featured": true,
     "sortOrder": 20,
@@ -816,8 +814,8 @@ export const projects: Project[] = [
   {
     "slug": "it-ops-acronis-backup",
     "nature": "internship",
-    "title": "Cloud Backup Supervision with Acronis Cyber Backup",
-    "excerpt": "At MIDRANGE Group, I monitored backups daily across 105 protected endpoints (NAS and Acronis Cloud), triaged 85 active alerts, identified root causes (NAS full, plan corruption, network issues) and restored continuity.",
+    "title": "Backup monitoring with Acronis",
+    "excerpt": "At MIDRANGE Group, I took part in the daily backup monitoring of 105 protected devices: reading the dashboard, looking for the cause of alerts and handling part of them.",
     "track": "itops",
     "categories": [
       "IT Ops",
@@ -841,11 +839,10 @@ export const projects: Project[] = [
       "Cloud Storage"
     ],
     "highlights": [
-      "I monitored 105 protected devices across 5 backup plans (VMs, SQL, Exchange) in Acronis Cyber Backup",
-      "I diagnosed 85 alerts (33 errors, 52 warnings) and identified root causes: full disks, offline servers, corrupted plans, network failures",
-      "I recreated corrupted backup plans with corrected naming conventions to restore continuity",
-      "I managed two NAS destinations (10.5 Tio each) and a cloud location (250 Gio) via Acronis",
-      "I used Datto RMM / Splashtop to remotely access client servers during investigations"
+      "I followed the backup dashboard of 105 protected devices every day",
+      "I looked for the cause of alerts: storage, offline server, backup plan or network",
+      "I handled part of the alerts myself with the Acronis tools",
+      "I observed the work done by the team on Cyber Protect Cloud and on the storage locations"
     ],
     "featured": false,
     "sortOrder": 40,
@@ -1030,7 +1027,7 @@ export const projects: Project[] = [
       "Selected and compared components (case, motherboard, CPU, RAM, storage, PSU) for multiple units",
       "Compiled a structured procurement quote in Excel with part references, unit prices, and totals",
       "Presented the quote to the trainer for review and validation",
-      "Group exercise (team of 4) — Greta du Val d'Oise, supervised by Julien CHARLES-NICOLAS"
+      "Group exercise (team of 4) — Greta du Val d'Oise, supervised by the trainer"
     ],
     "featured": false,
     "sortOrder": 120,
@@ -1059,7 +1056,7 @@ export const projects: Project[] = [
       "Launched Outlook, navigated to File → Account Settings → New to add a new email account",
       "Configured automatic account setup: name, email address (t•••7@outlook.fr), and password",
       "Verified successful configuration and received a test email from t•••12@outlook.fr",
-      "Supervised by trainer Julien CHARLES-NICOLAS — Greta du Val d'Oise"
+      "Supervised by the trainer — Greta du Val d'Oise"
     ],
     "featured": false,
     "sortOrder": 130,

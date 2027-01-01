@@ -198,7 +198,7 @@ INSERT INTO projects (slug, locale, title, summary, track, categories, tags, bad
 VALUES (
   'it-ops-hardware-procurement', 'en',
   'Hardware Procurement: Drafting a Multi-PC Quote',
-  'Training exercise at Greta du Val d''Oise: researched and selected desktop PC components (case, motherboard, CPU, RAM, HDD, PSU) on LDLC Pro, then compiled a formal procurement quote in Excel. Group exercise under trainer Julien CHARLES-NICOLAS.',
+  'Training exercise at Greta du Val d''Oise: researched and selected desktop PC components (case, motherboard, CPU, RAM, HDD, PSU) on LDLC Pro, then compiled a formal procurement quote in Excel. Group exercise under trainer [formateur].',
   'itops', ARRAY['IT Ops', 'Hardware'],
   ARRAY['Procurement', 'Sizing', 'Excel'],
   '{"tone": "training", "label": "TRAINING LAB"}',
@@ -207,7 +207,7 @@ VALUES (
     'Selected and compared components (case, motherboard, CPU, RAM, storage, PSU) for multiple units',
     'Compiled a structured procurement quote in Excel with part references, unit prices, and totals',
     'Presented the quote to the trainer for review and validation',
-    'Group exercise (team of 4) — Greta du Val d''Oise, supervised by Julien CHARLES-NICOLAS'
+    'Group exercise (team of 4) — Greta du Val d''Oise, supervised by [formateur]'
   ],
   false, 120, 'published', NULL, NULL,
   'Hardware procurement exercise: component research on LDLC Pro and formal Excel quote for a multi-workstation acquisition. Group project at Greta du Val d''Oise training.'
@@ -218,7 +218,7 @@ INSERT INTO projects (slug, locale, title, summary, track, categories, tags, bad
 VALUES (
   'it-ops-hardware-procurement', 'fr',
   'Devis matériel : Proposition d''acquisition de postes de travail',
-  'Exercice de formation au Greta du Val d''Oise : recherche et sélection de composants PC bureautiques (boîtier, carte mère, processeur, RAM, disque dur, alimentation) sur LDLC Pro, puis élaboration d''un devis formel sous Excel. Exercice en groupe sous la supervision du formateur Julien CHARLES-NICOLAS.',
+  'Exercice de formation au Greta du Val d''Oise : recherche et sélection de composants PC bureautiques (boîtier, carte mère, processeur, RAM, disque dur, alimentation) sur LDLC Pro, puis élaboration d''un devis formel sous Excel. Exercice en groupe sous la supervision du formateur [formateur].',
   'itops', ARRAY['IT Ops', 'Hardware'],
   ARRAY['Procurement', 'Sizing', 'Excel'],
   '{"tone": "training", "label": "TRAINING LAB"}',
@@ -227,7 +227,7 @@ VALUES (
     'Sélection et comparaison des composants (boîtier, carte mère, CPU, RAM, stockage, alimentation) pour plusieurs unités',
     'Élaboration d''un devis structuré sous Excel avec références, prix unitaires et totaux',
     'Présentation du devis au formateur pour révision et validation',
-    'Exercice en groupe (équipe de 4) — Greta du Val d''Oise, encadrement : Julien CHARLES-NICOLAS'
+    'Exercice en groupe (équipe de 4) — Greta du Val d''Oise, encadrement : [formateur]'
   ],
   false, 120, 'published', NULL, NULL,
   'Exercice d''approvisionnement matériel : recherche de composants sur LDLC Pro et devis Excel formel pour l''acquisition de plusieurs postes de travail. Projet de groupe au Greta du Val d''Oise.'
@@ -253,7 +253,7 @@ VALUES (
     'Launched Outlook, navigated to File → Account Settings → New to add a new email account',
     'Configured automatic account setup: name, email address (t•••7@outlook.fr), and password',
     'Verified successful configuration and received a test email from t•••12@outlook.fr',
-    'Supervised by trainer Julien CHARLES-NICOLAS — Greta du Val d''Oise'
+    'Supervised by trainer [formateur] — Greta du Val d''Oise'
   ],
   false, 130, 'published', NULL, NULL,
   'Outlook 2016 email account configuration exercise: wrote a user support dialog/script, applied it hands-on with a real Outlook account, and validated email delivery. Training at Greta du Val d''Oise.'
@@ -273,7 +273,7 @@ VALUES (
     'Lancement d''Outlook, navigation vers Fichier → Paramètres du compte → Nouveau pour ajouter un compte',
     'Configuration automatique du compte : nom, adresse email (t•••7@outlook.fr) et mot de passe',
     'Vérification de la configuration réussie et réception d''un email de test envoyé par t•••12@outlook.fr',
-    'Encadrement : formateur Julien CHARLES-NICOLAS — Greta du Val d''Oise'
+    'Encadrement : formateur [formateur] — Greta du Val d''Oise'
   ],
   false, 130, 'published', NULL, NULL,
   'Exercice de configuration d''un compte messagerie Outlook 2016 : rédaction d''un dialogue de support utilisateur, application pratique sur un vrai compte Outlook et validation de l''envoi/réception. Formation au Greta du Val d''Oise.'

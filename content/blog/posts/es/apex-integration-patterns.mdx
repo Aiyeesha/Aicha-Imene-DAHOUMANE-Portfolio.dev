@@ -41,7 +41,7 @@ La configuración usa dos objetos — el modelo que Salesforce recomienda desde 
 
 ```apex
 // Usando Named Credentials en los callouts — sin URL ni auth en el código
-public class StripeService {
+public with sharing class StripeService {
 
     public static Map<String, Object> createCustomer(String email, String name) {
         HttpRequest req = new HttpRequest();
@@ -103,7 +103,7 @@ trigger IntegrationRequestTrigger on Integration_Request__e (after insert) {
     System.enqueueJob(new CreateDealQueueable(recordIds));
 }
 
-public class CreateDealQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class CreateDealQueueable implements Queueable, Database.AllowsCallouts {
     private List<String> recordIds;
 
     public CreateDealQueueable(List<String> recordIds) {
@@ -129,7 +129,7 @@ Las API externas fallan. Construye siempre lógica de reintento para errores tra
 // Apex no puede esperar dentro de una transacción: el retraso entre intentos se
 // delega en la cola asíncrona, con el parámetro de retraso de System.enqueueJob
 // (0 a 10 minutos, desde Spring '23). Primera llamada: new RetryQueueable(id, 1).
-public class RetryQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class RetryQueueable implements Queueable, Database.AllowsCallouts {
     private static final Integer MAX_ATTEMPTS = 4;
     // Backoff exponencial: 1, 2 y luego 4 minutos antes de los intentos 2, 3 y 4
     private static final List<Integer> BACKOFF_MINUTES = new List<Integer>{1, 2, 4};

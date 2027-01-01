@@ -137,7 +137,7 @@ if (!toUpdate.isEmpty()) update toUpdate; // 1 DML total
 A trigger cannot make a synchronous callout, and a callout after uncommitted DML in the same transaction fails ("You have uncommitted work pending"). Offload them:
 
 ```apex
-public class ExternalSyncService {
+public with sharing class ExternalSyncService {
 
     @future(callout=true)
     public static void syncToERP(List<Id> accountIds) {
@@ -187,7 +187,7 @@ public void execute(Database.BatchableContext bc, List<Account> scope) {
 Queueable jobs are the modern replacement for `@future` — they support chaining and type-safe parameters:
 
 ```apex
-public class SyncQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class SyncQueueable implements Queueable, Database.AllowsCallouts {
     private List<Id> recordIds;
 
     public SyncQueueable(List<Id> ids) {

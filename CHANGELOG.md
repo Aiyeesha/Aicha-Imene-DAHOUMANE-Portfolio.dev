@@ -11,6 +11,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Stage MIDRANGE** : page Autopilot alignée sur le travail réel (préparation des postes, sans configuration d'Intune), page Acronis réécrite (suivi, part de l'équipe) et détails d'infrastructure du client retirés, captures comprises (FR/EN/ES).
+- **Guide Autopilot** : précise que les étapes Intune viennent de la documentation Microsoft (FR/EN/ES).
+- **Expérience** : informatique interne chez LD Digitales ajoutée, comme dans les CV.
+- **CV** : « 99,8 % de précision » retiré, ordre « hybride, sur site ou télétravail » aligné sur la FAQ, suivi des sauvegardes Acronis.
+- **Articles** : `with sharing` dans les classes d'exemple, test de masse à 201 enregistrements, modes Splice et Bump distingués (FR/EN/ES).
+- **Nova et Sécurité Salesforce** : `stripInaccessible` retire le champ, il ne bloque pas l'écriture.
+- **Exercices Greta** : nom du formateur retiré.
 - **CV** : lien vers le dépôt `legarant-axg` dans les versions Salesforce et hybrides (FR/EN/ES).
 - **Legarant-AXG** : lien vers le dépôt public `legarant-axg` et résultats de ses tests (15 tests Apex, 81 % de couverture) (FR/EN/ES).
 - **Legarant-AXG** : place réelle de l'API Apex REST et de Heroku Connect, contrôle des doublons, traitement des lots, champ `Active__c`, Developer Edition et Playground au lieu de « sandbox », 3 endpoints et 12 opérations, tests Apex ajoutés (FR/EN/ES, CV compris).

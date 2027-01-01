@@ -98,7 +98,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
         description: "Supervision centralisée, contrôle des sauvegardes et traitement des tickets de support.",
         bullets: [
           "Supervision RMM (Datto RMM)",
-          "Sauvegardes Acronis Cyber Protect",
+          "Suivi des sauvegardes Acronis",
           "Ticketing Autotask & prise en main à distance",
           "Diagnostic & résolution d'incidents"
         ],
@@ -196,7 +196,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
         description: "Centralized monitoring, backup checks and support-ticket handling.",
         bullets: [
           "RMM monitoring (Datto RMM)",
-          "Acronis Cyber Protect backups",
+          "Acronis backup monitoring",
           "Autotask ticketing & remote support",
           "Incident diagnosis & resolution"
         ],
@@ -294,7 +294,7 @@ const CARDS: Record<Locale, Record<Track, ServiceCard[]>> = {
         description: "Supervisión centralizada, control de las copias de seguridad y gestión de tickets de soporte.",
         bullets: [
           "Supervisión RMM (Datto RMM)",
-          "Copias de seguridad Acronis Cyber Protect",
+          "Seguimiento de copias de seguridad Acronis",
           "Ticketing Autotask y asistencia remota",
           "Diagnóstico y resolución de incidencias"
         ],

@@ -38,7 +38,7 @@ Delegate all logic to a handler class. This improves testability and readability
 Structure your handler to clearly manage each context:
 
 ```apex
-public class AccountTriggerHandler {
+public with sharing class AccountTriggerHandler {
     
     public static void handle() {
         if (Trigger.isBefore) {
@@ -72,7 +72,7 @@ public class AccountTriggerHandler {
 Don't put business logic in the handler. Create reusable service classes:
 
 ```apex
-public class AccountService {
+public with sharing class AccountService {
     
     public static void setDefaultValues(List<Account> accounts) {
         for (Account acc : accounts) {
@@ -272,7 +272,7 @@ public static void validateBusinessRules(List<Account> accounts) {
  * @date 2026-02-15
  * @group Trigger Handlers
  */
-public class AccountTriggerHandler {
+public with sharing class AccountTriggerHandler {
     
     /**
      * @description Main entry point for Account trigger

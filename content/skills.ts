@@ -47,7 +47,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
             "Français (natif), Anglais (C1 en compréhension orale, B2 en lecture — Linguaskill Business, Cambridge), Espagnol (B1), Italien (A1)",
             "Documentation technique claire",
             "Communication active avec des interlocuteurs non techniques",
-            "Collaboration à distance (multi-fuseaux horaires)",
+            "Collaboration à distance",
             "Apprentissage rapide avec auto-formation structurée",
             "Approche centrée utilisateur pour la collecte de besoins"
           ]
@@ -139,7 +139,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
             "Francés (nativo), Inglés (C1 en comprensión oral, B2 en lectura — Linguaskill Business, Cambridge), Español (B1), Italiano (A1)",
             "Documentación técnica clara",
             "Comunicación activa con interlocutores no técnicos",
-            "Colaboración remota (múltiples zonas horarias)",
+            "Colaboración remota",
             "Aprendizaje rápido con autoformación estructurada",
             "Enfoque centrado en el usuario para la recopilación de requisitos"
           ]
@@ -231,7 +231,7 @@ export function getSkillGroups(locale: Locale, track: Track): SkillGroup[] {
           "French (native), English (C1 listening, B2 reading — Linguaskill Business, Cambridge), Spanish (B1), Italian (A1)",
           "Clear technical documentation",
           "Active communication with non-technical stakeholders",
-          "Remote collaboration across time zones",
+          "Remote collaboration",
           "Fast learning with structured self-training",
           "User-centered approach for requirement gathering"
         ]

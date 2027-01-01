@@ -383,7 +383,7 @@
     "p4_salesforce": "Salesforce Developer on a permanent contract at LD Digitales from October 2025 to December 2026, after two years as a work-study developer at the same company: 3 years of production Salesforce experience. The Legarant-AXG project (Heroku Connect, environment management, traceable production releases) remains the clearest proof of that Salesforce/infra crossover: not an application layer sitting on infrastructure someone else manages, but the same person on both sides. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title, Salesforce specialization (OpenClassrooms, 2025), and an active Trailhead profile (Expeditioner rank, 96 badges) — I earned the Salesforce Platform Foundations certification in December 2026, and the Platform Administrator exam is scheduled for January 2027, followed by Platform App Builder and Platform Developer in 2027.",
     "p1_itops": "IT Ops & DevOps: during my two one-month internships at MIDRANGE Group (between February and May 2023), I remotely monitored 550+ devices through Datto RMM, took part in triaging and following up the team's Autotask tickets (316 tickets, part of which I resolved myself, remotely) and deployed 264 Dell workstations (64 re-imaged from a Sysprep image after a NIST 800-88 certified wipe, 200 via Windows Autopilot).",
     "p2_itops": "During my TAI and TSSR training (Greta du Val-d'Oise), I installed and administered Windows Server environments — AD DS, DNS, DHCP, GPO, virtualization — documenting every procedure as a runbook. Beyond training and internships, I also practise Linux and Windows, server and desktop, in my personal labs: pfSense/Squid filtering, virtualization with Proxmox, automation with Ansible and Jenkins.",
-    "p3_itops": "I pay close attention to service continuity: 85 Acronis backup alerts triaged during the internships.",
+    "p3_itops": "I pay close attention to service continuity: daily backup monitoring for 105 devices during the internships.",
     "p4_itops": "Salesforce Developer on a permanent contract at LD Digitales, working my notice until December 2026 — my IT Ops & DevOps skills, built in training, during my internships at MIDRANGE Group and in my personal labs, remain fully transferable in a hybrid role. The Legarant-AXG project (the Apex REST layer AND its companion Heroku app, deployment runbook included) shows this crossover isn't just a resume line: the same person designs the Salesforce integration and runs the infrastructure it depends on. On the academic side, I hold the RNCP Level 6 (Bac+3/4 equivalent) 'Développeur Concepteur Logiciel' title (OpenClassrooms, 2025).",
     "atAGlanceTitle": "At a glance",
     "basedInLabel": "Based in",
@@ -725,7 +725,7 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Legacy controllers in without sharing, with no permission tests at all: moved to explicit with sharing, stripInaccessible before any write, and a test that checks a user without edit access is actually blocked.",
+            "text": "Legacy controllers in without sharing, with no permission tests at all: moved to explicit with sharing, stripInaccessible before any write, and a test that checks a user without edit access cannot change the field.",
             "proof": "Nova Manufacturing",
             "nature": "Reconstructed case study",
             "href": "/projects/nova-manufacturing-classic-to-lightning"

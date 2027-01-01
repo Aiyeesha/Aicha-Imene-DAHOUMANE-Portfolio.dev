@@ -1,13 +1,15 @@
 ---
-title: "Windows Autopilot: Mass Deployment of 200 Workstations, Step by Step"
-excerpt: "A field-tested guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login."
+title: "Windows Autopilot: Deploying Workstations at Scale, Step by Step"
+excerpt: "A guide to deploying Dell workstations at scale using Windows Autopilot and Intune — from hardware hash collection to first user login."
 date: "2025-06-02"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
 
-Windows Autopilot lets you deploy workstations at scale without imaging, without touching each machine manually, and without a deployment server. Here's the complete workflow, field-tested during a 200-unit Dell Optiplex/Latitude rollout.
+Windows Autopilot lets you deploy workstations at scale without imaging, without touching each machine manually, and without a deployment server. Here's the complete workflow.
+
+> **Where this guide comes from:** during my internship, I prepared 200 Dell devices with Autopilot before they were handed over to the client. I did not configure Intune: the Intune steps come from Microsoft's documentation.
 
 ## What Autopilot Actually Does
 
@@ -235,7 +237,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Conclusion
 
-Windows Autopilot eliminates the manual effort of traditional imaging while delivering a consistent, corporate-ready experience to every user. The investment in Intune configuration pays off at scale: once your deployment profile and policies are solid, each additional machine takes very little IT time. On the 200-unit Dell rollout I ran during my internship, most of the work went into preparing Intune (deployment profile, policies, applications); after that, each device enrolled itself at first boot.
+Windows Autopilot eliminates the manual effort of traditional imaging while delivering a consistent, corporate-ready experience to every user. The investment in Intune configuration pays off at scale: once your deployment profile and policies are solid, each additional machine takes very little IT time.
 
 ---
 

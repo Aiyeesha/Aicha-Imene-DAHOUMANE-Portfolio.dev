@@ -54,14 +54,6 @@ const details: ProjectDetails = {
               "value": "550+ endpoints (desktops, laptops, servers) monitored remotely across multiple client sites"
             },
             {
-              "label": "Reference site",
-              "value": "MID-S0A (MIDRANGE Group internal site)"
-            },
-            {
-              "label": "Agent version",
-              "value": "4.4.2195.2195"
-            },
-            {
               "label": "Remote access tool",
               "value": "Splashtop (integrated into Datto RMM)"
             },
@@ -102,7 +94,7 @@ const details: ProjectDetails = {
           ]
         },
         {
-          "body": "Antivirus coverage extended across the full monitored fleet (550+ devices), with remote deployment requiring zero on-site travel.",
+          "body": "Malwarebytes installed on the devices to manage, deployed remotely with no on-site travel.",
           "type": "text",
           "title": "Impact"
         },
@@ -115,7 +107,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Remote deployment",
-              "value": "MalwareBytes deployed to unprotected endpoints via Quick Jobs — zero on-site travel"
+              "value": "MalwareBytes deployed remotely via Quick Jobs — zero on-site travel"
             },
             {
               "label": "Remote support",
@@ -210,14 +202,6 @@ const details: ProjectDetails = {
               "value": "550+ postes (desktops, laptops, serveurs) supervisés à distance sur plusieurs sites clients"
             },
             {
-              "label": "Site de référence",
-              "value": "MID-S0A (site interne MIDRANGE Group)"
-            },
-            {
-              "label": "Version agent",
-              "value": "4.4.2195.2195"
-            },
-            {
               "label": "Outil d'accès distant",
               "value": "Splashtop (intégré à Datto RMM)"
             },
@@ -258,7 +242,7 @@ const details: ProjectDetails = {
           ]
         },
         {
-          "body": "Couverture antivirus étendue à l'ensemble du parc supervisé (550+ postes), avec un déploiement à distance ne nécessitant aucun déplacement sur site.",
+          "body": "Malwarebytes installé sur les postes à gérer, avec un déploiement à distance, sans déplacement sur site.",
           "type": "text",
           "title": "Impact"
         },
@@ -271,7 +255,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Déploiement distant",
-              "value": "MalwareBytes déployé sur les postes non protégés via Quick Jobs — zéro déplacement sur site"
+              "value": "MalwareBytes déployé à distance via Quick Jobs — zéro déplacement sur site"
             },
             {
               "label": "Support à distance",
@@ -366,14 +350,6 @@ const details: ProjectDetails = {
               "value": "550+ dispositivos (desktops, laptops, servidores) supervisados en remoto en varios sitios de clientes"
             },
             {
-              "label": "Sitio de referencia",
-              "value": "MID-S0A (sitio interno de MIDRANGE Group)"
-            },
-            {
-              "label": "Versión del agente",
-              "value": "4.4.2195.2195"
-            },
-            {
               "label": "Herramienta de acceso remoto",
               "value": "Splashtop (integrado en Datto RMM)"
             },
@@ -414,7 +390,7 @@ const details: ProjectDetails = {
           ]
         },
         {
-          "body": "Cobertura antivirus ampliada a todo el parque supervisado (550+ equipos), con despliegue remoto sin necesidad de desplazamientos.",
+          "body": "Malwarebytes instalado en los equipos gestionados, con despliegue remoto y sin desplazamientos.",
           "type": "text",
           "title": "Impacto"
         },
@@ -427,7 +403,7 @@ const details: ProjectDetails = {
             },
             {
               "label": "Despliegue remoto",
-              "value": "MalwareBytes desplegado en equipos desprotegidos vía Quick Jobs — cero desplazamientos in situ"
+              "value": "MalwareBytes desplegado en remoto vía Quick Jobs — cero desplazamientos in situ"
             },
             {
               "label": "Soporte remoto",

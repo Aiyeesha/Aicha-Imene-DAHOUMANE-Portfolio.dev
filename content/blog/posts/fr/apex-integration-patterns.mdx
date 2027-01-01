@@ -41,7 +41,7 @@ Configuration en deux objets — le modèle recommandé par Salesforce depuis Wi
 
 ```apex
 // Utilisation des Named Credentials — pas d'URL ni d'auth dans le code
-public class StripeService {
+public with sharing class StripeService {
 
     public static Map<String, Object> createCustomer(String email, String name) {
         HttpRequest req = new HttpRequest();
@@ -103,7 +103,7 @@ trigger IntegrationRequestTrigger on Integration_Request__e (after insert) {
     System.enqueueJob(new CreateDealQueueable(recordIds));
 }
 
-public class CreateDealQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class CreateDealQueueable implements Queueable, Database.AllowsCallouts {
     private List<String> recordIds;
 
     public CreateDealQueueable(List<String> recordIds) {
@@ -129,7 +129,7 @@ Les APIs externes échouent. Construisez toujours une logique de retry pour les 
 // Apex ne sait pas attendre dans une transaction : le délai entre deux tentatives
 // est confié à la file asynchrone, avec le paramètre de délai de System.enqueueJob
 // (0 à 10 minutes, depuis Spring '23). Premier appel : new RetryQueueable(id, 1).
-public class RetryQueueable implements Queueable, Database.AllowsCallouts {
+public with sharing class RetryQueueable implements Queueable, Database.AllowsCallouts {
     private static final Integer MAX_ATTEMPTS = 4;
     // Backoff exponentiel : 1, 2 puis 4 minutes avant les tentatives 2, 3 et 4
     private static final List<Integer> BACKOFF_MINUTES = new List<Integer>{1, 2, 4};

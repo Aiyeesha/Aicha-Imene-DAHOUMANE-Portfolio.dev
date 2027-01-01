@@ -62,9 +62,9 @@ const details: ProjectDetails = {
           "items": [
             "Repurposed hardware must be certified-erased before re-enrollment — a simple format is not sufficient for compliance. Required: traceable erasure standard (NIST 800-88) with per-device certificates.",
             "Sysprep imaging requires a stable golden image: drivers, Windows updates, and corporate apps must all be baked in before capturing. Any delta after capture means a new image cycle.",
-            "Windows Autopilot requires hardware hashes to be pre-registered in Intune before the device is powered on. On new Dell hardware without ProDeploy, Dell ImageAssist is the fastest hash capture path.",
-            "Intune deployment profiles, BitLocker policies, Defender configuration, and update rings must all be validated on a test device before rolling out to 200 machines.",
-            "Staggered deployment (20–30 devices/day) to catch Intune policy failures before they affect the full fleet."
+            "Windows Autopilot needs each device's hardware hash to be registered before it is provisioned. On new Dell hardware, Dell ImageAssist collects it quickly.",
+            "BitLocker and Defender were applied by following the company's internal documentation, which I do not detail here.",
+            "Staggered deployment (20–30 devices/day) to catch a problem before it affects the full fleet."
           ],
           "title": "Technical challenges"
         },
@@ -81,7 +81,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Phase 3 — Windows Autopilot (200 Dell Optiplex and Latitude)",
-              "description": "Each new device's hardware hash was captured (Dell ImageAssist) and registered in the Intune tenant. At first start, the user signed in with their corporate email: Azure AD authenticated them, the Autopilot profile was applied and Intune pushed policies and applications."
+              "description": "I prepared the 200 new devices before they were handed over to the client: collecting the hardware hash (Dell ImageAssist and PowerShell), registering the device in Autopilot, then provisioning it. BitLocker and Defender followed the company's internal documentation. I did not configure the management side of Autopilot (profiles and policies)."
             }
           ],
           "title": "How it was done — 3 phases"
@@ -105,7 +105,7 @@ const details: ProjectDetails = {
               "value": "64"
             },
             {
-              "note": "Optiplex and Latitude, enrolled in Intune",
+              "note": "Optiplex and Latitude, prepared before handover",
               "label": "Autopilot devices",
               "value": "200"
             }
@@ -116,9 +116,9 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Blancco and Autopilot are complementary, not competing tools: Blancco handles the compliance layer for repurposed hardware, Autopilot handles provisioning for new hardware.",
-            "Dell ImageAssist simplifies hardware hash capture for Autopilot on Dell devices: no PowerShell script to run by hand on each device.",
+            "Dell ImageAssist and PowerShell both collect the hardware hash that Autopilot needs.",
             "Sysprep golden images must be rebuilt for each hardware model — drivers are hardware-specific. A single image covering all Optiplex SKUs requires careful driver injection.",
-            "Staggering Autopilot rollouts (batch of 20–30/day) is critical: it surfaces Intune policy failures early, before they affect hundreds of users.",
+            "Staggering Autopilot rollouts (batches of 20–30/day) surfaces a problem early, before it affects hundreds of users.",
             "Generating Blancco certificates at the time of erasure (not retroactively) is the only way to guarantee an unbroken chain of custody for compliance audits."
           ],
           "title": "Best Practices"
@@ -128,8 +128,8 @@ const details: ProjectDetails = {
           "items": [
             "No documented fallback for a device failing mid-process — an Optiplex failing Blancco erasure (disk fault) or a Latitude failing Autopilot enrollment (hardware defect) was handled case-by-case, not as part of the repeatable process",
             "The rollout covers day-1 provisioning only: no defined re-provisioning path for a device that comes back later (employee offboarding, hardware swap, repair return) — that's a separate lifecycle process this project didn't scope",
-            "Autopilot assumes reliable internet at first boot to reach Intune — no offline or on-prem fallback was built for sites where that assumption might not hold",
-            "20–30 devices/day was chosen to catch Intune policy failures early without slowing the rollout to a crawl — untested whether a larger batch size would have surfaced the same failures just as fast"
+            "Autopilot needs a reliable internet connection while the device is being prepared — no offline fallback was planned",
+            "20–30 devices/day was chosen to catch problems early without slowing the rollout too much — a larger batch size was not tested"
           ],
           "title": "Known Limitations & Decisions"
         },
@@ -147,10 +147,6 @@ const details: ProjectDetails = {
             {
               "href": "https://www.blancco.com/products/drive-eraser/",
               "label": "Blancco Drive Eraser"
-            },
-            {
-              "href": "https://docs.microsoft.com/en-us/mem/intune/enrollment/windows-enrollment-status",
-              "label": "Intune Enrollment Status Page"
             }
           ],
           "title": "Tools & references"
@@ -174,9 +170,9 @@ const details: ProjectDetails = {
           "items": [
             "Le matériel reconditionné doit être effacé de manière certifiée avant réenrôlement — un simple formatage ne suffit pas pour la conformité. Exigence : norme d'effacement traçable (NIST 800-88) avec certificats par appareil.",
             "L'image Sysprep nécessite une image dorée stable : pilotes, mises à jour Windows et applications métier doivent tous être intégrés avant la capture. Tout delta après la capture impose un nouveau cycle d'image.",
-            "Windows Autopilot nécessite que les hashs matériels soient pré-enregistrés dans Intune avant la mise sous tension. Sur du nouveau matériel Dell sans ProDeploy, Dell ImageAssist est le chemin le plus rapide pour la capture des hashs.",
-            "Les profils Intune, les stratégies BitLocker, la configuration Defender et les anneaux de mise à jour doivent tous être validés sur un appareil de test avant de déployer sur 200 machines.",
-            "Déploiement échelonné (20–30 appareils/jour) pour détecter les échecs de stratégie Intune avant qu'ils touchent la flotte entière."
+            "Windows Autopilot nécessite que l'empreinte matérielle de chaque poste soit enregistrée avant son provisionnement. Sur du matériel Dell neuf, Dell ImageAssist la relève rapidement.",
+            "BitLocker et Defender ont été appliqués en suivant la documentation interne de l'entreprise, que je ne détaille pas ici.",
+            "Déploiement échelonné (20–30 appareils/jour) pour détecter un problème avant qu'il touche la flotte entière."
           ],
           "title": "Défis techniques"
         },
@@ -193,7 +189,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Phase 3 — Windows Autopilot (200 Dell Optiplex et Latitude)",
-              "description": "Le hash matériel de chaque appareil neuf a été capturé (Dell ImageAssist) et enregistré dans le tenant Intune. Au premier démarrage, l'utilisateur se connectait avec son e-mail professionnel : Azure AD l'authentifiait, le profil Autopilot s'appliquait et Intune poussait stratégies et applications."
+              "description": "J'ai préparé les 200 appareils neufs avant leur remise au client : relevé de l'empreinte matérielle (Dell ImageAssist et PowerShell), enregistrement du poste dans Autopilot, puis provisionnement. BitLocker et Defender suivaient la documentation interne de l'entreprise. Je n'ai pas configuré la partie administration d'Autopilot (profils et stratégies)."
             }
           ],
           "title": "Déroulement — 3 phases"
@@ -217,7 +213,7 @@ const details: ProjectDetails = {
               "value": "64"
             },
             {
-              "note": "Optiplex et Latitude, enrôlés dans Intune",
+              "note": "Optiplex et Latitude, préparés avant leur remise",
               "label": "Appareils Autopilot",
               "value": "200"
             }
@@ -228,9 +224,9 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Blancco et Autopilot sont complémentaires, pas concurrents : Blancco gère la couche conformité pour le matériel reconditionné, Autopilot gère le provisionnement du matériel neuf.",
-            "Dell ImageAssist simplifie la capture des hashs matériels pour Autopilot sur les appareils Dell : pas de script PowerShell à lancer à la main sur chaque appareil.",
+            "Dell ImageAssist et PowerShell permettent tous deux de relever l'empreinte matérielle dont Autopilot a besoin.",
             "Les images Sysprep dorées doivent être reconstruites pour chaque modèle matériel — les pilotes sont spécifiques au hardware. Une seule image couvrant tous les SKU Optiplex nécessite une injection de pilotes soigneuse.",
-            "Échelonner les déploiements Autopilot (lots de 20–30/jour) est critique : cela fait remonter les échecs de stratégie Intune tôt, avant qu'ils touchent des centaines d'utilisateurs.",
+            "Échelonner les déploiements Autopilot (lots de 20–30/jour) fait remonter un problème tôt, avant qu'il touche des centaines d'utilisateurs.",
             "Générer les certificats Blancco au moment de l'effacement (pas rétroactivement) est le seul moyen de garantir une chaîne de traçabilité ininterrompue pour les audits de conformité."
           ],
           "title": "Bonnes pratiques"
@@ -240,8 +236,8 @@ const details: ProjectDetails = {
           "items": [
             "Aucun repli documenté pour un poste en échec en cours de process — un Optiplex échouant à l'effacement Blancco (disque défectueux) ou un Latitude échouant à l'enrôlement Autopilot (défaut matériel) était traité au cas par cas, pas intégré au processus reproductible",
             "Le déploiement couvre uniquement la mise en service jour 1 : aucun parcours de re-provisioning défini pour un poste qui revient plus tard (départ collaborateur, échange matériel, retour SAV) — c'est un processus de cycle de vie séparé, hors périmètre de ce projet",
-            "Autopilot suppose une connexion internet fiable au premier démarrage pour joindre Intune — aucun repli hors-ligne ou on-prem n'a été construit pour les sites où cette hypothèse pourrait ne pas tenir",
-            "Le rythme de 20-30 postes/jour a été choisi pour détecter tôt les échecs de policy Intune sans ralentir excessivement le déploiement — jamais vérifié si un lot plus large aurait révélé les mêmes échecs aussi vite"
+            "Autopilot demande une connexion internet fiable pendant la préparation du poste — aucun repli hors ligne n'était prévu",
+            "Le rythme de 20-30 postes/jour a été choisi pour détecter tôt un problème sans trop ralentir le déploiement — un lot plus large n'a pas été essayé"
           ],
           "title": "Limites connues & décisions"
         },
@@ -259,10 +255,6 @@ const details: ProjectDetails = {
             {
               "href": "https://www.blancco.com/products/drive-eraser/",
               "label": "Blancco Drive Eraser"
-            },
-            {
-              "href": "https://docs.microsoft.com/fr-fr/mem/intune/enrollment/windows-enrollment-status",
-              "label": "Page de statut d'enrôlement Intune"
             }
           ],
           "title": "Outils & références"
@@ -286,9 +278,9 @@ const details: ProjectDetails = {
           "items": [
             "El hardware reacondicionado debe borrarse de forma certificada antes de su reinscripción — un simple formateo no es suficiente para el cumplimiento normativo. Se requiere: un estándar de borrado trazable (NIST 800-88) con certificados por dispositivo.",
             "La imagen Sysprep requiere una imagen dorada estable: controladores, actualizaciones de Windows y aplicaciones corporativas deben estar integrados antes de la captura. Cualquier cambio posterior a la captura implica un nuevo ciclo de imagen.",
-            "Windows Autopilot requiere que los hashes de hardware estén pre-registrados en Intune antes de encender el dispositivo. En hardware Dell nuevo sin ProDeploy, Dell ImageAssist es la vía más rápida para capturar el hash.",
-            "Los perfiles de despliegue de Intune, las políticas de BitLocker, la configuración de Defender y los anillos de actualización deben validarse todos en un equipo de prueba antes de desplegar a 200 máquinas.",
-            "Despliegue escalonado (20–30 equipos/día) para detectar fallos de política de Intune antes de que afecten a toda la flota."
+            "Windows Autopilot necesita que el hash de hardware de cada equipo esté registrado antes de su aprovisionamiento. En hardware Dell nuevo, Dell ImageAssist lo recoge rápidamente.",
+            "BitLocker y Defender se aplicaron siguiendo la documentación interna de la empresa, que no detallo aquí.",
+            "Despliegue escalonado (20–30 equipos/día) para detectar un problema antes de que afecte a toda la flota."
           ],
           "title": "Retos técnicos"
         },
@@ -305,7 +297,7 @@ const details: ProjectDetails = {
             },
             {
               "title": "Fase 3 — Windows Autopilot (200 Dell Optiplex y Latitude)",
-              "description": "El hash de hardware de cada equipo nuevo se capturó (Dell ImageAssist) y se registró en el tenant de Intune. En el primer arranque, el usuario iniciaba sesión con su correo corporativo: Azure AD lo autenticaba, se aplicaba el perfil de Autopilot e Intune desplegaba políticas y aplicaciones."
+              "description": "Preparé los 200 equipos nuevos antes de entregarlos al cliente: recogida del hash de hardware (Dell ImageAssist y PowerShell), registro del equipo en Autopilot y aprovisionamiento. BitLocker y Defender seguían la documentación interna de la empresa. No configuré la parte de administración de Autopilot (perfiles y políticas)."
             }
           ],
           "title": "Cómo se hizo — 3 fases"
@@ -329,7 +321,7 @@ const details: ProjectDetails = {
               "value": "64"
             },
             {
-              "note": "Optiplex y Latitude, inscritos en Intune",
+              "note": "Optiplex y Latitude, preparados antes de la entrega",
               "label": "Equipos Autopilot",
               "value": "200"
             }
@@ -340,9 +332,9 @@ const details: ProjectDetails = {
           "type": "bullets",
           "items": [
             "Blancco y Autopilot son complementarios, no competidores: Blancco gestiona la capa de conformidad para el hardware reacondicionado, Autopilot gestiona el aprovisionamiento del hardware nuevo.",
-            "Dell ImageAssist simplifica la captura de los hashes de hardware para Autopilot en equipos Dell: no hay que ejecutar un script de PowerShell a mano en cada equipo.",
+            "Dell ImageAssist y PowerShell permiten recoger el hash de hardware que necesita Autopilot.",
             "Las imágenes doradas de Sysprep deben reconstruirse para cada modelo de hardware — los controladores son específicos del hardware. Una única imagen que cubra todos los SKU de Optiplex requiere una inyección cuidadosa de controladores.",
-            "Escalonar los despliegues de Autopilot (lotes de 20–30/día) es crítico: permite detectar fallos de política de Intune de forma temprana, antes de que afecten a cientos de usuarios.",
+            "Escalonar los despliegues de Autopilot (lotes de 20–30/día) permite detectar un problema pronto, antes de que afecte a cientos de usuarios.",
             "Generar los certificados Blancco en el momento del borrado (no de forma retroactiva) es la única forma de garantizar una cadena de custodia ininterrumpida para las auditorías de conformidad."
           ],
           "title": "Buenas prácticas"
@@ -352,8 +344,8 @@ const details: ProjectDetails = {
           "items": [
             "Sin repliegue documentado para un equipo que falla a mitad de proceso — un Optiplex que falla en el borrado Blancco (disco defectuoso) o un Latitude que falla en la inscripción Autopilot (defecto de hardware) se gestionaba caso por caso, sin formar parte del proceso repetible",
             "El despliegue cubre solo la puesta en marcha del día 1: no hay un proceso de re-aprovisionamiento definido para un equipo que vuelve más tarde (baja de empleado, cambio de hardware, retorno de reparación) — es un proceso de ciclo de vida aparte, fuera del alcance de este proyecto",
-            "Autopilot asume una conexión a internet fiable en el primer arranque para llegar a Intune — no se construyó ningún repliegue offline u on-prem para sedes donde esa hipótesis pudiera no cumplirse",
-            "El ritmo de 20-30 equipos/día se eligió para detectar pronto los fallos de política de Intune sin ralentizar demasiado el despliegue — nunca se verificó si un lote mayor habría revelado los mismos fallos igual de rápido"
+            "Autopilot requiere una conexión a internet fiable durante la preparación del equipo — no se previó ninguna alternativa sin conexión",
+            "El ritmo de 20-30 equipos/día se eligió para detectar pronto un problema sin ralentizar demasiado el despliegue — no se probó un lote mayor"
           ],
           "title": "Límites conocidos y decisiones"
         },
@@ -371,10 +363,6 @@ const details: ProjectDetails = {
             {
               "href": "https://www.blancco.com/products/drive-eraser/",
               "label": "Blancco Drive Eraser"
-            },
-            {
-              "href": "https://docs.microsoft.com/es-es/mem/intune/enrollment/windows-enrollment-status",
-              "label": "Página de estado de inscripción de Intune"
             }
           ],
           "title": "Herramientas y referencias"
