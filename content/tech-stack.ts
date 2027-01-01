@@ -387,7 +387,6 @@ const TECH_STACK: TechItem[] = [
     abbr: "DR",
     category: "tools",
     usage: "training",
-    proof: "/projects/it-ops-rmm-supervision",
     context: {
       en: "Two 1-month internships (MIDRANGE Group): remote monitoring and management.",
       fr: "Deux stages d'un mois (MIDRANGE Group) : supervision et gestion à distance.",

@@ -33,7 +33,7 @@
     "proof3_salesforce": "Desplegado con CI/CD",
     "proof1_itops": "Automatizado",
     "proof2_itops": "Resiliente por diseño",
-    "proof3_itops": "Mentalidad ops-first",
+    "proof3_itops": "Prioridad a la operación",
     "proof1": "Fiable en producción",
     "proof2": "Escalable por diseño",
     "proof3": "Documentado y mantenible",
@@ -321,7 +321,7 @@
     "projects": "Proyectos realizados en el puesto (confidenciales)",
     "rmm": "Equipos supervisados en remoto (Datto RMM)",
     "tickets": "Tickets gestionados por el equipo (Autotask)",
-    "alerts": "Alertas de copia de seguridad clasificadas",
+    "alerts": "Alertas de copia de seguridad seguidas",
     "deployments": "Puestos desplegados",
     "periodSalesforce": "LD Digitales — oct. 2023 a dic. 2026",
     "periodItops": "Dos prácticas de un mes en MIDRANGE Group — entre febrero y mayo de 2023"
@@ -383,7 +383,7 @@
     "p4_salesforce": "Desarrolladora Salesforce con contrato indefinido en LD Digitales de octubre de 2025 a diciembre de 2026, tras dos años de formación dual en la misma empresa: 3 años de experiencia Salesforce en producción. El proyecto Legarant-AXG (Heroku Connect, gestión de entornos, despliegues en producción trazables) sigue siendo la prueba más directa de ese cruce Salesforce/infraestructura: no una capa de aplicación sobre una infraestructura que gestiona otra persona, sino la misma persona a ambos lados. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel», especialización Salesforce (OpenClassrooms, 2025), y un perfil Trailhead activo (rango Expeditioner, 96 badges) — obtuve la certificación Salesforce Platform Foundations en diciembre de 2026 y el examen Platform Administrator está programado para enero de 2027, seguido de Platform App Builder y Platform Developer en 2027.",
     "p1_itops": "IT Ops y DevOps: durante mis dos prácticas de un mes en MIDRANGE Group (entre febrero y mayo de 2023), supervisé en remoto más de 550 equipos con Datto RMM, participé en la clasificación y el seguimiento de los tickets Autotask del equipo (316 tickets, una parte resuelta por mí en remoto) y desplegué 264 puestos Dell (64 reinstalados desde una imagen Sysprep tras un borrado certificado NIST 800-88, 200 mediante Windows Autopilot).",
     "p2_itops": "Durante mi formación TAI y TSSR (Greta du Val-d'Oise), instalé y administré entornos Windows Server — AD DS, DNS, DHCP, GPO, virtualización — documentando cada procedimiento en forma de runbook. Más allá de la formación y las prácticas, también practico Linux y Windows, servidor y escritorio, en mis laboratorios personales: filtrado pfSense/Squid, virtualización con Proxmox, automatización con Ansible y Jenkins.",
-    "p3_itops": "Presto especial atención a la continuidad del servicio: 85 alertas de copia de seguridad Acronis clasificadas durante las prácticas.",
+    "p3_itops": "Presto especial atención a la continuidad del servicio: seguimiento diario de las copias de seguridad de 105 equipos durante las prácticas.",
     "p4_itops": "Desarrolladora Salesforce con contrato indefinido en LD Digitales, en preaviso hasta diciembre de 2026 — mis habilidades de IT Ops y DevOps, adquiridas en formación, durante mis prácticas en MIDRANGE Group y en mis laboratorios personales, siguen plenamente aplicables en un puesto híbrido. El proyecto Legarant-AXG (la capa Apex REST Y la aplicación Heroku que la acompaña, con su runbook de despliegue) muestra que este cruce no es solo una línea de currículum: la misma persona diseña la integración Salesforce y opera la infraestructura de la que depende. En el plano académico, tengo el título RNCP nivel 6 (equivalente a Bac+3/4) «Développeur Concepteur Logiciel» (OpenClassrooms, 2025).",
     "atAGlanceTitle": "En resumen",
     "basedInLabel": "Ubicada en",
@@ -725,7 +725,7 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Controladores heredados en without sharing, sin ninguna prueba de permisos: paso a with sharing explícito, stripInaccessible antes de cualquier escritura y una prueba que verifica que un usuario sin permiso de edición queda bloqueado.",
+            "text": "Controladores heredados en without sharing, sin ninguna prueba de permisos: paso a with sharing explícito, stripInaccessible antes de cualquier escritura y una prueba que verifica que un usuario sin permiso de edición no puede modificar el campo.",
             "proof": "Nova Manufacturing",
             "nature": "Caso de estudio reconstruido",
             "href": "/projects/nova-manufacturing-classic-to-lightning"

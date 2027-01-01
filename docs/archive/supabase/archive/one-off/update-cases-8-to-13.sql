@@ -186,7 +186,7 @@ WHERE slug = 'it-ops-roaming-profiles' AND locale = 'fr';
 UPDATE projects SET
   hero_subtitle = 'LDLC Pro · Excel · Component sizing · Hardware quote',
   sections = '[
-    {"type":"text","title":"Context","paragraphs":["Group training exercise (team of 4) at Greta du Val d''Oise under trainer Julien CHARLES-NICOLAS. The task was to respond to a procurement brief for multiple desktop PCs: select compatible components on LDLC Pro and formalize a quote in Excel."]},
+    {"type":"text","title":"Context","paragraphs":["Group training exercise (team of 4) at Greta du Val d''Oise under trainer [formateur]. The task was to respond to a procurement brief for multiple desktop PCs: select compatible components on LDLC Pro and formalize a quote in Excel."]},
     {"type":"bullets","title":"Process","items":[
       "Analyzed client requirements: use case, budget, performance needs",
       "Browsed LDLC Pro and selected components: case, motherboard, CPU, RAM, HDD/SSD, PSU",
@@ -205,7 +205,7 @@ WHERE slug = 'it-ops-hardware-procurement' AND locale = 'en';
 UPDATE projects SET
   hero_subtitle = 'LDLC Pro · Excel · Dimensionnement composants · Devis matériel',
   sections = '[
-    {"type":"text","title":"Contexte","paragraphs":["Exercice de formation en groupe (équipe de 4) au Greta du Val d''Oise sous la supervision de Julien CHARLES-NICOLAS. La mission : répondre à un cahier des charges pour l''acquisition de plusieurs PC bureautiques — sélectionner les composants sur LDLC Pro et formaliser un devis sous Excel."]},
+    {"type":"text","title":"Contexte","paragraphs":["Exercice de formation en groupe (équipe de 4) au Greta du Val d''Oise sous la supervision de [formateur]. La mission : répondre à un cahier des charges pour l''acquisition de plusieurs PC bureautiques — sélectionner les composants sur LDLC Pro et formaliser un devis sous Excel."]},
     {"type":"bullets","title":"Démarche","items":[
       "Analyse des besoins techniques du client : usage, budget, performances attendues",
       "Navigation sur LDLC Pro pour sélectionner les composants : boîtier, carte mère, CPU, RAM, disque dur/SSD, alimentation",
@@ -228,7 +228,7 @@ WHERE slug = 'it-ops-hardware-procurement' AND locale = 'fr';
 UPDATE projects SET
   hero_subtitle = 'Outlook 2016 · Microsoft account · Email configuration · User support',
   sections = '[
-    {"type":"text","title":"Context","paragraphs":["Training exercise at Greta du Val d''Oise under trainer Julien CHARLES-NICOLAS. The task was twofold: write a step-by-step user support script for configuring Outlook 2016, then apply the procedure hands-on with a real Microsoft account (t•••7@outlook.fr)."]},
+    {"type":"text","title":"Context","paragraphs":["Training exercise at Greta du Val d''Oise under trainer [formateur]. The task was twofold: write a step-by-step user support script for configuring Outlook 2016, then apply the procedure hands-on with a real Microsoft account (t•••7@outlook.fr)."]},
     {"type":"timeline","title":"Procedure","steps":[
       {"title":"Launch Outlook 2016","description":"Opened Microsoft Outlook 2016 and clicked through the welcome screen."},
       {"title":"Add new email account","description":"Navigated to File → Info → Account Settings → Account Settings → Email tab → New."},
@@ -247,7 +247,7 @@ WHERE slug = 'it-ops-email-config' AND locale = 'en';
 UPDATE projects SET
   hero_subtitle = 'Outlook 2016 · Compte Microsoft · Configuration messagerie · Support utilisateur',
   sections = '[
-    {"type":"text","title":"Contexte","paragraphs":["Exercice de formation au Greta du Val d''Oise sous la supervision de Julien CHARLES-NICOLAS. La mission était double : rédiger un script de support utilisateur pour configurer un compte Outlook 2016, puis appliquer la procédure en pratique avec un vrai compte Microsoft (t•••7@outlook.fr)."]},
+    {"type":"text","title":"Contexte","paragraphs":["Exercice de formation au Greta du Val d''Oise sous la supervision de [formateur]. La mission était double : rédiger un script de support utilisateur pour configurer un compte Outlook 2016, puis appliquer la procédure en pratique avec un vrai compte Microsoft (t•••7@outlook.fr)."]},
     {"type":"timeline","title":"Procédure","steps":[
       {"title":"Lancement d''Outlook 2016","description":"Ouverture de Microsoft Outlook 2016 et navigation à travers l''écran de bienvenue."},
       {"title":"Ajout d''un nouveau compte","description":"Navigation vers Fichier → Informations → Paramètres du compte → Paramètres du compte → onglet Adresse de courrier → Nouveau."},

@@ -1,13 +1,15 @@
 ---
-title: "Windows Autopilot: despliegue masivo de 200 estaciones de trabajo, paso a paso"
-excerpt: "Una guía probada en campo para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune — desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
+title: "Windows Autopilot: desplegar estaciones de trabajo a gran escala, paso a paso"
+excerpt: "Una guía para desplegar estaciones de trabajo Dell a gran escala usando Windows Autopilot e Intune — desde la recolección del hardware hash hasta el primer inicio de sesión del usuario."
 date: "2025-06-02"
 updatedDate: "2026-12-31"
 tags: ["IT Ops", "Windows Autopilot", "Intune", "Deployment", "Windows"]
 projects: ["workstation-mass-deployment"]
 ---
 
-Windows Autopilot te permite desplegar estaciones de trabajo a gran escala sin imaging, sin tocar cada máquina manualmente y sin un servidor de despliegue. Aquí está el flujo de trabajo completo, probado en campo durante un rollout de 200 unidades Dell Optiplex/Latitude.
+Windows Autopilot te permite desplegar estaciones de trabajo a gran escala sin imaging, sin tocar cada máquina manualmente y sin un servidor de despliegue. Aquí está el flujo de trabajo completo.
+
+> **De dónde viene esta guía:** durante mis prácticas preparé 200 equipos Dell con Autopilot antes de entregarlos al cliente. No configuré Intune: los pasos de Intune proceden de la documentación de Microsoft.
 
 ## Qué hace realmente Autopilot
 
@@ -235,7 +237,7 @@ MdmDiagnosticsTool.exe -area Autopilot -zip C:\AutopilotLogs.zip
 
 ## Conclusión
 
-Windows Autopilot elimina el esfuerzo manual del imaging tradicional mientras ofrece una experiencia consistente y lista para el entorno corporativo a cada usuario. La inversión en la configuración de Intune se paga a escala: una vez que tu perfil de despliegue y tus políticas están sólidos, cada máquina adicional requiere muy poco tiempo de IT. En el rollout de 200 equipos Dell que lideré durante mis prácticas, la mayor parte del trabajo consistió en preparar Intune (perfil de despliegue, políticas, aplicaciones); después, cada equipo se inscribía en el primer arranque.
+Windows Autopilot elimina el esfuerzo manual del imaging tradicional mientras ofrece una experiencia consistente y lista para el entorno corporativo a cada usuario. La inversión en la configuración de Intune se paga a escala: una vez que tu perfil de despliegue y tus políticas están sólidos, cada máquina adicional requiere muy poco tiempo de IT.
 
 ---
 

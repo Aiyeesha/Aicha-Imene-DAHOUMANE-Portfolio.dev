@@ -38,7 +38,7 @@ Delega toda la lógica a una clase handler. Esto mejora la capacidad de prueba y
 Estructura tu handler para gestionar claramente cada contexto:
 
 ```apex
-public class AccountTriggerHandler {
+public with sharing class AccountTriggerHandler {
     
     public static void handle() {
         if (Trigger.isBefore) {
@@ -72,7 +72,7 @@ public class AccountTriggerHandler {
 No pongas lógica de negocio en el handler. Crea clases de servicio reutilizables:
 
 ```apex
-public class AccountService {
+public with sharing class AccountService {
     
     public static void setDefaultValues(List<Account> accounts) {
         for (Account acc : accounts) {
@@ -272,7 +272,7 @@ public static void validateBusinessRules(List<Account> accounts) {
  * @date 2026-02-15
  * @group Trigger Handlers
  */
-public class AccountTriggerHandler {
+public with sharing class AccountTriggerHandler {
     
     /**
      * @description Punto de entrada principal para el trigger de Account

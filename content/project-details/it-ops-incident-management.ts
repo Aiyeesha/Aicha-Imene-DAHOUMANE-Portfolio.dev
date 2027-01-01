@@ -6,26 +6,6 @@ import type { ProjectDetails } from "@/content/projectDetails";
 
 const details: ProjectDetails = {
   "slug": "it-ops-incident-management",
-  "gallery": [
-    {
-      "alt": "Incident Management — vue principale",
-      "src": "/projects/it-ops-incident-management/2023-05-16%2016_44_15-.webp"
-    },
-    {
-      "alt": "Screenshot 1",
-      "src": "/projects/it-ops-incident-management/screenshot-1.webp"
-    },
-    {
-      "alt": "Screenshot 4",
-      "src": "/projects/it-ops-incident-management/screenshot-4.webp"
-    },
-    {
-      "alt": "Autotask team dashboard: open incidents, alerts and tickets of the whole team",
-      "altFr": "Tableau de bord Autotask de l'équipe : incidents ouverts, alertes et tickets de toute l'équipe",
-      "altEs": "Panel de Autotask del equipo: incidentes abiertos, alertas y tickets de todo el equipo",
-      "src": "/projects/it-ops-incident-management/screenshot-5.webp"
-    }
-  ],
   "locales": {
     "en": {
       "title": "IT Incident Management — Autotask, Webroot & Datto RMM",

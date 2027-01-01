@@ -141,15 +141,15 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   "workstation-mass-deployment": {
     "fr": [
       "J'ai effacé 64 Dell Optiplex avec Blancco (norme NIST 800-88) et les ai réimagés depuis une image Sysprep de référence (WDS/PXE ou clé WinPE)",
-      "J'ai enrôlé 200 appareils Dell neufs (Optiplex et Latitude) via Windows Autopilot et Intune, avec capture des hashs matériels par Dell ImageAssist",
+      "J'ai préparé 200 appareils Dell neufs (Optiplex et Latitude) avec Windows Autopilot avant leur remise, en relevant leur empreinte matérielle avec Dell ImageAssist et PowerShell",
       "J'ai produit un certificat d'effacement Blancco pour chaque appareil effacé",
-      "J'ai configuré les profils de déploiement Intune, BitLocker, Defender et les anneaux de mise à jour"
+      "J'ai appliqué BitLocker et Defender en suivant la documentation interne de l'entreprise"
     ],
     "es": [
       "Borré 64 Dell Optiplex con Blancco (norma NIST 800-88) y los reinstalé a partir de una imagen Sysprep de referencia (WDS/PXE o memoria USB WinPE)",
-      "Inscribí 200 equipos Dell nuevos (Optiplex y Latitude) mediante Windows Autopilot e Intune, con captura de los hashes de hardware con Dell ImageAssist",
+      "Preparé 200 equipos Dell nuevos (Optiplex y Latitude) con Windows Autopilot antes de su entrega, recogiendo su hash de hardware con Dell ImageAssist y PowerShell",
       "Generé un certificado de borrado Blancco para cada equipo borrado",
-      "Configuré los perfiles de despliegue de Intune, BitLocker, Defender y los anillos de actualización"
+      "Apliqué BitLocker y Defender siguiendo la documentación interna de la empresa"
     ]
   },
   "it-ops-incident-management": {
@@ -170,18 +170,16 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedHighlights> = {
   },
   "it-ops-acronis-backup": {
     "fr": [
-      "J'ai supervisé 105 appareils protégés répartis sur 5 plans de sauvegarde (VM, SQL, Exchange) dans Acronis Cyber Backup",
-      "J'ai analysé 85 alertes (33 erreurs, 52 avertissements) et identifié leurs causes : disques pleins, serveurs hors ligne, plans corrompus, pannes réseau",
-      "J'ai recréé les plans de sauvegarde corrompus avec une convention de nommage corrigée pour rétablir la continuité",
-      "J'ai géré deux destinations NAS (10,5 Tio chacune) et un emplacement cloud (250 Gio) via Acronis",
-      "J'ai utilisé Datto RMM et Splashtop pour accéder à distance aux serveurs du client pendant les investigations"
+      "J'ai suivi chaque jour le tableau de bord des sauvegardes de 105 postes protégés",
+      "J'ai recherché la cause des alertes : stockage, serveur hors ligne, plan de sauvegarde ou réseau",
+      "J'ai traité moi-même une partie des alertes avec les outils Acronis",
+      "J'ai observé les interventions de l'équipe sur Cyber Protect Cloud et sur les espaces de stockage"
     ],
     "es": [
-      "Supervisé 105 equipos protegidos repartidos en 5 planes de copia de seguridad (VM, SQL, Exchange) en Acronis Cyber Backup",
-      "Analicé 85 alertas (33 errores, 52 avisos) e identifiqué sus causas: discos llenos, servidores desconectados, planes dañados, fallos de red",
-      "Recreé los planes de copia dañados con una convención de nombres corregida para restablecer la continuidad",
-      "Gestioné dos destinos NAS (10,5 TiB cada uno) y una ubicación en la nube (250 GiB) mediante Acronis",
-      "Utilicé Datto RMM y Splashtop para acceder en remoto a los servidores del cliente durante las investigaciones"
+      "Seguí cada día el panel de copias de seguridad de 105 equipos protegidos",
+      "Busqué la causa de las alertas: almacenamiento, servidor desconectado, plan de copia o red",
+      "Traté yo misma una parte de las alertas con las herramientas de Acronis",
+      "Observé las intervenciones del equipo en Cyber Protect Cloud y en los espacios de almacenamiento"
     ]
   },
   "it-ops-network-security": {

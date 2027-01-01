@@ -27,13 +27,13 @@
     "title_itops": "Administratrice Systèmes & Réseaux · orientée DevOps",
     "subtitle_itops": "Des postes et serveurs aux réseaux et aux pipelines — jusqu'aux intégrations Salesforce.",
     "value_salesforce": "Apex · Flows · LWC · CI/CD — pensé pour durer.",
-    "value_itops": "Infrastructure · Automatisation · CI/CD — pensé pour scaler.",
+    "value_itops": "Infrastructure · Automatisation · CI/CD — conçu pour évoluer.",
     "proof1_salesforce": "Fiable en production",
     "proof2_salesforce": "Testé & documenté",
     "proof3_salesforce": "Déployé par CI/CD",
     "proof1_itops": "Automatisé",
     "proof2_itops": "Résilient par conception",
-    "proof3_itops": "Mindset ops-first",
+    "proof3_itops": "Priorité à l'exploitation",
     "proof1": "Fiable en production",
     "proof2": "Scalable",
     "proof3": "Documenté & maintenable",
@@ -321,7 +321,7 @@
     "projects": "Projets réalisés en poste (confidentiels)",
     "rmm": "Équipements supervisés à distance (Datto RMM)",
     "tickets": "Tickets suivis par l'équipe (Autotask)",
-    "alerts": "Alertes de sauvegarde triées",
+    "alerts": "Alertes de sauvegarde suivies",
     "deployments": "Postes déployés",
     "periodSalesforce": "LD Digitales — oct. 2023 à déc. 2026",
     "periodItops": "Deux stages d'un mois chez MIDRANGE Group — entre février et mai 2023"
@@ -400,7 +400,7 @@
     "p4_salesforce": "En CDI chez LD Digitales d'octobre 2025 à décembre 2026, après deux ans d'alternance dans la même entreprise : 3 ans d'expérience Salesforce en production. Le projet Legarant-AXG (Heroku Connect, gestion d'environnements, mise en prod tracée) reste la preuve la plus directe de ce croisement Salesforce/infra : pas une couche applicative posée sur une infra que quelqu'un d'autre gère, mais la même personne des deux côtés. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel », spécialisation Salesforce (OpenClassrooms, 2025), et un profil Trailhead actif (rang Expeditioner, 96 badges) — la certification Salesforce Platform Foundations est obtenue (décembre 2026) et l'examen Platform Administrator est programmé en janvier 2027, suivi de Platform App Builder et Platform Developer en 2027.",
     "p1_itops": "IT Ops & DevOps : lors de mes deux stages d'un mois chez MIDRANGE Group (entre février et mai 2023), j'ai supervisé à distance plus de 550 équipements via Datto RMM, participé au triage et au suivi des tickets Autotask de l'équipe (316 tickets, dont une partie résolue par moi-même à distance) et déployé 264 postes Dell (64 réimagés depuis une image Sysprep après effacement certifié NIST 800-88, 200 via Windows Autopilot).",
     "p2_itops": "En formation TAI puis TSSR (Greta du Val-d'Oise), j'ai installé et administré des environnements Windows Server — AD DS, DNS, DHCP, GPO, virtualisation — en documentant chaque procédure sous forme de runbook. En dehors des formations et des stages, je pratique aussi Linux et Windows, serveur et desktop, dans mes labs personnels : filtrage pfSense/Squid, virtualisation avec Proxmox, automatisation avec Ansible et Jenkins.",
-    "p3_itops": "Je garde une attention particulière à la continuité de service : 85 alertes de sauvegarde Acronis triées pendant les stages.",
+    "p3_itops": "Je garde une attention particulière à la continuité de service : suivi quotidien des sauvegardes de 105 postes pendant les stages.",
     "p4_itops": "Développeuse Salesforce en CDI chez LD Digitales, en préavis jusqu'en décembre 2026 — les compétences IT Ops & DevOps, acquises en formation, en stages chez MIDRANGE Group et dans mes labs personnels, restent pleinement mobilisables sur un poste hybride. Le projet Legarant-AXG (couche Apex REST ET application Heroku associée, runbook de déploiement inclus) montre que ce croisement n'est pas qu'une ligne de CV : la même personne conçoit l'intégration Salesforce et exploite l'infrastructure qui la fait tourner. Côté académique, je porte le titre RNCP niveau 6 (Bac+3/4) « Développeur Concepteur Logiciel » (OpenClassrooms, 2025)."
   },
   "mdx": {
@@ -725,7 +725,7 @@
             "href": "/projects/idemconnect-apex-backend"
           },
           {
-            "text": "Contrôleurs historiques en without sharing, sans aucun test de droits : passage en with sharing explicite, stripInaccessible avant toute écriture, et un test qui vérifie qu'un utilisateur sans droit d'édition est bien bloqué.",
+            "text": "Contrôleurs historiques en without sharing, sans aucun test de droits : passage en with sharing explicite, stripInaccessible avant toute écriture, et un test qui vérifie qu'un utilisateur sans droit d'édition ne peut pas modifier le champ.",
             "proof": "Nova Manufacturing",
             "nature": "Étude de cas reconstituée",
             "href": "/projects/nova-manufacturing-classic-to-lightning"

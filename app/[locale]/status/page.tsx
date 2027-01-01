@@ -44,7 +44,7 @@ const SERVICE_NAMES: Record<string, Record<Locale, string>> = {
   "Website":              { en: "Website",              fr: "Site web",                       es: "Sitio web" },
   "Contact form":         { en: "Contact form",         fr: "Formulaire de contact",          es: "Formulario de contacto" },
   "Content integrity":    { en: "Content integrity",    fr: "Intégrité du contenu",           es: "Integridad del contenido" },
-  "Security cluster integrity": { en: "Security cluster integrity", fr: "Intégrité du cluster Sécurité", es: "Integridad del clúster de seguridad" },
+  "Security cluster integrity": { en: "Security project labelling", fr: "Classement des projets sécurité", es: "Clasificación de los proyectos de seguridad" },
   "Cache (Upstash Redis)":{ en: "Cache (Upstash Redis)", fr: "Cache (Upstash Redis)",         es: "Caché (Upstash Redis)" },
   "Blog & MDX":           { en: "Blog & MDX",           fr: "Blog et MDX",                    es: "Blog y MDX" },
   "PWA / Service Worker": { en: "PWA / Service Worker", fr: "PWA / Service Worker",           es: "PWA / Service Worker" },

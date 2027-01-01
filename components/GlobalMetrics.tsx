@@ -4,9 +4,8 @@
 // -----------------
 // Animated counter strip, with 4 metrics per track. Counters animate from 0
 // on scroll (AnimatedCounter), or show the final value with reduced motion.
-// IT Ops figures come from published project pages (highlights of
-// it-ops-rmm-supervision, it-ops-incident-management, it-ops-acronis-backup,
-// workstation-mass-deployment): edit the arrays below to change them.
+// IT Ops figures come from the two MIDRANGE Group internships (the RMM and
+// ticketing pages are archived): edit the arrays below to change them.
 
 import AnimatedCounter from "@/components/AnimatedCounter";
 import Reveal from "@/components/Reveal";

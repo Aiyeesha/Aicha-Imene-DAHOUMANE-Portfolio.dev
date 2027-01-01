@@ -130,7 +130,7 @@ Logic:
 **Exemple :** Calcul de pricing dynamique avec remises progressives.
 
 ```apex
-public class PricingEngine {
+public with sharing class PricingEngine {
     
     public static Decimal calculatePrice(Opportunity opp) {
         return calculatePrice(opp, System.today());
@@ -180,7 +180,7 @@ public class PricingEngine {
 ```apex
 // Database.AllowsCallouts est obligatoire pour faire des callouts dans un batch. Lancer avec
 // Database.executeBatch(new ContactUpdateBatch(), 100) : 1 callout par Contact, 100 au plus par transaction.
-public class ContactUpdateBatch implements Database.Batchable<SObject>, Database.AllowsCallouts {
+public with sharing class ContactUpdateBatch implements Database.Batchable<SObject>, Database.AllowsCallouts {
     
     public Database.QueryLocator start(Database.BatchableContext bc) {
         return Database.getQueryLocator([
@@ -235,7 +235,7 @@ public class ContactUpdateBatch implements Database.Batchable<SObject>, Database
 **Exemple :** Intégration bidirectionnelle avec un ERP externe.
 
 ```apex
-public class ERPIntegrationService {
+public with sharing class ERPIntegrationService {
     
     @future(callout=true)
     public static void syncOrderToERP(Id orderId) {
@@ -383,7 +383,7 @@ Dans de nombreux cas, la meilleure solution est **une combinaison** Flow + Apex.
 **1. Créer une classe Apex invocable :**
 
 ```apex
-public class SIRETValidator {
+public with sharing class SIRETValidator {
     
     @InvocableMethod(label='Validate SIRET' 
                      description='Validates French SIRET number via external API'

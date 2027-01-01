@@ -85,7 +85,7 @@ Services → Squid Proxy Server → General
 | Proxy Port | 3128 |
 | Transparent HTTP Proxy | ✅ (intercepta sin configurar el cliente) |
 | Enable SSL Man In The Middle Filtering | ✅ (para inspección HTTPS) |
-| SSL/MITM Mode | Splice All + Bump si es necesario |
+| SSL/MITM Mode | Splice All (filtra por nombre de dominio, sin descifrar); Bump para descifrar e inspeccionar |
 | CA Certificate | Crear o importar tu CA interna |
 
 ### Generar una CA interna para la inspección HTTPS
@@ -108,7 +108,7 @@ GPO: Computer Configuration → Windows Settings → Security Settings
      → Importar el certificado Squid-MITM-CA
 ```
 
-Sin esto, los usuarios verán advertencias de certificado SSL en cada sitio HTTPS.
+En modo Bump, sin esto, los usuarios verán advertencias de certificado SSL en cada sitio HTTPS.
 
 ### Reglas de firewall para el proxy transparente
 

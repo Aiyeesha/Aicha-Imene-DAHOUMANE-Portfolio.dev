@@ -101,7 +101,13 @@ const UNPUBLISHED_PROJECT_REDIRECTS = UNPUBLISHED_PROJECTS.map(([slug, target]) 
   permanent: true,
 }));
 
-const ARCHIVED_PROJECT_REDIRECTS = ["hemebiotech-java-debug", "parkit-java-testing", "pochlib-ui"].map((slug) => ({
+const ARCHIVED_PROJECT_REDIRECTS = [
+  "hemebiotech-java-debug",
+  "parkit-java-testing",
+  "pochlib-ui",
+  "it-ops-rmm-supervision",
+  "it-ops-incident-management",
+].map((slug) => ({
   source: `/:locale(en|fr|es)/projects/${slug}`,
   destination: "/:locale/projects",
   permanent: false,
