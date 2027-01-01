@@ -1810,6 +1810,7 @@ export const projects: Project[] = [
       "Automated validations + SFDX deployments",
       "Secrets management + rollback guidelines"
     ],
+    "isBridge": true,
     "featured": false,
     "sortOrder": 6,
     "status": "published"

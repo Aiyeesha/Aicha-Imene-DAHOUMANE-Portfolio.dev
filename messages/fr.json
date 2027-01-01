@@ -105,9 +105,11 @@
     "bridge_title": "Où mes deux mondes se rencontrent",
     "bridge_points": [
       "Legarant-AXG (projet fil rouge du titre RNCP 6) : j'ai écrit les endpoints Apex REST côté Salesforce et construit l'application Heroku synchronisée par Heroku Connect — API Node.js/PostgreSQL, deux environnements isolés reliés par une pipeline Heroku, jusqu'au runbook de déploiement.",
-      "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : l'External ID évite les doublons à la reprise, la Matching Rule signale les cas restants, et l'environnement de staging existait avant la première ligne d'Apex."
+      "Porter les deux côtés supprime l'aller-retour entre équipes Salesforce et DevOps : la vérification de l'e-mail et la règle de doublons Salesforce arrêtent les doublons, et l'environnement de staging existait avant la première ligne d'Apex.",
+      "Pipeline CI/CD Salesforce (projet personnel) : j'ai conçu une procédure de release avec Git, GitHub Actions et Salesforce CLI. Le dépôt d'origine n'a pas été conservé ; legarant-axg en montre un exemple public, avec des tests Apex automatiques."
     ],
     "bridge_cta": "Voir l'étude de cas Legarant-AXG",
+    "bridge_cta_cicd": "Voir le pipeline CI/CD",
     "skills_itopsAlso": "Également : 3 ans de développement Salesforce en production (Apex, Flows, LWC, CI/CD), chez LD Digitales.",
     "skills_itopsAlsoLink": "Voir le profil hybride"
   },
@@ -569,6 +571,10 @@
           {
             "label": "Projet personnel — procédure de release Salesforce",
             "href": "/projects/cicd-pipeline-setup"
+          },
+          {
+            "label": "Projet de formation RNCP 6 — tests Apex automatiques de Legarant-AXG",
+            "href": "/projects/legarant-axg-salesforce-deployment"
           }
         ],
         "sectorLabel": "Où ça compte",

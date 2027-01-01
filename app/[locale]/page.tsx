@@ -183,11 +183,10 @@ export default async function Home({ params }: Props) {
       <RecruiterPaths />
 
       {/* SALESFORCE ⇄ INFRA BRIDGE: the most direct evidence of the hybrid
-          profile, placed early. Explains the one truly cross-domain project
-          (Legarant-AXG, badge-bridge). Cyan→violet gradient as in
-          .badge-bridge. A second, public piece of evidence (a project's
-          GitHub Actions workflow) is withdrawn until that project is
-          finished; see lib/retiredTerms.ts. */}
+          profile, placed early: Legarant-AXG, then the CI/CD pipeline (both
+          isBridge in content/projects.ts). Cyan→violet gradient as in
+          .badge-bridge. One more piece of evidence is withdrawn until its
+          project is finished; see lib/retiredTerms.ts. */}
       <section id="bridge" className="py-14">
         <Reveal>
           <div
@@ -207,6 +206,13 @@ export default async function Home({ params }: Props) {
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
               >
                 {t("sections.bridge_cta")}
+                <span aria-hidden="true"> →</span>
+              </Link>
+              <Link
+                href={`/${locale}/projects/cicd-pipeline-setup`}
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 px-5 py-2 text-sm hover:bg-black/10 dark:hover:bg-white/10 soft-ring"
+              >
+                {t("sections.bridge_cta_cicd")}
                 <span aria-hidden="true"> →</span>
               </Link>
             </div>
