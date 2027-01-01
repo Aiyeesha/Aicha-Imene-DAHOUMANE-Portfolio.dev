@@ -119,6 +119,14 @@ describe("CV / site consistency", () => {
     }
   });
 
+  it("Salesforce and hybrid CVs link Legarant-AXG to its public repository", () => {
+    const files = fs.readdirSync(CV_DIR).filter((f) => /-(salesforce|hybrid)(-ats)?\.html$/.test(f));
+    expect(files).toHaveLength(12);
+    for (const f of files) {
+      expect({ f, linked: read(f).includes('href="https://github.com/Aiyeesha/legarant-axg"') }).toEqual({ f, linked: true });
+    }
+  });
+
   // Linguaskill assessed listening and reading, not speaking.
   it("French CVs present the C1 as listening comprehension, not speaking", () => {
     for (const file of fs.readdirSync(CV_DIR).filter((f) => /-fr-.*\.html$/.test(f))) {

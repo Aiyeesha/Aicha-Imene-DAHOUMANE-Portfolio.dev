@@ -17,5 +17,5 @@ export const GITHUB_REPOS: Record<string, string> = {
     "https://github.com/Aiyeesha/Avenir-TELECOM",
 
   "parkit-java-testing":
-    "https://github.com/Aiyeesha/Projet-12",
+    "https://github.com/Aiyeesha/ParkingSystem",
 };
